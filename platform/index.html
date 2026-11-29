@@ -2464,6 +2464,32 @@ html[dir=ltr] .season-art.hero{-webkit-mask-image:linear-gradient(to right,#000 
 .season-art.end{opacity:.5;mix-blend-mode:screen}
 .season-chip{display:inline-grid;gap:2px;justify-self:start;margin-bottom:14px;padding:10px 16px;border-radius:14px;border:1px solid var(--red-line);background:rgba(var(--rgb),.14);backdrop-filter:blur(6px);color:#fff}
 .season-chip b{font-size:18px}.season-chip span{font-size:12.5px;opacity:.85}
+
+/* ===== MOBILE HARDENING (final word; keep this block last) ===== */
+/* older iOS Safari ignores overflow:clip, so give it a hidden fallback first */
+html,body{overflow-x:hidden;overflow-x:clip}
+/* Safari < 18 only understands the -webkit- form of backdrop-filter */
+.pkc-im .chip,.bk-ph i,.sl-g,.sl-cnt{-webkit-backdrop-filter:blur(8px)}
+.rc-kc,.season-chip,.bk-ph i{-webkit-backdrop-filter:blur(6px)}
+/* iOS toolbars: 100vh is taller than the visible screen, dvh is the real one */
+@supports(height:100dvh){.adm{min-height:100dvh}}
+/* iOS zooms the page when a focused field is under 16px */
+/* recipes collage: tilted, overlapping absolute tiles look broken on a phone -> tidy 2-column grid */
+@media(max-width:700px){
+ .rc-c{aspect-ratio:auto!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-inline:0!important;max-width:100%!important}
+ .rc-i{position:relative!important;left:auto!important;top:auto!important;width:100%!important;transform:none!important;margin:0}
+ .rc-i img{width:100%;height:100%;object-fit:cover;border-radius:16px;display:block}
+ .ml-cta{flex-direction:column}.ml-cta .btn{flex:none;width:100%}
+}
+@media(max-width:900px){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}
+ .ml-cta .btn{min-width:0;white-space:normal;line-height:1.25}}
+@media(max-width:900px){
+ .ch[data-k="meals"] .ch-in.ml{grid-template-columns:minmax(0,1fr)!important;gap:28px!important;width:100%!important;max-width:100%!important;box-sizing:border-box}
+ .ch[data-k="meals"] .ml-h,.ch[data-k="meals"] .ml-ph{width:100%;min-width:0}
+ /* the chapter is a flex ROW and its marquee sibling squeezed the content to ~160px */
+ .ch[data-k="meals"]{flex-direction:column;align-items:stretch}
+ .ch[data-k="meals"] .ml-mq{display:none!important}
+}
 </style>
 <a class="skip" href="#main">تخطى إلى المحتوى</a>
 <div id="root"></div>
