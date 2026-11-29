@@ -4211,7 +4211,7 @@ function bindWorkout(ws){const pr=ws.querySelector(".protected");["copy","cut","
    ===================================================================== */
 const ADMK="ohs.adm.v1";
 const ADM_DEF=()=>({v:1,staff:[],invites:[],sess:null,codes:[],affs:[],tickets:[],customers:[],orders:[],seeded:false,
- cfg:{wa:"966567565669",ig:"onehardset_club",email:"support@onehardset.com",px:{meta:{id:"",on:false},tiktok:{id:"",on:false},snap:{id:"",on:false}},policy:null}});
+ cfg:{wa:"966567565669",ig:"onehardset_club",email:"onehardset@gmail.com",px:{meta:{id:"",on:false},tiktok:{id:"",on:false},snap:{id:"",on:false}},policy:null}});
 let ADM=(()=>{try{const o=JSON.parse(localStorage.getItem(ADMK));if(o&&o.v===1){const d=ADM_DEF();return{...d,...o,cfg:{...d.cfg,...o.cfg,px:{...d.cfg.px,...((o.cfg||{}).px||{})}}}}}catch(e){}return ADM_DEF()})();
 ADM.codes.forEach(k=>{if(!k.kind){k.kind="pct";k.value=k.pct;k.scope="all"}});
 const admSave=()=>{try{localStorage.setItem(ADMK,JSON.stringify(ADM))}catch(e){}try{window.sbPushPublic&&sbPushPublic()}catch(e){}};
