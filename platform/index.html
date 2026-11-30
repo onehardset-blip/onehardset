@@ -9,6 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap">
 <link rel="preload" as="image" href="img/coach.webp">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>
 (function(){var last="";function esc(t){return String(t).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
 function blank(){return !document.body||document.body.innerText.trim().length<40}
@@ -4259,7 +4262,7 @@ function bindWorkout(ws){const pr=ws.querySelector(".protected");["copy","cut","
    ===================================================================== */
 const ADMK="ohs.adm.v1";
 const ADM_DEF=()=>({v:1,staff:[],invites:[],sess:null,codes:[],affs:[],tickets:[],customers:[],orders:[],seeded:false,
- cfg:{wa:"966567565669",ig:"onehardset_club",email:"onehardset@gmail.com",px:{meta:{id:"",on:false},tiktok:{id:"",on:false},snap:{id:"",on:false}},policy:null}});
+ cfg:{wa:"966500069667",ig:"onehardset_club",email:"onehardset@gmail.com",px:{meta:{id:"",on:false},tiktok:{id:"",on:false},snap:{id:"",on:false}},policy:null}});
 let ADM=(()=>{try{const o=JSON.parse(localStorage.getItem(ADMK));if(o&&o.v===1){const d=ADM_DEF();return{...d,...o,cfg:{...d.cfg,...o.cfg,px:{...d.cfg.px,...((o.cfg||{}).px||{})}}}}}catch(e){}return ADM_DEF()})();
 ADM.codes.forEach(k=>{if(!k.kind){k.kind="pct";k.value=k.pct;k.scope="all"}});
 const admSave=()=>{try{localStorage.setItem(ADMK,JSON.stringify(ADM))}catch(e){}try{window.sbPushPublic&&sbPushPublic()}catch(e){}};
