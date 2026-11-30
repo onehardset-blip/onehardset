@@ -2499,11 +2499,13 @@ html,body{overflow-x:hidden;overflow-x:clip}
  /* each section slides up over the previous one like a sheet */
  .ch+.ch{margin-top:-22px;border-radius:24px 24px 0 0;box-shadow:0 -16px 32px -20px rgba(0,0,0,.6)}
 }
-/* recipes collage: tilted, overlapping absolute tiles look broken on a phone -> tidy 2-column grid */
+/* recipes collage: keep the desktop tilted mosaic on phones, just scaled to the screen width */
 @media(max-width:700px){
- .rc-c{aspect-ratio:auto!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-inline:0!important;max-width:100%!important}
- .rc-i{position:relative!important;left:auto!important;top:auto!important;width:100%!important;transform:none!important;margin:0}
- .rc-i img{width:100%;height:100%;object-fit:cover;border-radius:16px;display:block}
+ .rc-c{margin-inline:0!important;max-width:100%!important;width:100%!important;overflow:visible}
+ .rc-i{pointer-events:auto}
+ .rc-kc{font-size:9px!important;padding:2px 6px!important;inset-inline-end:5px!important;bottom:5px!important;width:auto!important;height:auto!important;border-radius:99px!important;display:inline-flex;align-items:baseline;gap:3px}
+ .ch[data-k="recipes"] .rc-kc b,.ch[data-k="recipes"] .rc-kc b.num{font-size:11px!important;line-height:1.2!important}
+ .ch[data-k="recipes"] .rc-kc small,.ch[data-k="recipes"] .rc-kc span{font-size:8.5px!important}
  .ml-cta{flex-direction:column}.ml-cta .btn{flex:none;width:100%}
 }
 @media(max-width:900px){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}
@@ -2546,6 +2548,51 @@ html,body{overflow-x:hidden;overflow-x:clip}
  .ch .btn{font-size:14px!important;padding-inline:20px!important}
  /* top bar */
  .sl-nav .ibtn{width:36px!important;height:36px!important}
+}
+/* PHONE REDESIGN: brand logo, plan switcher, recipe packs */
+.tsw{display:none}
+@media(max-width:700px){
+ .tb4 .brand .wm{display:inline-block!important}
+ .tb4 .brand .wm svg{height:14px!important;width:auto!important}
+ .tb4-in{gap:8px!important}
+ /* pricing: one plan at a time, switched with Standard / Plus */
+ .tsw{display:flex;margin:0 auto;border:1px solid var(--line-2);border-radius:99px;overflow:hidden;grid-column:1/-1}
+ .tsw button{height:38px;padding:0 24px;font-size:13px;font-weight:700;color:var(--ink)}
+ .tsw button.on{background:var(--red);color:#fff}
+ .plans4{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important}
+ .plans4 .tsw{align-self:center}
+ .plans4 .bill4{justify-content:center}
+ .plans4 .plan.tier{display:none!important;padding:18px 16px!important}
+ .plans4:not(.show-plus) .plan.tier:not(.best){display:block!important}
+ .plans4.show-plus .plan.tier.best{display:block!important}
+ .plan.tier ul li{font-size:12.5px!important}
+ .plan.tier .price b.num{font-size:40px!important}
+ /* recipe packs */
+ .pz-pkh>div:first-child{display:none!important}
+ .upd-s{display:none!important}
+ .upd{padding:14px!important}
+ .pz-g{gap:10px!important}
+ .pzk .pzt{padding:10px!important;gap:6px!important}
+ .pzk .pzt img{width:76%!important;margin-inline:auto!important}
+ .pzk .pzt-t b{font-size:14px!important}
+ .pzk .pzt-p b.num{font-size:28px!important}
+ .pzk .pzt-s{height:30px!important;font-size:12px!important}
+ /* app preview phone: real iPhone proportions, centered, content scaled to fit */
+ .c4-ph{display:flex!important;flex-direction:column;align-items:center}
+ .phone4{width:292px!important;max-width:100%!important;height:auto!important;min-height:600px;aspect-ratio:9/19!important;border-radius:42px!important;margin-inline:auto!important;box-sizing:border-box;overflow:hidden}
+ .phone4 .dev-bar,.phone4 .coach{zoom:.84}
+ /* store slider: shorter picture, smaller thumbnails and info block */
+ .ch[data-k="store"] .sl-im{height:350px!important;min-height:350px!important}
+ .ch[data-k="store"] .sl-stage{height:270px!important;width:auto!important}
+ .ch[data-k="store"] .sl-main{height:270px!important;width:auto!important;max-width:100%!important}
+ .ch[data-k="store"] .sl-g{width:34px!important;height:34px!important}
+ .ch[data-k="store"] .sl-th button{width:32px!important;height:40px!important}
+ .ch[data-k="store"] .sl-th{height:44px!important}
+ .ch[data-k="store"] .sl-info{padding:12px 14px!important}
+ .ch[data-k="store"] .sl-txt{gap:6px!important}
+ .ch[data-k="store"] .sl-p{gap:6px!important}
+ .ch[data-k="store"] .sl-n{font-size:20px!important}
+ .ch[data-k="store"] a.pill.red{height:42px!important;padding-inline:20px!important;font-size:14px!important}
 }
 </style>
 <a class="skip" href="#main">تخطى إلى المحتوى</a>
@@ -3434,7 +3481,7 @@ function sSubs(){const T=(a,e)=>isAr()?a:e;const inner=h=>h.slice(h.indexOf('<di
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sbt]");if(!b)return;const sec=b.closest(".ch"),i=+b.dataset.sbt;sec.querySelectorAll("[data-sbt]").forEach(x=>x.setAttribute("aria-selected",String(x===b)));sec.querySelectorAll("[data-sbp]").forEach(x=>{const on=+x.dataset.sbp===i;x.classList.toggle("on",on);if(on&&window.gsap){x.querySelectorAll("[data-a]").forEach(el=>{el.style.opacity=1;el.style.transform="none"});gsap.fromTo(x.querySelector(".ch-in"),{y:18,opacity:0},{y:0,opacity:1,duration:.5,ease:"power3.out",clearProps:"all"})}})});
 function sPricing(){const ar=isAr(),T=(a,e)=>ar?a:e,i0=2,list=pkList(i0);
  return`<section class="ch" data-k="pricing" data-tr="up"><div class="ch-in pz"><div class="pz-h"><div><p class="eyebrow" data-a="up">${t("price_eye")}</p><h2 class="big4" data-a="mask">${words(ar?"ابدأ بـ !14 !يوم !مجانًا.":"Start with !14 !free !days.")}</h2></div><div class="pz-s"><p class="pz-l" data-a="up">${T("ما تدفع شي اليوم. تلغي قبل اليوم 15 وما ينخصم منك شي.","Nothing to pay today. Cancel before day 15 and you're never charged.")}</p></div></div>
- <div class="plans4 pz-pl">${tiersHTML()}</div>
+ <div class="plans4 pz-pl show-plus">${tiersHTML()}</div>
  </div></section>`}
 function sPacks(){const ar=isAr(),T=(a,e)=>ar?a:e,i0=2,list=pkList(i0);
  return`<section class="ch" data-k="packs" data-tr="up"><div class="ch-in pz pzk"><div class="pz-h"><div><p class="eyebrow" data-a="up">${T("باقات الوصفات","Recipe packs")}</p><h2 class="big4" data-a="mask">${words(ar?"105 وصفة. !اختر !اللي !يناسبك.":"105 recipes. !Pick !what !fits you.")}</h2></div><div class="pz-s"><p class="pz-l" data-a="up">${T("اختيارية وتُباع منفصلة عن الاشتراك. مشتركو Plus يحصلون على 25% خصم داخل المنصة.","Optional and sold separately from the subscription. Plus members get 25% off inside the platform.")}</p></div></div>
@@ -3621,7 +3668,7 @@ function tiersHTML(){const ar=isAr(),T=(a,e)=>ar?a:e,sar=t("sar"),f=n=>n.toLocal
  <div class="ppm sv" data-m="${T("بدون التزام · تلغي بأي وقت","No commitment · cancel any time")}" data-y="${yl(k)}">${yl(k)}</div>
  <ul>${k==="plus"?`<li>${IC.tick}<span>${T("كل ما في Standard","Everything in Standard")}</span></li>${pl.map(x=>`<li class="pl">${IC.tick}<span>${x}</span></li>`).join("")}<li class="pl pbk">${IC.tick}<span>${T("خصم 25% على كتب الوصفات الأربعة، دايمًا","25% off all four recipe books, always")}</span></li>`:base.map(x=>`<li>${IC.tick}<span>${x}</span></li>`).join("")+pl.map(x=>`<li class="no"><i>✕</i><span>${x}</span></li>`).join("")+`<li class="pbk">${IC.tick}<span>${T("اشتراك سنوي = خصم 20% على الأربعة كتب وصفات","Yearly plan = 20% off all four recipe books")}</span></li>`}</ul>
  <button class="pill ${k==="plus"?"red":"ghost"} block" data-startplan="y" data-tier="${k}">${T("ابدأ 14 يوم مجانًا","Start 14 days free")}</button></div>`;
- return`<div class="bill4" data-a="up"><div><button data-bill="m">${T("شهري","Monthly")}</button><button data-bill="y" class="on">${T("سنوي","Yearly")} <em>-33%</em></button></div></div>${card("std","Standard",T("كل اللي تحتاجه عشان تتدرب صح","All you need to train right"))}${card("plus","Plus",T("التدريب + مدرب ذكي + تغذية","Training + smart coach + nutrition"),T("الأكثر اختيارًا","Most chosen"))}`}
+ return`<div class="bill4" data-a="up"><div><button data-bill="m">${T("شهري","Monthly")}</button><button data-bill="y" class="on">${T("سنوي","Yearly")} <em>-33%</em></button></div></div><div class="tsw"><button data-tsw="std">Standard</button><button data-tsw="plus" class="on">Plus</button></div>${card("std","Standard",T("كل اللي تحتاجه عشان تتدرب صح","All you need to train right"))}${card("plus","Plus",T("التدريب + مدرب ذكي + تغذية","Training + smart coach + nutrition"),T("الأكثر اختيارًا","Most chosen"))}`}
 /* nav + menu */
 function mjNav(){const ar=isAr(),T=(a,e)=>ar?a:e;const it=[[6,T("جرّب","Try")],[7,T("المكتبة","Library")],[3,T("الخطة","Plan")],[11,T("الاشتراك","Pricing")],[10,T("النتائج","Results")]];
  return`<nav class="tb4-nav" aria-label="${T("الأقسام","Sections")}">${it.map(x=>`<button data-ch="${x[0]}">${x[1]}</button>`).join("")}<a class="ostore" href="https://onehardset.com" target="_blank" rel="noopener">${T("المتجر","Store")} ↗</a></nav>`}
@@ -3633,6 +3680,7 @@ function mjBind(){try{mlInit()}catch(e){console.warn("ml",e)}
   document.addEventListener("click",e=>{
    if(e.target.closest("[data-mopen]")){document.getElementById("mmenu4")?.classList.add("on");return}
    if(e.target.closest("[data-mclose]")){document.getElementById("mmenu4")?.classList.remove("on");return}
+   const tsw=e.target.closest("[data-tsw]");if(tsw){const w=tsw.closest(".plans4");w.classList.toggle("show-plus",tsw.dataset.tsw==="plus");w.querySelectorAll("[data-tsw]").forEach(x=>x.classList.toggle("on",x===tsw));return}
    const bl=e.target.closest("[data-bill]");if(bl){const md=bl.dataset.bill,w=bl.closest(".plans4");w.querySelectorAll("[data-bill]").forEach(x=>x.classList.toggle("on",x===bl));w.querySelectorAll(".price b,.price s,.sv").forEach(el=>{const v=el.dataset[md];el.textContent=v;if(el.tagName==="S")el.style.display=v?"":"none"});w.querySelectorAll("[data-startplan]").forEach(x=>x.dataset.startplan=md)}
   });
   mjCursor()}
