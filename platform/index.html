@@ -2605,18 +2605,33 @@ html,body{overflow-x:hidden;overflow-x:clip}
  .ch[data-k="store"] .sl-p{gap:6px!important}
  .ch[data-k="store"] .sl-n{font-size:20px!important}
  /* problem chapter: platform vs old PDF, tighter on phones */
- .ch[data-k="problem"] .pv{display:grid!important;grid-template-columns:minmax(0,1fr) 152px!important;gap:14px!important;align-items:start;direction:ltr!important}
+ /* tighter vertical rhythm on phones: no big empty bands between chapters */
+ .ch .ch-in{padding-block:46px 26px!important}
+ .ch[data-k="hook"] .ch-in{padding-block:110px 56px!important}
+ .ch+.ch{margin-top:-14px!important}
+ .ch{scroll-margin-top:60px}
+ .ch .ch-in{gap:14px!important}
+ .ch[data-k="problem"] .ch-in>div:first-child{gap:8px!important}
+ .ch[data-k="problem"] .pv{display:grid!important;grid-template-columns:minmax(0,1fr) 188px!important;gap:12px!important;align-items:start;direction:ltr!important}
  .ch[data-k="problem"] .pv-c{direction:rtl!important}
+ html[dir="ltr"] .ch[data-k="problem"] .pv-c{direction:ltr!important}
+ .ch[data-k="problem"] .pv-lb{white-space:nowrap!important;gap:6px!important}
+ .ch[data-k="problem"] .pv-n li{white-space:normal!important;min-width:0}
  .ch[data-k="problem"] .pv-c.old{order:1!important}
  .ch[data-k="problem"] .pv-c.new{order:2!important}
- .ch[data-k="problem"] .pv-pw{width:152px!important;height:auto!important}
- .ch[data-k="problem"] .pv-ph{width:262px!important;height:540px!important;zoom:.58;margin:0!important}
+ .ch[data-k="problem"] .pv-pw{width:188px!important;height:auto!important}
+ .ch[data-k="problem"] .pv-ph{width:262px!important;height:540px!important;zoom:.718;margin:0!important;box-sizing:border-box!important;border:9px solid #0b0b0b!important;border-radius:46px!important;background:#0b0b0b!important;box-shadow:0 0 0 2px #3a3535,0 26px 50px -22px rgba(0,0,0,.85)!important;overflow:hidden!important}
+ .ch[data-k="problem"] .pv-ph .ml-scr{border-radius:36px!important;background:#141212 url(img/app-today-ar.jpg) center top/100% 100% no-repeat!important}
+ html[lang="en"] .ch[data-k="problem"] .pv-ph .ml-scr{background-image:url(img/app-today-en.jpg)!important}
+ .ch[data-k="problem"] .pv-ph .ml-scr>*{display:none!important}
+ .ch[data-k="problem"] .pv-ph .ml-nt{display:block!important}
  .ch[data-k="problem"] .pv-ph .ml-scr{height:100%!important}
  .ch[data-k="problem"] .pv-pdf{height:auto!important;display:flex!important;flex-direction:column;gap:6px}
- .ch[data-k="problem"] .pv-pdf img{width:100%!important;height:100px!important;object-fit:cover!important;object-position:top!important;border-radius:6px}
- .ch[data-k="problem"] .pv-pdf .pv-pg{display:block!important}
- .ch[data-k="problem"] .pv-n{flex-direction:column!important;align-items:flex-start!important;gap:5px!important}
- .ch[data-k="problem"] .pv-n li{font-size:11px!important;line-height:1.35!important}
+ .ch[data-k="problem"] .pv-pdf>img:not(.pv-pg){display:none!important}
+ .ch[data-k="problem"] .pv-pdf .pv-pg{display:block!important;width:100%!important;height:auto!important;aspect-ratio:900/398;object-fit:cover!important;object-position:top!important;border-radius:6px;background:#fff;box-shadow:0 8px 20px -10px rgba(0,0,0,.6)}
+ .ch[data-k="problem"] .pv-n{display:flex!important;flex-direction:column!important;align-items:stretch!important;grid-template-columns:none!important;gap:7px!important;margin-top:2px}
+ .ch[data-k="problem"] .pv-n li{display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important;white-space:nowrap!important;width:auto!important;font-size:11.5px!important;line-height:1.3!important;text-align:start!important}
+ .ch[data-k="problem"] .pv-n li i,.ch[data-k="problem"] .pv-n li svg{flex:none}
  .ch[data-k="problem"] .pv-lb{font-size:11px!important}
  /* workout: warm-up step table becomes stacked rows (name on top, sets under it) */
  .wu-s{grid-template-columns:28px minmax(0,1fr)!important;gap:10px!important;padding:14px 12px!important}
@@ -5168,7 +5183,7 @@ syncMeta();
 if(S.active&&S.woHidden==null)S.woHidden=true;
 render();
 /* ---------- limited demo + phone helpers ---------- */
-function pvPages(){const m=document.querySelector(".pv-pdf");if(!m||m.dataset.pg)return;const im=m.querySelector("img");if(!im)return;m.dataset.pg="1";for(let i=0;i<2;i++){const c=document.createElement("img");c.className="pv-pg";c.alt="";c.setAttribute("aria-hidden","true");c.src=im.src;m.appendChild(c)}}
+function pvPages(){const m=document.querySelector(".pv-pdf");if(!m||m.dataset.pg)return;m.dataset.pg="1";for(let i=1;i<=3;i++){const c=document.createElement("img");c.className="pv-pg";c.alt="";c.loading="lazy";c.decoding="async";c.setAttribute("aria-hidden","true");c.src="img/pdf-"+i+".webp";m.appendChild(c)}}
 const isDemo=()=>S.demo===true&&S.view==="app";
 function demoUI(){const on=isDemo();let bar=document.getElementById("demo-bar");if(!on){if(bar)bar.remove();return}
  if(!bar){bar=document.createElement("div");bar.id="demo-bar";bar.className="demo-bar";document.body.appendChild(bar)}
