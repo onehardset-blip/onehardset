@@ -2551,6 +2551,18 @@ html,body{overflow-x:hidden;overflow-x:clip}
 }
 /* PHONE REDESIGN: brand logo, plan switcher, recipe packs */
 .tsw{display:none}
+.pv-pdf .pv-pg{display:none}
+.wa-f.in-app{display:none!important}
+/* limited demo: banner + upsell sheet */
+.demo-bar{position:fixed;inset-inline:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 8px 7px 14px;border-radius:99px;background:rgba(20,18,18,.94);border:1px solid var(--line-2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:12.5px;color:#fff;box-shadow:0 12px 30px -10px rgba(0,0,0,.6)}
+.demo-bar button{height:34px;padding:0 16px;border-radius:99px;background:var(--red);color:#fff;font-weight:700;font-size:12.5px;white-space:nowrap}
+@media(min-width:901px){.demo-bar{inset-inline:auto 24px;bottom:24px;width:340px}}
+.demo-sheet{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.demo-card{width:min(440px,100%);box-sizing:border-box;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;background:var(--card,#1b1919);color:var(--ink,#fff);display:grid;gap:12px;text-align:center}
+@media(min-width:701px){.demo-sheet{align-items:center}.demo-card{border-radius:24px}}
+.demo-ic{width:44px;height:44px;margin:0 auto;border-radius:50%;background:rgba(237,28,36,.15);color:var(--red);display:grid;place-items:center}
+.demo-ic svg{width:20px;height:20px}
+.demo-card h3{margin:0;font-size:20px}.demo-card p{margin:0;color:var(--mute);font-size:14px;line-height:1.7}
 @media(max-width:700px){
  .tb4 .brand .wm{display:inline-block!important}
  .tb4 .brand .wm svg{height:14px!important;width:auto!important}
@@ -2592,7 +2604,35 @@ html,body{overflow-x:hidden;overflow-x:clip}
  .ch[data-k="store"] .sl-txt{gap:6px!important}
  .ch[data-k="store"] .sl-p{gap:6px!important}
  .ch[data-k="store"] .sl-n{font-size:20px!important}
- .ch[data-k="store"] a.pill.red{height:42px!important;padding-inline:20px!important;font-size:14px!important}
+ /* problem chapter: platform vs old PDF, tighter on phones */
+ .ch[data-k="problem"] .pv{display:grid!important;grid-template-columns:minmax(0,1fr) 152px!important;gap:14px!important;align-items:start;direction:ltr!important}
+ .ch[data-k="problem"] .pv-c{direction:rtl!important}
+ .ch[data-k="problem"] .pv-c.old{order:1!important}
+ .ch[data-k="problem"] .pv-c.new{order:2!important}
+ .ch[data-k="problem"] .pv-pw{width:152px!important;height:auto!important}
+ .ch[data-k="problem"] .pv-ph{width:262px!important;height:540px!important;zoom:.58;margin:0!important}
+ .ch[data-k="problem"] .pv-ph .ml-scr{height:100%!important}
+ .ch[data-k="problem"] .pv-pdf{height:auto!important;display:flex!important;flex-direction:column;gap:6px}
+ .ch[data-k="problem"] .pv-pdf img{width:100%!important;height:100px!important;object-fit:cover!important;object-position:top!important;border-radius:6px}
+ .ch[data-k="problem"] .pv-pdf .pv-pg{display:block!important}
+ .ch[data-k="problem"] .pv-n{flex-direction:column!important;align-items:flex-start!important;gap:5px!important}
+ .ch[data-k="problem"] .pv-n li{font-size:11px!important;line-height:1.35!important}
+ .ch[data-k="problem"] .pv-lb{font-size:11px!important}
+ /* workout: warm-up step table becomes stacked rows (name on top, sets under it) */
+ .wu-s{grid-template-columns:28px minmax(0,1fr)!important;gap:10px!important;padding:14px 12px!important}
+ .wu-s>i{font-size:26px!important;line-height:1}
+ .wu-s .tbl-w{overflow:visible!important}
+ .wu-s .tbl,.wu-s .tbl tbody,.wu-s .tbl tr,.wu-s .tbl td{display:block!important;width:100%!important;box-sizing:border-box}
+ .wu-s .tbl thead{display:none!important}
+ .wu-s .tbl tr{padding:10px 0!important;border-top:1px solid var(--line)}
+ .wu-s .tbl tr:first-child{border-top:0}
+ .wu-s .tbl td{padding:0!important;border:0!important}
+ .wu-s .tbl td:first-child{margin-bottom:6px;white-space:normal!important}
+ .wu-s .tbl td:first-child b{font-size:14px}
+ .wu-s .tbl td:last-child{display:flex!important;flex-wrap:wrap;gap:6px;text-align:start!important}
+ /* WhatsApp button only on the public site, not inside the platform */
+ .wa-f.in-app{display:none!important}
+.ch[data-k="store"] a.pill.red{height:42px!important;padding-inline:20px!important;font-size:14px!important}
 }
 </style>
 <a class="skip" href="#main">تخطى إلى المحتوى</a>
@@ -3055,7 +3095,7 @@ function render(){
 }
 function setLang(l){S.lang=l;save();render()}
 function go2(view,tab){S.view=view;if(tab)S.tab=tab;save();render();scrollTo({top:0})}
-function enterDemo(){if(!S.user){S.user={name:T("فيصل","Faisal"),split:"ul",wp:0,trial:addDays(today(),-3)};seed();S.daily={[today()]:{cal:1640,pro:128,t:""}};S.cut.st=S.cut.st||{};S.cut.st[today()]=6400}S.view="app";S.tab=S.tab&&S.tab!=="site"?S.tab:"today";save();render();scrollTo({top:0})}
+function enterDemo(){S.demo=true;if(!S.user){S.user={name:T("فيصل","Faisal"),split:"ul",wp:0,trial:addDays(today(),-3)};seed();S.daily={[today()]:{cal:1640,pro:128,t:""}};S.cut.st=S.cut.st||{};S.cut.st[today()]=6400}S.view="app";S.tab=S.tab&&S.tab!=="site"?S.tab:"today";save();render();scrollTo({top:0})}
 
 
 /* =====================================================================
@@ -5089,7 +5129,7 @@ async function sbOnSession(ses,ev){
  try{
   const r=await SB.cl.from("user_state").select("data,updated_at").eq("user_id",ses.user.id).maybeSingle();
   SB.pulling=true;
-  if(r.data&&r.data.data&&r.data.data.user){const c=r.data.data;const keep={view:S.view};Object.assign(S,c);S.ob=null;if(S.view==="admin"||S.view==="signup")S.view="site";save();SB.pulling=false;
+  if(r.data&&r.data.data&&r.data.data.user){const c=r.data.data;const keep={view:S.view};Object.assign(S,c);S.demo=false;S.ob=null;if(S.view==="admin"||S.view==="signup")S.view="site";save();SB.pulling=false;
    if(!/#.*(demo)/i.test(location.hash)){S.view="app";S.tab=S.tab||"today"}save();render();scrollTo(0,0)}
   else{
    if(!S.user){S.user={name:(pr&&pr.name)||(ses.user.email||"").split("@")[0],email:ses.user.email,split:"ul",trial:addDays(today(),0)};}
@@ -5127,6 +5167,25 @@ document.addEventListener("click",async e=>{if(e.target.closest("[data-sblo]")){
 syncMeta();
 if(S.active&&S.woHidden==null)S.woHidden=true;
 render();
+/* ---------- limited demo + phone helpers ---------- */
+function pvPages(){const m=document.querySelector(".pv-pdf");if(!m||m.dataset.pg)return;const im=m.querySelector("img");if(!im)return;m.dataset.pg="1";for(let i=0;i<2;i++){const c=document.createElement("img");c.className="pv-pg";c.alt="";c.setAttribute("aria-hidden","true");c.src=im.src;m.appendChild(c)}}
+const isDemo=()=>S.demo===true&&S.view==="app";
+function demoUI(){const on=isDemo();let bar=document.getElementById("demo-bar");if(!on){if(bar)bar.remove();return}
+ if(!bar){bar=document.createElement("div");bar.id="demo-bar";bar.className="demo-bar";document.body.appendChild(bar)}
+ bar.innerHTML=`<span>${T("نسخة تجريبية محدودة","Limited demo")}</span><button type="button" data-demo-go>${T("جرّب 14 يوم مجانًا","Try 14 days free")}</button>`}
+function demoSheet(){if(document.getElementById("demo-sheet"))return;const d=document.createElement("div");d.id="demo-sheet";d.className="demo-sheet";d.setAttribute("role","dialog");
+ d.innerHTML=`<div class="demo-card"><i class="demo-ic">${IC.bolt}</i><h3>${T("هذي نسخة تجريبية","This is a demo")}</h3><p>${T("فتحنا لك الواجهة عشان تشوف كيف تشتغل المنصة. عشان تتمرن وتسجّل أوزانك وتحفظ تقدّمك، ابدأ 14 يوم مجانًا واختر الخطة اللي تناسبك.","We opened the app so you can see how it works. To train, log your weights and save your progress, start 14 days free and pick the plan that suits you.")}</p><button type="button" class="pill red block" data-demo-go>${T("ابدأ 14 يوم مجانًا","Start 14 days free")}</button><button type="button" class="pill ghost block" data-demo-x>${T("كمّل التصفح","Keep browsing")}</button></div>`;document.body.appendChild(d)}
+const DEMO_OK="[data-tab],[data-site],[data-lang],[data-settheme],[data-demo-go],[data-demo-x],[data-mopen],[data-mclose],#demo-sheet,#demo-bar";
+document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
+ if(t.closest("[data-demo-go]")){e.preventDefault();e.stopPropagation();document.getElementById("demo-sheet")?.remove();S.demo=false;try{curtain(onboard)}catch(x){onboard()}return}
+ if(t.closest("[data-demo-x]")){document.getElementById("demo-sheet")?.remove();return}
+ if(t.id==="demo-sheet"){t.remove();return}
+ if(!isDemo())return;
+ const hit=t.closest("button,a,[role=button],input,select,textarea,label,summary");if(!hit||hit.closest(DEMO_OK)||!R.contains(hit))return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();demoSheet()},true);
+document.addEventListener("focusin",e=>{const t=e.target;if(isDemo()&&t&&t.matches&&t.matches("input,textarea,select")&&R.contains(t)){t.blur();demoSheet()}},true);
+{const __r2=render;render=function(){__r2.apply(this,arguments);try{pvPages();demoUI()}catch(e){}}}
+try{pvPages();demoUI()}catch(e){}
 try{if(/demo/i.test(location.hash+location.search)&&S.view!=="app")enterDemo()}catch(e){}
 try{sbInit()}catch(e){console.warn(e)}
 
