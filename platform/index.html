@@ -5201,15 +5201,16 @@ function demoUI(){const on=isDemo();let bar=document.getElementById("demo-bar");
  bar.innerHTML=`<span>${T("نسخة تجريبية محدودة","Limited demo")}</span><button type="button" data-demo-go>${T("جرّب 14 يوم مجانًا","Try 14 days free")}</button>`}
 function demoSheet(){if(document.getElementById("demo-sheet"))return;const d=document.createElement("div");d.id="demo-sheet";d.className="demo-sheet";d.setAttribute("role","dialog");
  d.innerHTML=`<div class="demo-card"><i class="demo-ic">${IC.bolt}</i><h3>${T("هذي نسخة تجريبية","This is a demo")}</h3><p>${T("فتحنا لك الواجهة عشان تشوف كيف تشتغل المنصة. عشان تتمرن وتسجّل أوزانك وتحفظ تقدّمك، ابدأ 14 يوم مجانًا واختر الخطة اللي تناسبك.","We opened the app so you can see how it works. To train, log your weights and save your progress, start 14 days free and pick the plan that suits you.")}</p><button type="button" class="pill red block" data-demo-go>${T("ابدأ 14 يوم مجانًا","Start 14 days free")}</button><button type="button" class="pill ghost block" data-demo-x>${T("كمّل التصفح","Keep browsing")}</button></div>`;document.body.appendChild(d)}
-const DEMO_OK="[data-tab],[data-site],[data-lang],[data-settheme],[data-demo-go],[data-demo-x],[data-mopen],[data-mclose],#demo-sheet,#demo-bar";
+const DEMO_OK="[data-tab],[data-site],[data-lang],[data-settheme],[data-demo-go],[data-demo-x],[data-mopen],[data-mclose],#demo-sheet,#demo-bar,.pl";
 document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
  if(t.closest("[data-demo-go]")){e.preventDefault();e.stopPropagation();document.getElementById("demo-sheet")?.remove();S.demo=false;try{curtain(onboard)}catch(x){onboard()}return}
  if(t.closest("[data-demo-x]")){document.getElementById("demo-sheet")?.remove();return}
  if(t.id==="demo-sheet"){t.remove();return}
  if(!isDemo())return;
+ {const g=t.closest("[data-go]");if(g&&R.contains(g)&&(g.closest(".b-act")||g.dataset.go==="0,0")&&typeof startWorkout==="function"){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();startWorkout(0,0);return}}
  const hit=t.closest("button,a,[role=button],input,select,textarea,label,summary");if(!hit||hit.closest(DEMO_OK)||!R.contains(hit))return;
  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();demoSheet()},true);
-document.addEventListener("focusin",e=>{const t=e.target;if(isDemo()&&t&&t.matches&&t.matches("input,textarea,select")&&R.contains(t)){t.blur();demoSheet()}},true);
+document.addEventListener("focusin",e=>{const t=e.target;if(isDemo()&&t&&t.matches&&t.matches("input,textarea,select")&&R.contains(t)&&!t.closest(".pl")){t.blur();demoSheet()}},true);
 {const __r2=render;render=function(){__r2.apply(this,arguments);try{pvPages();demoUI()}catch(e){}}}
 try{pvPages();demoUI()}catch(e){}
 try{if(/demo/i.test(location.hash+location.search)&&S.view!=="app")enterDemo()}catch(e){}
