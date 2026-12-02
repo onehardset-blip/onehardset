@@ -336,6 +336,7 @@ html[dir=rtl] .cq small{text-align:end}
 .ring .rc{position:absolute;inset:0;display:grid;place-items:center;font-size:17px;font-weight:300}
 .ring-t{display:grid;gap:4px;min-width:0}
 .ring-t .l{font-size:13px;color:var(--mute);font-weight:500}
+.ring-t .dk-n{display:block;font-size:12px;line-height:1.7;color:var(--mute);opacity:.85;margin:0 0 6px}
 .ring-t .v{font-size:22px;font-weight:300}
 .ring-t .v small{font-size:13px;color:var(--mute)}
 .ring-t em{font-style:normal;font-size:12.5px;color:var(--mute)}
@@ -3001,7 +3002,7 @@ function obCalc(d){const c={sex:d.sex,age:+d.age,h:+d.h,w:+d.w,act:+d.act,goal:d
 function trialLeft(){const d=Math.ceil((new Date(addDays(S.user.trial,14))-new Date(today()))/864e5);return Math.max(0,d)}
 let dkDay=null;const dkD=()=>dkDay||today();
 function dkGet(){S.daily=S.daily||{};return S.daily[dkD()]=S.daily[dkD()]||{}}
-function dkTargets(){const o=S.calc?calcOut(S.calc):null;return{kcal:o?Math.round(o.kcal):2400,pro:o?Math.round(o.pro):180,def:!o}}
+function dkTargets(){const o=S.calc?calcOut(S.calc):null;return{kcal:o?Math.round(o.kcal):2400,pro:o?Math.round(o.pro):180,carb:o?Math.round(o.carb):260,fat:o?Math.round(o.fat):70,def:!o}}
 function dkTrained(d){return d.t||(S.sessions.some(x=>x.d===dkD())?"yes":"")}
 const WUM={chest:[["Arm circles x15 each way","دوائر الذراع 15 لكل اتجاه"],["Band pull-aparts x15","سحب الباند للخارج 15"],["Push-up to down-dog x8","ضغط إلى كلب منكّس 8"]],
  back:[["Cat-cow x10","قطة-بقرة 10"],["Band pull-aparts x15","سحب الباند للخارج 15"],["Dead hang 20 s","تعليق على العقلة 20 ثانية"]],
@@ -3284,7 +3285,7 @@ function pkBook(id,idx,pre){const ar=isAr(),T=(a,e)=>ar?a:e,p=PACKS.find(x=>x.id
    if(e.target.closest("[data-bkx]")){bkClose();return}if(e.target.closest("[data-bkb]")){pkBook(id,null,pre);return}
    const g=e.target.closest("[data-bkbuy]");if(g){bkClose();pkModal(id,2);return}
    const qb=e.target.closest("[data-bkq]");if(qb){BKQ=Math.max(.5,Math.min(8,BKQ+(qb.dataset.bkq==="+"?.5:-.5)));BK._added=false;bkApply(BK,BK._id,BK._idx);return}
-   const ad=e.target.closest("[data-bkadd]");if(ad){const r=RCP[BK._id][BK._idx],V=bkVals(BK._id,BK._idx),d=dkGet();d.cal=Math.round((+d.cal||0)+V[1]);d.pro=Math.round((+d.pro||0)+V[2]);save();try{render()}catch(_){}BK._added=true;bkApply(BK,BK._id,BK._idx);toast(isAr()?`تمت الإضافة: ${Math.round(V[1])} سعرة · اليوم ${d.cal.toLocaleString("en")} سعرة`:`Added ${Math.round(V[1])} kcal · today ${d.cal.toLocaleString("en")} kcal`);return}
+   const ad=e.target.closest("[data-bkadd]");if(ad){const r=RCP[BK._id][BK._idx],V=bkVals(BK._id,BK._idx),d=dkGet();d.cal=Math.round((+d.cal||0)+V[1]);d.pro=Math.round((+d.pro||0)+V[2]);d.carb=Math.round((+d.carb||0)+V[3]);d.fat=Math.round((+d.fat||0)+V[4]);save();try{render()}catch(_){}BK._added=true;bkApply(BK,BK._id,BK._idx);toast(isAr()?`تمت الإضافة: ${Math.round(V[1])} سعرة · اليوم ${d.cal.toLocaleString("en")} سعرة`:`Added ${Math.round(V[1])} kcal · today ${d.cal.toLocaleString("en")} kcal`);return}
       const st=e.target.closest("[data-bkst]");if(st){const inp=st.parentNode.querySelector("input"),s=+inp.dataset.st||5;inp.value=Math.max(0,Math.round((+inp.value||0)+s*(+st.dataset.bkst)));inp.dispatchEvent(new Event("input",{bubbles:true}));return}
    const pg=e.target.closest("[data-bkpg]");if(pg){const w=BK.querySelector(".bk-lw"),o=!w.classList.contains("bk-ed");w.classList.toggle("bk-ed",o);pg.textContent=o?"✓ "+T("تم","Done"):"✎ "+T("تعديل الكميات","Edit amounts");pg.classList.toggle("on",o);return}
    const dn=e.target.closest("[data-bkdone]");if(dn){BK.querySelector(".bk-lw").classList.remove("bk-pg");document.documentElement.classList.remove("bk-lock");return}
@@ -4091,11 +4092,11 @@ function resumeBar(){if(!S.active||!S.woHidden)return"";const D=prog()[S.active.
 function weekVol(){const from=addDays(today(),-7);return S.sessions.filter(s=>s.d>from).reduce((a,s)=>a+s.vol,0)}
 function prCount(){let n=0;for(const id in S.logs){let best=0;S.logs[id].forEach((h,k)=>{const b=Math.max(0,...h.sets.filter(s=>s.r>0).map(s=>e1(s.w,s.r,s.rpe||9)));if(k>0&&best>0&&b>best)n++;best=Math.max(best,b)})}return n}
 
-function dkRing(val,tgt,label,unit,key,adds){const pct=tgt>0?val/tgt:0,Rr=42,C=2*Math.PI*Rr,ok=key==="c"?(val>0&&Math.abs(val-tgt)<=tgt*.1):val>=tgt*.9&&val>0;const left=Math.round(tgt-val);
+function dkRing(val,tgt,label,unit,key,adds,note){const pct=tgt>0?val/tgt:0,Rr=42,C=2*Math.PI*Rr,ok=(key==="c"||key==="k"||key==="f")?(val>0&&Math.abs(val-tgt)<=tgt*.1):val>=tgt*.9&&val>0;const left=Math.round(tgt-val);
  return`<div class="ring-r ${ok?"ok":""}"><div class="ring"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="${Rr}" class="rb"/><circle cx="48" cy="48" r="${Rr}" class="rf" stroke-dasharray="${Math.min(1,pct)*C} ${C}"/></svg><div class="rc num">${Math.round(Math.min(pct,9.99)*100)}%</div></div>
- <div class="ring-t"><span class="l">${label}</span><span class="v num" dir="auto">${nf(val)}<small> / ${nf(tgt)} ${unit}</small></span><em>${left>=0?ck("dk_left")+" "+nf(left):ck("dk_over")+" "+nf(Math.abs(left))} ${unit}</em>
+ <div class="ring-t"><span class="l">${label}</span>${note?`<small class="dk-n">${note}</small>`:""}<span class="v num" dir="auto">${nf(val)}<small> / ${nf(tgt)} ${unit}</small></span><em>${left>=0?ck("dk_left")+" "+nf(left):ck("dk_over")+" "+nf(Math.abs(left))} ${unit}</em>
  <div class="qadd"><input class="num" type="number" inputmode="numeric" min="0" id="dk-${key}" data-dkin="${key}" placeholder="${ck("ck_set")}" value="${val||""}" aria-label="${label}">${adds.map(a=>`<button data-dk="${key}:+${a}">+${a>=1000?a/1000+"k":a}</button>`).join("")}<button class="g" data-dk="${key}:0">${ck("ck_reset")}</button></div></div></div>`}
-function dkCard(){const d=dkGet(),tg=dkTargets(),tr=dkTrained(d),cal=+d.cal||0,pro=+d.pro||0;S.cut=S.cut||{};const sg=(S.cut&&S.cut.stepGoal)||10000,stv=(S.cut&&S.cut.st&&S.cut.st[dkD()])||0;
+function dkCard(){const d=dkGet(),tg=dkTargets(),tr=dkTrained(d),cal=+d.cal||0,pro=+d.pro||0,carb=+d.carb||0,fat=+d.fat||0;S.cut=S.cut||{};const sg=(S.cut&&S.cut.stepGoal)||10000,stv=(S.cut&&S.cut.st&&S.cut.st[dkD()])||0;
  const calOk=cal>0&&Math.abs(cal-tg.kcal)<=tg.kcal*.1,proOk=pro>=tg.pro*.9&&pro>0,stOk=stv>=sg;const sc=[tr==="yes",calOk,proOk,stOk].filter(Boolean).length;
  const seg=[["yes","ck_y"],["rest","ck_r"],["no","ck_n"]].map(([v,k])=>`<button data-dk="t:${v}" aria-pressed="${tr===v}">${ck(k)}</button>`).join("");
  const chk=(ok,txt)=>`<li class="${ok?"ok":""}"><i></i><span>${txt}</span></li>`;
@@ -4105,7 +4106,7 @@ function dkCard(){const d=dkGet(),tg=dkTargets(),tr=dkTrained(d),cal=+d.cal||0,p
  const tr7=days.filter(x=>x.t1).length;
  return`<section class="card" aria-label="${ck("ck_h")}"><div class="card-h"><div><p class="eyebrow">${ck("dk_score")} · <span class="num">${dkD()}</span></p><h3 class="h3" style="font-size:22px;font-weight:300;margin-top:4px">${ck("ck_h")}</h3><p class="hint">${ck("dk_msg"+sc)}</p></div><div class="dk-score"><b class="num">${sc}<small>/4</small></b><span>${ck("dk_done")}</span></div></div>
  <div class="dk-day" role="group" aria-label="${T("اختر اليوم","Pick day")}">${[0,1,2].map(n=>`<button data-dkd="${n}" aria-pressed="${dkD()===addDays(today(),-n)}">${[T("اليوم","Today"),T("أمس","Yesterday"),T("قبل أمس","2 days ago")][n]}</button>`).join("")}<input type="date" id="dk-date" min="${addDays(today(),-90)}" max="${today()}" value="${dkD()}" aria-label="${T("تاريخ آخر","Other date")}"></div>${dkD()!==today()?`<p class="hint dk-past">${T("تعدّل يوم سابق. غيّر السعرات أو الخطوات أو التمرين وينحفظ على هذا اليوم.","Editing a past day. Calories, steps and training save to this date.")}</p>`:""}
- <div class="dk-g"><div>${dkRing(cal,tg.kcal,ck("ck_cal"),"kcal","c",[100,250,500])}${dkRing(pro,tg.pro,ck("ck_pro"),"g","p",[10,25,40])}${dkRing(stv,sg,ck("dk_stepsl"),"","s",[1000,2000,5000])}${tg.def?`<p class="hint">${ck("ck_none")}</p>`:""}</div>
+ <div class="dk-g"><div>${dkRing(cal,tg.kcal,ck("ck_cal"),"kcal","c",[100,250,500])}${dkRing(pro,tg.pro,ck("ck_pro"),"g","p",[10,25,40],T("اكتب جرامات البروتين نفسها (نت)، مو وزن الأكل. مثلاً 200 جرام صدر دجاج مطبوخ فيها حوالي 60 جرام بروتين فقط.","Enter the grams of protein itself (net), not the weight of the food. For example 200 g of cooked chicken breast has about 60 g of protein."))}${dkRing(carb,tg.carb,T("كارب","Carbs"),"g","k",[10,25,50],T("جرامات الكارب نفسها (نت)، مو وزن الأكل. مثلاً 200 جرام رز مطبوخ فيها حوالي 56 جرام كارب فقط.","Grams of carbs itself (net), not the weight of the food. For example 200 g of cooked rice has about 56 g of carbs."))}${dkRing(fat,tg.fat,T("دهون","Fat"),"g","f",[5,10,20],T("جرامات الدهون نفسها (نت)، مو وزن الأكل. مثلاً ملعقة زيت كبيرة فيها حوالي 14 جرام دهون.","Grams of fat itself (net), not the weight of the food. For example one tablespoon of oil has about 14 g of fat."))}${dkRing(stv,sg,ck("dk_stepsl"),"","s",[1000,2000,5000])}${tg.def?`<p class="hint">${ck("ck_none")}</p>`:""}</div>
  <div style="display:grid;gap:14px;align-content:start"><div class="fld"><span class="lbl">${ck("dk_train_h")}</span><div class="seg r" role="group">${seg}</div></div>
   <div class="fld"><span class="lbl">${ck("dk_goals_h")}</span><ul class="chk">${chk(tr==="yes",ck("ck_w"))}${chk(calOk,ck("ck_c"))}${chk(proOk,ck("ck_p"))}${chk(stOk,ck("ck_s"))}</ul></div>
   <div class="fld"><label for="dk-note">${T("ملاحظات","Notes")}</label><textarea id="dk-note" data-dknote rows="3" placeholder="${ck("ck_note")}">${esc(d.note||"")}</textarea></div>
@@ -4116,8 +4117,8 @@ function bindDaily(ws){
  ws.querySelectorAll("[data-dkday]").forEach(x=>{const f=()=>{const v=x.dataset.dkday;dkDay=v===today()?null:v;render()};x.onclick=f;x.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}}});
  const stSet=v=>{S.cut=S.cut||{};S.cut.st=S.cut.st||{};if(v>0)S.cut.st[dkD()]=Math.round(v);else delete S.cut.st[dkD()]};
  ws.querySelectorAll("[data-dk]").forEach(b=>b.onclick=()=>{const d=dkGet(),[k,v]=b.dataset.dk.split(":");
-  if(k==="t")d.t=d.t===v?"":v;else if(k==="s"){const cur=(S.cut&&S.cut.st&&S.cut.st[dkD()])||0;stSet(v==="0"?0:cur+parseInt(v))}else{const f=k==="c"?"cal":"pro";d[f]=v==="0"?0:Math.max(0,(+d[f]||0)+parseInt(v))}save();render()});
- ws.querySelectorAll("[data-dkin]").forEach(i=>i.onchange=()=>{const k=i.dataset.dkin,v=Math.max(0,parseFloat(i.value)||0);if(k==="s")stSet(v);else dkGet()[k==="c"?"cal":"pro"]=v;save();render()});
+  if(k==="t")d.t=d.t===v?"":v;else if(k==="s"){const cur=(S.cut&&S.cut.st&&S.cut.st[dkD()])||0;stSet(v==="0"?0:cur+parseInt(v))}else{const f={c:"cal",p:"pro",k:"carb",f:"fat"}[k];d[f]=v==="0"?0:Math.max(0,(+d[f]||0)+parseInt(v))}save();render()});
+ ws.querySelectorAll("[data-dkin]").forEach(i=>i.onchange=()=>{const k=i.dataset.dkin,v=Math.max(0,parseFloat(i.value)||0);if(k==="s")stSet(v);else dkGet()[{c:"cal",p:"pro",k:"carb",f:"fat"}[k]]=v;save();render()});
  const n=ws.querySelector("[data-dknote]");if(n)n.oninput=()=>{dkGet().note=n.value;save()}}
 
 /* ---------- program ---------- */
