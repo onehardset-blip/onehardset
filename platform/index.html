@@ -5105,6 +5105,7 @@ const SBCFG={url:"https://wopddmqfzujowzmxgxrx.supabase.co",key:"sb_publishable_
 const SB={on:false,cl:null,user:null,role:null,t1:0,t2:0,pulling:false};
 const SBPUB=["prices","sale","season","wa","ig","email","policy","policyEn","px","g","seo"];
 const sbStaffRole=r=>["owner","manager","support","marketing"].includes(r);
+const sbIsRec=ses=>{try{const p=JSON.parse(atob(ses.access_token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")));if((p.amr||[]).some(a=>a.method==="recovery"))return true;const u=ses.user||{},n=Date.now(),rs=+new Date(u.recovery_sent_at||0),ls=+new Date(u.last_sign_in_at||0);return rs>0&&n-rs<36e5&&n-ls<18e4&&ls>=rs&&!(u.app_metadata&&u.app_metadata.provider==="google"&&(p.amr||[]).some(a=>a.method==="oauth"))}catch(e){return false}};
 function sbMsg(e){const m=String(e&&e.message||e||"");return/Invalid login/i.test(m)?T("الإيميل أو كلمة المرور غير صحيحة","Wrong email or password"):/already registered|already been/i.test(m)?T("هذا الإيميل مسجّل. جرّب تسجيل الدخول.","Email already registered. Try logging in."):/Email not confirmed/i.test(m)?T("فعّل إيميلك أول من الرابط اللي وصلك","Please confirm your email first"):/password/i.test(m)?T("كلمة المرور ضعيفة (8 أحرف أو أكثر)","Password too weak (8+ chars)"):T("تعذّر الاتصال. جرّب مرة ثانية.","Connection problem. Try again.")}
 function sbInit(){
  try{if(window.top!==window.self)return}catch(e){return}
@@ -5124,6 +5125,7 @@ async function sbPullPublic(){if(!SB.on)return;try{const{data}=await SB.cl.from(
 async function sbOnSession(ses,ev){
  if(!SB.on)return;
  if(!ses||!ses.user){SB.user=null;SB.role=null;return}
+ if((ev==="SIGNED_IN"||ev==="INITIAL_SESSION")&&sbIsRec(ses)&&!SB.recDone){SB.recDone=1;[900,2500].forEach(ms=>setTimeout(()=>{if(!document.getElementById("np-f"))sbNewPw()},ms))}
  if(SB.user&&SB.user.id===ses.user.id&&ev!=="SIGNED_IN"&&ev!=="INITIAL_SESSION")return;
  SB.user=ses.user;
  let pr=null;try{const r=await SB.cl.from("profiles").select("*").eq("id",ses.user.id).maybeSingle();pr=r.data}catch(e){}
