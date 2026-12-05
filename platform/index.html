@@ -1270,8 +1270,28 @@ html.deckon .st4 .sl-info{padding:clamp(22px,3vw,40px)}
 .ce-giant>span>span{display:block}
 .ce-giant .a{color:var(--red);font-weight:800;font-style:italic}
 .end4 .ctas{justify-content:center}
+.end-hero,.end-foot{display:grid;gap:inherit;justify-items:center;width:100%}
+.end-foot{display:flex;flex-direction:column;align-items:center}.end4 .ft4{order:2}.end4 .lg-bar{order:1}
+.lg-r1{display:contents}.lg-pay{order:1}.lg-app{order:2}.lg-tr{order:3;width:100%}
+/* desktop slides: slogan sits in the middle of the screen, footer spreads along the bottom */
+html.deckon .end4{max-width:1640px;height:100vh;padding-block:84px 18px;grid-template-rows:minmax(0,1fr) auto minmax(auto,1fr);gap:0}
+html.deckon .end-hero{grid-row:2;gap:22px}
+html.deckon .end4 .ce-giant{font-size:min(9vw,12vh)}
+html.deckon .end-foot{grid-row:3;align-self:end;display:flex;flex-direction:column;gap:10px;padding-top:22px}
+html.deckon .end4 .ft4{order:2;margin:0;font-size:11.5px;gap:4px 18px}
+html.deckon .end4 .lg-bar{order:1;width:100%;margin:0;padding-top:16px;gap:14px;display:flex;flex-direction:column;align-items:stretch}
+html.deckon .end4 .lg-r1{display:flex;align-items:center;justify-content:space-between;gap:14px 28px;flex-wrap:wrap}
+html.deckon .end4 .lg-lo{width:150px}
+html.deckon .end4 .lg-ig{padding:8px 16px;font-size:13px}
+html.deckon .end4 .lg-r2{justify-content:space-between;align-items:center;gap:14px 24px}
+html.deckon .end4 .lg-tr{order:2;width:auto;flex-wrap:nowrap;gap:10px}
+html.deckon .end4 .lg-app{order:3}
+html.deckon .end4 .lg-t{padding:7px 12px}
+html.deckon .end4 .pmk{width:54px;height:34px}
+html.deckon .end4 .lg-b{display:none}
+@media(max-width:1500px){html.deckon .end4 .lg-tr{order:4;width:100%;justify-content:center}}
 /* last chapter on short laptop screens: smaller slogan and tighter footer so it fits without shrinking everything */
-@media(max-height:820px){html.deckon .end4{gap:12px}html.deckon .end4 .ce-giant{font-size:clamp(46px,10.5vh,92px)}html.deckon .end4 .lg-bar{margin-top:10px;padding-top:12px;gap:9px}}
+@media(max-height:820px){html.deckon .end4{gap:12px}html.deckon .end4 .ce-giant{font-size:clamp(46px,10.5vh,92px)}html.deckon .end-hero{gap:14px}html.deckon .end-foot{padding-top:12px}}
 .ft4{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;font-size:12.5px;color:rgba(255,255,255,.55);margin-top:clamp(10px,4vh,40px)}
 .ft4 a,.ft4 button{color:rgba(255,255,255,.8)}
 .ft4 a:hover,.ft4 button:hover{color:var(--red)}
@@ -2642,6 +2662,36 @@ html,body{overflow-x:hidden;overflow-x:clip}
  .ch[data-k="store"] .sl-txt{gap:6px!important}
  .ch[data-k="store"] .sl-p{gap:6px!important}
  .ch[data-k="store"] .sl-n{font-size:20px!important}
+ /* store info: compact two-column block (name + price, colour + button) so the photo stays the focus */
+ .ch[data-k="store"] .sl{min-height:0!important}
+ .ch[data-k="store"] .sl-info{gap:10px!important;padding:12px 14px 10px!important}
+ .ch[data-k="store"] .sl-i{display:none!important}
+ .ch[data-k="store"] .sl-txt{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px!important}
+ .ch[data-k="store"] .sl-n{grid-column:1;font-size:18px!important;line-height:1.25}
+ .ch[data-k="store"] .sl-p{grid-column:2;grid-row:1;gap:4px!important}
+ .ch[data-k="store"] .sl-p b{font-size:26px!important}
+ .ch[data-k="store"] .sl-txt>p{grid-column:1/-1;grid-row:2;font-size:12px;line-height:1.5}
+ .ch[data-k="store"] .sl-c{grid-column:1;gap:6px!important}
+ .ch[data-k="store"] .sl-cl{font-size:12px}
+ .ch[data-k="store"] .sl-sw{gap:7px}
+ .ch[data-k="store"] .sl-txt>.pill{grid-column:2;align-self:end;height:38px;padding:0 16px;font-size:13px}
+ .ch[data-k="store"] .sl-txt>.chip{grid-column:1/-1}
+ /* last chapter: slogan centred in the first screen, footer compact underneath */
+ .end-hero{min-height:calc(100svh - 150px);align-content:center}
+ .end4 .end-foot{gap:12px;width:100%}
+ .end4 .ft4{font-size:11px;gap:4px 14px;margin-top:0}
+ .end4 .lg-bar{margin-top:0;padding-top:16px;gap:12px}
+ .end4 .lg-lo{width:140px}
+ .end4 .lg-ig{padding:8px 14px;font-size:12.5px}
+ .end4 .lg-l{font-size:12px;gap:6px 14px}
+ .end4 .lg-r2{gap:12px}
+ .end4 .pm4{gap:4px;flex-wrap:nowrap}
+ .end4 .pmk{width:44px;height:28px;border-radius:6px}.end4 .pmk svg{width:36px}.end4 .pmk.ap svg{width:12px}.end4 .pmk.ap b{font-size:11px}
+ .end4 .lg-app .store{height:34px}
+ .end4 .lg-tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .end4 .lg-t{flex-direction:column;justify-content:center;text-align:center;gap:5px;padding:8px 6px;border-radius:12px}
+ .end4 .lg-t img{width:26px;height:26px}.end4 .lg-t span{font-size:10px;justify-items:center}.end4 .lg-t b{font-size:10.5px}
+ .end4 .lg-b{font-size:10.5px}
  /* problem chapter: platform vs old PDF, tighter on phones */
  /* tighter vertical rhythm on phones: no big empty bands between chapters */
  .ch .ch-in{padding-block:46px 26px!important}
@@ -3621,11 +3671,11 @@ function sStore(){return`<section class="ch dk" data-k="store" data-tr="side"><d
  <div class="sl" id="sl" data-a="up" ${STAB==="shop"?"":"hidden"}><div class="sl-im" id="slim">${slImgHTML()}</div>
  <div class="sl-info"><div class="sl-txt" id="sltxt">${slInfo(SL)}</div><div class="sl-nav"><button class="ibtn" data-sl="-1" aria-label="${T("السابق","Previous")}">${IC.back}</button><div class="sl-dots">${SHOP.map((_,k)=>`<button data-sk="${k}" aria-label="${k+1}" class="${k===SL?"on":""}"></button>`).join("")}</div><button class="ibtn" data-sl="1" aria-label="${T("التالي","Next")}">${IC.go}</button></div></div></div>
  <div class="bd" id="bd" ${STAB==="bundle"?"":"hidden"}>${bdHTML()}</div></div></section>`}
-function sStart(){return`<section class="ch dk" data-k="start" data-tr="zoom"><div class="ch-bg end-img"><picture><source media="(max-width:760px)" srcset="${IMG("hs_port")}"><img src="${IMG("hs_land")}" alt="${T("رياضي بتيشيرت ONEHARDSET","Athlete in a ONEHARDSET tee")}"></picture></div><div class="ch-sh end-sh"></div><div class="ch-in end4">
+function sStart(){return`<section class="ch dk" data-k="start" data-tr="zoom"><div class="ch-bg end-img"><picture><source media="(max-width:760px)" srcset="${IMG("hs_port")}"><img src="${IMG("hs_land")}" alt="${T("رياضي بتيشيرت ONEHARDSET","Athlete in a ONEHARDSET tee")}"></picture></div><div class="ch-sh end-sh"></div><div class="ch-in end4"><div class="end-hero">
  <h2 class="ce-giant" data-a="lines" aria-label="Leave nothing behind"><span><span>LEAVE</span></span><span><span>NOTHING</span></span><span class="a"><span>BEHIND</span></span></h2>
  <p class="lead4" data-a="up">${T("أول 14 يوم علينا. ابدأ الحين، وخلّ المدرب يحسب.","The first 14 days are on us. Start now and let the coach do the math.")}</p>
- <div class="ctas" data-a="up"><button class="pill red lg" data-start>${t("start")} ${IC.arr}</button><button class="pill glassb lg" data-demo>${T("جرّب المنصة","Try the platform")}</button></div>
- <footer class="ft4" data-a="up"><span>${t("foot")}</span><a href="https://onehardset.com" target="_blank" rel="noopener">ONEHARDSET.COM ↗</a><button data-faq>${T("الأسئلة الشائعة","FAQ")}</button><span>${T("الصور: Unsplash","Photos: Unsplash")}</span></footer>${legalBar()}</div></section>`}
+ <div class="ctas" data-a="up"><button class="pill red lg" data-start>${t("start")} ${IC.arr}</button><button class="pill glassb lg" data-demo>${T("جرّب المنصة","Try the platform")}</button></div></div>
+ <div class="end-foot"><footer class="ft4" data-a="up"><span>${t("foot")}</span><a href="https://onehardset.com" target="_blank" rel="noopener">ONEHARDSET.COM ↗</a><button data-faq>${T("الأسئلة الشائعة","FAQ")}</button><span>${T("الصور: Unsplash","Photos: Unsplash")}</span></footer>${legalBar()}</div></div></section>`}
 function preloader(){let seen=false;try{seen=sessionStorage.getItem("ohs.pre")==="1"}catch(e){}if(seen||!HAS_GSAP())return"";return`<div class="pre" id="pre"><img class="mono" src="${MONO}" alt=""><b class="num">0</b><i><s></s></i></div>`}
 function mjPool(){
  const keys=Object.keys(VIDEOS);const idOf=n=>DATA.N.findIndex(x=>x[0]===n);
@@ -3933,7 +3983,7 @@ function deckGo(n,dir){const S=[...document.querySelectorAll(".ch")];if(DECK.bus
  else tl.to(lab,{opacity:0,duration:.14},"rv").to(pan,{clipPath:outC,duration:.5,ease:"power4.out"},"rv");
  tl.call(()=>{enterTl(next)},null,"rv+=.05")}
 /* deck mode: shrink a chapter whose content is taller than the screen (short laptop screens) */
-function deckFit(){const H=innerHeight;document.querySelectorAll(".ch-in").forEach(c=>{const old=c.style.getPropertyValue("--dz");c.style.removeProperty("--dz");if(!DECK.on||!c.offsetHeight)return;const cs=getComputedStyle(c),pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);let z=1;for(let k=0;k<6&&c.offsetHeight>H+2;k++){z=Math.max(.5,z*(H-pad)/(c.offsetHeight-pad));c.style.setProperty("--dz",z.toFixed(3))}if(z===1&&old)c.style.removeProperty("--dz")})}
+function deckFit(){const H=innerHeight;document.querySelectorAll(".ch-in").forEach(c=>{const old=c.style.getPropertyValue("--dz");c.style.removeProperty("--dz");if(!DECK.on||!c.offsetHeight)return;const cs=getComputedStyle(c),pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);let z=1;const ht=()=>Math.max(c.offsetHeight,c.scrollHeight);for(let k=0;k<6&&ht()>H+2;k++){z=Math.max(.5,z*(H-pad)/(ht()-pad));c.style.setProperty("--dz",z.toFixed(3))}if(z===1&&old)c.style.removeProperty("--dz")})}
 let DFT=0;const deckFitSoon=()=>{clearTimeout(DFT);DFT=setTimeout(deckFit,60)};
 function startDeck(){const S=[...document.querySelectorAll(".ch")];document.documentElement.classList.add("deckon");DECK.on=true;DECK.busy=false;
  if(DECK.i>=S.length)DECK.i=0;S.forEach((s,k)=>{gsap.set(s,{autoAlpha:k===DECK.i?1:0,zIndex:k===DECK.i?3:1});s.classList.toggle("cur",k===DECK.i)});setChrome(DECK.i);
@@ -5149,11 +5199,12 @@ function waSync(){let el=document.getElementById("wa-f");const show=(S.view!=="a
 function storeBadges(){return`<div class="stores"><span class="store">${IC.apple}<span>Download on the<b>App Store</b></span></span><span class="store gp"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00A0FF" d="M3.6 1.9 13 12 3.6 22.1c-.4-.2-.6-.7-.6-1.2V3.1c0-.5.2-1 .6-1.2z"/><path fill="#00F076" d="M16.2 8.8 13 12 3.6 1.9c.3-.2.8-.2 1.3.1l11.3 6.8z"/><path fill="var(--red)" d="M16.2 15.2 4.9 22c-.5.3-1 .3-1.3.1L13 12l3.2 3.2z"/><path fill="#FFD500" d="m20.3 10.8-4.1-2L13 12l3.2 3.2 4.1-2c1-.6 1-1.8 0-2.4z"/></svg><span>GET IT ON<b>Google Play</b></span></span></div>`}
 /* payment methods accepted through Moyasar (cards, mada, Apple Pay, STC Pay) and Tamara (pay later) */
 function payMarks(){return`<div class="pm4" role="list" aria-label="${T("طرق الدفع","Payment methods")}"><span class="pmk" role="listitem" aria-label="mada"><svg viewBox="0 0 64 24" width="48" height="18" aria-hidden="true"><rect x="1" y="5" width="16" height="5" rx="1" fill="#84B740"/><rect x="1" y="13" width="16" height="5" rx="1" fill="#259BD6"/><text x="21" y="17" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#1d1d1b">mada</text></svg></span><span class="pmk" role="listitem" aria-label="Visa"><svg viewBox="0 0 64 24" width="48" height="18" aria-hidden="true"><text x="32" y="18" text-anchor="middle" font-family="Arial Black,Arial,Helvetica,sans-serif" font-size="17" font-weight="900" font-style="italic" fill="#1A1F71" letter-spacing="-.5">VISA</text></svg></span><span class="pmk" role="listitem" aria-label="Mastercard"><svg viewBox="0 0 64 24" width="48" height="18" aria-hidden="true"><circle cx="26" cy="12" r="9" fill="#EB001B"/><circle cx="38" cy="12" r="9" fill="#F79E1B"/><path d="M32 5.3a9 9 0 0 1 0 13.4 9 9 0 0 1 0-13.4z" fill="#FF5F00"/></svg></span><span class="pmk ap" role="listitem" aria-label="Apple Pay">${IC.apple}<b>Pay</b></span><span class="pmk" role="listitem" aria-label="STC Pay"><svg viewBox="0 0 64 24" width="48" height="18" aria-hidden="true"><text x="32" y="17" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#4F008C">stc pay</text></svg></span><span class="pmk tmr" role="listitem" aria-label="Tamara"><svg viewBox="0 0 64 24" width="48" height="18" aria-hidden="true"><text x="32" y="17" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" fill="#000">tamara</text></svg></span></div>`}
-function legalBar(){const ig=ADM.cfg.ig;return`<div class="lg-bar" data-a="up"><span class="lg-lo" role="img" aria-label="ONEHARDSET">${LOGOSVG}</span><a class="lg-ig" href="https://instagram.com/${esc(ig)}" target="_blank" rel="noopener">${T("تابع المنصة على انستقرام","Follow the platform on Instagram")} · @${esc(ig)} ↗</a>
+function legalBar(){const ig=ADM.cfg.ig;return`<div class="lg-bar" data-a="up"><div class="lg-r1"><span class="lg-lo" role="img" aria-label="ONEHARDSET">${LOGOSVG}</span><a class="lg-ig" href="https://instagram.com/${esc(ig)}" target="_blank" rel="noopener">${T("تابع المنصة على انستقرام","Follow the platform on Instagram")} · @${esc(ig)} ↗</a>
  <div class="lg-l"><button data-policy>${T("سياسة الاستبدال والاسترجاع","Refund & cancellation policy")}</button><a href="/privacy.html" target="_blank" rel="noopener">${T("الخصوصية","Privacy")}</a><button data-inq>${T("استفسار أو شكوى","Inquiry / complaint")}</button><a href="${waLink()}" target="_blank" rel="noopener">${T("واتساب المتجر","Store WhatsApp")}</a></div>
- <div class="lg-pa"><div class="lg-pay"><span class="lg-k">${T("الدفع الآمن عبر ميسّر","Secure checkout by Moyasar")}</span>${payMarks()}</div>
- <div class="lg-app"><span class="lg-k"><em>${T("قريبًا","Coming soon")}</em> ${T("على App Store و Google Play","on the App Store and Google Play")}</span>${storeBadges()}</div></div>
- <div class="lg-tr"><a class="lg-t" href="https://eauthenticate.saudibusiness.gov.sa/certificate-details/0000183562" target="_blank" rel="noopener"><img src="img/trust-sbc.png" alt="" width="34" height="34" loading="lazy"><span><b>${T("موثّق لدى منصة الأعمال","Verified by Saudi Business Center")}</b>${T("اضغط للتحقق من الشهادة","Tap to check the certificate")}</span></a><div class="lg-t"><img src="img/trust-cr.png" alt="" width="34" height="34" loading="lazy"><span><b>${T("السجل التجاري","Commercial registration")}</b><i>4030552371</i></span></div><div class="lg-t"><img src="img/trust-vat.png" alt="" width="28" height="34" loading="lazy"><span><b>${T("الرقم الضريبي","VAT number")}</b><i>310864875900003</i></span></div></div>
+</div>
+ <div class="lg-pa lg-r2"><div class="lg-pay"><span class="lg-k">${T("الدفع الآمن عبر ميسّر","Secure checkout by Moyasar")}</span>${payMarks()}</div>
+ <div class="lg-app"><span class="lg-k"><em>${T("قريبًا","Coming soon")}</em> ${T("على App Store و Google Play","on the App Store and Google Play")}</span>${storeBadges()}</div>
+ <div class="lg-tr"><a class="lg-t" href="https://eauthenticate.saudibusiness.gov.sa/certificate-details/0000183562" target="_blank" rel="noopener"><img src="img/trust-sbc.png" alt="" width="34" height="34" loading="lazy"><span><b>${T("موثّق لدى منصة الأعمال","Verified by Saudi Business Center")}</b>${T("اضغط للتحقق من الشهادة","Tap to check the certificate")}</span></a><div class="lg-t"><img src="img/trust-cr.png" alt="" width="34" height="34" loading="lazy"><span><b>${T("السجل التجاري","Commercial registration")}</b><i>4030552371</i></span></div><div class="lg-t"><img src="img/trust-vat.png" alt="" width="28" height="34" loading="lazy"><span><b>${T("الرقم الضريبي","VAT number")}</b><i>310864875900003</i></span></div></div></div>
  <p class="lg-b">${T("جدة، المملكة العربية السعودية","Jeddah, Saudi Arabia")}</p></div>`}
 document.addEventListener("click",e=>{const g=s=>e.target.closest(s);if(g("[data-policy]")){policyModal();return}if(g("[data-privacy]")){privacyModal();return}if(g("[data-inq]")){inquiryModal();return}});
 try{const q=new URLSearchParams(location.search),h=new URLSearchParams(location.hash.replace(/^#/,""));const r=(q.get("ref")||h.get("ref")||"").toUpperCase();if(r)localStorage.setItem("ohs.ref",r.replace(/[^A-Z0-9_-]/g,""))}catch(e){}
