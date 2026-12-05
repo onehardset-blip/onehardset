@@ -1006,6 +1006,18 @@ html.deckon .plat4 .mk-hero{min-height:220px}
 .nu-m s{display:block;height:100%;width:var(--p);background:var(--red);border-radius:inherit;transform-origin:left}
 html[dir=rtl] .nu-m s{transform-origin:right}
 @media(max-width:899px){.fuel4{grid-template-columns:1fr}.f4-im{aspect-ratio:4/3}}
+/* fuel: bars fill and shimmer, calorie card pops in */
+@keyframes fuFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fuShine{0%{transform:translateX(-120%)}60%,100%{transform:translateX(220%)}}
+@keyframes fuPop{0%{transform:translateY(14px) scale(.94);opacity:0}100%{transform:none;opacity:1}}
+@keyframes fuGlow{0%,100%{box-shadow:0 0 0 0 rgba(237,28,36,0)}50%{box-shadow:0 0 0 6px rgba(237,28,36,.18)}}
+.nu-m s{position:relative;overflow:hidden}
+.nu-m s::after{content:"";position:absolute;inset:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-120%)}
+.fu-go .nu-m s{animation:fuFill 1.5s cubic-bezier(.2,.75,.2,1) both}
+.fu-go .nu-m>div:nth-child(2) s{animation-delay:.12s}.fu-go .nu-m>div:nth-child(3) s{animation-delay:.24s}
+.fu-go .nu-m s::after{animation:fuShine 2.6s 1.6s ease-in-out infinite}
+.fu-go .f4-im figcaption{animation:fuPop .8s cubic-bezier(.2,.75,.2,1) both,fuGlow 2.4s 1s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.fu-go .nu-m s,.fu-go .nu-m s::after,.fu-go .f4-im figcaption{animation:none}}
 
 /* 8 result */
 .res-sh{background:linear-gradient(90deg,rgba(25,23,23,.97) 35%,rgba(25,23,23,.55))}
@@ -2705,6 +2717,50 @@ html,body{overflow-x:hidden;overflow-x:clip}
  .ch[data-k="store"] .sl-sw{gap:7px}
  .ch[data-k="store"] .sl-txt>.pill{grid-column:2;align-self:end;height:38px;padding:0 16px;font-size:13px}
  .ch[data-k="store"] .sl-txt>.chip{grid-column:1/-1}
+ /* hero: more room to breathe, plus the coach-memory card from desktop */
+ .ch[data-k="hook"]{flex-direction:column!important;justify-content:center}
+ .ch[data-k="hook"] .ch-in{padding-bottom:18px!important}
+ .hook{gap:20px!important}
+ .hook .lead4{line-height:1.85!important}
+ .hook .hk-m{display:none!important}
+ .ch[data-k="hook"] .hook-tag{display:grid!important;position:relative!important;inset:auto!important;z-index:3;width:auto!important;max-width:none!important;margin:0 16px 34px;padding:14px 16px!important;gap:10px!important;align-self:stretch}
+ .ch[data-k="hook"] .hook-tag .hk-r b{font-size:19px}
+ /* coach: smaller phone, tighter steps */
+ .ch[data-k="coach"] .c4-s{gap:10px!important}
+ .ch[data-k="coach"] .c4-ph{zoom:.8}
+ /* plan: shorter week bars, compact split box, four stats in one row */
+ .wk10{height:78px!important;gap:4px!important}
+ .wk10 i{border-radius:8px!important}
+ .wk10 span{font-size:10px!important}
+ .ps-tabs b{font-size:17px}.ps-tabs small{font-size:10.5px}.ps-tabs button{padding:8px 6px}
+ .p4-g .ps{padding:14px!important;gap:10px!important}
+ .ps-body p{font-size:13px;line-height:1.6;margin:0 0 8px}
+ .ch[data-k="plan"] .ps-n b.num{font-size:24px!important}
+ .kp4{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+ .kp4>div{padding:10px 6px!important;border-radius:14px!important;text-align:center;justify-items:center}
+ .ch[data-k="plan"] .kp4 b.num{font-size:24px!important}
+ .kp4 span{font-size:10px;line-height:1.35}
+ /* fuel: shorter banner framed on the model's face, smaller numbers */
+ .f4-im{aspect-ratio:16/11!important;border-radius:22px!important}
+ .ch[data-k="fuel"] .f4-im img{object-position:50% 6%!important;transform-origin:50% 0}
+ .f4-im figcaption{inset-inline-start:12px;bottom:12px;padding:10px 14px;border-radius:16px}
+ .ch[data-k="fuel"] .f4-im figcaption b.num{font-size:32px!important}
+ .f4-c{gap:14px!important}
+ .nu-m{gap:10px!important}
+ .nu-m>div{grid-template-columns:64px 1fr!important;column-gap:12px!important}
+ .ch[data-k="fuel"] .nu-m b.num{font-size:22px!important}
+ .ch[data-k="fuel"] .nu-m b.num em{font-size:22px!important}
+ /* meals: the four books as one row of covers, smaller phone */
+ .ch[data-k="meals"] .ml-tabs{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+ .ch[data-k="meals"] .ml-tabs button{border-radius:12px!important}
+ .ch[data-k="meals"] .ml-tabs button .mlt-im{aspect-ratio:3/4!important}
+ .ch[data-k="meals"] .ml-tabs button .mlt-im picture{display:block;width:100%;height:100%}
+ .ml-tabs .mlt-b{flex-direction:column!important;align-items:flex-start!important;gap:1px!important;padding:6px 6px 8px!important}
+ .ml-tabs .mlt-t b{font-size:11px!important;line-height:1.3}
+ .ml-tabs .mlt-t small,.ml-tabs .mlt-p small:first-child{display:none}
+ .ml-tabs .mlt-p b{font-size:15px!important}.ml-tabs .mlt-p small{font-size:9px!important}
+ .ml-cta{gap:8px!important}
+ .ch[data-k="meals"] .ml-ph{zoom:.8}
  /* quantity deal: tighter panel, normal-size line totals */
  .bd-l{padding:14px!important;gap:10px!important}
  .bd-pre{font-size:12px!important}
@@ -3638,7 +3694,7 @@ document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.c
 function sMeals(){const ar=isAr(),T=(a,e)=>ar?a:e;
  return`<section class="ch" data-k="meals" data-tr="up"><div class="tr-glow"></div><div class="ch-in ml"><div class="ml-h"><p class="eyebrow" data-a="up">${T("وصفات التغذية","Nutrition recipes")}</p><h2 class="big4" data-a="mask">${words(ar?"جرّب !عينة !من !كل !كتاب.":"Try !a !sample !from !every !book.")}</h2>
  <p class="lead4 m" data-a="up">${T("اختر الباقة، غيّر الحصص وأضف الوصفة لسعرات يومك. السعر يظهر تحت كل غلاف.","Pick a pack, change servings and add the recipe to your day. The price shows under every cover.")}</p>
- <div class="ml-tabs" data-a="up" role="tablist">${PACKS.map(p=>`<button role="tab" data-mlp="${p.id}" aria-selected="${p.id==="pro"}"><span class="mlt-im"><img src="${PCOVL[p.id]}" alt="${esc(pkNm(p))}" loading="lazy"></span><span class="mlt-b"><span class="mlt-t"><b>${esc(pkNm(p))}</b><small>${p.n} ${T("وصفة","recipes")}</small></span><span class="mlt-p"><small>${T("من","From")}</small><b class="num">${pkPrice(p.id,2,false)+pkAdd(p.id)}</b><small>${t("sar")} / ${T("سنة","yr")}</small></span></span></button>`).join("")}</div>
+ <div class="ml-tabs" data-a="up" role="tablist">${PACKS.map(p=>`<button role="tab" data-mlp="${p.id}" aria-selected="${p.id==="pro"}"><span class="mlt-im"><picture><source media="(max-width:700px)" srcset="${PCOV[p.id]}"><img src="${PCOVL[p.id]}" alt="${esc(pkNm(p))}" loading="lazy"></picture></span><span class="mlt-b"><span class="mlt-t"><b>${esc(pkNm(p))}</b><small>${p.n} ${T("وصفة","recipes")}</small></span><span class="mlt-p"><small>${T("من","From")}</small><b class="num">${pkPrice(p.id,2,false)+pkAdd(p.id)}</b><small>${t("sar")} / ${T("سنة","yr")}</small></span></span></button>`).join("")}</div>
  <div class="ml-cta" data-a="up"><button class="btn btn-ink" data-pk="pro" data-mlbuy>${mlBuyTxt("pro")}</button><button class="btn btn-o" data-mlopen>${T("شوف الوصفة كاملة","Open full recipe")}</button></div>
  <ul class="ml-v" data-a="up"><li>${T("ماكروز كاملة","Full macros")}</li><li>${T("كم تحرق منها","Burn-off estimate")}</li><li>${T("تنبيهات الحساسية","Allergen flags")}</li><li>${T("زر إضافة لسعرات اليوم","Add to today's calories")}</li></ul></div>
  <div class="ml-ph" data-a="mock"><div class="ml-phone"><div class="ml-nt"></div><div class="ml-scr"><div class="ml-sb"><span>9:41</span><span>ONEHARDSET</span></div><div class="ml-ap"><div class="ml-in" data-lenis-prevent></div></div><div class="ml-tb"><span class=""><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 12h16M7 8v8M17 8v8M2 10v4M22 10v4"/></svg>${T("اليوم","Today")}</span><span class=""><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>${T("المكتبة","Library")}</span><span class="on"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 3c3 3 5 5 5 9a5 5 0 0 1-10 0c0-4 2-6 5-9z"/></svg>${T("التغذية","Nutrition")}</span><span class=""><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>${T("تقدّمك","Progress")}</span></div></div></div></div></div>
@@ -3878,7 +3934,10 @@ function mjNav(){const ar=isAr(),T=(a,e)=>ar?a:e;const it=[[6,T("جرّب","Try"
  return`<nav class="tb4-nav" aria-label="${T("الأقسام","Sections")}">${it.map(x=>`<button data-ch="${x[0]}">${x[1]}</button>`).join("")}<a class="ostore" href="https://onehardset.com" target="_blank" rel="noopener">${T("المتجر","Store")} ↗</a></nav>`}
 function mjMenu(){const ar=isAr(),T=(a,e)=>ar?a:e;return`<div class="mmenu4" id="mmenu4"><button class="x" data-mclose>${T("إغلاق ✕","CLOSE ✕")}</button>${CH().map(([k,l],i)=>`<button data-ch="${i}" data-mclose><span class="num">${String(i+1).padStart(2,"0")}</span>${l}</button>`).join("")}<a href="https://onehardset.com" target="_blank" rel="noopener">${T("المتجر ↗","STORE ↗")}</a></div>`}
 /* binder */
-function mjBind(){try{mlInit()}catch(e){console.warn("ml",e)}
+function fuelAnim(){const f=document.querySelector('.ch[data-k="fuel"]'),w=f&&f.querySelector(".fuel4");if(!w||!window.IntersectionObserver)return;const els=[...f.querySelectorAll(".nu-m em[data-cu],.f4-im figcaption b[data-cu]")];let seen=false;
+ const run=()=>{f.classList.remove("fu-go");void f.offsetWidth;f.classList.add("fu-go");els.forEach((el,n)=>{const to=+el.dataset.cu,t0=performance.now()+n*120,d=1500;const st=now=>{const k=Math.max(0,Math.min(1,(now-t0)/d)),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e).toLocaleString("en");if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)})};
+ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!seen){seen=true;run()}else if(!e.isIntersecting)seen=false}),{threshold:.3}).observe(w)}
+function mjBind(){try{mlInit()}catch(e){console.warn("ml",e)}try{fuelAnim()}catch(e){console.warn("fuel",e)}
  const G=window.__mj=window.__mj||{};clearInterval(G.iv);
  if(!G.docBound){G.docBound=1;
   document.addEventListener("click",e=>{
