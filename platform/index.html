@@ -1881,6 +1881,7 @@ html.deckon .ml .ml-v{display:none}
 .bd-lad{display:grid!important;grid-template-columns:1fr!important;gap:10px!important}
 .bd-lr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px}.bd-lr b{width:100%;font-size:12.5px}
 .bd-lr span{padding:5px 10px;border-radius:99px;background:rgba(128,128,128,.16);font-size:11.5px;opacity:.75}.bd-lr span.on{background:var(--red);color:#fff;opacity:1}.bd-lr span em{font-style:normal;font-weight:600}
+.bd-lad>.bd-lr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;justify-items:initial}
 .bd-lad .bd-lr{justify-content:flex-start!important;text-align:start}.bd-lad .bd-lr span{width:auto!important;flex:none!important;display:inline-flex!important;gap:4px;align-items:center}
 
 /* v115 phone = platform phone */
@@ -2659,6 +2660,22 @@ html,body{overflow-x:hidden;overflow-x:clip}
  .pzk .pzt-t b{font-size:14px!important}
  .pzk .pzt-p b.num{font-size:28px!important}
  .pzk .pzt-s{height:30px!important;font-size:12px!important}
+ /* recipe packs: one tidy row per pack (cover, name, price, sample link) */
+ .pzk .pz-pk.big{gap:10px!important}
+ .pzk .pk-seg{margin-inline:auto}
+ .pzk .upd{grid-template-columns:1fr!important;padding:12px 14px!important;gap:0!important}
+ .pzk .upd-l p{display:none}
+ .pzk .upd-l b{font-size:14.5px;margin:2px 0 10px}
+ .pzk .upd-sw{display:flex;width:100%}.pzk .upd-sw>span{flex:1;text-align:center;padding:8px 6px;font-size:12px}
+ .pzk .pz-g{grid-template-columns:1fr!important;gap:8px!important}
+ .pzk .pzt:not(.all){grid-template-columns:62px minmax(0,1fr) auto!important;grid-template-rows:auto auto;align-items:center;column-gap:12px!important;row-gap:6px!important;padding:10px!important;border-radius:16px}
+ .pzk .pzt:not(.all) img{grid-row:1/3;grid-column:1;width:62px!important;height:80px!important;aspect-ratio:auto!important;object-fit:cover;margin:0!important;border-radius:10px}
+ .pzk .pzt:not(.all) .pzt-t{grid-column:2;grid-row:1;gap:2px}
+ .pzk .pzt-t b{font-size:14.5px!important}
+ .pzk .pzt:not(.all) .pzt-p{grid-column:3;grid-row:1;align-self:center}
+ .pzk .pzt-p b.num{font-size:24px!important}
+ .pzk .pzt:not(.all) .pzt-s{grid-column:2/4;grid-row:2;justify-self:start;height:28px!important;padding:0 12px;font-size:11.5px!important}
+ .pzk .pzt.all{padding:12px 14px!important}
  /* app preview phone: real iPhone proportions, centered, content scaled to fit */
  .c4-ph{display:flex!important;flex-direction:column;align-items:center}
  .phone4{width:292px!important;max-width:100%!important;height:auto!important;min-height:600px;aspect-ratio:9/19!important;border-radius:42px!important;margin-inline:auto!important;box-sizing:border-box;overflow:hidden}
@@ -2688,6 +2705,22 @@ html,body{overflow-x:hidden;overflow-x:clip}
  .ch[data-k="store"] .sl-sw{gap:7px}
  .ch[data-k="store"] .sl-txt>.pill{grid-column:2;align-self:end;height:38px;padding:0 16px;font-size:13px}
  .ch[data-k="store"] .sl-txt>.chip{grid-column:1/-1}
+ /* quantity deal: tighter panel, normal-size line totals */
+ .bd-l{padding:14px!important;gap:10px!important}
+ .bd-pre{font-size:12px!important}
+ .bd-r{grid-template-columns:40px minmax(0,1fr) auto!important;gap:10px!important;padding:6px 8px!important}
+ .bd-r img{width:40px!important;height:50px!important}
+ .bd-n b{font-size:13.5px!important}
+ .bd-q button{width:30px!important;height:30px!important}
+ .ch[data-k="store"] .bd-q b.num{font-size:20px!important;min-width:22px}
+ .bd-s{padding:14px!important;gap:10px!important}
+ .bd-lad{gap:6px!important}
+ .bd-lad>.bd-lr{padding:8px 10px!important}
+ .bd-nx{font-size:12.5px!important}
+ .ch[data-k="store"] .bd-ln{font-size:13px}
+ .ch[data-k="store"] .bd-ln b.num{font-size:14px!important}
+ .ch[data-k="store"] .bd-tot{padding-top:10px}
+ .ch[data-k="store"] .bd-tot b.num{font-size:34px!important}
  /* last chapter: big slogan centred in the first screen, footer compact underneath; photo stays framed on screen while scrolling */
  .ch[data-k="start"]{display:block!important;overflow:clip!important}
  .ch[data-k="start"] .ch-bg{inset:auto;position:sticky;top:0;height:100svh;margin-bottom:-100svh}
@@ -3837,7 +3870,7 @@ function tiersHTML(){const ar=isAr(),T=(a,e)=>ar?a:e,sar=t("sar"),f=n=>n.toLocal
  const card=(k,name,tag,badge)=>`<div class="plan tier ${k==="plus"?"best":""}" data-a="up"><div class="ph"><b>${name}</b>${badge?`<span class="chip rs">${badge}</span>`:`<span class="chip gl">${T("الأساسية","Essential")}</span>`}</div>
  <p class="tg-l">${tag}</p><div class="price"><b class="num" data-m="${TIERP[k].m}" data-y="${Math.round(TIERP[k].y/12)}">${Math.round(TIERP[k].y/12)}</b><small>${sar} / ${T("شهر","mo")}</small><s class="num" data-m="" data-y="${TIERP[k].m}">${TIERP[k].m}</s></div>
  <div class="ppm sv" data-m="${T("بدون التزام · تلغي بأي وقت","No commitment · cancel any time")}" data-y="${yl(k)}">${yl(k)}</div>
- <ul>${k==="plus"?`<li>${IC.tick}<span>${T("كل ما في Standard","Everything in Standard")}</span></li>${pl.map(x=>`<li class="pl">${IC.tick}<span>${x}</span></li>`).join("")}<li class="pl pbk">${IC.tick}<span>${T("خصم 25% على كتب الوصفات الأربعة، دايمًا","25% off all four recipe books, always")}</span></li>`:base.map(x=>`<li>${IC.tick}<span>${x}</span></li>`).join("")+pl.map(x=>`<li class="no"><i>✕</i><span>${x}</span></li>`).join("")+`<li class="pbk">${IC.tick}<span>${T("اشتراك سنوي = خصم 20% على الأربعة كتب وصفات","Yearly plan = 20% off all four recipe books")}</span></li>`}</ul>
+ <ul>${k==="plus"?`<li>${IC.tick}<span>${T("كل ما في Standard","Everything in Standard")}</span></li>${pl.map(x=>`<li class="pl">${IC.tick}<span>${x}</span></li>`).join("")}<li class="pl pbk">${IC.tick}<span>${T("خصم 25% على كتب الوصفات الأربعة، دايمًا","25% off all four recipe books, always")}</span></li>`:base.map(x=>`<li>${IC.tick}<span>${x}</span></li>`).join("")+pl.map(x=>`<li class="no"><i>✕</i><span>${x}</span></li>`).join("")}</ul>
  <button class="pill ${k==="plus"?"red":"ghost"} block" data-startplan="y" data-tier="${k}">${T("ابدأ 14 يوم مجانًا","Start 14 days free")}</button></div>`;
  return`<div class="bill4" data-a="up"><div><button data-bill="m">${T("شهري","Monthly")}</button><button data-bill="y" class="on">${T("سنوي","Yearly")} <em>-33%</em></button></div></div><div class="tsw"><button data-tsw="std">Standard</button><button data-tsw="plus" class="on">Plus</button></div>${card("std","Standard",T("كل اللي تحتاجه عشان تتدرب صح","All you need to train right"))}${card("plus","Plus",T("التدريب + مدرب ذكي + تغذية","Training + smart coach + nutrition"),T("الأكثر اختيارًا","Most chosen"))}`}
 /* nav + menu */
