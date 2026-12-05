@@ -2625,18 +2625,28 @@ html,body{overflow-x:hidden;overflow-x:clip}
  .tb4 .brand .wm{display:inline-block!important}
  .tb4 .brand .wm svg{height:14px!important;width:auto!important}
  .tb4-in{gap:8px!important}
- /* pricing: one plan at a time, switched with Standard / Plus */
- .tsw{display:flex;margin:0 auto;border:1px solid var(--line-2);border-radius:99px;overflow:hidden;grid-column:1/-1}
- .tsw button{height:38px;padding:0 24px;font-size:13px;font-weight:700;color:var(--ink)}
- .tsw button.on{background:var(--red);color:#fff}
- .plans4{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important}
- .plans4 .tsw{align-self:center}
- .plans4 .bill4{justify-content:center}
- .plans4 .plan.tier{display:none!important;padding:18px 16px!important}
- .plans4:not(.show-plus) .plan.tier:not(.best){display:block!important}
- .plans4.show-plus .plan.tier.best{display:block!important}
- .plan.tier ul li{font-size:12.5px!important}
- .plan.tier .price b.num{font-size:40px!important}
+ /* pricing tabs sit in the page flow so they never cover the heading */
+ .sb-tabs{position:relative!important;top:auto!important;left:auto!important;transform:none!important;margin:44px auto 0!important}
+ .ch[data-k="pricing"]{flex-direction:column!important;align-items:stretch!important}
+ .ch[data-k="pricing"] .sb-pane .ch-in{padding-top:22px!important}
+ /* pricing: Standard and Plus side by side (Standard first = right in Arabic) */
+ .plans4{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:8px!important}
+ .plans4 .bill4{grid-column:1/-1;justify-content:center}
+ .plans4 .plan.tier{display:flex!important;flex-direction:column;gap:8px!important;padding:14px 11px!important;border-radius:20px!important;min-width:0}
+ .plans4 .plan.tier .ph{flex-direction:column;align-items:flex-start;gap:6px}
+ .plans4 .plan.tier .ph b{font-size:18px}
+ .plans4 .plan.tier .ph .chip{font-size:10px;padding:3px 8px}
+ .plans4 .plan.tier .tg-l{font-size:11px;line-height:1.5;min-height:3em}
+ .plans4 .plan.tier .price{gap:4px}
+ .plan.tier .price b.num{font-size:32px!important}
+ .plans4 .plan.tier .price small{font-size:10.5px}
+ .plans4 .plan.tier .price s{font-size:13px}
+ .plans4 .plan.tier .ppm{font-size:10.5px;line-height:1.5;min-height:3em}
+ .plans4 .plan.tier ul{gap:7px;flex:1}
+ .plan.tier ul li{font-size:11px!important;line-height:1.45;gap:5px}
+ .plans4 .plan.tier ul li svg{width:12px;height:12px;flex:none}
+ .plans4 .plan.tier li.pbk{padding-top:8px}
+ .plans4 .plan.tier .pill{height:42px;font-size:12px;padding:0 8px}
  /* recipe packs */
  .pz-pkh>div:first-child{display:none!important}
  .upd-s{display:none!important}
@@ -3634,7 +3644,7 @@ function sSubs(){const T=(a,e)=>isAr()?a:e;const inner=h=>h.slice(h.indexOf('<di
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sbt]");if(!b)return;const sec=b.closest(".ch"),i=+b.dataset.sbt;sec.querySelectorAll("[data-sbt]").forEach(x=>x.setAttribute("aria-selected",String(x===b)));sec.querySelectorAll("[data-sbp]").forEach(x=>{const on=+x.dataset.sbp===i;x.classList.toggle("on",on);if(on&&window.gsap){x.querySelectorAll("[data-a]").forEach(el=>{el.style.opacity=1;el.style.transform="none"});gsap.fromTo(x.querySelector(".ch-in"),{y:18,opacity:0},{y:0,opacity:1,duration:.5,ease:"power3.out",clearProps:"all"})}})});
 function sPricing(){const ar=isAr(),T=(a,e)=>ar?a:e,i0=2,list=pkList(i0);
  return`<section class="ch" data-k="pricing" data-tr="up"><div class="ch-in pz"><div class="pz-h"><div><p class="eyebrow" data-a="up">${t("price_eye")}</p><h2 class="big4" data-a="mask">${words(ar?"ابدأ بـ !14 !يوم !مجانًا.":"Start with !14 !free !days.")}</h2></div><div class="pz-s"><p class="pz-l" data-a="up">${T("ما تدفع شي اليوم. تلغي قبل اليوم 15 وما ينخصم منك شي.","Nothing to pay today. Cancel before day 15 and you're never charged.")}</p></div></div>
- <div class="plans4 pz-pl show-plus">${tiersHTML()}</div>
+ <div class="plans4 pz-pl">${tiersHTML()}</div>
  </div></section>`}
 function sPacks(){const ar=isAr(),T=(a,e)=>ar?a:e,i0=2,list=pkList(i0);
  return`<section class="ch" data-k="packs" data-tr="up"><div class="ch-in pz pzk"><div class="pz-h"><div><p class="eyebrow" data-a="up">${T("باقات الوصفات","Recipe packs")}</p><h2 class="big4" data-a="mask">${words(ar?"105 وصفة. !اختر !اللي !يناسبك.":"105 recipes. !Pick !what !fits you.")}</h2></div><div class="pz-s"><p class="pz-l" data-a="up">${T("اختيارية وتُباع منفصلة عن الاشتراك. مشتركو Plus يحصلون على 25% خصم داخل المنصة.","Optional and sold separately from the subscription. Plus members get 25% off inside the platform.")}</p></div></div>
