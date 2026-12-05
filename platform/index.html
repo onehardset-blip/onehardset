@@ -1006,6 +1006,18 @@ html.deckon .plat4 .mk-hero{min-height:220px}
 .nu-m s{display:block;height:100%;width:var(--p);background:var(--red);border-radius:inherit;transform-origin:left}
 html[dir=rtl] .nu-m s{transform-origin:right}
 @media(max-width:899px){.fuel4{grid-template-columns:1fr}.f4-im{aspect-ratio:4/3}}
+/* fuel: bars fill and shimmer, calorie card pops in */
+@keyframes fuFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fuShine{0%{transform:translateX(-120%)}60%,100%{transform:translateX(220%)}}
+@keyframes fuPop{0%{transform:translateY(14px) scale(.94);opacity:0}100%{transform:none;opacity:1}}
+@keyframes fuGlow{0%,100%{box-shadow:0 0 0 0 rgba(237,28,36,0)}50%{box-shadow:0 0 0 6px rgba(237,28,36,.18)}}
+.nu-m s{position:relative;overflow:hidden}
+.nu-m s::after{content:"";position:absolute;inset:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-120%)}
+.fu-go .nu-m s{animation:fuFill 1.5s cubic-bezier(.2,.75,.2,1) both}
+.fu-go .nu-m>div:nth-child(2) s{animation-delay:.12s}.fu-go .nu-m>div:nth-child(3) s{animation-delay:.24s}
+.fu-go .nu-m s::after{animation:fuShine 2.6s 1.6s ease-in-out infinite}
+.fu-go .f4-im figcaption{animation:fuPop .8s cubic-bezier(.2,.75,.2,1) both,fuGlow 2.4s 1s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.fu-go .nu-m s,.fu-go .nu-m s::after,.fu-go .f4-im figcaption{animation:none}}
 
 /* 8 result */
 .res-sh{background:linear-gradient(90deg,rgba(25,23,23,.97) 35%,rgba(25,23,23,.55))}
@@ -1272,7 +1284,7 @@ html.deckon .st4 .sl-info{padding:clamp(22px,3vw,40px)}
 .end4 .ctas{justify-content:center}
 .end-hero,.end-foot{display:grid;gap:inherit;justify-items:center;width:100%}
 .end-foot{display:flex;flex-direction:column;align-items:center}.end4 .ft4{order:2}.end4 .lg-bar{order:1}
-.lg-r1{display:contents}.lg-so{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.lg-ig i{font-style:normal;opacity:.7}
+.lg-r1{display:contents}.lg-so{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.lg-ig i{font-style:normal;opacity:.7}.lg-kr{display:flex;justify-content:center}.lg-c{display:none}
 .lg-b{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center}
 .pmk.ap{direction:ltr}.lg-pay{order:1}.lg-app{order:2}.lg-tr{order:3;width:100%}
 /* desktop slides: slogan sits in the middle of the screen, footer spreads along the bottom */
@@ -1881,6 +1893,7 @@ html.deckon .ml .ml-v{display:none}
 .bd-lad{display:grid!important;grid-template-columns:1fr!important;gap:10px!important}
 .bd-lr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px}.bd-lr b{width:100%;font-size:12.5px}
 .bd-lr span{padding:5px 10px;border-radius:99px;background:rgba(128,128,128,.16);font-size:11.5px;opacity:.75}.bd-lr span.on{background:var(--red);color:#fff;opacity:1}.bd-lr span em{font-style:normal;font-weight:600}
+.bd-lad>.bd-lr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;justify-items:initial}
 .bd-lad .bd-lr{justify-content:flex-start!important;text-align:start}.bd-lad .bd-lr span{width:auto!important;flex:none!important;display:inline-flex!important;gap:4px;align-items:center}
 
 /* v115 phone = platform phone */
@@ -2659,6 +2672,22 @@ html,body{overflow-x:hidden;overflow-x:clip}
  .pzk .pzt-t b{font-size:14px!important}
  .pzk .pzt-p b.num{font-size:28px!important}
  .pzk .pzt-s{height:30px!important;font-size:12px!important}
+ /* recipe packs: one tidy row per pack (cover, name, price, sample link) */
+ .pzk .pz-pk.big{gap:10px!important}
+ .pzk .pk-seg{margin-inline:auto}
+ .pzk .upd{grid-template-columns:1fr!important;padding:12px 14px!important;gap:0!important}
+ .pzk .upd-l p{display:none}
+ .pzk .upd-l b{font-size:14.5px;margin:2px 0 10px}
+ .pzk .upd-sw{display:flex;width:100%}.pzk .upd-sw>span{flex:1;text-align:center;padding:8px 6px;font-size:12px}
+ .pzk .pz-g{grid-template-columns:1fr!important;gap:8px!important}
+ .pzk .pzt:not(.all){grid-template-columns:62px minmax(0,1fr) auto!important;grid-template-rows:auto auto;align-items:center;column-gap:12px!important;row-gap:6px!important;padding:10px!important;border-radius:16px}
+ .pzk .pzt:not(.all) img{grid-row:1/3;grid-column:1;width:62px!important;height:80px!important;aspect-ratio:auto!important;object-fit:cover;margin:0!important;border-radius:10px}
+ .pzk .pzt:not(.all) .pzt-t{grid-column:2;grid-row:1;gap:2px}
+ .pzk .pzt-t b{font-size:14.5px!important}
+ .pzk .pzt:not(.all) .pzt-p{grid-column:3;grid-row:1;align-self:center}
+ .pzk .pzt-p b.num{font-size:24px!important}
+ .pzk .pzt:not(.all) .pzt-s{grid-column:2/4;grid-row:2;justify-self:start;height:28px!important;padding:0 12px;font-size:11.5px!important}
+ .pzk .pzt.all{padding:12px 14px!important}
  /* app preview phone: real iPhone proportions, centered, content scaled to fit */
  .c4-ph{display:flex!important;flex-direction:column;align-items:center}
  .phone4{width:292px!important;max-width:100%!important;height:auto!important;min-height:600px;aspect-ratio:9/19!important;border-radius:42px!important;margin-inline:auto!important;box-sizing:border-box;overflow:hidden}
@@ -2688,14 +2717,75 @@ html,body{overflow-x:hidden;overflow-x:clip}
  .ch[data-k="store"] .sl-sw{gap:7px}
  .ch[data-k="store"] .sl-txt>.pill{grid-column:2;align-self:end;height:38px;padding:0 16px;font-size:13px}
  .ch[data-k="store"] .sl-txt>.chip{grid-column:1/-1}
+ /* hero: more room to breathe, plus the coach-memory card from desktop */
+ .ch[data-k="hook"]{flex-direction:column!important;justify-content:center}
+ .ch[data-k="hook"] .ch-in{padding-bottom:18px!important}
+ .hook{gap:20px!important}
+ .hook .lead4{line-height:1.85!important}
+ .hook .hk-m{display:none!important}
+ .ch[data-k="hook"] .hook-tag{display:grid!important;position:relative!important;inset:auto!important;z-index:3;width:auto!important;max-width:none!important;margin:0 16px 34px;padding:14px 16px!important;gap:10px!important;align-self:stretch}
+ .ch[data-k="hook"] .hook-tag .hk-r b{font-size:19px}
+ /* coach: smaller phone, tighter steps */
+ .ch[data-k="coach"] .c4-s{gap:10px!important}
+ .ch[data-k="coach"] .c4-ph{zoom:.8}
+ /* plan: shorter week bars, compact split box, four stats in one row */
+ .wk10{height:78px!important;gap:4px!important}
+ .wk10 i{border-radius:8px!important}
+ .wk10 span{font-size:10px!important}
+ .ps-tabs b{font-size:17px}.ps-tabs small{font-size:10.5px}.ps-tabs button{padding:8px 6px}
+ .p4-g .ps{padding:14px!important;gap:10px!important}
+ .ps-body p{font-size:13px;line-height:1.6;margin:0 0 8px}
+ .ch[data-k="plan"] .ps-n b.num{font-size:24px!important}
+ .kp4{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+ .kp4>div{padding:10px 6px!important;border-radius:14px!important;text-align:center;justify-items:center}
+ .ch[data-k="plan"] .kp4 b.num{font-size:24px!important}
+ .kp4 span{font-size:10px;line-height:1.35}
+ /* fuel: shorter banner framed on the model's face, smaller numbers */
+ .f4-im{aspect-ratio:16/11!important;border-radius:22px!important}
+ .ch[data-k="fuel"] .f4-im img{object-position:50% 6%!important;transform-origin:50% 0}
+ .f4-im figcaption{inset-inline-start:12px;bottom:12px;padding:10px 14px;border-radius:16px}
+ .ch[data-k="fuel"] .f4-im figcaption b.num{font-size:32px!important}
+ .f4-c{gap:14px!important}
+ .nu-m{gap:10px!important}
+ .nu-m>div{grid-template-columns:64px 1fr!important;column-gap:12px!important}
+ .ch[data-k="fuel"] .nu-m b.num{font-size:22px!important}
+ .ch[data-k="fuel"] .nu-m b.num em{font-size:22px!important}
+ /* meals: the four books as one row of covers, smaller phone */
+ .ch[data-k="meals"] .ml-tabs{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+ .ch[data-k="meals"] .ml-tabs button{border-radius:12px!important}
+ .ch[data-k="meals"] .ml-tabs button .mlt-im{aspect-ratio:3/4!important}
+ .ch[data-k="meals"] .ml-tabs button .mlt-im picture{display:block;width:100%;height:100%}
+ .ml-tabs .mlt-b{flex-direction:column!important;align-items:flex-start!important;gap:1px!important;padding:6px 6px 8px!important}
+ .ml-tabs .mlt-t b{font-size:11px!important;line-height:1.3}
+ .ml-tabs .mlt-t small,.ml-tabs .mlt-p small:first-child{display:none}
+ .ml-tabs .mlt-p b{font-size:15px!important}.ml-tabs .mlt-p small{font-size:9px!important}
+ .ml-cta{gap:8px!important}
+ .ch[data-k="meals"] .ml-ph{zoom:.8}
+ /* quantity deal: tighter panel, normal-size line totals */
+ .bd-l{padding:14px!important;gap:10px!important}
+ .bd-pre{font-size:12px!important}
+ .bd-r{grid-template-columns:40px minmax(0,1fr) auto!important;gap:10px!important;padding:6px 8px!important}
+ .bd-r img{width:40px!important;height:50px!important}
+ .bd-n b{font-size:13.5px!important}
+ .bd-q button{width:30px!important;height:30px!important}
+ .ch[data-k="store"] .bd-q b.num{font-size:20px!important;min-width:22px}
+ .bd-s{padding:14px!important;gap:10px!important}
+ .bd-lad{gap:6px!important}
+ .bd-lad>.bd-lr{padding:8px 10px!important}
+ .bd-nx{font-size:12.5px!important}
+ .ch[data-k="store"] .bd-ln{font-size:13px}
+ .ch[data-k="store"] .bd-ln b.num{font-size:14px!important}
+ .ch[data-k="store"] .bd-tot{padding-top:10px}
+ .ch[data-k="store"] .bd-tot b.num{font-size:34px!important}
  /* last chapter: big slogan centred in the first screen, footer compact underneath; photo stays framed on screen while scrolling */
  .ch[data-k="start"]{display:block!important;overflow:clip!important}
  .ch[data-k="start"] .ch-bg{inset:auto;position:sticky;top:0;height:100svh;margin-bottom:-100svh}
  .ch[data-k="start"] .ch-bg img{object-position:50% 12%}
  .end-hero{min-height:calc(100svh - 120px);align-content:center}
- .end4 .ce-giant{font-size:min(19vw,84px)!important}
+ .end4 .ce-giant{font-size:min(16.5vw,72px)!important}
  .end4 .lg-lo{display:none}
- .end4 .lg-b{justify-content:space-between;width:100%;margin:0}
+ .end4 .lg-b{display:none!important}
+ .end4 .lg-pay{width:100%}.end4 .lg-kr{width:100%;justify-content:space-between;align-items:center;gap:8px}.end4 .lg-c{display:block;font-size:10px;color:rgba(255,255,255,.5);white-space:nowrap}
  .end4 .lg-so{flex-wrap:nowrap;width:100%}.end4 .lg-so .lg-ig{flex:1;justify-content:center;padding:9px 8px;font-size:12px;white-space:nowrap}.end4 .lg-ig i{display:none}
  .end4 .end-foot{gap:12px;width:100%}
  .end4 .ft4{font-size:11px;gap:4px 14px;margin-top:0}
@@ -3604,7 +3694,7 @@ document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.c
 function sMeals(){const ar=isAr(),T=(a,e)=>ar?a:e;
  return`<section class="ch" data-k="meals" data-tr="up"><div class="tr-glow"></div><div class="ch-in ml"><div class="ml-h"><p class="eyebrow" data-a="up">${T("وصفات التغذية","Nutrition recipes")}</p><h2 class="big4" data-a="mask">${words(ar?"جرّب !عينة !من !كل !كتاب.":"Try !a !sample !from !every !book.")}</h2>
  <p class="lead4 m" data-a="up">${T("اختر الباقة، غيّر الحصص وأضف الوصفة لسعرات يومك. السعر يظهر تحت كل غلاف.","Pick a pack, change servings and add the recipe to your day. The price shows under every cover.")}</p>
- <div class="ml-tabs" data-a="up" role="tablist">${PACKS.map(p=>`<button role="tab" data-mlp="${p.id}" aria-selected="${p.id==="pro"}"><span class="mlt-im"><img src="${PCOVL[p.id]}" alt="${esc(pkNm(p))}" loading="lazy"></span><span class="mlt-b"><span class="mlt-t"><b>${esc(pkNm(p))}</b><small>${p.n} ${T("وصفة","recipes")}</small></span><span class="mlt-p"><small>${T("من","From")}</small><b class="num">${pkPrice(p.id,2,false)+pkAdd(p.id)}</b><small>${t("sar")} / ${T("سنة","yr")}</small></span></span></button>`).join("")}</div>
+ <div class="ml-tabs" data-a="up" role="tablist">${PACKS.map(p=>`<button role="tab" data-mlp="${p.id}" aria-selected="${p.id==="pro"}"><span class="mlt-im"><picture><source media="(max-width:700px)" srcset="${PCOV[p.id]}"><img src="${PCOVL[p.id]}" alt="${esc(pkNm(p))}" loading="lazy"></picture></span><span class="mlt-b"><span class="mlt-t"><b>${esc(pkNm(p))}</b><small>${p.n} ${T("وصفة","recipes")}</small></span><span class="mlt-p"><small>${T("من","From")}</small><b class="num">${pkPrice(p.id,2,false)+pkAdd(p.id)}</b><small>${t("sar")} / ${T("سنة","yr")}</small></span></span></button>`).join("")}</div>
  <div class="ml-cta" data-a="up"><button class="btn btn-ink" data-pk="pro" data-mlbuy>${mlBuyTxt("pro")}</button><button class="btn btn-o" data-mlopen>${T("شوف الوصفة كاملة","Open full recipe")}</button></div>
  <ul class="ml-v" data-a="up"><li>${T("ماكروز كاملة","Full macros")}</li><li>${T("كم تحرق منها","Burn-off estimate")}</li><li>${T("تنبيهات الحساسية","Allergen flags")}</li><li>${T("زر إضافة لسعرات اليوم","Add to today's calories")}</li></ul></div>
  <div class="ml-ph" data-a="mock"><div class="ml-phone"><div class="ml-nt"></div><div class="ml-scr"><div class="ml-sb"><span>9:41</span><span>ONEHARDSET</span></div><div class="ml-ap"><div class="ml-in" data-lenis-prevent></div></div><div class="ml-tb"><span class=""><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 12h16M7 8v8M17 8v8M2 10v4M22 10v4"/></svg>${T("اليوم","Today")}</span><span class=""><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>${T("المكتبة","Library")}</span><span class="on"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 3c3 3 5 5 5 9a5 5 0 0 1-10 0c0-4 2-6 5-9z"/></svg>${T("التغذية","Nutrition")}</span><span class=""><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>${T("تقدّمك","Progress")}</span></div></div></div></div></div>
@@ -3836,7 +3926,7 @@ function tiersHTML(){const ar=isAr(),T=(a,e)=>ar?a:e,sar=t("sar"),f=n=>n.toLocal
  const card=(k,name,tag,badge)=>`<div class="plan tier ${k==="plus"?"best":""}" data-a="up"><div class="ph"><b>${name}</b>${badge?`<span class="chip rs">${badge}</span>`:`<span class="chip gl">${T("الأساسية","Essential")}</span>`}</div>
  <p class="tg-l">${tag}</p><div class="price"><b class="num" data-m="${TIERP[k].m}" data-y="${Math.round(TIERP[k].y/12)}">${Math.round(TIERP[k].y/12)}</b><small>${sar} / ${T("شهر","mo")}</small><s class="num" data-m="" data-y="${TIERP[k].m}">${TIERP[k].m}</s></div>
  <div class="ppm sv" data-m="${T("بدون التزام · تلغي بأي وقت","No commitment · cancel any time")}" data-y="${yl(k)}">${yl(k)}</div>
- <ul>${k==="plus"?`<li>${IC.tick}<span>${T("كل ما في Standard","Everything in Standard")}</span></li>${pl.map(x=>`<li class="pl">${IC.tick}<span>${x}</span></li>`).join("")}<li class="pl pbk">${IC.tick}<span>${T("خصم 25% على كتب الوصفات الأربعة، دايمًا","25% off all four recipe books, always")}</span></li>`:base.map(x=>`<li>${IC.tick}<span>${x}</span></li>`).join("")+pl.map(x=>`<li class="no"><i>✕</i><span>${x}</span></li>`).join("")+`<li class="pbk">${IC.tick}<span>${T("اشتراك سنوي = خصم 20% على الأربعة كتب وصفات","Yearly plan = 20% off all four recipe books")}</span></li>`}</ul>
+ <ul>${k==="plus"?`<li>${IC.tick}<span>${T("كل ما في Standard","Everything in Standard")}</span></li>${pl.map(x=>`<li class="pl">${IC.tick}<span>${x}</span></li>`).join("")}<li class="pl pbk">${IC.tick}<span>${T("خصم 25% على كتب الوصفات الأربعة، دايمًا","25% off all four recipe books, always")}</span></li>`:base.map(x=>`<li>${IC.tick}<span>${x}</span></li>`).join("")+pl.map(x=>`<li class="no"><i>✕</i><span>${x}</span></li>`).join("")}</ul>
  <button class="pill ${k==="plus"?"red":"ghost"} block" data-startplan="y" data-tier="${k}">${T("ابدأ 14 يوم مجانًا","Start 14 days free")}</button></div>`;
  return`<div class="bill4" data-a="up"><div><button data-bill="m">${T("شهري","Monthly")}</button><button data-bill="y" class="on">${T("سنوي","Yearly")} <em>-33%</em></button></div></div><div class="tsw"><button data-tsw="std">Standard</button><button data-tsw="plus" class="on">Plus</button></div>${card("std","Standard",T("كل اللي تحتاجه عشان تتدرب صح","All you need to train right"))}${card("plus","Plus",T("التدريب + مدرب ذكي + تغذية","Training + smart coach + nutrition"),T("الأكثر اختيارًا","Most chosen"))}`}
 /* nav + menu */
@@ -3844,7 +3934,10 @@ function mjNav(){const ar=isAr(),T=(a,e)=>ar?a:e;const it=[[6,T("جرّب","Try"
  return`<nav class="tb4-nav" aria-label="${T("الأقسام","Sections")}">${it.map(x=>`<button data-ch="${x[0]}">${x[1]}</button>`).join("")}<a class="ostore" href="https://onehardset.com" target="_blank" rel="noopener">${T("المتجر","Store")} ↗</a></nav>`}
 function mjMenu(){const ar=isAr(),T=(a,e)=>ar?a:e;return`<div class="mmenu4" id="mmenu4"><button class="x" data-mclose>${T("إغلاق ✕","CLOSE ✕")}</button>${CH().map(([k,l],i)=>`<button data-ch="${i}" data-mclose><span class="num">${String(i+1).padStart(2,"0")}</span>${l}</button>`).join("")}<a href="https://onehardset.com" target="_blank" rel="noopener">${T("المتجر ↗","STORE ↗")}</a></div>`}
 /* binder */
-function mjBind(){try{mlInit()}catch(e){console.warn("ml",e)}
+function fuelAnim(){const f=document.querySelector('.ch[data-k="fuel"]'),w=f&&f.querySelector(".fuel4");if(!w||!window.IntersectionObserver)return;const els=[...f.querySelectorAll(".nu-m em[data-cu],.f4-im figcaption b[data-cu]")];let seen=false;
+ const run=()=>{f.classList.remove("fu-go");void f.offsetWidth;f.classList.add("fu-go");els.forEach((el,n)=>{const to=+el.dataset.cu,t0=performance.now()+n*120,d=1500;const st=now=>{const k=Math.max(0,Math.min(1,(now-t0)/d)),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e).toLocaleString("en");if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)})};
+ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!seen){seen=true;run()}else if(!e.isIntersecting)seen=false}),{threshold:.3}).observe(w)}
+function mjBind(){try{mlInit()}catch(e){console.warn("ml",e)}try{fuelAnim()}catch(e){console.warn("fuel",e)}
  const G=window.__mj=window.__mj||{};clearInterval(G.iv);
  if(!G.docBound){G.docBound=1;
   document.addEventListener("click",e=>{
@@ -5217,9 +5310,9 @@ function storeBadges(){return`<div class="stores"><span class="store">${IC.apple
 /* payment methods accepted through Moyasar (cards, mada, Apple Pay, STC Pay) and Tamara (pay later) */
 function payMarks(){return`<div class="pm4" role="list" aria-label="${T("طرق الدفع","Payment methods")}"><span class="pmk" role="listitem" aria-label="mada"><svg viewBox="0 0 64 24" width="48" height="18" aria-hidden="true"><rect x="1" y="5" width="16" height="5" rx="1" fill="#84B740"/><rect x="1" y="13" width="16" height="5" rx="1" fill="#259BD6"/><text x="21" y="17" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#1d1d1b">mada</text></svg></span><span class="pmk" role="listitem" aria-label="Visa"><svg viewBox="0 0 64 24" width="48" height="18" aria-hidden="true"><text x="32" y="18" text-anchor="middle" font-family="Arial Black,Arial,Helvetica,sans-serif" font-size="17" font-weight="900" font-style="italic" fill="#1A1F71" letter-spacing="-.5">VISA</text></svg></span><span class="pmk" role="listitem" aria-label="Mastercard"><svg viewBox="0 0 64 24" width="48" height="18" aria-hidden="true"><circle cx="26" cy="12" r="9" fill="#EB001B"/><circle cx="38" cy="12" r="9" fill="#F79E1B"/><path d="M32 5.3a9 9 0 0 1 0 13.4 9 9 0 0 1 0-13.4z" fill="#FF5F00"/></svg></span><span class="pmk ap" role="listitem" aria-label="Apple Pay">${IC.apple}<b>Pay</b></span><span class="pmk" role="listitem" aria-label="STC Pay"><svg viewBox="0 0 64 24" width="48" height="18" aria-hidden="true"><text x="32" y="17" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#4F008C">stc pay</text></svg></span><span class="pmk tmr" role="listitem" aria-label="Tamara"><svg viewBox="0 0 64 24" width="48" height="18" aria-hidden="true"><text x="32" y="17" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" fill="#000">tamara</text></svg></span></div>`}
 function legalBar(){const ig=ADM.cfg.ig;return`<div class="lg-bar" data-a="up"><p class="lg-b"><span>${T("جدة، المملكة العربية السعودية","Jeddah, Saudi Arabia")}</span><span dir="ltr">© 2024 ONEHARDSET</span></p><div class="lg-r1"><span class="lg-lo" role="img" aria-label="ONEHARDSET">${LOGOSVG}</span><div class="lg-so"><a class="lg-ig" href="https://instagram.com/${esc(ig)}" target="_blank" rel="noopener"><i>${T("انستقرام","Instagram")} · </i>@${esc(ig)} ↗</a><a class="lg-ig" href="https://onehardset.com" target="_blank" rel="noopener"><i>${T("المتجر","Store")} · </i>onehardset.com ↗</a></div>
- <div class="lg-l"><button data-policy>${T("سياسة الاستبدال والاسترجاع","Refund & cancellation policy")}</button><button data-faq>${T("الأسئلة الشائعة","FAQ")}</button><a href="/privacy.html" target="_blank" rel="noopener">${T("الخصوصية","Privacy")}</a><button data-inq>${T("استفسار أو شكوى","Inquiry / complaint")}</button><a href="${waLink()}" target="_blank" rel="noopener">${T("واتساب المتجر","Store WhatsApp")}</a></div>
+ <div class="lg-l"><button data-policy>${T("سياسة الاستبدال والاسترجاع","Refund & cancellation policy")}</button><button data-faq>${T("الأسئلة الشائعة","FAQ")}</button><a href="/privacy.html" target="_blank" rel="noopener">${T("الخصوصية","Privacy")}</a><button data-inq>${T("استفسار أو شكوى","Inquiry / complaint")}</button></div>
 </div>
- <div class="lg-pa lg-r2"><div class="lg-pay"><span class="lg-k">${T("الدفع الآمن عبر ميسّر","Secure checkout by Moyasar")}</span>${payMarks()}</div>
+ <div class="lg-pa lg-r2"><div class="lg-pay"><div class="lg-kr"><span class="lg-c">${T("جدة، المملكة العربية السعودية","Jeddah, Saudi Arabia")}</span><span class="lg-k">${T("الدفع الآمن عبر ميسّر","Secure checkout by Moyasar")}</span><span class="lg-c" dir="ltr">© 2024 ONEHARDSET</span></div>${payMarks()}</div>
  <div class="lg-app"><span class="lg-k"><em>${T("قريبًا","Coming soon")}</em> ${T("على App Store و Google Play","on the App Store and Google Play")}</span>${storeBadges()}</div>
  <div class="lg-tr"><a class="lg-t" href="https://eauthenticate.saudibusiness.gov.sa/certificate-details/0000183562" target="_blank" rel="noopener"><img src="img/trust-sbc.png" alt="" width="34" height="34" loading="lazy"><span><b>${T("موثّق لدى منصة الأعمال","Verified by Saudi Business Center")}</b>${T("اضغط للتحقق من الشهادة","Tap to check the certificate")}</span></a><div class="lg-t"><img src="img/trust-cr.png" alt="" width="34" height="34" loading="lazy"><span><b>${T("السجل التجاري","Commercial registration")}</b><i>4030552371</i></span></div><div class="lg-t"><img src="img/trust-vat.png" alt="" width="28" height="34" loading="lazy"><span><b>${T("الرقم الضريبي","VAT number")}</b><i>310864875900003</i></span></div></div></div></div>`}
 document.addEventListener("click",e=>{const g=s=>e.target.closest(s);if(g("[data-policy]")){policyModal();return}if(g("[data-privacy]")){privacyModal();return}if(g("[data-inq]")){inquiryModal();return}});
