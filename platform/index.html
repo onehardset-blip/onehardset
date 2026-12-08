@@ -1501,11 +1501,12 @@ html[dir=rtl] .up-k svg{transform:scaleX(-1)}
 .tb4-nav .ostore{color:var(--red);opacity:1}
 .tb4 .tb4-m{display:none;width:42px;height:42px;border-radius:50%;border:1px solid color-mix(in srgb,currentColor 30%,transparent);color:inherit;align-items:center;justify-content:center;font-size:18px}
 @media(max-width:1180px){.tb4-nav{display:none}.tb4 .tb4-m{display:inline-flex}}
-.mmenu4{position:fixed;inset:0;z-index:300;background:#191717;color:#fff;display:none;flex-direction:column;justify-content:center;gap:2px;padding:max(70px,8vh) 8vw 40px;overflow:auto}
+.mmenu4{position:fixed;inset:0;z-index:300;background:#191717;color:#fff;display:none;flex-direction:column;justify-content:flex-start;gap:2px;padding:max(70px,8vh) 8vw 40px;overflow:auto}
 .mmenu4.on{display:flex}
 .mmenu4 button,.mmenu4 a{display:flex;align-items:baseline;gap:14px;text-align:start;font-size:clamp(26px,6vw,42px);font-weight:200;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12);color:#fff}
 .mmenu4 .num{font-size:13px;color:var(--red);font-weight:700}
 .mmenu4 a{color:var(--red)}
+.mmenu4 .mm-cta{display:flex;gap:10px;margin:0 0 18px}.mmenu4 .mm-cta button{flex:1;justify-content:center;align-items:center;font-size:16px;font-weight:700;padding:15px 0;border-radius:99px;border:1px solid rgba(255,255,255,.45)}.mmenu4 .mm-cta .mm-st{background:var(--red);border-color:var(--red)}
 .mmenu4 .x{position:absolute;top:16px;inset-inline-end:16px;font-size:13px;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:8px 16px;width:auto;border-bottom:1px solid rgba(255,255,255,.4)}
 /* cursor */
 html.hc,html.hc *{cursor:none!important}
@@ -3941,7 +3942,7 @@ function tiersHTML(){const ar=isAr(),T=(a,e)=>ar?a:e,sar=t("sar"),f=n=>n.toLocal
 /* nav + menu */
 function mjNav(){const ar=isAr(),T=(a,e)=>ar?a:e;const it=[[6,T("جرّب","Try")],[7,T("المكتبة","Library")],[3,T("الخطة","Plan")],[11,T("الاشتراك","Pricing")],[10,T("النتائج","Results")]];
  return`<nav class="tb4-nav" aria-label="${T("الأقسام","Sections")}">${it.map(x=>`<button data-ch="${x[0]}">${x[1]}</button>`).join("")}<a class="ostore" href="https://onehardset.com" target="_blank" rel="noopener">${T("المتجر","Store")} ↗</a></nav>`}
-function mjMenu(){const ar=isAr(),T=(a,e)=>ar?a:e;return`<div class="mmenu4" id="mmenu4"><button class="x" data-mclose>${T("إغلاق ✕","CLOSE ✕")}</button>${CH().map(([k,l],i)=>`<button data-ch="${i}" data-mclose><span class="num">${String(i+1).padStart(2,"0")}</span>${l}</button>`).join("")}<a href="https://onehardset.com" target="_blank" rel="noopener">${T("المتجر ↗","STORE ↗")}</a></div>`}
+function mjMenu(){const ar=isAr(),T=(a,e)=>ar?a:e;return`<div class="mmenu4" id="mmenu4"><button class="x" data-mclose>${T("إغلاق ✕","CLOSE ✕")}</button><div class="mm-cta"><button class="mm-in" data-login>${T("دخول","Log in")}</button><button class="mm-st" data-start>${T("ابدأ مجانًا","Start free")}</button></div>${CH().map(([k,l],i)=>`<button data-ch="${i}" data-mclose><span class="num">${String(i+1).padStart(2,"0")}</span>${l}</button>`).join("")}<a href="https://onehardset.com" target="_blank" rel="noopener">${T("المتجر ↗","STORE ↗")}</a></div>`}
 /* binder */
 function fuelAnim(){const f=document.querySelector('.ch[data-k="fuel"]'),w=f&&f.querySelector(".fuel4");if(!w||!window.IntersectionObserver)return;const els=[...f.querySelectorAll(".nu-m em[data-cu],.f4-im figcaption b[data-cu]")];let seen=false;
  const run=()=>{f.classList.remove("fu-go");void f.offsetWidth;f.classList.add("fu-go");els.forEach((el,n)=>{const to=+el.dataset.cu,t0=performance.now()+n*120,d=1500;const st=now=>{const k=Math.max(0,Math.min(1,(now-t0)/d)),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e).toLocaleString("en");if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)})};
@@ -3952,6 +3953,7 @@ function mjBind(){try{mlInit()}catch(e){console.warn("ml",e)}try{fuelAnim()}catc
   document.addEventListener("click",e=>{
    if(e.target.closest("[data-mopen]")){document.getElementById("mmenu4")?.classList.add("on");return}
    if(e.target.closest("[data-mclose]")){document.getElementById("mmenu4")?.classList.remove("on");return}
+   if(e.target.closest(".mm-cta"))document.getElementById("mmenu4")?.classList.remove("on");
    const tsw=e.target.closest("[data-tsw]");if(tsw){const w=tsw.closest(".plans4");w.classList.toggle("show-plus",tsw.dataset.tsw==="plus");w.querySelectorAll("[data-tsw]").forEach(x=>x.classList.toggle("on",x===tsw));return}
    const bl=e.target.closest("[data-bill]");if(bl){const md=bl.dataset.bill,w=bl.closest(".plans4");w.querySelectorAll("[data-bill]").forEach(x=>x.classList.toggle("on",x===bl));w.querySelectorAll(".price b,.price s,.sv").forEach(el=>{const v=el.dataset[md];el.textContent=v;if(el.tagName==="S")el.style.display=v?"":"none"});w.querySelectorAll("[data-startplan]").forEach(x=>x.dataset.startplan=md)}
   });
