@@ -4224,7 +4224,7 @@ function bindSignup(){const d=S.ob.d;
    S.logs={};S.sessions=[];S.swaps={};S.active=null;S.woHidden=false;S.demo=false;S.daily={};
    S.calc={sex:d.sex,age:+d.age,h:+d.h,w:+d.w,act:+d.act,goal:d.goal};
    S.cut={start:today(),base:+d.w,bf:d.bf?+d.bf:20,pro:1.8,carb:2,fat:.5,w:{[today()]:+d.w},g:{}};S.ib=[];
-   {const bi=d.bkp==null?2:d.bkp;(d.bk||[]).forEach(id=>pkBuy(id,bi,false));if(__cx.book&&!(d.bk||[]).includes(__cx.book))pkBuy(__cx.book,bi,false)}S.ob=null;go2("app","today");return}
+   {const bi=d.bkp==null?2:d.bkp;(d.bk||[]).forEach(id=>pkBuy(id,bi,false));if(__cx.book&&!(d.bk||[]).includes(__cx.book))pkBuy(__cx.book,bi,false)}S.ob=null;go2("app","today");if(needPay())payGo({kind:"plan",tier:d.tier||"plus",plan:d.plan||"y"});return}
   S.ob.step=Math.max(0,st+dir);if(S.ob.step===4&&dir>0){try{adTrack("checkout",{value:obBooks(d).total})}catch(e){}}save();render();scrollTo({top:0})})}
 
 /* =====================================================================
