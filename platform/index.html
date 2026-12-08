@@ -4238,7 +4238,7 @@ const TITLES=()=>({books:T("كتبي","My books"),today:t("t_today"),prog:t("t_p
 function streakDays(){let n=0;let d=today();if(!S.sessions.some(s=>s.d===d))d=addDays(d,-1);
  for(let i=0;i<60;i++){const has=S.sessions.some(s=>s.d===d)||(S.daily&&S.daily[d]&&S.daily[d].t==="rest");if(!has)break;n++;d=addDays(d,-1)}return n}
 function dayImg(D){const e=(D&&D.n[0])||"";if(/Pull/.test(e))return"tank";if(/Push/.test(e))return"shirtless";if(/Legs|Lower/.test(e))return"lift";if(/Upper/.test(e))return"coach";if(/Arms/.test(e))return"ezcurl";if(/Full/.test(e))return"dbs";return"beard"}
-function app(){if(needPay()&&!(ownsPack()&&S.user.plan==="none"))return payWall();const tab=noSub()?(["books","nut","acc"].includes(S.tab)?S.tab:"books"):(S.tab==="books"?"today":(S.tab||"today"));const left=trialLeft();const ar=isAr();const stk=streakDays();
+function app(){if(window.__subWait&&SB.on&&!S.demo)return`<div class="pw"><div class="pw-in"><p class="hint">${isAr()?"نفعّل تجربتك المجانية… لحظات":"Starting your free trial…"}</p></div></div>`;if(needPay()&&!(ownsPack()&&S.user.plan==="none"))return payWall();const tab=noSub()?(["books","nut","acc"].includes(S.tab)?S.tab:"books"):(S.tab==="books"?"today":(S.tab||"today"));const left=trialLeft();const ar=isAr();const stk=streakDays();
  const nb=(k,l,cls)=>`<button class="${cls}" data-tab="${k}" ${tab===k&&!wActive()?'aria-current="page"':""}>${IC[k]}<span>${l}</span></button>`;
  const wk=[6,5,4,3,2,1,0].map(n=>{const dt=addDays(today(),-n);const on=S.sessions.some(q=>q.d===dt);const wd=new Date(dt+"T12:00:00").toLocaleDateString(ar?"ar-SA-u-ca-gregory-nu-latn":"en-GB",{weekday:"narrow"});return`<span class="${on?"on":""} ${n===0?"now":""}"><i></i>${wd}</span>`}).join("");
  const ini=esc((S.user.name||"?").trim()[0]||"?");
@@ -5381,6 +5381,7 @@ const ownsPack=()=>PACKS.some(p=>pkOwn(p.id));
 const needPay=()=>!!(SB.on&&SB.user&&!S.demo&&!sbStaffRole(SB.role)&&S.user&&!subOk());
 const fmtD=d=>d?new Date(d).toLocaleDateString(isAr()?"ar-SA-u-ca-gregory-nu-latn":"en-GB",{day:"numeric",month:"long",year:"numeric"}):"";
 let PW={tier:"plus",plan:"y"};
+try{if(new URLSearchParams(location.search).get("ms")==="1"){window.__subWait=1;setTimeout(()=>{if(window.__subWait){window.__subWait=0;try{render()}catch(e){}}},20000)}}catch(e){}
 function payWall(){const T=(a,e)=>isAr()?a:e;
  if(!window.__subChecked&&!(S.user&&S.user.sub))return`<div class="pw"><div class="pw-in"><p class="hint">${T("نتحقق من اشتراكك…","Checking your plan…")}</p></div></div>`;
  const st=S.user.sub&&S.user.sub.status;const bad=st==="canceled"||st==="expired";
@@ -5417,7 +5418,7 @@ async function payAfterLogin(){const T=(a,e)=>isAr()?a:e;if(!SB.user||sbStaffRol
   return}
  const ms=q.get("ms");
  if(ms!==null){try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
-  let ok=false;for(let i=0;i<6&&!ok;i++){await entSync();ok=subOk();if(!ok&&ms==="1")await new Promise(r=>setTimeout(r,2000));else break}
+  let ok=false;for(let i=0;i<6&&!ok;i++){await entSync();ok=subOk();if(!ok&&ms==="1")await new Promise(r=>setTimeout(r,2000));else break}window.__subWait=0;if(!ok){try{render()}catch(e){}}
   if(ok){S.view="app";S.tab="today";save();try{render()}catch(e){}toast(S.user.sub.status==="trialing"?T("بدأت تجربتك المجانية. 14 يوم كاملة لك!","Your 14-day free trial has started!"):T("اشتراكك فعّال.","Your plan is active."))}
   else if(ms==="1")toast(T("ما اكتمل تسجيل البطاقة. جرّب مرة ثانية.","Card setup didn't finish. Please try again."));
   return}
