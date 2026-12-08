@@ -2,6 +2,7 @@
 // action "checkout": signed-in user -> server prices the item, creates a Moyasar invoice, returns its hosted payment URL.
 // action "confirm" / Moyasar callback: re-fetches the invoice from Moyasar and, only if it is paid for the exact
 // amount, marks the order paid and grants the plan or recipe pack. Safe to call more than once.
+// Training plans are Moyasar Subscriptions with a 14-day free trial (actions sub_start / sub_sync / sub_cancel / sub_resume).
 // Secret required: MOYASAR_SECRET_KEY (set by the owner in Supabase > Edge Functions > Secrets).
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -46,18 +47,13 @@ async function moyasar(sk: string, path: string, init: RequestInit = {}) {
 }
 
 async function activePlusTier(db: ReturnType<typeof admin>, uid: string) {
-  const { data } = await db.from("subscriptions").select("tier").eq("user_id", uid).eq("status", "active")
-    .gte("ends_at", ymd(new Date())).eq("tier", "plus").limit(1);
+  const { data } = await db.from("subscriptions").select("tier").eq("user_id", uid).in("status", ["active", "trialing", "past_due"])
+    .eq("tier", "plus").limit(1);
   return !!(data && data.length);
 }
 
 // Server-side price. Returns null for anything not on the price list.
 async function price(db: ReturnType<typeof admin>, uid: string, b: any) {
-  if (b.kind === "plan") {
-    const p = TIERP[b.tier]?.[b.plan];
-    if (!p) return null;
-    return { amount: p, item: `plan-${b.tier}-${b.plan}`, desc: `ONEHARDSET ${b.tier === "plus" ? "Plus" : "Standard"} – ${b.plan === "y" ? "1 year" : "1 month"}`, meta: { kind: "plan", tier: b.tier, plan: b.plan } };
-  }
   if (b.kind === "pack") {
     const id = String(b.id), per = Number(b.per), upd = !!b.upd;
     if (!(id === "all" || PACK_IDS.includes(id)) || !(per >= 0 && per <= 3 && Number.isInteger(per))) return null;
@@ -99,6 +95,128 @@ async function grant(db: ReturnType<typeof admin>, uid: string, m: any) {
   if (error) throw new Error("pack_" + error.code);
 }
 
+
+// ---------- training subscriptions (Moyasar Subscriptions, 14-day trial) ----------
+const TRIAL_DAYS = 14;
+const LIVE_ST = ["trialing", "active", "past_due"];
+const mode = (sk: string) => (sk.startsWith("sk_live") ? "live" : "test");
+
+async function userFrom(req: Request) {
+  const auth = req.headers.get("Authorization") ?? "";
+  const uc = createClient(SB_URL, Deno.env.get("SUPABASE_ANON_KEY")!, { global: { headers: { Authorization: auth } } });
+  const { data: u } = await uc.auth.getUser();
+  return u?.user ?? null;
+}
+
+async function ensurePlan(sk: string, db: ReturnType<typeof admin>, tier: string, plan: string) {
+  const key = `${mode(sk)}:${tier}-${plan}`;
+  const { data: row } = await db.from("moyasar_plans").select("plan_id").eq("key", key).maybeSingle();
+  if (row?.plan_id) return row.plan_id as string;
+  const r = await moyasar(sk, "/plans", {
+    method: "POST",
+    body: JSON.stringify({
+      name: `ONEHARDSET ${tier === "plus" ? "Plus" : "Standard"} – ${plan === "y" ? "Yearly" : "Monthly"}`,
+      amount: TIERP[tier][plan] * 100,
+      currency: "SAR",
+      interval: plan === "y" ? "year" : "month",
+      interval_count: 1,
+      trial_days: TRIAL_DAYS,
+      metadata: { key },
+    }),
+  });
+  if (!r.ok || !r.body?.id) throw new Error("plan_" + r.status + (r.body?.message ? ":" + r.body.message : ""));
+  await db.from("moyasar_plans").upsert({ key, plan_id: r.body.id });
+  return r.body.id as string;
+}
+
+// Copy Moyasar's view of a subscription into our table.
+async function syncOne(sk: string, db: ReturnType<typeof admin>, rowId: string, mid: string) {
+  const r = await moyasar(sk, `/subscriptions/${mid}`);
+  if (!r.ok) return null;
+  const m = r.body;
+  const end = m.current_period_end || m.trial_ends_at || null;
+  const upd = {
+    status: m.status,
+    trial_ends_at: m.trial_ends_at ?? null,
+    current_period_end: m.current_period_end ?? null,
+    cancel_at_period_end: !!m.cancel_at_period_end,
+    ends_at: end ? String(end).slice(0, 10) : null,
+    updated_at: new Date().toISOString(),
+  };
+  await db.from("subscriptions").update(upd).eq("id", rowId);
+  return upd;
+}
+
+async function subSync(sk: string, db: ReturnType<typeof admin>, uid: string) {
+  const { data: rows } = await db.from("subscriptions").select("id,moyasar_id,plan,tier,status,created_at")
+    .eq("user_id", uid).not("moyasar_id", "is", null).order("created_at", { ascending: false }).limit(5);
+  let best: any = null;
+  for (const row of rows ?? []) {
+    if (["canceled", "expired"].includes(row.status)) continue;
+    const u = await syncOne(sk, db, row.id, row.moyasar_id);
+    const cur = { ...row, ...(u ?? {}) };
+    if (!best || (LIVE_ST.includes(cur.status) && !LIVE_ST.includes(best.status))) best = cur;
+  }
+  if (!best && rows?.length) best = rows[0];
+  if (!best) return { status: "none" };
+  return {
+    status: best.status, tier: best.tier, plan: best.plan, moyasar_id: best.moyasar_id,
+    trial_ends_at: best.trial_ends_at ?? null, current_period_end: best.current_period_end ?? null,
+    cancel_at_period_end: !!best.cancel_at_period_end, access: LIVE_ST.includes(best.status),
+  };
+}
+
+async function subAction(sk: string, req: Request, b: any) {
+  const user = await userFrom(req);
+  if (!user) return { status: 401, body: { error: "auth" } };
+  const db = admin();
+
+  if (b.action === "sub_sync") return { status: 200, body: await subSync(sk, db, user.id) };
+
+  if (b.action === "sub_start") {
+    const tier = String(b.tier), plan = String(b.plan), origin = String(b.origin || "");
+    if (!TIERP[tier]?.[plan]) return { status: 400, body: { error: "plan" } };
+    if (!ORIGIN_OK(origin)) return { status: 400, body: { error: "origin" } };
+    const cur = await subSync(sk, db, user.id);
+    if ((cur as any).access) return { status: 200, body: { already: true, ...cur } };
+    const planId = await ensurePlan(sk, db, tier, plan);
+    const { data: prof } = await db.from("profiles").select("name,phone").eq("id", user.id).maybeSingle();
+    const { data: row, error: re } = await db.from("subscriptions").insert({ user_id: user.id, plan, tier, status: "initiated" }).select("id").single();
+    if (re || !row) return { status: 500, body: { error: "row_" + re?.code } };
+    const r = await moyasar(sk, "/subscriptions", {
+      method: "POST",
+      body: JSON.stringify({
+        plan_id: planId,
+        given_id: row.id,
+        customer_email: user.email,
+        customer_name: prof?.name || (user.email ?? "").split("@")[0],
+        success_url: `${origin}/?ms=1`,
+        back_url: `${origin}/?ms=0`,
+        metadata: { user_id: user.id, row: row.id },
+      }),
+    });
+    if (!r.ok || !r.body?.id) {
+      await db.from("subscriptions").update({ status: "failed" }).eq("id", row.id);
+      return { status: 502, body: { error: "moyasar_" + r.status, detail: r.body?.message ?? null } };
+    }
+    await db.from("subscriptions").update({ moyasar_id: r.body.id }).eq("id", row.id);
+    return { status: 200, body: { ok: true, url: `https://checkout.moyasar.com/subscriptions/${r.body.id}` } };
+  }
+
+  if (b.action === "sub_cancel" || b.action === "sub_resume") {
+    const cur: any = await subSync(sk, db, user.id);
+    if (!cur.moyasar_id || !cur.access) return { status: 400, body: { error: "no_sub" } };
+    const path = b.action === "sub_cancel" ? "cancel" : "reactivate";
+    const r = await moyasar(sk, `/subscriptions/${cur.moyasar_id}/${path}`, {
+      method: "PUT",
+      body: b.action === "sub_cancel" ? JSON.stringify({ at_period_end: true }) : undefined,
+    });
+    if (!r.ok) return { status: 502, body: { error: "moyasar_" + r.status, detail: r.body?.message ?? null } };
+    return { status: 200, body: await subSync(sk, db, user.id) };
+  }
+  return { status: 400, body: { error: "action" } };
+}
+
 // Re-check an invoice with Moyasar and grant once. Never trusts the caller's payload.
 async function confirm(sk: string, invoiceId: string) {
   const db = admin();
@@ -138,6 +256,11 @@ Deno.serve(async (req) => {
     if (!/^[0-9a-f-]{36}$/i.test(id)) return json({ error: "id" }, 400);
     const r = await confirm(sk, id);
     return json(r.body, r.status === 402 ? 200 : r.status);
+  }
+
+  if (typeof b.action === "string" && b.action.startsWith("sub_")) {
+    try { const r = await subAction(sk, req, b); return json(r.body, r.status); }
+    catch (e) { return json({ error: String((e as Error).message) }, 500); }
   }
 
   if (b.action === "confirm") {

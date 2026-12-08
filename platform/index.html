@@ -2844,6 +2844,19 @@ html,body{overflow-x:hidden;overflow-x:clip}
  .wa-f.in-app{display:none!important}
 .ch[data-k="store"] a.pill.red{height:42px!important;padding-inline:20px!important;font-size:14px!important}
 }
+/* paywall */
+.pw{min-height:100svh;display:grid;place-items:center;padding:28px 16px;background:var(--bg)}
+.pw-in{width:100%;max-width:460px;display:grid;gap:14px;text-align:center}
+.pw-logo{justify-self:center;margin-bottom:6px}
+.pw-h{font-size:clamp(26px,6vw,36px);line-height:1.2;margin:0}
+.pw-seg{justify-self:center}
+.pw-tx{margin:-4px 0 0}
+.pw-pl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pw-o{display:grid;gap:4px;padding:14px 12px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-align:center;cursor:pointer;font:inherit;color:inherit}
+.pw-o[aria-pressed=true]{border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft2)}
+.pw-o span b{font-size:24px;font-weight:300}.pw-o small{color:var(--red);font-weight:700;font-size:12px}
+.pw-fine{font-size:12px}
+.pw-ft{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px}
 </style>
 <a class="skip" href="#main">تخطى إلى المحتوى</a>
 <div id="root"></div>
@@ -4223,7 +4236,7 @@ const TITLES=()=>({books:T("كتبي","My books"),today:t("t_today"),prog:t("t_p
 function streakDays(){let n=0;let d=today();if(!S.sessions.some(s=>s.d===d))d=addDays(d,-1);
  for(let i=0;i<60;i++){const has=S.sessions.some(s=>s.d===d)||(S.daily&&S.daily[d]&&S.daily[d].t==="rest");if(!has)break;n++;d=addDays(d,-1)}return n}
 function dayImg(D){const e=(D&&D.n[0])||"";if(/Pull/.test(e))return"tank";if(/Push/.test(e))return"shirtless";if(/Legs|Lower/.test(e))return"lift";if(/Upper/.test(e))return"coach";if(/Arms/.test(e))return"ezcurl";if(/Full/.test(e))return"dbs";return"beard"}
-function app(){const tab=noSub()?(["books","nut","acc"].includes(S.tab)?S.tab:"books"):(S.tab==="books"?"today":(S.tab||"today"));const left=trialLeft();const ar=isAr();const stk=streakDays();
+function app(){if(needPay()&&!(ownsPack()&&S.user.plan==="none"))return payWall();const tab=noSub()?(["books","nut","acc"].includes(S.tab)?S.tab:"books"):(S.tab==="books"?"today":(S.tab||"today"));const left=trialLeft();const ar=isAr();const stk=streakDays();
  const nb=(k,l,cls)=>`<button class="${cls}" data-tab="${k}" ${tab===k&&!wActive()?'aria-current="page"':""}>${IC[k]}<span>${l}</span></button>`;
  const wk=[6,5,4,3,2,1,0].map(n=>{const dt=addDays(today(),-n);const on=S.sessions.some(q=>q.d===dt);const wd=new Date(dt+"T12:00:00").toLocaleDateString(ar?"ar-SA-u-ca-gregory-nu-latn":"en-GB",{weekday:"narrow"});return`<span class="${on?"on":""} ${n===0?"now":""}"><i></i>${wd}</span>`}).join("");
  const ini=esc((S.user.name||"?").trim()[0]||"?");
@@ -4448,10 +4461,13 @@ function vAcc(){const u=S.user;const left=trialLeft();const tp=themePref();
   <h3 class="sec-t">${T("وحدة الوزن","Weight unit")}</h3><div class="seg" role="group"><button data-unit="kg" aria-pressed="${U()==="kg"}">${T("كيلوجرام","Kilograms")}</button><button data-unit="lb" aria-pressed="${U()==="lb"}">${T("باوند","Pounds")}</button></div></section>
  <section class="card"><h3 class="sec-t">${t("split_lbl")}</h3><div class="stack">${["ppl","ul","fb"].map(k=>`<button class="opt" data-split="${k}" aria-pressed="${u.split===k}"><span class="o-i num" style="font-size:13px;font-weight:700">${PROG[k].tag}</span><span class="o-b"><b>${PROG[k][L()]}</b><span>${t(k+"_who")}</span></span></button>`).join("")}</div>
   <h3 class="sec-t">${t("ob_wp")}</h3><div class="seg" role="group">${DATA.WP.map((w,i)=>`<button data-wp="${i}" aria-pressed="${(u.wp||0)===i}">${esc(w.m[isAr()?1:0])}</button>`).join("")}</div></section></div>
- <div class="stack">${noSub()?`<section class="card"><h3 class="sec-t">${t("plan_lbl")}</h3><div class="kv"><span>${T("الحالة","Status")}</span><b>${T("اشتراك التدريب متوقف","Training plan is off")}</b></div><p class="hint" style="margin:10px 0 14px">${T("كتبك مفتوحة وما تتأثر. تقدر ترجع للتدريب وقت ما تبي ومعاك أرقامك.","Your books are unaffected. Come back to training any time.")}</p><button class="btn btn-r block" data-plans>${T("فعّل التدريب","Start training")}</button></section>`:`<section class="card"><h3 class="sec-t">${t("plan_lbl")}</h3><div class="kv"><span>${T("الحالة","Status")}</span><b>${t("status_trial")}</b></div><div class="kv"><span>${T("الباقة المختارة","Selected plan")}</span><b>${planName(u.plan||"y")} · <span class="num">${planP(u.plan||"y")}</span> ${t("sar")}</b></div><div class="kv"><span>${t("trial_end")}</span><b class="num">${addDays(u.trial,14)}</b></div>
-  <div class="bar" style="margin:14px 0"><i style="width:${(14-left)/14*100}%"></i></div><button class="btn btn-r block" data-plans>${t("upgrade")}</button><button class="btn btn-o block" data-stopsub style="margin-top:8px">${T("أوقف اشتراك التدريب · كتبك تبقى لك","Stop training plan · keep your books")}</button></section>`}
+ <div class="stack">${noSub()?`<section class="card"><h3 class="sec-t">${t("plan_lbl")}</h3><div class="kv"><span>${T("الحالة","Status")}</span><b>${T("اشتراك التدريب متوقف","Training plan is off")}</b></div><p class="hint" style="margin:10px 0 14px">${T("كتبك مفتوحة وما تتأثر. تقدر ترجع للتدريب وقت ما تبي ومعاك أرقامك.","Your books are unaffected. Come back to training any time.")}</p><button class="btn btn-r block" data-plans>${T("فعّل التدريب","Start training")}</button></section>`:`<section class="card"><h3 class="sec-t">${t("plan_lbl")}</h3><div class="kv"><span>${T("الحالة","Status")}</span><b>${subOk()?({trialing:t("status_trial"),active:T("فعّال","Active"),past_due:T("متأخر الدفع","Payment overdue")}[S.user.sub.status]||t("status_trial")):t("status_trial")}</b></div><div class="kv"><span>${T("الباقة المختارة","Selected plan")}</span><b>${planName(u.plan||"y")} · <span class="num">${planP(u.plan||"y")}</span> ${t("sar")}</b></div><div class="kv"><span>${t("trial_end")}</span><b class="num">${addDays(u.trial,14)}</b></div>
+  <div class="bar" style="margin:14px 0"><i style="width:${(14-left)/14*100}%"></i></div>${subOk()?subBox():`<button class="btn btn-r block" data-plans>${t("upgrade")}</button><button class="btn btn-o block" data-stopsub style="margin-top:8px">${T("أوقف اشتراك التدريب · كتبك تبقى لك","Stop training plan · keep your books")}</button>`}</section>`}
  <section class="card"><h3 class="sec-t">${t("get_app")}</h3>${storeBadges()}<p class="hint" style="margin-top:10px">${t("soon")}</p></section>
  <section class="card"><h3 class="sec-t">${T("بياناتك","Your data")}</h3><p class="hint" style="margin-bottom:14px">${T("كل سجلاتك محفوظة على هذا الجهاز. انسخها كنسخة احتياطية واحفظها بمكان آمن.","Your logs are stored on this device. Copy a backup any time and keep it somewhere safe.")}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-o sm" data-export>${IC.dl} ${T("انسخ نسخة احتياطية","Copy a backup")}</button><button class="btn btn-o sm" data-reset>${t("reset")}</button>${SB.user&&!sbStaffRole(SB.role)?`<button class="btn btn-o sm" data-sblo>${T("تسجيل الخروج","Log out")}</button>`:""}<button class="btn btn-o sm" data-site>${IC.out} ${t("logout")}</button></div></section></div></div>`}
+function subBox(){const T=(a,e)=>isAr()?a:e,x=S.user.sub;const nxt=x.status==="trialing"?x.trial_ends_at:x.current_period_end;
+ return`<div class="kv"><span>${x.cancel_at_period_end?T("ينتهي اشتراكك","Plan ends"):x.status==="trialing"?T("أول سحب","First charge"):T("التجديد القادم","Next renewal")}</span><b class="num">${fmtD(nxt)}</b></div>${x.status==="past_due"?`<p class="hint" style="color:var(--red)">${T("ما قدرنا نسحب من بطاقتك. حدّثها من الإيميل اللي وصلك من ميسر.","We couldn't charge your card. Update it from the Moyasar email.")}</p>`:""}
+ ${x.cancel_at_period_end?`<button class="btn btn-r block" data-subresume style="margin-top:12px">${T("رجّع اشتراكي","Keep my plan")}</button>`:`<button class="btn btn-o block" data-subcancel style="margin-top:12px">${T("إلغاء الاشتراك","Cancel plan")}</button>`}`}
 function plansModal(){const u=S.user;modal(`<p class="eyebrow">${t("price_eye")}</p><h2>${t("upgrade")}</h2><div class="plans">${PLANS.map(pl=>planCard(pl,"data-pickplan")).join("")}</div><p class="hint">${ob("payNote")}</p>
  <div class="pmx"><div class="pmx-h"><b>${T("باقات الوصفات","Recipe packs")}</b><small>${T("اختيارية · تُباع منفصلة عن الاشتراك · الأربع باقات","Optional · sold separately · four packs")}${pkPlus()?" · Plus −25%":""}</small></div><div class="pmx-g">${PACKS.map(k=>{const o=pkOwn(k.id);return`<button class="pmx-i" data-pk="${k.id}"><img src="${PCOVL[k.id]}" alt=""><span><b>${esc(pkNm(k))}</b><small>${k.n} ${T("وصفة","recipes")}</small></span><em class="num">${o?T("مفتوحة","Unlocked"):T("من ","From ")+pkPrice(k.id,0,pkPlus())+" "+t("sar")}</em></button>`}).join("")}</div><button class="pmx-all" data-pk="all"><span>${T("الباقات الأربع معًا","All four together")}</span><em class="num">${T("من ","From ")}${pkPrice("all",0,pkPlus())} ${t("sar")}</em></button><p class="hint">${T("أضف «تحديثات المستقبل» بمبلغ رمزي مرة وحدة لتصلك الوصفات الجديدة تلقائيًا.","Add “Future updates” for a small one-time fee so new recipes reach you automatically.")}</p></div>`,"wide");
  MODAL.querySelectorAll("[data-pickplan]").forEach(b=>b.onclick=()=>{if(SB.on&&!S.demo){payGo({kind:"plan",tier:(u&&u.tier)||tierNow(),plan:b.dataset.pickplan});return}u.plan=b.dataset.pickplan;u.booksOnly=false;if(u.trial===undefined||u.booksOnly)u.trial=today();S.tab="today";save();closeModal();render();toast(T("تم اختيار الباقة. تأكيد الدفع يكون في صفحة الدفع الآمنة.","Plan selected. You'll confirm on the secure payment page."))})}
@@ -5347,15 +5363,48 @@ async function payGo(item){const T=(a,e)=>isAr()?a:e;
  if(!SB.on){toast(T("الدفع غير متاح الحين. جرّب بعد شوي.","Payments are unavailable right now. Try again shortly."));return}
  if(!SB.user||sbStaffRole(SB.role)){try{sessionStorage.setItem(PAYK,JSON.stringify(item))}catch(e){}closeModal();toast(T("سجّل دخولك عشان تكمل الشراء.","Sign in to finish your purchase."));setTimeout(()=>{try{loginModal()}catch(e){}},250);return}
  if(window.__payBusy)return;window.__payBusy=1;toast(T("نحوّلك لصفحة الدفع الآمنة…","Taking you to the secure payment page…"));
- try{const{data,error}=await SB.cl.functions.invoke("moyasar",{body:Object.assign({action:"checkout",origin:location.origin},item)});
+ try{const{data,error}=await SB.cl.functions.invoke("moyasar",{body:Object.assign({action:item.kind==="plan"?"sub_start":"checkout",origin:location.origin},item)});
+  if(data&&data.already){await entSync();closeModal();toast(T("اشتراكك فعّال.","Your plan is active."));return}
   if(error||!data||!data.url)throw error||new Error((data&&data.error)||"pay");location.href=data.url}
  catch(e){console.warn("payGo",e);toast(T("تعذّر فتح صفحة الدفع. جرّب مرة ثانية.","Couldn't open the payment page. Please try again."))}
  finally{setTimeout(()=>{window.__payBusy=0},1500)}}
 async function entSync(){if(!SB.on||!SB.user||!S.user)return;
- try{const td=today();const[a,b]=await Promise.all([SB.cl.from("subscriptions").select("plan,tier,ends_at").eq("status","active").gte("ends_at",td).order("ends_at",{ascending:false}).limit(1),SB.cl.from("pack_grants").select("pack,exp,upd")]);
-  const sub=a.data&&a.data[0];if(sub){S.user.plan=sub.plan;S.user.tier=sub.tier;S.user.paidUntil=sub.ends_at;S.user.booksOnly=false}
+ try{const[a,b]=await Promise.all([SB.cl.functions.invoke("moyasar",{body:{action:"sub_sync"}}),SB.cl.from("pack_grants").select("pack,exp,upd")]);
+  const sub=a.data;if(sub&&sub.status){S.user.sub=sub;if(sub.access){S.user.plan=sub.plan;S.user.tier=sub.tier;S.user.booksOnly=false;if(sub.status==="trialing"&&sub.trial_ends_at)S.user.trial=addDays(String(sub.trial_ends_at).slice(0,10),-14)}}
   (b.data||[]).forEach(g=>{S.packs=S.packs||{};S.packs[g.pack]={upd:!!g.upd,exp:g.exp===null?0:g.exp}});
-  if(sub||(b.data||[]).length){save();try{render()}catch(e){}}}catch(e){console.warn("entSync",e)}}
+  window.__subChecked=1;save();try{render()}catch(e){}}catch(e){window.__subChecked=1;console.warn("entSync",e)}}
+/* paywall: a signed-in customer needs a running trial or paid plan to use training */
+const subOk=()=>!!(S.user&&S.user.sub&&S.user.sub.access);
+const ownsPack=()=>PACKS.some(p=>pkOwn(p.id));
+const needPay=()=>!!(SB.on&&SB.user&&!S.demo&&!sbStaffRole(SB.role)&&S.user&&!subOk());
+const fmtD=d=>d?new Date(d).toLocaleDateString(isAr()?"ar-SA-u-ca-gregory-nu-latn":"en-GB",{day:"numeric",month:"long",year:"numeric"}):"";
+let PW={tier:"plus",plan:"y"};
+function payWall(){const T=(a,e)=>isAr()?a:e;
+ if(!window.__subChecked&&!(S.user&&S.user.sub))return`<div class="pw"><div class="pw-in"><p class="hint">${T("نتحقق من اشتراكك…","Checking your plan…")}</p></div></div>`;
+ const st=S.user.sub&&S.user.sub.status;const bad=st==="canceled"||st==="expired";
+ const tiers=[["std",T("عادي","Standard"),T("البرنامج والمدرب الذكي والمكتبة","Program, AI coach and library")],["plus","Plus",T("كل شي + خصم 25% على كتب الوصفات","Everything + 25% off recipe books")]];
+ const p=TIERP[PW.tier][PW.plan];
+ return`<div class="pw"><div class="pw-in">
+  <button class="brand pw-logo" data-site aria-label="ONEHARDSET"><img class="mono" src="${MONO}" alt="" width="34"></button>
+  <p class="eyebrow">${bad?T("انتهى اشتراكك","Your plan has ended"):T("خطوة أخيرة","One last step")}</p>
+  <h2 class="pw-h">${bad?T("رجّع اشتراكك وكمّل من حيث وقفت.","Restart your plan and pick up where you left off."):T("اختر باقتك وابدأ 14 يوم مجانًا.","Choose your plan and start 14 days free.")}</h2>
+  <p class="hint">${T("تحط بطاقتك الحين وما ينسحب شي. بعد 14 يوم يبدأ اشتراكك تلقائيًا، وتقدر تلغي قبلها من حسابك بضغطة.","Add your card now, nothing is charged. Your plan starts automatically after 14 days, and you can cancel before then in one tap.")}</p>
+  <div class="seg pw-seg" role="group">${tiers.map(([k,l])=>`<button data-pwtier="${k}" aria-pressed="${PW.tier===k}">${l}</button>`).join("")}</div>
+  <p class="hint pw-tx">${tiers.find(x=>x[0]===PW.tier)[2]}</p>
+  <div class="pw-pl">${[["m",T("شهري","Monthly")],["y",T("سنوي","Yearly")]].map(([k,l])=>`<button class="pw-o" data-pwplan="${k}" aria-pressed="${PW.plan===k}"><b>${l}</b><span><b class="num">${TIERP[PW.tier][k]}</b> ${t("sar")} / ${k==="y"?T("سنة","yr"):T("شهر","mo")}</span>${k==="y"?`<small>${T("وفّر","Save")} ${Math.round((1-TIERP[PW.tier].y/(TIERP[PW.tier].m*12))*100)}%</small>`:""}</button>`).join("")}</div>
+  <button class="btn btn-r block lg" data-pwgo>${bad?T("رجّع اشتراكي","Restart my plan"):T("ابدأ تجربتي المجانية","Start my free trial")}</button>
+  <p class="hint pw-fine">${bad?T(`ينسحب ${p} ريال الحين.`,`${p} SAR is charged now.`):T(`بعد 14 يوم ينسحب ${p} ريال، ونذكّرك قبلها.`,`After 14 days you're charged ${p} SAR. We'll remind you first.`)} ${ob("payNote")}</p>
+  <div class="pw-ft">${ownsPack()?`<button class="btn btn-o sm" data-pwbooks>${T("كتبي","My books")}</button>`:""}<button class="btn btn-o sm" data-site>${T("الموقع","Website")}</button><button class="btn btn-o sm" data-pwout>${T("تسجيل خروج","Sign out")}</button></div>
+ </div></div>`}
+document.addEventListener("click",e=>{const T=(a,b)=>isAr()?a:b;
+ const t1=e.target.closest("[data-pwtier]");if(t1){PW.tier=t1.dataset.pwtier;render();return}
+ const p1=e.target.closest("[data-pwplan]");if(p1){PW.plan=p1.dataset.pwplan;render();return}
+ if(e.target.closest("[data-pwgo]")){payGo({kind:"plan",tier:PW.tier,plan:PW.plan});return}
+ if(e.target.closest("[data-pwbooks]")){S.user.plan="none";S.tab="books";save();render();return}
+ if(e.target.closest("[data-pwout]")){(async()=>{try{await SB.cl.auth.signOut()}catch(x){}SB.user=null;S.user=null;S.view="site";save();render();scrollTo(0,0)})();return}
+ if(e.target.closest("[data-subcancel]")){modal(`<p class="eyebrow">${T("إلغاء الاشتراك","Cancel plan")}</p><h2>${T("متأكد تبي تلغي؟","Cancel your plan?")}</h2><p class="hint" style="margin:8px 0 16px">${T("ما ينسحب منك شي بعد الحين، ويبقى حسابك شغّال لين نهاية الفترة الحالية. تقدر ترجعه قبلها.","You won't be charged again, and your access stays until the end of the current period. You can undo this before then.")}</p><div style="display:grid;gap:8px"><button class="btn btn-r block" data-subcancelok>${T("ألغِ الاشتراك","Cancel plan")}</button><button class="btn btn-o block" data-x>${T("رجوع","Back")}</button></div>`);return}
+ const sc=e.target.closest("[data-subcancelok],[data-subresume]");if(sc){const act=sc.hasAttribute("data-subresume")?"sub_resume":"sub_cancel";sc.disabled=true;(async()=>{try{const{data,error}=await SB.cl.functions.invoke("moyasar",{body:{action:act}});if(error||!data||!data.status)throw error||new Error("x");S.user.sub=data;save();closeModal();render();toast(act==="sub_cancel"?T("تم إلغاء التجديد.","Renewal cancelled."):T("رجع اشتراكك.","Your plan is back on."))}catch(x){sc.disabled=false;toast(T("ما قدرنا نكمل الطلب. جرّب مرة ثانية.","Couldn't complete that. Try again."))}})();return}
+});
 async function payAfterLogin(){const T=(a,e)=>isAr()?a:e;if(!SB.user||sbStaffRole(SB.role))return;
  const q=new URLSearchParams(location.search),mp=q.get("mp");
  if(mp){try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
@@ -5363,6 +5412,12 @@ async function payAfterLogin(){const T=(a,e)=>isAr()?a:e;if(!SB.user||sbStaffRol
   await entSync();
   if(ok){if(kind==="pack"){S.view="app";S.tab="books";save();try{render()}catch(e){}}toast(T("تم الدفع بنجاح. شكرًا لك!","Payment successful. Thank you!"))}
   else toast(T("ما اكتمل الدفع. ما انخصم منك شي.","Payment wasn't completed. You haven't been charged."));
+  return}
+ const ms=q.get("ms");
+ if(ms!==null){try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
+  let ok=false;for(let i=0;i<6&&!ok;i++){await entSync();ok=subOk();if(!ok&&ms==="1")await new Promise(r=>setTimeout(r,2000));else break}
+  if(ok){S.view="app";S.tab="today";save();try{render()}catch(e){}toast(S.user.sub.status==="trialing"?T("بدأت تجربتك المجانية. 14 يوم كاملة لك!","Your 14-day free trial has started!"):T("اشتراكك فعّال.","Your plan is active."))}
+  else if(ms==="1")toast(T("ما اكتمل تسجيل البطاقة. جرّب مرة ثانية.","Card setup didn't finish. Please try again."));
   return}
  await entSync();
  let pend=null;try{pend=JSON.parse(sessionStorage.getItem(PAYK)||"null");sessionStorage.removeItem(PAYK)}catch(e){}
