@@ -124,6 +124,7 @@ async function ensurePlan(sk: string, db: ReturnType<typeof admin>, tier: string
       metadata: { key },
     }),
   });
+  if (!r.ok || !r.body?.id) console.error("plan_create", r.status, JSON.stringify(r.body));
   if (!r.ok || !r.body?.id) throw new Error("plan_" + r.status + (r.body?.message ? ":" + r.body.message : ""));
   await db.from("moyasar_plans").upsert({ key, plan_id: r.body.id });
   return r.body.id as string;
@@ -196,6 +197,7 @@ async function subAction(sk: string, req: Request, b: any) {
       }),
     });
     if (!r.ok || !r.body?.id) {
+      console.error("sub_create", r.status, JSON.stringify(r.body));
       await db.from("subscriptions").update({ status: "failed" }).eq("id", row.id);
       return { status: 502, body: { error: "moyasar_" + r.status, detail: r.body?.message ?? null } };
     }
@@ -260,7 +262,7 @@ Deno.serve(async (req) => {
 
   if (typeof b.action === "string" && b.action.startsWith("sub_")) {
     try { const r = await subAction(sk, req, b); return json(r.body, r.status); }
-    catch (e) { return json({ error: String((e as Error).message) }, 500); }
+    catch (e) { console.error("sub_action", b.action, String((e as Error).message)); return json({ error: String((e as Error).message) }, 500); }
   }
 
   if (b.action === "confirm") {
