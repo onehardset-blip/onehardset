@@ -1075,6 +1075,14 @@ html.deckon .pkc-im{aspect-ratio:16/8}
 .pka-t{display:grid;gap:3px;min-width:0}.pka-t b{font-size:15px}.pka-t small{font-size:12px;color:var(--mute)}
 .pka-a{grid-column:1/-1;justify-self:stretch;text-align:center;font-style:normal;font-size:13px;font-weight:600;padding:8px;border-radius:999px;background:var(--ink);color:var(--bg)}
 .pka-i.own .pka-a{background:var(--red);color:#fff}
+.pka .pka-g{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px}
+.pka .pka-i{display:flex!important;flex-direction:column;align-items:stretch;gap:10px;padding:10px}
+.pka .pka-im{display:block;width:100%;aspect-ratio:502/736;border-radius:12px;overflow:hidden;background:#0b0a0a}
+.pka .pka-i img{width:100%!important;height:100%!important;object-fit:cover;object-position:center;border-radius:12px;display:block}
+.pka .pka-t b{font-size:15px}.pka .pka-t small{line-height:1.5}
+.pka .pka-bt{display:grid;gap:8px;margin-top:auto}
+.pka .pka-s{text-align:center;font-size:13px;font-weight:600;padding:8px;border-radius:999px;border:1px solid var(--line)}
+.pka .pka-g{max-width:620px;margin-inline:auto;width:100%}
 .pka-all{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-radius:16px;background:#191717;color:#fff;font-weight:600}
 @media(max-width:640px){.pka-g{grid-template-columns:1fr}}
 
@@ -3762,7 +3770,7 @@ document.addEventListener("click",e=>{
  const op=e.target.closest("[data-mgopenr]");if(op){const x=S.mealPlan.items[+op.dataset.mgopenr];pkBook(x.pk,x.i);BKQ=x.q;try{BK._added=false;bkApply(BK,x.pk,x.i)}catch(_){}}});
 function packsApp(){const ar=isAr(),T=(a,e)=>ar?a:e;
  return`<section class="card pka"><div class="card-h"><div><h2 class="h3" style="font-size:22px;font-weight:300">${T("وصفاتي","My recipe packs")}</h2><p class="hint" style="margin-top:4px">${T("أربع باقات وصفات بسعراتها وبروتينها. اشترِ بالمدة اللي تناسبك.","Four recipe packs with calories and protein. Buy for the period that suits you.")}</p></div>${pkPlus()?`<span class="chip r">Plus −25%</span>`:""}</div>
- <div class="pka-g">${PACKS.map(p=>{const o=pkOwn(p.id);const from=pkPrice(p.id,2,pkPlus());return`<div class="pka-i ${o?"own":""}"><button class="pka-im" data-pk="${p.id}" aria-label="${esc(pkNm(p))}"><img src="${PCOVL[p.id]}" alt="${esc(pkNm(p))}"></button><span class="pka-t"><b>${esc(pkNm(p))}</b><small>${p.n} ${T("وصفة","recipes")}${o?" · "+(o.life?T("مفتوحة مدى الحياة","Unlocked for life"):T("مفتوحة حتى ","Unlocked until ")+o.exp)+(o.upd?" · "+T("تحديثات مفعّلة","Updates on"):" · "+T("بدون تحديثات","No updates")):""}</small></span>${o?"":`<span class="pka-pr"><small>${T("من","From")}</small><b class="num">${from}</b><small>${t("sar")}</small></span>`}<span class="pka-bt">${o?"":`<button class="pka-s" data-pksamp="${p.id}">${T("عينة من الكتاب","Sample")}</button>`}<button class="pka-a" data-pk="${p.id}">${o?T("افتح","Open"):T("اشترِ","Buy")}</button></span></div>`}).join("")}</div>
+ <div class="pka-g">${PACKS.map(p=>{const o=pkOwn(p.id);const from=pkPrice(p.id,2,pkPlus());return`<div class="pka-i ${o?"own":""}"><button class="pka-im" data-pk="${p.id}" aria-label="${esc(pkNm(p))}"><img src="${PCOV[p.id]}" alt="${esc(pkNm(p))}" loading="lazy"></button><span class="pka-t"><b>${esc(pkNm(p))}</b><small>${p.n} ${T("وصفة","recipes")}${o?" · "+(o.life?T("مفتوحة مدى الحياة","Unlocked for life"):T("مفتوحة حتى ","Unlocked until ")+o.exp)+(o.upd?" · "+T("تحديثات مفعّلة","Updates on"):" · "+T("بدون تحديثات","No updates")):""}</small></span>${o?"":`<span class="pka-pr"><small>${T("من","From")}</small><b class="num">${from}</b><small>${t("sar")}</small></span>`}<span class="pka-bt">${o?"":`<button class="pka-s" data-pksamp="${p.id}">${T("عينة من الكتاب","Sample")}</button>`}<button class="pka-a" data-pk="${p.id}">${o?T("افتح الكتاب","Open book"):T("اشترِ","Buy")}</button></span></div>`}).join("")}</div>
  ${PACKS.every(p=>pkOwn(p.id))?"":`<button class="pka-all" data-pk="all"><span>${T("الباقات الأربع معًا","All four together")}</span><b class="num">${T("من ","From ")}${pkPrice("all",2,pkPlus())} ${t("sar")}</b></button>`}</section>`}
 function pkModal(id,per){const ar=isAr(),T=(a,e)=>ar?a:e,plus=pkPlus();
  if(id!=="all"){const o=pkOwn(id);if(o&&per==null){pkBook(id);return null}}
