@@ -2857,6 +2857,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
 .pw-o[aria-pressed=true]{border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft2)}
 .pw-o span b{font-size:24px;font-weight:300}.pw-o small{color:var(--red);font-weight:700;font-size:12px}
 .pw-fine{font-size:12px}
+.pw-bk{display:grid;gap:8px;margin-top:10px;padding-top:18px;border-top:1px solid var(--line);text-align:start}.pw-bk .hint{margin:0}.pw-bks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pw-bks button{display:grid;gap:4px;text-align:start;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:inherit}.pw-bks img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block}.pw-bks b{font-size:13px;line-height:1.3}.pw-bks small{font-size:11px;color:var(--mute)}.ob-gin{margin:0 0 4px}
 .pw-ft{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px}
 </style>
 <a class="skip" href="#main">تخطى إلى المحتوى</a>
@@ -4162,7 +4163,9 @@ function obPops(d,ev){const sar=t("sar"),all=PACKS.map(p=>p.id);
 function signup(){const st=S.ob.step,d=S.ob.d;const steps=ob("steps");const ar=isAr();
  const bar=`<div class="ob-steps" aria-label="${T("خطوات التسجيل","Signup steps")}">${steps.map((s,i)=>`<div class="${i<st?"done":i===st?"cur":""}"><i></i><span>${s}</span></div>`).join("")}</div>`;
  let body="";
- if(st===0)body=`<div class="fld"><label for="o-name">${ob("name")}</label><input id="o-name" data-o="name" value="${esc(d.name)}" autocomplete="given-name" required></div>
+ if(st===0&&SB.on&&SB.user){const md=SB.user.user_metadata||{};if(!d.name)d.name=(md.full_name||md.name||"").trim();d.email=SB.user.email||d.email;d.__sb=1;body=`<p class="hint ob-gin">${T("دخلت بحساب","Signed in as")} <b class="ltr">${esc(SB.user.email||"")}</b></p><div class="fld"><label for="o-name">${ob("name")}</label><input id="o-name" data-o="name" value="${esc(d.name)}" autocomplete="given-name" required></div>
+  <div class="fld"><label for="o-phone">${T("رقم الجوال (واتساب)","Mobile (WhatsApp)")}</label><input id="o-phone" data-o="phone" value="${esc(d.phone||"")}" autocomplete="tel" inputmode="tel" class="ltr" placeholder="05xxxxxxxx"></div>`}
+ else if(st===0)body=`<div class="fld"><label for="o-name">${ob("name")}</label><input id="o-name" data-o="name" value="${esc(d.name)}" autocomplete="given-name" required></div>
   <div class="fld"><label for="o-email">${ob("email")}</label><input id="o-email" data-o="email" value="${esc(d.email)}" autocomplete="email" inputmode="email" class="ltr"></div>
   <div class="fld"><label for="o-phone">${T("رقم الجوال (واتساب)","Mobile (WhatsApp)")}</label><input id="o-phone" data-o="phone" value="${esc(d.phone||"")}" autocomplete="tel" inputmode="tel" class="ltr" placeholder="05xxxxxxxx"></div>
   <div class="fld"><label for="o-pass">${ob("pass")}</label><input id="o-pass" type="password" autocomplete="new-password"><small>${T("8 أحرف أو أكثر.","8 characters or more.")}</small></div>${sbGBtn(0)}`;
@@ -4197,7 +4200,7 @@ function signup(){const st=S.ob.step,d=S.ob.d;const steps=ob("steps");const ar=i
  const o=obCalc(d);const side=[[T("الاسم","Name"),esc(d.name||"—")],[t("goal"),ob("g_"+d.goal)],[t("split_lbl"),PROG[d.split][L()]],[t("plan_lbl"),planName(d.plan)],[ob("yourplan"),nf(o.kcal)+" kcal"]];
  return`<div class="ob"><div class="ob-main"><header class="ob-top"><button class="brand" data-home aria-label="${T("الرجوع للموقع","Back to website")}"><img class="mono" src="${MONO}" alt="" width="28"><span class="wm">${LOGOSVG}</span></button><div style="display:flex;gap:6px">${themeBtn()}<button class="ibtn t" data-lang>${ar?"EN":"ع"}</button></div></header>
  ${st<5?bar:""}
- <main class="ob-body" id="main"><div class="ob-head"><p class="eyebrow">${st<5?`<span class="num">0${st+1}</span> / 05`:"ONEHARDSET"}</p><h1 class="h1">${head}</h1>${sub?`<p class="sub">${sub}</p>`:""}</div>
+ <main class="ob-body" id="main"><div class="ob-head"><p class="eyebrow">${st<5?`<span class="num">0${st+1}</span> / 05`:"ONEHARDSET"}</p><h1 class="h1">${st===0&&SB.on&&SB.user?T("كمّل بياناتك","Finish your profile"):head}</h1>${sub?`<p class="sub">${sub}</p>`:""}</div>
  <form class="ob-form" novalidate onsubmit="return false">${body}
  <div class="ob-nav">${st>0&&st<5?`<button type="button" class="btn btn-o" data-ob="-1">${ob("back")}</button>`:"<span></span>"}<button type="submit" class="btn ${st>=4?"btn-r":"btn-ink"}" data-ob="1">${st===4?ob("startTrial"):st===5?ob("go"):ob("next")} ${IC.arr}</button></div></form></main></div>
  <aside class="ob-side" aria-hidden="true"><img class="mono mono" src="${MONO}" alt=""><div class="big">${st<5?[T("حساب واحد.<br>كل شي فيه.","One account.<br>Everything in it."),T("أرقامك<br>تبني خطتك.","Your numbers<br>build your plan."),T("الهدف<br>يحدد الوقود.","The goal<br>sets the fuel."),T("نفس الفوليوم.<br>جدولك أنت.","Same volume.<br>Your schedule."),T("14 يوم<br>علينا.","14 days<br>on us.")][st]:T("حيّاك<br>الله.","You're<br>in.")}</div>
@@ -5397,6 +5400,7 @@ function payWall(){const T=(a,e)=>isAr()?a:e;
   <div class="pw-pl">${[["m",T("شهري","Monthly")],["y",T("سنوي","Yearly")]].map(([k,l])=>`<button class="pw-o" data-pwplan="${k}" aria-pressed="${PW.plan===k}"><b>${l}</b><span><b class="num">${TIERP[PW.tier][k]}</b> ${t("sar")} / ${k==="y"?T("سنة","yr"):T("شهر","mo")}</span>${k==="y"?`<small>${T("وفّر","Save")} ${Math.round((1-TIERP[PW.tier].y/(TIERP[PW.tier].m*12))*100)}%</small>`:""}</button>`).join("")}</div>
   <button class="btn btn-r block lg" data-pwgo>${bad?T("رجّع اشتراكي","Restart my plan"):T("ابدأ تجربتي المجانية","Start my free trial")}</button>
   <p class="hint pw-fine">${bad?T(`ينسحب ${p} ريال الحين.`,`${p} SAR is charged now.`):T(`بعد 14 يوم ينسحب ${p} ريال، ونذكّرك قبلها.`,`After 14 days you're charged ${p} SAR. We'll remind you first.`)} ${ob("payNote")}</p>
+  <div class="pw-bk"><p class="eyebrow">${T("كتب الوصفات","Recipe books")}</p><p class="hint">${T("تنشرى لحالها، ومشتركين Plus لهم خصم 25%.","Sold separately. Plus members get 25% off.")}</p><div class="pw-bks">${PACKS.map(p=>`<button data-pk="${p.id}"><img src="${PCOV[p.id]}" alt="" loading="lazy"><b>${esc(pkNm(p))}</b><small>${T("من","From")} <span class="num">${pkPrice(p.id,0,false)}</span> ${t("sar")}</small></button>`).join("")}</div></div>
   <div class="pw-ft">${ownsPack()?`<button class="btn btn-o sm" data-pwbooks>${T("كتبي","My books")}</button>`:""}<button class="btn btn-o sm" data-site>${T("الموقع","Website")}</button><button class="btn btn-o sm" data-pwout>${T("تسجيل خروج","Sign out")}</button></div>
  </div></div>`}
 document.addEventListener("click",e=>{const T=(a,b)=>isAr()?a:b;
