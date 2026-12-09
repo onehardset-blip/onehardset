@@ -4779,10 +4779,10 @@ const normPhone=p=>{p=String(p||"").replace(/[^\d+]/g,"");if(p.startsWith("+"))p
 const admSess=()=>{const s=ADM.sess;return s&&ADM.staff.find(x=>x.email===s.email&&x.status==="active")||null};
 const admCan=t=>{const u=admSess();return!!u&&(ROLE_TABS[u.role]||[]).includes(t)};
 const BKN={pro:"كتاب البروتين العالي",fun:"كتاب السعرات الممتعة",smo:"كتاب السموذي",sau:"كتاب الصوصات"};
-const KIND_L={pct:"نسبة خصم %",fixed:"مبلغ ثابت (ر.س)",trial:"أيام تجربة إضافية",book:"كتاب هدية"};
+const KIND_L={pct:"نسبة خصم %",fixed:"مبلغ ثابت (ر.س)",price:"سعر نهائي للكتب (ر.س)",trial:"أيام تجربة إضافية",book:"كتاب هدية"};
 function admDisc(cd,base,d){if(!cd)return{off:0,days:0,book:null};if(cd.min&&base<cd.min)return{off:0,days:0,book:null,why:"min"};if(cd.scope==="plan")return{off:0,days:cd.kind==="trial"?cd.value:0,book:cd.kind==="book"?cd.bookId:null};
  let off=0;if(cd.kind==="pct")off=base*cd.value/100;else if(cd.kind==="fixed")off=Math.min(base,cd.value);return{off:off,days:cd.kind==="trial"?cd.value:0,book:cd.kind==="book"?cd.bookId:null}}
-function admCodeText(cd,base){if(!cd)return"";const r=admDisc(cd,base||0);if(r.why==="min")return"الحد الأدنى للطلب "+cd.min+" ر.س";return cd.kind==="pct"?"خصم "+cd.value+"%":cd.kind==="fixed"?"خصم "+cd.value+" ر.س":cd.kind==="trial"?"+"+cd.value+" يوم تجربة مجانية":"كتاب هدية: "+((PACKS.find(x=>x.id===cd.bookId)||{}).id||"")}
+function admCodeText(cd,base){if(!cd)return"";const r=admDisc(cd,base||0);if(r.why==="min")return"الحد الأدنى للطلب "+cd.min+" ر.س";return cd.kind==="price"?"الكتب بـ "+cd.value+" ر.س":cd.kind==="pct"?"خصم "+cd.value+"%":cd.kind==="fixed"?"خصم "+cd.value+" ر.س":cd.kind==="trial"?"+"+cd.value+" يوم تجربة مجانية":"كتاب هدية: "+((PACKS.find(x=>x.id===cd.bookId)||{}).id||"")}
 const admCode=c=>{c=String(c||"").trim().toUpperCase();if(!c)return null;const x=ADM.codes.find(k=>k.code===c&&k.active);if(!x)return null;if(x.exp&&x.exp<today())return null;if(x.max&&x.uses>=x.max)return null;return x};
 const copyTxt=t=>{try{navigator.clipboard.writeText(t);toast("تم النسخ")}catch(e){toast("انسخ يدويًا")}};
 const dl=async(name,text,mime="text/csv")=>{try{const d=await claude.use("downloads");if(d){await d.save({filename:name,data:"\ufeff"+text});return}}catch(e){if(e&&e.code&&/declin|denied|cancel/i.test(String(e.code)))return}try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+text],{type:mime+";charset=utf-8"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}catch(e){toast("تعذّر التنزيل")}};
@@ -5114,7 +5114,26 @@ document.addEventListener("change",e=>{if(S.view!=="admin"||CUR_VIEW!=="admin")r
  else if(t.matches("[data-sale]")){const f=t.dataset.sale,S2=ADM.cfg.sale;S2[f]=t.type==="checkbox"?t.checked:f==="pct"?Math.min(90,Math.max(1,+t.value||1)):t.value;actLog("تخفيض: "+f+" = "+S2[f]);admSave();prodApply();render()}
 });
 
-function admView(){if(!admSess()){S.view="site";save();return site()}admSeed();const u=admSess();const tabs=ROLE_TABS[u.role]||[];if(!tabs.includes(ADMUI.tab))ADMUI.tab=tabs[0];
+/* Real backend: codes live in promo_codes (checked by the payment server); sales come from orders/subscriptions. */
+const admLive=()=>!!(SB.on&&SB.user&&sbStaffRole(SB.role));
+function admCodeSync(c,del){if(!c||c.demo||!admLive())return;const q=SB.cl.from("promo_codes");
+ const ok=(c.kind==="pct"||c.kind==="fixed"||c.kind==="price")&&c.scope!=="plan";
+ (del||!ok?q.delete().eq("code",c.code):q.upsert({code:c.code,kind:c.kind,value:+c.value||0,min:+c.min||0,exp:c.exp||null,max_uses:+c.max||0,active:!!c.active,updated_at:new Date().toISOString()})).then(({error})=>{if(error){console.warn("promo",error);toast("تعذّر حفظ الكود في السيرفر")}})}
+let ADMPULL=0;
+async function admPullReal(){if(!admLive()||Date.now()-ADMPULL<60000)return;ADMPULL=Date.now();
+ try{const[pf,sb,od,pg,pc]=await Promise.all([SB.cl.from("profiles").select("id,email,name,phone,role,created_at"),SB.cl.from("subscriptions").select("*").order("created_at",{ascending:false}),SB.cl.from("orders").select("*").eq("status","paid"),SB.cl.from("pack_grants").select("user_id,pack"),SB.cl.from("promo_codes").select("*")]);
+  if(pf.error||sb.error||od.error)throw pf.error||sb.error||od.error;
+  const d10=x=>String(x||"").slice(0,10),st={trialing:"trial",active:"active",past_due:"active",canceled:"cancelled",cancelled:"cancelled",expired:"cancelled"};
+  const subOf={};(sb.data||[]).forEach(s=>{const c=subOf[s.user_id];if(!c||(st[s.status]&&!st[c.status]))subOf[s.user_id]=s});
+  const C=[],O=[];(pf.data||[]).filter(p=>!p.role||p.role==="customer").forEach(p=>{const s=subOf[p.id];const oc=(od.data||[]).find(o=>o.user_id===p.id&&o.meta&&o.meta.code);
+   C.push({id:p.id,name:p.name||p.email||"—",email:p.email||"",phone:p.phone||"",tier:s&&s.tier==="plus"?"plus":"std",bill:s&&s.plan||"y",start:d10(s&&s.created_at||p.created_at),status:s?st[s.status]||"lead":"lead",cancel:s&&s.cancel_at_period_end?d10(s.current_period_end):"",books:(pg.data||[]).filter(g=>g.user_id===p.id).map(g=>g.pack),code:oc?oc.meta.code:"",created:d10(p.created_at),real:true});
+   if(s&&(s.status==="active"||s.status==="past_due")&&TIERP[s.tier]&&TIERP[s.tier][s.plan])O.push({id:"s"+s.id,cid:p.id,date:d10(s.trial_ends_at||s.created_at),type:"sub",amount:TIERP[s.tier][s.plan],item:(s.tier==="plus"?"Plus ":"Standard ")+(s.plan==="y"?"سنوي":"شهري"),code:"",real:true})});
+  (od.data||[]).forEach(o=>O.push({id:o.id,cid:o.user_id,date:d10(o.paid_at||o.created_at),type:"book",amount:+o.amount,item:/all/.test(o.item)?"الكتب الأربعة":"كتب الوصفات",code:o.meta&&o.meta.code||"",real:true}));
+  ADM.customers=C;ADM.orders=O;ADM.affs=ADM.affs.filter(a=>!a.demo);ADM.tickets=ADM.tickets.filter(t=>!t.demo);
+  const loc=ADM.codes.filter(c=>!c.demo&&!(pc.data||[]).some(r=>r.code===c.code)&&!((c.kind==="pct"||c.kind==="fixed")&&c.scope!=="plan"));
+  ADM.codes=(pc.data||[]).map(r=>({id:"pc_"+r.code,code:r.code,kind:r.kind,value:+r.value,scope:"all",min:+r.min||0,exp:r.exp||"",max:r.max_uses||0,uses:r.uses||0,active:r.active,srv:r.kind})).concat(loc);
+  ADM.seeded=true;try{localStorage.setItem(ADMK,JSON.stringify(ADM))}catch(e){}if(S.view==="admin")render()}catch(e){console.warn("admPullReal",e);ADMPULL=0}}
+function admView(){if(!admSess()){S.view="site";save();return site()}if(admLive()){if(!ADM.seeded)ADM.seeded=true;setTimeout(admPullReal,0)}else admSeed();const u=admSess();const tabs=ROLE_TABS[u.role]||[];if(!tabs.includes(ADMUI.tab))ADMUI.tab=tabs[0];
  const body={ov:vOv,cust:vCust,sales:vSales,camp:vCamp,prod:vProd,codes:vCodes,aff:vAff,ads:vAds,seo:vSeo,themes:vThemes,tix:vTix,team:vTeam,cfg:vCfg}[ADMUI.tab]();
  const nt=ADM.tickets.filter(t=>t.status==="new").length;
  return`<div class="adm" dir="rtl"><aside class="adm-sd"><div class="adm-br"><img class="mono" src="${MONO}" alt="" width="30"><b>ONEHARDSET</b></div><span class="adm-sl">لوحة الإدارة</span><nav>${tabs.map(t=>`<button data-admtab="${t}" class="${ADMUI.tab===t?"on":""}">${icoS(t)}<span>${TAB_L[t]}</span>${t==="tix"&&nt?`<i>${nt}</i>`:""}</button>`).join("")}</nav>
@@ -5135,8 +5154,8 @@ document.addEventListener("click",e=>{const g=s=>e.target.closest(s);
  if(g("[data-admcsv]")){const r=custRows();dl("customers.csv",["الاسم,الجوال,الإيميل,الباقة,الدورة,الاشتراك من,المدة بالأيام,المدفوع,متوسط الفاتورة,الحالة,الكود"].concat(r.map(c=>[c.name,c.phone,c.email,c.tier,c.bill,c.start,c.days,Math.round(c.paid),Math.round(c.avg),stL[c.status],c.code].map(csvq).join(","))).join("\n"));return}
  if(g("[data-admphones]")){copyTxt(custRows().map(c=>normPhone(c.phone)).filter(Boolean).join("\n"));return}
  if(g("[data-admsalescsv]")){const k=admRg();dl("sales.csv",["التاريخ,النوع,البند,المبلغ,الكود"].concat(admData().os.filter(o=>o.date>=k.from&&o.date<=k.to).map(o=>[o.date,o.type,o.item,o.amount,o.code].map(csvq).join(","))).join("\n"));return}
- if(x=g("[data-admcodet]")){const c=ADM.codes.find(k=>k.id===x.dataset.admcodet);if(c){c.active=!c.active;actLog("كود "+c.code+(c.active?" تفعيل":" إيقاف"));admSave();render()}return}
- if(x=g("[data-admcodedel]")){actLog("حذف كود");ADM.codes=ADM.codes.filter(k=>k.id!==x.dataset.admcodedel);admSave();render();return}
+ if(x=g("[data-admcodet]")){const c=ADM.codes.find(k=>k.id===x.dataset.admcodet);if(c){c.active=!c.active;admCodeSync(c);actLog("كود "+c.code+(c.active?" تفعيل":" إيقاف"));admSave();render()}return}
+ if(x=g("[data-admcodedel]")){actLog("حذف كود");admCodeSync(ADM.codes.find(k=>k.id===x.dataset.admcodedel),1);ADM.codes=ADM.codes.filter(k=>k.id!==x.dataset.admcodedel);admSave();render();return}
  if(x=g("[data-admaffpay]")){const a=ADM.affs.find(k=>k.id===x.dataset.admaffpay);if(!a)return;const{os}=admData();const due=os.filter(o=>o.code===a.code).reduce((s,o)=>s+o.amount,0)/VAT*a.comm/100-a.paid;if(due<=0){toast("ما فيه مستحق");return}a.paid=Math.round(a.paid+due);admSave();render();toast("تم تسجيل دفعة "+sar0(due));return}
  if(x=g("[data-admaffdel]")){ADM.affs=ADM.affs.filter(k=>k.id!==x.dataset.admaffdel);admSave();render();return}
  if(x=g("[data-admpxcopy]")){copyTxt(pxSnippet(x.dataset.admpxcopy,ADM.cfg.px[x.dataset.admpxcopy].id));return}
@@ -5157,9 +5176,9 @@ document.addEventListener("change",e=>{if(S.view!=="admin"||CUR_VIEW!=="admin")r
  else if(t.matches("[data-admpxon]")){ADM.cfg.px[t.dataset.admpxon].on=t.checked;admSave();render()}else if(t.matches("[data-admpx]")){render()}
  else if(t.matches("[data-admtkst]")){const k=ADM.tickets.find(x=>x.id===t.dataset.admtkst);if(k){k.status=t.value;admSave();render()}}});
 document.addEventListener("submit",async e=>{if(S.view!=="admin"||CUR_VIEW!=="admin")return;const f=e.target;const fd=()=>Object.fromEntries(new FormData(f));
- if(f.matches("[data-admcode]")){e.preventDefault();const d=fd(),code=String(d.code||"").trim().toUpperCase().replace(/[^A-Z0-9_-]/g,"");const kind=d.kind,v=+d.value;if(!code||(kind!=="book"&&!(v>0))||(kind==="pct"&&v>90)){toast("اكتب كود وقيمة صحيحة");return}if(ADM.codes.some(c=>c.code===code)){toast("الكود موجود");return}ADM.codes.push({id:uid("c"),code,kind,value:kind==="book"?1:v,bookId:d.bookId,scope:d.scope||"all",min:+d.min||0,exp:d.exp||"",max:+d.max||0,uses:0,active:true});admSave();render();toast("تمت إضافة الكود");return}
+ if(f.matches("[data-admcode]")){e.preventDefault();const d=fd(),code=String(d.code||"").trim().toUpperCase().replace(/[^A-Z0-9_-]/g,"");const kind=d.kind,v=+d.value;if(!code||(kind!=="book"&&!(v>0))||(kind==="pct"&&v>90)){toast("اكتب كود وقيمة صحيحة");return}if(ADM.codes.some(c=>c.code===code)){toast("الكود موجود");return}ADM.codes.push({id:uid("c"),code,kind,value:kind==="book"?1:v,bookId:d.bookId,scope:d.scope||"all",min:+d.min||0,exp:d.exp||"",max:+d.max||0,uses:0,active:true});admCodeSync(ADM.codes[ADM.codes.length-1]);admSave();render();toast("تمت إضافة الكود");return}
  if(f.matches("[data-admaff]")){e.preventDefault();const d=fd(),code=String(d.code||"").trim().toUpperCase().replace(/[^A-Z0-9_-]/g,"");const pct=+d.pct,comm=+d.comm;if(!d.name.trim()||!code||!(comm>0)||pct<0||pct>90){toast("كمّل بيانات المسوّق");return}if(ADM.codes.some(c=>c.code===code)){toast("الكود مستخدم");return}
-  const id=uid("a");ADM.affs.push({id,name:d.name.trim(),contact:d.contact||"",code,comm,paid:0});ADM.codes.push({id:uid("c"),code,pct,kind:"pct",value:pct,scope:"all",min:0,exp:"",max:0,uses:0,active:true,aff:id});admSave();render();toast("تمت إضافة المسوّق وكوده");return}
+  const id=uid("a");ADM.affs.push({id,name:d.name.trim(),contact:d.contact||"",code,comm,paid:0});ADM.codes.push({id:uid("c"),code,pct,kind:"pct",value:pct,scope:"all",min:0,exp:"",max:0,uses:0,active:true,aff:id});admCodeSync(ADM.codes[ADM.codes.length-1]);admSave();render();toast("تمت إضافة المسوّق وكوده");return}
  if(f.matches("[data-admiv]")){e.preventDefault();const d=fd(),em=String(d.email||"").trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){toast("إيميل غير صحيح");return}
   if(SB.on&&SB.user&&SB.role==="owner"){if(!["manager","support","marketing"].includes(d.role)){toast("صلاحية غير صحيحة");return}if(SB.team&&SB.team.staff.some(s=>String(s.email).toLowerCase()===em)){toast("هذا الإيميل موجود");return}{let sent=false;try{const r=await SB.cl.functions.invoke("invite-staff",{body:{email:em,role:d.role}});sent=!!(!r.error&&r.data&&r.data.ok)}catch(x){}if(!sent&&!(await sbInvite(em,d.role)))return;ADMUI.inv={email:em,cloud:1,sent,link:location.origin+"/"};await sbTeamLoad()}return}
   if(ADM.staff.some(s=>s.email===em)){toast("هذا الإيميل موجود");return}

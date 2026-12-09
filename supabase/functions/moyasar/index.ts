@@ -243,7 +243,7 @@ async function subAction(sk: string, req: Request, b: any) {
     return { status: 200, body: { ok: true, id: r.body.id, url: `https://checkout.moyasar.com/subscriptions/${r.body.id}` } };
   }
 
-  // Books bought together with a trial: charged right away to the card the subscription just saved.
+  // Price check for a discount code before paying (books only).
   if (b.action === "sub_code") {
     const p0 = await price(db, user.id, { kind: "packs", items: b.items });
     if (!p0) return { status: 400, body: { error: "item" } };
@@ -252,6 +252,7 @@ async function subAction(sk: string, req: Request, b: any) {
     return { status: 200, body: { ok: true, amount: p.amount, base: p0.amount } };
   }
 
+  // Books bought together with a trial: charged right away to the card the subscription just saved.
   if (b.action === "sub_books") {
     const origin = String(b.origin || "");
     if (!ORIGIN_OK(origin)) return { status: 400, body: { error: "origin" } };
