@@ -209,6 +209,18 @@ details[open]>summary .toggle-ico{transform:rotate(45deg)}
 @media(max-width:560px){.ob-steps span{display:none}}
 .ob-body{width:100%;max-width:560px;margin:clamp(28px,6vh,64px) 0 0;display:grid;gap:28px}
 @media(min-width:981px){.ob-body{max-width:none}}
+.ob-steps{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.ob-top .brand .wm svg{height:20px}
+@media(min-width:981px){
+.ob-top{height:84px}.ob-top .brand .wm svg{height:26px}
+.ob-steps{gap:10px}.ob-steps i{height:4px}.ob-steps div{font-size:13px;gap:10px}
+.ob-form{gap:22px}
+.ob .fld label{font-size:14px}
+.ob .fld input:not([type=checkbox]),.ob .fld select{height:60px;border-radius:14px;padding:0 18px;font-size:17px}
+.ob .seg{padding:5px;border-radius:16px}
+.ob .seg button{min-height:52px;font-size:15px;border-radius:12px}
+.ob-nav .btn{min-height:54px;padding-inline:30px;font-size:15px}
+}
 .ob-head{display:grid;gap:12px}
 .ob-form{display:grid;gap:16px}
 .ob-nav{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
