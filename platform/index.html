@@ -3142,6 +3142,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
 .ob-g{font-weight:700;margin-bottom:4px}
 .ob-or{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:13px;margin:6px 0 2px}.ob-or::before,.ob-or::after{content:"";flex:1;height:1px;background:var(--line)}
 .pw-tc{display:none}
+#pv-b{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:9000;padding:8px 16px;border-radius:99px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35)}.adm-try{font-weight:700;color:var(--red)}
 .pw-chrome{display:none}
 @media (min-width:1000px){
 .pw{padding:44px 40px 56px;place-items:start center}
@@ -5449,7 +5450,7 @@ function admView(){if(!admSess()){S.view="site";save();return site()}if(admLive(
  const body={ov:vOv,cust:vCust,sales:vSales,camp:vCamp,prod:vProd,codes:vCodes,aff:vAff,ads:vAds,seo:vSeo,themes:vThemes,tix:vTix,team:vTeam,cfg:vCfg}[ADMUI.tab]();
  const nt=ADM.tickets.filter(t=>t.status==="new").length;
  return`<div class="adm" dir="rtl"><aside class="adm-sd"><div class="adm-br"><img class="mono" src="${MONO}" alt="" width="30"><b>ONEHARDSET</b></div><span class="adm-sl">لوحة الإدارة</span><nav>${tabs.map(t=>`<button data-admtab="${t}" class="${ADMUI.tab===t?"on":""}">${icoS(t)}<span>${TAB_L[t]}</span>${t==="tix"&&nt?`<i>${nt}</i>`:""}</button>`).join("")}</nav>
- <div class="adm-me"><div class="adm-av"><b>${esc((u.name||"A").trim().charAt(0).toUpperCase())}</b><small>${esc(u.name)}<em>${ROLES[u.role]}</em></small></div><div class="adm-act"><button class="adm-l" data-admsite>العودة للموقع</button>${SB.on&&SB.user?`<button class="adm-l" data-admpw>كلمة المرور</button>`:""}<button class="adm-l" data-admout>تسجيل الخروج</button></div></div></aside><main class="adm-mn" id="main">${body}</main></div>`}
+ <div class="adm-me"><div class="adm-av"><b>${esc((u.name||"A").trim().charAt(0).toUpperCase())}</b><small>${esc(u.name)}<em>${ROLES[u.role]}</em></small></div><div class="adm-act"><button class="adm-l adm-try" data-admtry>تجربة المنصة كمشترك Plus</button><button class="adm-l" data-admsite>العودة للموقع</button>${SB.on&&SB.user?`<button class="adm-l" data-admpw>كلمة المرور</button>`:""}<button class="adm-l" data-admout>تسجيل الخروج</button></div></div></aside><main class="adm-mn" id="main">${body}</main></div>`}
 function admBind(){/* delegated */}
 document.addEventListener("click",e=>{const g=s=>e.target.closest(s);
  if(g("[data-login]")){loginModal();return}
@@ -5458,6 +5459,7 @@ document.addEventListener("click",e=>{const g=s=>e.target.closest(s);
  let x;if(x=g("[data-admseason]")){actLog("تغيير الثيم إلى "+x.dataset.admseason);ADM.cfg.season=x.dataset.admseason;admSave();applySeason();render();return}
  if(x=g("[data-admtab]")){ADMUI.tab=x.dataset.admtab;ADMUI.tk=null;ADMUI.cu=null;render();return}
  if(g("[data-admpw]")){sbChangePw();return}if(g("[data-admout]")){ADM.sess=null;admSave();sbLogout();S.view="site";save();render();scrollTo(0,0);return}
+ if(g("[data-admtry]")){pvEnter();return}
  if(g("[data-admsite]")){S.view="site";save();render();return}
  if(x=g("[data-admrange] button")){admSetP(x.dataset.v);return}
  if(x=g("[data-admcm]")){ADMUI.cu=x.dataset.admcm;render();scrollTo(0,0);return}
@@ -5847,7 +5849,12 @@ async function cxGuest(inp,t,ar,img){const lim=()=>CX.gm.push({r:"a",t:ar?"خل�
  else CX.gm.push({r:"a",t:code==="not_configured"?(ar?"المدرب لسا ما اتفعّل. جرّب بعد شوي.":"The coach is not switched on yet. Try again soon."):(ar?"صار عندي خلل. جرّب مرة ثانية.":"Something went wrong. Try again.")});
  cxView()}
 function cxToggle(v){CX.open=v==null?!CX.open:v;cxBuild();const p=document.getElementById("cx-p");p.classList.toggle("on",CX.open);const fb=document.getElementById("cx-f");if(fb)fb.classList.toggle("open",CX.open);if(CX.open){cxView();setTimeout(()=>{try{document.getElementById("cx-in").focus({preventScroll:true})}catch(e){}},50)}}
-function coachSync(){let f=document.getElementById("cx-f");const show=(CUR_VIEW==="app"&&cxEnt())||(CUR_VIEW==="site"&&!!SB.on);
+function pvEnter(){if(!(SB.on&&SB.user&&sbStaffRole(SB.role))){toast("للموظفين فقط");return}
+ if(!S.user||!S.user.pv){S.demo=false;S.user={pv:1,name:"Plus (تجربة)",split:"ul",wp:0,tier:"plus",plan:"y",sex:"m",age:30,h:180,w:85,goal:"recomp",exp:2,trial:addDays(today(),-3),sub:{status:"active",tier:"plus",access:true}};S.calc={sex:"m",age:30,h:180,w:85,act:2,goal:"recomp"};seed();S.daily={[today()]:{cal:1640,pro:128,t:""}}}
+ S.demo=false;S.pv=1;S.view="app";S.tab="today";save();render();scrollTo({top:0})}
+function pvSync(){let b=document.getElementById("pv-b");const on=CUR_VIEW==="app"&&S.pv&&SB.on&&SB.user&&sbStaffRole(SB.role);if(!on){if(b)b.remove();return}
+ if(!b){b=document.createElement("button");b.id="pv-b";b.type="button";b.addEventListener("click",()=>{S.view="admin";save();render();scrollTo(0,0)});document.body.appendChild(b)}b.textContent="← العودة للإدارة · وضع تجربة Plus"}
+function coachSync(){try{pvSync()}catch(e){}let f=document.getElementById("cx-f");const show=(CUR_VIEW==="app"&&cxEnt())||(CUR_VIEW==="site"&&!!SB.on);
  if(!f){f=document.createElement("button");f.id="cx-f";f.type="button";f.innerHTML='<span class="cx-orb"><i></i><i></i><i></i></span>';f.onclick=()=>cxToggle();document.body.appendChild(f)}
  f.setAttribute("aria-label",T("افتح المدرب","Open the coach"));f.style.display=show?"flex":"none";f.classList.toggle("in-app",CUR_VIEW==="app");f.classList.toggle("open",CX.open);
  if(!show&&CX.open)cxToggle(false);
