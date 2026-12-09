@@ -89,19 +89,44 @@ async function price(db: ReturnType<typeof admin>, uid: string, b: any) {
   return null;
 }
 
-// Discount code from the promo_codes table, applied to a book price. Returns null when the code isn't usable.
-async function withCode(db: ReturnType<typeof admin>, p: any, raw: unknown) {
+// Discount codes (promo_codes). scope: all = books and plan, plan = plan only, books = books only.
+// kind: pct / fixed (amount off) / price (final books price, books only).
+async function codeRow(db: ReturnType<typeof admin>, raw: unknown, spent = false) {
   const code = String(raw ?? "").trim().toUpperCase();
-  if (!code) return p;
+  if (!code) return null;
   const { data: c } = await db.from("promo_codes").select("*").eq("code", code).maybeSingle();
-  if (!c || !c.active) return null;
-  if (c.exp && c.exp < ymd(new Date())) return null;
-  if (c.max_uses && c.uses >= c.max_uses) return null;
-  if (c.min && p.amount < Number(c.min)) return null;
+  if (!c || !c.active) return false;
+  if (c.exp && c.exp < ymd(new Date())) return false;
+  if (!spent && c.max_uses && c.uses >= c.max_uses) return false;
+  return c;
+}
+const cut = (c: any, base: number) => {
   const v = Number(c.value);
-  let amount = c.kind === "pct" ? Math.round(p.amount * (1 - v / 100)) : c.kind === "fixed" ? p.amount - v : v;
-  amount = Math.max(1, Math.min(p.amount, Math.round(amount)));
-  return { ...p, amount, base: p.amount, meta: { ...p.meta, code, base: p.amount } };
+  const a = c.kind === "pct" ? Math.round(base * (1 - v / 100)) : c.kind === "fixed" ? base - v : v;
+  return Math.max(1, Math.min(base, Math.round(a)));
+};
+const forBooks = (c: any) => c.scope !== "plan";
+const forPlan = (c: any) => c.scope !== "books" && c.kind !== "price";
+
+// Books price after a code. Returns p unchanged when there's no code or it doesn't cover books, null when the code is invalid.
+async function withCode(db: ReturnType<typeof admin>, p: any, raw: unknown, spent = false) {
+  const c = await codeRow(db, raw, spent);
+  if (c === null) return p;
+  if (c === false) return null;
+  if (!forBooks(c)) return p;
+  if (c.min && p.amount < Number(c.min)) return p;
+  const amount = cut(c, p.amount);
+  return { ...p, amount, base: p.amount, meta: { ...p.meta, code: c.code, base: p.amount } };
+}
+
+// Plan price after a code: { amount, code } (code empty when the code doesn't change the plan), null when invalid.
+async function planCode(db: ReturnType<typeof admin>, tier: string, plan: string, raw: unknown) {
+  const base = TIERP[tier][plan];
+  const c = await codeRow(db, raw);
+  if (c === null) return { amount: base, code: "" };
+  if (c === false) return null;
+  if (!forPlan(c) || (c.min && base < Number(c.min))) return { amount: base, code: "" };
+  return { amount: cut(c, base), code: c.code as string };
 }
 
 async function grant(db: ReturnType<typeof admin>, uid: string, m: any) {
@@ -146,15 +171,16 @@ async function userFrom(req: Request) {
   return u?.user ?? null;
 }
 
-async function ensurePlan(sk: string, db: ReturnType<typeof admin>, tier: string, plan: string) {
-  const key = `${mode(sk)}:${tier}-${plan}`;
+async function ensurePlan(sk: string, db: ReturnType<typeof admin>, tier: string, plan: string, amt?: number) {
+  const amount = amt ?? TIERP[tier][plan];
+  const key = `${mode(sk)}:${tier}-${plan}` + (amount !== TIERP[tier][plan] ? `:${amount}` : "");
   const { data: row } = await db.from("moyasar_plans").select("plan_id").eq("key", key).maybeSingle();
   if (row?.plan_id) return row.plan_id as string;
   const r = await moyasar(sk, "/plans", {
     method: "POST",
     body: JSON.stringify({
       name: `ONEHARDSET ${tier === "plus" ? "Plus" : "Standard"} – ${plan === "y" ? "Yearly" : "Monthly"}`,
-      amount: TIERP[tier][plan] * 100,
+      amount: amount * 100,
       currency: "SAR",
       interval: plan === "y" ? "year" : "month",
       interval_count: 1,
@@ -218,9 +244,11 @@ async function subAction(sk: string, req: Request, b: any) {
     if (!ORIGIN_OK(origin)) return { status: 400, body: { error: "origin" } };
     const cur = await subSync(sk, db, user.id);
     if ((cur as any).access) return { status: 200, body: { already: true, ...cur } };
-    const planId = await ensurePlan(sk, db, tier, plan);
+    const pc = await planCode(db, tier, plan, b.code);
+    if (!pc) return { status: 400, body: { error: "code" } };
+    const planId = await ensurePlan(sk, db, tier, plan, pc.amount);
     const { data: prof } = await db.from("profiles").select("name,phone").eq("id", user.id).maybeSingle();
-    const { data: row, error: re } = await db.from("subscriptions").insert({ user_id: user.id, plan, tier, status: "initiated" }).select("id").single();
+    const { data: row, error: re } = await db.from("subscriptions").insert({ user_id: user.id, plan, tier, status: "initiated", code: pc.code || null }).select("id").single();
     if (re || !row) return { status: 500, body: { error: "row_" + re?.code } };
     const r = await moyasar(sk, "/subscriptions", {
       method: "POST",
@@ -240,16 +268,31 @@ async function subAction(sk: string, req: Request, b: any) {
       return { status: 502, body: { error: "moyasar_" + r.status, detail: r.body?.message ?? null } };
     }
     await db.from("subscriptions").update({ moyasar_id: r.body.id }).eq("id", row.id);
-    return { status: 200, body: { ok: true, id: r.body.id, url: `https://checkout.moyasar.com/subscriptions/${r.body.id}` } };
+    if (pc.code) await db.rpc("promo_use", { c: pc.code });
+    return { status: 200, body: { ok: true, amount: pc.amount, id: r.body.id, url: `https://checkout.moyasar.com/subscriptions/${r.body.id}` } };
   }
 
   // Price check for a discount code before paying (books only).
   if (b.action === "sub_code") {
-    const p0 = await price(db, user.id, { kind: "packs", items: b.items });
-    if (!p0) return { status: 400, body: { error: "item" } };
-    const p = await withCode(db, p0, b.code);
-    if (!p) return { status: 200, body: { ok: false } };
-    return { status: 200, body: { ok: true, amount: p.amount, base: p0.amount } };
+    const tier = String(b.tier), plan = String(b.plan);
+    const c = await codeRow(db, b.code);
+    if (!c) return { status: 200, body: { ok: false } };
+    const out: any = { ok: true, code: c.code };
+    if (TIERP[tier]?.[plan]) { const pc = await planCode(db, tier, plan, c.code); if (pc) out.plan = { amount: pc.amount, base: TIERP[tier][plan] }; }
+    const items = Array.isArray(b.items) ? b.items : [];
+    if (items.length) {
+      // Books are priced as they'll be at payment time: yearly Plus gets the member price once the trial starts.
+      const p0 = await price(db, user.id, { kind: "packs", items });
+      if (p0) {
+        const plusNow = tier === "plus" && plan === "y" && !p0.meta.plus;
+        const p1 = plusNow ? { ...p0, amount: (p0.meta.items as any[]).reduce((t: number, x: any) => t + (x.id === "all" ? PBUNP[x.per] : Math.round(PACK_PR[x.id][x.per] * (1 - PPLUS))) + (p0.meta.upd ? (x.id === "all" ? UPB : UPA) : 0), 0) } : p0;
+        const p = await withCode(db, p1, c.code);
+        if (p) out.books = { amount: p.amount, base: p1.amount };
+      }
+    }
+    const changed = (out.plan && out.plan.amount !== out.plan.base) || (out.books && out.books.amount !== out.books.base);
+    if (!changed) return { status: 200, body: { ok: false, why: "scope" } };
+    return { status: 200, body: out };
   }
 
   // Books bought together with a trial: charged right away to the card the subscription just saved.
@@ -263,9 +306,14 @@ async function subAction(sk: string, req: Request, b: any) {
     if (!token) return { status: 409, body: { error: "no_token" } };
     const p0 = await price(db, user.id, { kind: "packs", items: b.items });
     if (!p0) return { status: 400, body: { error: "item" } };
-    const p = await withCode(db, p0, b.code);
+    // A code already counted when this trial started (plan + books) stays usable for the books.
+    const { data: sc } = await db.from("subscriptions").select("code").eq("moyasar_id", cur.moyasar_id).maybeSingle();
+    const want = String(b.code ?? "").trim().toUpperCase(), spent = !!want && sc?.code === want;
+    const p = await withCode(db, p0, b.code, spent);
     if (!p) return { status: 400, body: { error: "code" } };
-    const { data: o, error: oe } = await db.from("orders").insert({ user_id: user.id, item: p.item, amount: p.amount, status: "pending", meta: { ...p.meta, via: "payment" } }).select("id").single();
+    const meta: any = { ...p.meta, via: "payment" };
+    if (spent) meta.counted = true;
+    const { data: o, error: oe } = await db.from("orders").insert({ user_id: user.id, item: p.item, amount: p.amount, status: "pending", meta }).select("id").single();
     if (oe || !o) return { status: 500, body: { error: "order_" + oe?.code } };
     const pr = await moyasar(sk, "/payments", {
       method: "POST",
@@ -324,7 +372,7 @@ async function confirm(sk: string, invoiceId: string) {
   const { data: claimed } = await db.from("orders").update({ status: "paid", paid_at: new Date().toISOString() })
     .eq("id", o.id).eq("status", "pending").select("id");
   if (!claimed || !claimed.length) return { status: 200, body: { ok: true, repeated: true, kind: o.meta?.kind } };
-  try { await grant(db, o.user_id, o.meta); if (o.meta?.code) await db.rpc("promo_use", { c: o.meta.code }); }
+  try { await grant(db, o.user_id, o.meta); if (o.meta?.code && !o.meta?.counted) await db.rpc("promo_use", { c: o.meta.code }); }
   catch (e) {
     await db.from("orders").update({ status: "pending", paid_at: null }).eq("id", o.id);
     return { status: 500, body: { error: String((e as Error).message) } };
