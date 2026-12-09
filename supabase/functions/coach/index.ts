@@ -204,7 +204,7 @@ Deno.serve(async (req) => {
   if (image) last.content = [{ type: "text", text: last.content || "(food photo)" }, { type: "image_url", image_url: { url: image, detail: "auto" } }];
   // Long-term memory: short notes about this athlete, kept across weeks.
   const { data: memRow } = await db.from("coach_memory").select("notes").eq("user_id", user.id).maybeSingle();
-  const notes = String(memRow?.notes ?? "").slice(0, 2500);
+  const notes = String(memRow?.notes ?? "").slice(0, 3500);
   const memBlock = notes
     ? "\n\nWhat you remember about this athlete from earlier conversations (use it naturally, e.g. refer back to past issues; never recite it as a list; if they correct something, trust the correction):\n" + notes
     : "";
@@ -252,13 +252,13 @@ Deno.serve(async (req) => {
         body: JSON.stringify({
           model: MODEL, temperature: 0, max_tokens: 500,
           messages: [
-            { role: "system", content: "You maintain long-term memory notes about ONE gym athlete for their coach. Input: current notes, the athlete's latest message, and the coach's reply. Output ONLY the updated notes as short bullet lines (max 1200 characters, same language as the athlete). Keep durable facts: injuries/pain and which exercise, equipment or schedule limits, preferences (foods, exercises, time), goals and their changes, recurring problems, plateaus, questions asked with the answer given, commitments. Drop small talk, one-off numbers that the app already tracks (today's calories, steps), and anything outdated or contradicted. Put the date (YYYY-MM-DD) at the start of a bullet when time matters. If nothing new is worth keeping, return the current notes unchanged." },
+            { role: "system", content: "You maintain long-term memory notes about ONE gym athlete for their coach. Input: current notes, the athlete's latest message, and the coach's reply. Output ONLY the updated notes as short bullet lines (max 2800 characters, same language as the athlete). Keep durable facts: injuries/pain and which exercise, equipment or schedule limits, preferences (foods, exercises, time), goals and their changes, recurring problems, plateaus, questions asked with the answer given, commitments. Drop small talk, one-off numbers that the app already tracks (today's calories, steps), and anything outdated or contradicted. Put the date (YYYY-MM-DD) at the start of a bullet when time matters. If nothing new is worth keeping, return the current notes unchanged." },
             { role: "user", content: "Today: " + today + "\nCurrent notes:\n" + (notes || "(none)") + "\n\nAthlete said:\n" + userMsg.slice(0, 1200) + "\n\nCoach replied:\n" + reply.slice(0, 1200) },
           ],
         }),
       });
       const j = await r.json().catch(() => null);
-      const out = String(j?.choices?.[0]?.message?.content ?? "").trim().slice(0, 1500);
+      const out = String(j?.choices?.[0]?.message?.content ?? "").trim().slice(0, 3000);
       if (r.ok && out && out !== notes) {
         await db.from("coach_memory").upsert({ user_id: user.id, notes: out, updated_at: new Date().toISOString() });
       }
