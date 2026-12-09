@@ -3408,7 +3408,7 @@ function countUp(root){if(RM())return;const io=new IntersectionObserver(es=>es.f
 /* ---------- root render ---------- */
 let CUR_VIEW="";
 // A subscriber with no body data yet (e.g. signed in with Google and went straight to the plan page) fills in Body, Goal and Split before the dashboard.
-function setupDue(){const u=S.user;return!!(u&&!S.demo&&!window.__pwShow&&subOk()&&!noSub()&&!(+u.h>0&&+u.w>0&&u.goal))}
+function setupDue(){const u=S.user;return!!(u&&!S.demo&&!window.__pwShow&&SB.on&&SB.user&&!sbStaffRole(SB.role)&&!noSub()&&!(+u.h>0&&+u.w>0&&u.goal))}
 function obSetup(){const u=S.user;S.ob={step:1,d:{name:u.name||"",email:u.email||"",sex:u.sex||"m",age:u.age||28,h:u.h||175,w:u.w||82,bf:"",act:2,exp:2,goal:"recomp",split:u.split||"ul",wp:u.wp||0,plan:u.plan||"y",pay:"mada",tier:u.tier||"plus",bk:[],bkp:2,xd:0,seen:{},phone:"",code:"",agree:true,__sb:1,__setup:1}};S.view="signup";save()}
 function render(){
  if(S.view==="app"&&setupDue())obSetup();
@@ -4302,7 +4302,7 @@ function signup(){const st=S.ob.step,d=S.ob.d;const steps=d.__setup||SB.on?ob("s
  ${st<5?bar:""}
  <main class="ob-body" id="main"><div class="ob-head"><p class="eyebrow">${st<5?`<span class="num">0${st+1}</span> / 0${steps.length}`:"ONEHARDSET"}</p><h1 class="h1">${st===0&&SB.on&&SB.user?T("كمّل بياناتك","Finish your profile"):head}</h1>${sub?`<p class="sub">${sub}</p>`:""}</div>
  <form class="ob-form" novalidate onsubmit="return false">${body}
- <div class="ob-nav">${st>0&&st<5?`<button type="button" class="btn btn-o" data-ob="-1">${ob("back")}</button>`:"<span></span>"}<button type="submit" class="btn ${st>=4?"btn-r":"btn-ink"}" data-ob="1">${st===3&&S.ob.d.__setup?T("ابدأ التمرين","Start training"):st===3&&SB.on?T("اختر باقتك","Choose your plan"):st===4?ob("startTrial"):st===5?ob("go"):ob("next")} ${IC.arr}</button></div></form></main></div>
+ <div class="ob-nav">${st>0&&st<5?`<button type="button" class="btn btn-o" data-ob="-1">${ob("back")}</button>`:"<span></span>"}<button type="submit" class="btn ${st>=4?"btn-r":"btn-ink"}" data-ob="1">${st===3&&S.ob.d.__setup?(subOk()?T("ابدأ التمرين","Start training"):T("اختر باقتك","Choose your plan")):st===3&&SB.on?T("اختر باقتك","Choose your plan"):st===4?ob("startTrial"):st===5?ob("go"):ob("next")} ${IC.arr}</button></div></form></main></div>
  <aside class="ob-side" aria-hidden="true"><img class="mono mono" src="${MONO}" alt=""><div class="big">${st<5?[T("حساب واحد.<br>كل شي فيه.","One account.<br>Everything in it."),T("أرقامك<br>تبني خطتك.","Your numbers<br>build your plan."),T("الهدف<br>يحدد الوقود.","The goal<br>sets the fuel."),T("نفس الفوليوم.<br>جدولك أنت.","Same volume.<br>Your schedule."),T("14 يوم<br>علينا.","14 days<br>on us.")][st]:T("حيّاك<br>الله.","You're<br>in.")}</div>
  <div class="sum">${side.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join("")}</div></aside></div>`}
 function bindSignup(){const d=S.ob.d;
