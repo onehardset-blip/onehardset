@@ -18,10 +18,12 @@ const json = (b: unknown, s = 200) =>
 const TIERP: Record<string, Record<string, number>> = { std: { m: 99, y: 799 }, plus: { m: 169, y: 1349 } };
 const PLAN_MONTHS: Record<string, number> = { m: 1, y: 12 };
 const PACK_PR: Record<string, number[]> = {
-  pro: [29, 59, 99, 169], fun: [24, 49, 79, 139], smo: [19, 39, 65, 119], sau: [15, 29, 45, 79],
+  pro: [29, 59, 119, 149], fun: [24, 49, 99, 119], smo: [19, 39, 79, 99], sau: [15, 29, 59, 69],
 };
 const PACK_IDS = Object.keys(PACK_PR);
-const PBUN = [59, 119, 199, 349];
+// Discounts never stack: all four = PBUN for everyone; yearly Plus gets 25% off one book, or PBUNP (50% off) for all four.
+const PBUN = [59, 119, 249, 299];
+const PBUNP = [44, 88, 179, 219];
 const PER_MONTHS = [1, 3, 12, 0]; // 0 = lifetime
 const PPLUS = 0.25, UPA = 9, UPB = 24;
 const NAMES: Record<string, string> = { pro: "Full Protein", fun: "Fun Calories", smo: "High-Protein Smoothies", sau: "Healthy Sauces", all: "All four recipe packs" };
@@ -46,9 +48,10 @@ async function moyasar(sk: string, path: string, init: RequestInit = {}) {
   return { ok: r.ok, status: r.status, body };
 }
 
+// The 25% book discount is for yearly Plus only.
 async function activePlusTier(db: ReturnType<typeof admin>, uid: string) {
   const { data } = await db.from("subscriptions").select("tier").eq("user_id", uid).in("status", ["active", "trialing", "past_due"])
-    .eq("tier", "plus").limit(1);
+    .eq("tier", "plus").eq("plan", "y").limit(1);
   return !!(data && data.length);
 }
 
@@ -58,8 +61,7 @@ async function price(db: ReturnType<typeof admin>, uid: string, b: any) {
     const id = String(b.id), per = Number(b.per), upd = !!b.upd;
     if (!(id === "all" || PACK_IDS.includes(id)) || !(per >= 0 && per <= 3 && Number.isInteger(per))) return null;
     const plus = await activePlusTier(db, uid);
-    const raw = id === "all" ? PBUN[per] : PACK_PR[id][per];
-    const base = plus ? Math.round(raw * (1 - PPLUS)) : raw;
+    const base = id === "all" ? (plus ? PBUNP[per] : PBUN[per]) : (plus ? Math.round(PACK_PR[id][per] * (1 - PPLUS)) : PACK_PR[id][per]);
     const amount = base + (upd ? (id === "all" ? UPB : UPA) : 0);
     const len = PER_MONTHS[per] === 0 ? "lifetime" : PER_MONTHS[per] === 12 ? "1 year" : `${PER_MONTHS[per]} month${PER_MONTHS[per] > 1 ? "s" : ""}`;
     return { amount, item: `pack-${id}-${per}${upd ? "-u" : ""}`, desc: `ONEHARDSET ${NAMES[id]} – ${len}`, meta: { kind: "pack", id, per, upd, plus } };
@@ -78,7 +80,7 @@ async function price(db: ReturnType<typeof admin>, uid: string, b: any) {
     if (!items.length) return null;
     if (items.length === PACK_IDS.length && items.every((x) => x.per === items[0].per)) items = [{ id: "all", per: items[0].per }];
     const plus = await activePlusTier(db, uid);
-    const one = (x: { id: string; per: number }) => { const r = x.id === "all" ? PBUN[x.per] : PACK_PR[x.id][x.per]; return plus ? Math.round(r * (1 - PPLUS)) : r; };
+    const one = (x: { id: string; per: number }) => x.id === "all" ? (plus ? PBUNP[x.per] : PBUN[x.per]) : (plus ? Math.round(PACK_PR[x.id][x.per] * (1 - PPLUS)) : PACK_PR[x.id][x.per]);
     const amount = items.reduce((t, x) => t + one(x) + (upd ? (x.id === "all" ? UPB : UPA) : 0), 0);
     const lenOf = (per: number) => PER_MONTHS[per] === 0 ? "lifetime" : PER_MONTHS[per] === 12 ? "1 year" : `${PER_MONTHS[per]} months`;
     const desc = "ONEHARDSET " + items.map((x) => `${NAMES[x.id]} (${lenOf(x.per)})`).join(", ") + (upd ? " + updates" : "");
