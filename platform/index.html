@@ -2862,6 +2862,9 @@ html,body{overflow-x:hidden;overflow-x:clip}
 .pw{min-height:100svh;display:grid;place-items:center;padding:28px 16px;background:var(--bg)}
 .pw-in{width:100%;max-width:460px;display:grid;gap:14px;text-align:center}
 .pw-cols,.pw-ca,.pw-cc{display:grid;gap:14px}
+.ob-top .brand .mono{display:none}
+.pw-1s{margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg-2);font-size:13px;color:var(--ink-2);text-align:start}.pw-1s b{color:var(--ink)}
+.pw-mf{display:grid;gap:12px;text-align:start}.pw-mf .pw-mfs{display:grid;gap:6px;padding:12px 14px;border:1.5px solid var(--red);border-radius:16px;background:var(--bg-2)}.pw-mf .pw-mfs div{display:flex;justify-content:space-between;gap:10px;font-size:14px}.pw-mf .pw-mfs small{color:var(--mute);font-size:12px}.pw-mf .mysr-form{min-height:280px}
 .pw-2s{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:s;text-align:start}
 .pw-2s li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;column-gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg-2)}
 .pw-2s li::before{content:counter(s);grid-row:1/span 2;width:26px;height:26px;border-radius:99px;background:var(--red);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
@@ -3404,7 +3407,11 @@ function countUp(root){if(RM())return;const io=new IntersectionObserver(es=>es.f
 
 /* ---------- root render ---------- */
 let CUR_VIEW="";
+// A subscriber with no body data yet (e.g. signed in with Google and went straight to the plan page) fills in Body, Goal and Split before the dashboard.
+function setupDue(){const u=S.user;return!!(u&&!S.demo&&!window.__pwShow&&subOk()&&!noSub()&&!(+u.h>0&&+u.w>0&&u.goal))}
+function obSetup(){const u=S.user;S.ob={step:1,d:{name:u.name||"",email:u.email||"",sex:u.sex||"m",age:u.age||28,h:u.h||175,w:u.w||82,bf:"",act:2,exp:2,goal:"recomp",split:u.split||"ul",wp:u.wp||0,plan:u.plan||"y",pay:"mada",tier:u.tier||"plus",bk:[],bkp:2,xd:0,seen:{},phone:"",code:"",agree:true,__sb:1,__setup:1}};S.view="signup";save()}
 function render(){
+ if(S.view==="app"&&setupDue())obSetup();
  if(S.view!=="app")window.__pwShow=0;
  if(window.__authWait){R.innerHTML=`<div class="pw"><div class="pw-in"><p class="hint">${isAr()?"نسجّل دخولك… لحظات":"Signing you in…"}</p></div></div>`;return}
  if(window.__ctx){try{window.__ctx.revert()}catch(e){}window.__ctx=null}
@@ -4253,7 +4260,7 @@ function obPops(d,ev){const sar=t("sar"),all=PACKS.map(p=>p.id);
  else if(ev==="nobooks"){const q=obBooks({...d,bk:all});const sv=Math.round((1-q.total/q.list)*100);obUp(d,"books1",T("كتب الوصفات","Recipe books"),T(`الأربعة كلها ووفّر ${sv}%`,`All four books, save ${sv}%`),T(`الأربع كتب (105 وصفة) بـ ${q.total} ${sar} بدل ${q.list} ${sar}.`,`All four books (105 recipes) for ${q.total} ${sar} instead of ${q.list} ${sar}.`),T("أضف الأربع كتب","Add all four books"),()=>{d.bk=all})}
  else if(ev==="some"){const q=obBooks({...d,bk:all});const sv=Math.round((1-q.total/q.list)*100);obUp(d,"rest",T("كمّل مجموعتك","Complete your set"),T(`وفّر ${sv}% لو كمّلت الأربع`,`Save ${sv}% when you add all four`),T(`باقي الكتب بين يدك: الأربع كلها بـ ${q.total} ${sar} فقط بدل ${q.list} ${sar}.`,`The whole set is ${q.total} ${sar} instead of ${q.list} ${sar}.`),T("كمّل الأربع بالخصم","Complete the set"),()=>{d.bk=all})}
  else if(ev==="all"&&(d.bkp==null||d.bkp===2)){const a=obBooks({...d,bk:all,xd:0}),b=obBooks({...d,bk:all,bkp:3,xd:0});obUp(d,"life",T("فرصة","One more thing"),T("مدى الحياة بفرق بسيط","Lifetime for a small difference"),T(`بزيادة ${b.total-a.total} ${sar} بس تصير الكتب لك مدى الحياة بدل سنة.`,`Pay ${b.total-a.total} ${sar} more and keep the books for life instead of one year.`),T("حوّلها لمدى الحياة","Make it lifetime"),()=>{d.bkp=3})}}
-function signup(){const st=S.ob.step,d=S.ob.d;const steps=ob("steps");const ar=isAr();
+function signup(){const st=S.ob.step,d=S.ob.d;const steps=d.__setup||SB.on?ob("steps").slice(0,4):ob("steps");const ar=isAr();
  const bar=`<div class="ob-steps" aria-label="${T("خطوات التسجيل","Signup steps")}">${steps.map((s,i)=>`<div class="${i<st?"done":i===st?"cur":""}"><i></i><span>${s}</span></div>`).join("")}</div>`;
  let body="";
  if(st===0&&SB.on&&SB.user){const md=SB.user.user_metadata||{};if(!d.name)d.name=(md.full_name||md.name||"").trim();d.email=SB.user.email||d.email;d.__sb=1;body=`<p class="hint ob-gin">${T("دخلت بحساب","Signed in as")} <b class="ltr">${esc(SB.user.email||"")}</b></p><div class="fld"><label for="o-name">${ob("name")}</label><input id="o-name" data-o="name" value="${esc(d.name)}" autocomplete="given-name" required></div>
@@ -4293,9 +4300,9 @@ function signup(){const st=S.ob.step,d=S.ob.d;const steps=ob("steps");const ar=i
  const o=obCalc(d);const side=[[T("الاسم","Name"),esc(d.name||"—")],[t("goal"),ob("g_"+d.goal)],[t("split_lbl"),PROG[d.split][L()]],[t("plan_lbl"),planName(d.plan)],[ob("yourplan"),nf(o.kcal)+" kcal"]];
  return`<div class="ob"><div class="ob-main"><header class="ob-top"><button class="brand" data-home aria-label="${T("الرجوع للموقع","Back to website")}"><img class="mono" src="${MONO}" alt="" width="28"><span class="wm">${LOGOSVG}</span></button><div style="display:flex;gap:6px">${themeBtn()}<button class="ibtn t" data-lang>${ar?"EN":"ع"}</button></div></header>
  ${st<5?bar:""}
- <main class="ob-body" id="main"><div class="ob-head"><p class="eyebrow">${st<5?`<span class="num">0${st+1}</span> / 05`:"ONEHARDSET"}</p><h1 class="h1">${st===0&&SB.on&&SB.user?T("كمّل بياناتك","Finish your profile"):head}</h1>${sub?`<p class="sub">${sub}</p>`:""}</div>
+ <main class="ob-body" id="main"><div class="ob-head"><p class="eyebrow">${st<5?`<span class="num">0${st+1}</span> / 0${steps.length}`:"ONEHARDSET"}</p><h1 class="h1">${st===0&&SB.on&&SB.user?T("كمّل بياناتك","Finish your profile"):head}</h1>${sub?`<p class="sub">${sub}</p>`:""}</div>
  <form class="ob-form" novalidate onsubmit="return false">${body}
- <div class="ob-nav">${st>0&&st<5?`<button type="button" class="btn btn-o" data-ob="-1">${ob("back")}</button>`:"<span></span>"}<button type="submit" class="btn ${st>=4?"btn-r":"btn-ink"}" data-ob="1">${st===4?ob("startTrial"):st===5?ob("go"):ob("next")} ${IC.arr}</button></div></form></main></div>
+ <div class="ob-nav">${st>0&&st<5?`<button type="button" class="btn btn-o" data-ob="-1">${ob("back")}</button>`:"<span></span>"}<button type="submit" class="btn ${st>=4?"btn-r":"btn-ink"}" data-ob="1">${st===3&&S.ob.d.__setup?T("ابدأ التمرين","Start training"):st===3&&SB.on?T("اختر باقتك","Choose your plan"):st===4?ob("startTrial"):st===5?ob("go"):ob("next")} ${IC.arr}</button></div></form></main></div>
  <aside class="ob-side" aria-hidden="true"><img class="mono mono" src="${MONO}" alt=""><div class="big">${st<5?[T("حساب واحد.<br>كل شي فيه.","One account.<br>Everything in it."),T("أرقامك<br>تبني خطتك.","Your numbers<br>build your plan."),T("الهدف<br>يحدد الوقود.","The goal<br>sets the fuel."),T("نفس الفوليوم.<br>جدولك أنت.","Same volume.<br>Your schedule."),T("14 يوم<br>علينا.","14 days<br>on us.")][st]:T("حيّاك<br>الله.","You're<br>in.")}</div>
  <div class="sum">${side.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join("")}</div></aside></div>`}
 function bindSignup(){const d=S.ob.d;
@@ -4316,12 +4323,13 @@ function bindSignup(){const d=S.ob.d;
   if(dir>0&&st===1&&[d.age,d.h,d.w].some(v=>!(+v>0))){toast(T("كمّل قياساتك","Fill in your measurements"));return}
   if(dir>0&&st===2&&!d.splitPicked){d.split=d.exp==1?"fb":d.exp==3?"ppl":"ul"}
   if(dir>0&&st===4&&!d.agree){toast(T("وافق على سياسة الاستبدال والاسترجاع أول","Please accept the refund policy first"));return}
-  if(dir>0&&st===5){let __cx={days:0,book:null};try{d.agreeAt=today();__cx=admRecord(d)||__cx}catch(e){console.warn(e)}S.user={name:d.name.trim(),email:d.email,split:d.split,wp:d.wp,trial:addDays(today(),__cx.days||0),tier:d.tier,plan:d.plan,pay:d.pay,goal:d.goal,sex:d.sex,age:+d.age,h:+d.h,w:+d.w,bf:d.bf?+d.bf:null,exp:d.exp};
+  if(dir>0&&st===3&&d.__setup){Object.assign(S.user,{split:d.split,wp:d.wp,goal:d.goal,sex:d.sex,age:+d.age,h:+d.h,w:+d.w,bf:d.bf?+d.bf:null,exp:d.exp});S.calc={sex:d.sex,age:+d.age,h:+d.h,w:+d.w,act:+d.act,goal:d.goal};if(!S.cut)S.cut={start:today(),base:+d.w,bf:d.bf?+d.bf:20,pro:1.8,carb:2,fat:.5,w:{[today()]:+d.w},g:{}};S.ob=null;go2("app","today");toast(T("جاهز! هذي خطتك، يلا نبدأ.","All set! Here is your plan."));return}
+  if(dir>0&&(st===5||st===3&&SB.on&&!d.__setup)){/* real accounts: after the split, straight to the plans page */let __cx={days:0,book:null};try{d.agreeAt=today();__cx=admRecord(d)||__cx}catch(e){console.warn(e)}S.user={name:d.name.trim(),email:d.email,split:d.split,wp:d.wp,trial:addDays(today(),__cx.days||0),tier:d.tier,plan:d.plan,pay:d.pay,goal:d.goal,sex:d.sex,age:+d.age,h:+d.h,w:+d.w,bf:d.bf?+d.bf:null,exp:d.exp};
    S.logs={};S.sessions=[];S.swaps={};S.active=null;S.woHidden=false;S.demo=false;S.daily={};
    S.calc={sex:d.sex,age:+d.age,h:+d.h,w:+d.w,act:+d.act,goal:d.goal};
    S.cut={start:today(),base:+d.w,bf:d.bf?+d.bf:20,pro:1.8,carb:2,fat:.5,w:{[today()]:+d.w},g:{}};S.ib=[];
-   {const bi=d.bkp==null?2:d.bkp;(d.bk||[]).forEach(id=>pkBuy(id,bi,false));if(__cx.book&&!(d.bk||[]).includes(__cx.book))pkBuy(__cx.book,bi,false)}S.ob=null;go2("app","today");if(needPay())payGo({kind:"plan",tier:d.tier||"plus",plan:d.plan||"y"});return}
-  S.ob.step=Math.max(0,st+dir);if(S.ob.step===4&&dir>0){try{adTrack("checkout",{value:obBooks(d).total})}catch(e){}}save();render();scrollTo({top:0})})}
+   {const bi=d.bkp==null?2:d.bkp;(d.bk||[]).forEach(id=>pkBuy(id,bi,false));if(__cx.book&&!(d.bk||[]).includes(__cx.book))pkBuy(__cx.book,bi,false)}S.ob=null;go2("app","today");if(needPay()&&st===5)payGo({kind:"plan",tier:d.tier||"plus",plan:d.plan||"y"});return}
+  S.ob.step=Math.max(d.__setup?1:0,st+dir);if(S.ob.step===4&&dir>0){try{adTrack("checkout",{value:obBooks(d).total})}catch(e){}}save();render();scrollTo({top:0})})}
 
 /* =====================================================================
    APP SHELL
@@ -5457,6 +5465,23 @@ async function sbPullPublic(){if(!SB.on)return;try{const{data}=await SB.cl.from(
 
 /* ---------- Moyasar checkout (server prices, hosted payment page) ---------- */
 const PAYK="ohs.paypend";
+function mysrLoad(){if(window.Moyasar)return Promise.resolve();return new Promise((ok,no)=>{const v="https://cdn.jsdelivr.net/npm/moyasar-payment-form@2.3.3/dist/";const l=document.createElement("link");l.rel="stylesheet";l.href=v+"moyasar.css";document.head.appendChild(l);const sc=document.createElement("script");sc.src=v+"moyasar.umd.min.js";sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+/* One-step checkout: the trial's card form runs on our page; once the card is saved, the books are charged to it. */
+async function pwCombo(){const T=(a,e)=>isAr()?a:e;if(window.__payBusy)return;window.__payBusy=1;const bk=pwbTotal(),plan=TIERP[PW.tier][PW.plan];
+ try{const{data,error}=await SB.cl.functions.invoke("moyasar",{body:{action:"sub_start",tier:PW.tier,plan:PW.plan,origin:location.origin}});
+  if(data&&data.already){window.__payBusy=0;let b=null;try{b=JSON.parse(sessionStorage.getItem(PWBK)||"null");sessionStorage.removeItem(PWBK)}catch(x){}await entSync();if(b&&b.length)await pwBooksCharge(b);return}
+  if(error||!data||!data.id)throw error||new Error("sub");
+  let pk="",amt=100;try{const ps=await(await fetch("https://api.moyasar.com/v1/public_subscriptions/"+data.id)).json();pk=ps.account&&ps.account.publishable_key||"";if(ps.amount_due>0)amt=ps.amount_due}catch(x){}
+  if(!pk){location.href=data.url;return}
+  await mysrLoad();window.__payBusy=0;
+  modal(`<div class="pw-mf"><p class="eyebrow">${T("الدفع الآمن عبر ميسر","Secure payment by Moyasar")}</p><h2>${T("أدخل بطاقتك مرة وحدة","Enter your card once")}</h2><div class="pw-mfs"><div><span>${T("كتب الوصفات وتحديثاتها","Recipe books and updates")}</span><b class="num">${bk} ${t("sar")}</b></div><small>${T("تنخصم الحين من نفس البطاقة","Charged now to the same card")}</small><div><span>${T("الاشتراك","Plan")}: ${PW.tier==="plus"?"Plus":T("عادي","Standard")}</span><b class="num">${plan} ${t("sar")}</b></div><small>${T("بعد 14 يوم، ونذكّرك قبلها. نحجز 1 ريال للتحقق من البطاقة ويرجع لك.","After 14 days, with a reminder first. A 1 SAR card check is released.")}</small></div><div class="mysr-form"></div></div>`,"wide");
+  Moyasar.init({element:".mysr-form",amount:amt,currency:"SAR",description:"ONEHARDSET "+(PW.tier==="plus"?"Plus":"Standard"),publishable_api_key:pk,callback_url:location.origin+"/?ms=1",subscription_id:data.id,methods:["creditcard"],supported_networks:["mada","visa","mastercard"],credit_card:{save_card:true},language:isAr()?"ar":"en"});
+ }catch(e){console.warn("pwCombo",e);window.__payBusy=0;closeModal();toast(T("تعذّر فتح الدفع. جرّب مرة ثانية.","Couldn't open the payment. Please try again."))}}
+async function pwBooksCharge(bks){const T=(a,e)=>isAr()?a:e;toast(T("بدأت تجربتك! نخصم الكتب من بطاقتك…","Trial started! Charging the books to your card…"));
+ try{const{data}=await SB.cl.functions.invoke("moyasar",{body:{action:"sub_books",items:bks,origin:location.origin}});
+  if(data&&data.paid){await entSync();S.view="app";S.tab="today";save();try{render()}catch(x){}toast(T("تم! بدأت تجربتك والكتب صارت عندك.","Done! Your trial has started and the books are yours."));return}
+  if(data&&data.url){location.href=data.url;return}}catch(e){console.warn("sub_books",e)}
+ toast(T("ما قدرنا نخصم الكتب من البطاقة. نكمل في صفحة الدفع…","Couldn't charge the books to the card. Opening the payment page…"));setTimeout(()=>payGo({kind:"packs",items:bks}),1400)}
 async function payGo(item){const T=(a,e)=>isAr()?a:e;
  if(!SB.on){toast(T("الدفع غير متاح الحين. جرّب بعد شوي.","Payments are unavailable right now. Try again shortly."));return}
  if(!SB.user||sbStaffRole(SB.role)){try{sessionStorage.setItem(PAYK,JSON.stringify(item))}catch(e){}closeModal();toast(T("سجّل دخولك عشان تكمل الشراء.","Sign in to finish your purchase."));setTimeout(()=>{try{loginModal()}catch(e){}},250);return}
@@ -5505,7 +5530,7 @@ function ldHide(){const c=document.getElementById("ld");if(!c||window.__authWait
 // Opening the app while signed in (also coming back from the payment page): keep the HS loader up until we know the plan, so the dashboard never flashes.
 try{if(S&&S.view==="app"&&S.user&&!S.demo&&!/[?&](code|ms)=/.test(location.search)||/[?&]ms=0/.test(location.search)){window.__bootWait=1;ldShow("");setTimeout(()=>{if(window.__bootWait){window.__bootWait=0;try{render()}catch(e){}}},7000)}}catch(e){}
 try{if(/[?&]code=/.test(location.search)){window.__authWait=1;ldShow("");setTimeout(()=>{if(window.__authWait){window.__authWait=0;try{render()}catch(e){}}},10000)}}catch(e){}
-try{if(new URLSearchParams(location.search).get("ms")==="1"){window.__subWait=1;ldShow((()=>{let b=0;try{b=!!sessionStorage.getItem(PWBK)}catch(e){}return b?(isAr()?"نفعّل تجربتك… وبعدها ننقلك لدفع الكتب":"Starting your trial… then on to the books"):(isAr()?"نفعّل تجربتك المجانية…":"Starting your free trial…")})());setTimeout(()=>{if(window.__subWait){window.__subWait=0;try{render()}catch(e){}}},20000)}}catch(e){}
+try{if(new URLSearchParams(location.search).get("ms")==="1"){window.__subWait=1;ldShow((()=>{let b=0;try{b=!!sessionStorage.getItem(PWBK)}catch(e){}return b?(isAr()?"نفعّل تجربتك وندفع الكتب…":"Starting your trial and paying for the books…"):(isAr()?"نفعّل تجربتك المجانية…":"Starting your free trial…")})());setTimeout(()=>{if(window.__subWait){window.__subWait=0;try{render()}catch(e){}}},20000)}}catch(e){}
 function payWall(){const T=(a,e)=>isAr()?a:e;
  if(!window.__subChecked&&!(S.user&&S.user.sub))return`<div class="pw"><div class="pw-in"><p class="hint">${T("نتحقق من اشتراكك…","Checking your plan…")}</p></div></div>`;
  const st=S.user.sub&&S.user.sub.status;const bad=st==="canceled"||st==="expired";
@@ -5526,8 +5551,8 @@ function payWall(){const T=(a,e)=>isAr()?a:e;
   ${PACKS.every(x=>pkOwn(x.id))?"":`<div class="pw-cb">${pwBooks()}</div>`}
   <div class="pw-cc">
   ${pwBill(bad)}
-  ${PWB.sel.length&&!bad?`<ol class="pw-2s"><li><b>${T("تسجّل بطاقتك للتجربة","Add your card for the trial")}</b><span>${T("ما ينسحب شي الحين، والاشتراك يبدأ بعد 14 يوم.","Nothing is charged now; the plan starts after 14 days.")}</span></li><li><b>${T("تدفع الكتب","Pay for the books")} <span class="num">${pwbTotal()}</span> ${t("sar")}</b><span>${T("ننقلك لها تلقائيًا أول ما تسجّل البطاقة.","We take you there right after the card step.")}</span></li></ol>`:""}
-  <button class="btn btn-r block lg" data-pwgo>${bad?T("رجّع اشتراكي","Restart my plan"):PWB.sel.length?T("ابدأ التجربة، بعدها ادفع الكتب","Start the trial, then pay for the books"):T("ابدأ تجربتي المجانية","Start my free trial")}</button>
+  ${PWB.sel.length&&!bad?`<p class="pw-1s">${T(`تدخل بطاقتك مرة وحدة: ينخصم <b class="num">${pwbTotal()}</b> ريال للكتب الحين، والاشتراك يبدأ بعد 14 يوم.`,`Enter your card once: <b class="num">${pwbTotal()}</b> SAR for the books now, the plan starts after 14 days.`)}</p>`:""}
+  <button class="btn btn-r block lg" data-pwgo>${bad?T("رجّع اشتراكي","Restart my plan"):PWB.sel.length?T("ابدأ التجربة وادفع الكتب","Start the trial and pay for the books"):T("ابدأ تجربتي المجانية","Start my free trial")}</button>
   <p class="hint pw-fine">${bad?T(`ينسحب ${p} ريال الحين.`,`${p} SAR is charged now.`):T(`بعد 14 يوم ينسحب ${p} ريال، ونذكّرك قبلها.`,`After 14 days you're charged ${p} SAR. We'll remind you first.`)} ${ob("payNote")}</p>
   <button class="btn btn-o block lg pw-bonly" data-pwbonly>${T("أبي الكتب بس، بدون اشتراك التدريب","Just the books, no training plan")}</button>
   </div></div>
@@ -5542,7 +5567,7 @@ document.addEventListener("click",e=>{const T=(a,b)=>isAr()?a:b;
  if(e.target.closest("[data-pwall]")){PWB.sel=PWB.sel.length===PACKS.length?[]:PACKS.map(p=>p.id);render();return}
  const bk=e.target.closest("[data-pwbk]");if(bk){const id=bk.dataset.pwbk;PWB.sel=PWB.sel.includes(id)?PWB.sel.filter(x=>x!==id):PWB.sel.concat(id);render();return}
  if(e.target.closest("[data-pwbonly]")){if(!PWB.sel.length){const b=document.querySelector(".pw-bks");if(b)b.scrollIntoView({behavior:"smooth",block:"center"});toast(isAr()?"اختر الكتب اللي تبيها أول":"Pick the books you want first");return}payGo({kind:"packs",items:PWB.sel.map(id=>({id,per:PWB.per,upd:UPD}))});return}
- if(e.target.closest("[data-pwgo]")){try{if(PWB.sel.length)sessionStorage.setItem(PWBK,JSON.stringify(PWB.sel.map(id=>({id,per:PWB.per,upd:UPD}))));else sessionStorage.removeItem(PWBK)}catch(x){}payGo({kind:"plan",tier:PW.tier,plan:PW.plan});return}
+ if(e.target.closest("[data-pwgo]")){try{if(PWB.sel.length)sessionStorage.setItem(PWBK,JSON.stringify(PWB.sel.map(id=>({id,per:PWB.per,upd:UPD}))));else sessionStorage.removeItem(PWBK)}catch(x){}if(PWB.sel.length&&SB.on&&SB.user)pwCombo();else payGo({kind:"plan",tier:PW.tier,plan:PW.plan});return}
  if(e.target.closest("[data-pwbooks]")){window.__pwShow=0;S.user.plan="none";S.tab="books";save();render();return}
  if(e.target.closest("[data-pwout]")){(async()=>{try{await SB.cl.auth.signOut()}catch(x){}SB.user=null;S.user=null;S.view="site";save();render();scrollTo(0,0)})();return}
  if(e.target.closest("[data-subcancel]")){modal(`<p class="eyebrow">${T("إلغاء الاشتراك","Cancel plan")}</p><h2>${T("متأكد تبي تلغي؟","Cancel your plan?")}</h2><p class="hint" style="margin:8px 0 16px">${T("ما ينسحب منك شي بعد الحين، ويبقى حسابك شغّال لين نهاية الفترة الحالية. تقدر ترجعه قبلها.","You won't be charged again, and your access stays until the end of the current period. You can undo this before then.")}</p><div style="display:grid;gap:8px"><button class="btn btn-r block" data-subcancelok>${T("ألغِ الاشتراك","Cancel plan")}</button><button class="btn btn-o block" data-x>${T("رجوع","Back")}</button></div>`);return}
@@ -5560,7 +5585,7 @@ async function payAfterLogin(){const T=(a,e)=>isAr()?a:e;if(!SB.user||sbStaffRol
  if(ms!==null){try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
   let ok=false;for(let i=0;i<6&&!ok;i++){await entSync();ok=subOk();if(!ok&&ms==="1")await new Promise(r=>setTimeout(r,2000));else break}window.__subWait=0;if(!ok){try{render()}catch(e){}}
   let bks=null;try{bks=JSON.parse(sessionStorage.getItem(PWBK)||"null");sessionStorage.removeItem(PWBK)}catch(e){}
-  if(ok&&bks&&bks.length){toast(T("بدأت تجربتك! نكمل دفع الكتب…","Trial started! Now the books…"));setTimeout(()=>payGo({kind:"packs",items:bks}),1200);return}
+  if(ok&&bks&&bks.length){await pwBooksCharge(bks);return}
   if(ok){S.view="app";S.tab="today";save();try{render()}catch(e){}toast(S.user.sub.status==="trialing"?T("بدأت تجربتك المجانية. 14 يوم كاملة لك!","Your 14-day free trial has started!"):T("اشتراكك فعّال.","Your plan is active."))}
   else if(ms==="1")toast(T("ما اكتمل تسجيل البطاقة. جرّب مرة ثانية.","Card setup didn't finish. Please try again."));
   return}
@@ -5569,10 +5594,10 @@ async function payAfterLogin(){const T=(a,e)=>isAr()?a:e;if(!SB.user||sbStaffRol
  if(pend)setTimeout(()=>payGo(pend),600)}
 async function sbOnSession(ses,ev){
  if(!SB.on)return;
- if(!ses||!ses.user){SB.user=null;SB.role=null;if((window.__authWait||window.__bootWait)&&ev==="INITIAL_SESSION"){window.__authWait=0;window.__bootWait=0;try{render()}catch(e){}}return}
+ if(!ses||!ses.user){SB.user=null;SB.role=null;SB.pulled=0;if((window.__authWait||window.__bootWait)&&ev==="INITIAL_SESSION"){window.__authWait=0;window.__bootWait=0;try{render()}catch(e){}}return}
  window.__authWait=0;
  if(SB.invHash&&(ev==="SIGNED_IN"||ev==="INITIAL_SESSION")&&!SB.invDone){SB.invDone=1;try{history.replaceState(null,"",location.pathname)}catch(x){}[900,2500].forEach(ms=>setTimeout(()=>{if(!document.getElementById("np-f"))sbNewPw()},ms))}if((ev==="SIGNED_IN"||ev==="INITIAL_SESSION")&&sbIsRec(ses)&&!SB.recDone){SB.recDone=1;[900,2500].forEach(ms=>setTimeout(()=>{if(!document.getElementById("np-f"))sbNewPw()},ms))}
- if(SB.user&&SB.user.id===ses.user.id&&ev!=="SIGNED_IN"&&ev!=="INITIAL_SESSION")return;
+ if(SB.user&&SB.user.id===ses.user.id&&(SB.pulled===ses.user.id||ev!=="SIGNED_IN"&&ev!=="INITIAL_SESSION"))return;/* repeat SIGNED_IN (tab focus) must not re-pull and overwrite unsaved local edits */
  SB.user=ses.user;
  let pr=null;try{const r=await SB.cl.from("profiles").select("*").eq("id",ses.user.id).maybeSingle();pr=r.data}catch(e){}
  SB.role=(pr&&pr.role)||"customer";
@@ -5590,7 +5615,7 @@ async function sbOnSession(ses,ev){
   return}
  // customer: pull cloud state
  try{
-  const r=await SB.cl.from("user_state").select("data,updated_at").eq("user_id",ses.user.id).maybeSingle();
+  const r=await SB.cl.from("user_state").select("data,updated_at").eq("user_id",ses.user.id).maybeSingle();SB.pulled=ses.user.id;
   SB.pulling=true;
   if(r.data&&r.data.data&&r.data.data.user){const c=r.data.data;const keep={view:S.view};Object.assign(S,c);S.demo=false;S.ob=null;if(S.view==="admin"||S.view==="signup")S.view="site";save();SB.pulling=false;
    if(!/#.*(demo)/i.test(location.hash)){S.view="app";S.tab=S.tab||"today"}save();render();scrollTo(0,0)}
