@@ -2514,6 +2514,75 @@ html[dir=ltr] #cx-f:not(.in-app){bottom:calc(84px + env(safe-area-inset-bottom,0
 @keyframes cxd{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
 @media(max-width:560px){#cx-p{left:8px;width:calc(100vw - 16px);height:calc(100dvh - 90px);bottom:calc(8px + env(safe-area-inset-bottom,0px));border-radius:22px}}
 @media(prefers-reduced-motion:reduce){.cx-orb,.cx-orb i,#cx-f::before,#cx-f::after{animation:none!important}}
+/* homepage: AI coach showcase */
+.ag4{background:#141111}
+.ag4-in{display:grid;gap:clamp(14px,2.4vh,28px);justify-items:center;text-align:center;color:#fff}
+.ag4-h{display:grid;gap:12px;justify-items:center;max-width:820px}
+.ag4 .big4{font-size:clamp(34px,4.6vw,70px)}
+.ag4 .lead4{max-width:44em;font-size:clamp(14px,1.2vw,18px)}
+.ag4-g{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:center;width:100%;text-align:start}
+.ag4-c{display:grid;gap:clamp(12px,2vh,22px)}
+.ag4-c:first-child .ag4-k:nth-child(2){margin-inline-start:clamp(0px,2vw,36px)}
+.ag4-c:last-child .ag4-k:nth-child(1){margin-inline-end:clamp(0px,2vw,36px)}
+.ag4-k{position:relative;padding:clamp(14px,2vh,22px) clamp(16px,1.6vw,24px);border-radius:20px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(160deg,rgba(var(--rgb),.16),rgba(255,255,255,.03) 45%);backdrop-filter:blur(8px);display:grid;gap:7px;transition:transform .4s var(--ease),border-color .3s}
+.ag4-k:hover{transform:translateY(-4px);border-color:rgba(var(--rgb),.55)}
+.ag4-k .n{position:absolute;top:12px;inset-inline-end:16px;font-size:12px;color:var(--mute);letter-spacing:.1em}
+.ag4-k h3{margin:0;font-size:clamp(16px,1.35vw,20px);font-weight:700}
+.ag4-k p{margin:0;font-size:clamp(12.5px,1vw,14px);line-height:1.65;color:rgba(255,255,255,.72)}
+.ag4-k ul{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:5px;font-size:12.5px;color:rgba(255,255,255,.85)}
+.ag4-k li{display:flex;align-items:center;gap:8px}
+.ag4-k li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red)}
+.ag4-p{position:relative;display:grid;place-items:center}
+.ag4 .mjp{width:min(100%,calc((100svh - 300px)*.49),330px);min-width:230px}
+.ag-s{display:flex;flex-direction:column;background:linear-gradient(180deg,#1b1515,#0f0c0c);font-size:11.5px}
+.ag-top{display:grid;justify-items:center;gap:3px;padding:20px 10px 8px;border-bottom:1px solid rgba(255,255,255,.07)}
+.ag-top .cx-orb{--s:54px}.ag-top b{font-size:12.5px}.ag-top small{color:var(--pm);font-size:9.5px;letter-spacing:.12em}
+.ag-m{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;padding:10px;transition:opacity .45s}
+.ag-m.fade{opacity:0}
+.ag-b{max-width:88%;padding:8px 10px;border-radius:14px;line-height:1.55;font-size:11.5px;animation:cxMsg .35s cubic-bezier(.2,1.2,.4,1) both}
+.ag-b.u{align-self:flex-end;background:linear-gradient(135deg,#ff3a40,#c9121a);color:#fff;border-end-end-radius:4px}
+.ag-b.u.ph{padding:4px;background:#2a2222}.ag-b.u.ph svg{display:block;border-radius:8px}
+.ag-b.a{align-self:flex-start;background:rgba(255,255,255,.08);border-end-start-radius:4px}
+.ag-chip{display:block;margin-top:7px}
+.ag-chip .x,.ag-chip .y{display:inline-block;padding:5px 11px;border-radius:99px;font-size:10.5px;font-weight:700}
+.ag-chip .x{background:linear-gradient(135deg,#ff3a40,#c9121a);color:#fff;box-shadow:0 0 12px rgba(var(--rgb),.5)}
+.ag-chip .y{display:none;background:rgba(52,210,123,.16);color:#34d27b}
+.ag-chip.ok .x{display:none}.ag-chip.ok .y{display:inline-block;animation:cxMsg .35s both}
+.ag-in{display:flex;align-items:center;justify-content:space-between;margin:0 10px 12px;padding:6px 6px 6px 12px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--pm);font-size:10.5px}
+.ag-in .cm{flex:none;margin-inline-end:8px;color:#fff;opacity:.85}.ag-in span{flex:1}
+.ag-s{position:relative}
+.ag-cam{position:absolute;inset:0;z-index:5;background:#000;opacity:0;transition:opacity .35s;display:grid}
+.ag-cam.in{opacity:1}
+.ag-cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.6s ease-out}
+.ag-cam.in img{transform:scale(1)}
+.ag-cam i{position:absolute;width:26px;height:26px;border:2.5px solid #fff;opacity:.9}
+.ag-cam .c1{top:22%;inset-inline-start:12%;border-width:2.5px 0 0 2.5px;border-top-left-radius:8px}
+.ag-cam .c2{top:22%;inset-inline-end:12%;border-width:2.5px 2.5px 0 0;border-top-right-radius:8px}
+.ag-cam .c3{bottom:30%;inset-inline-start:12%;border-width:0 0 2.5px 2.5px;border-bottom-left-radius:8px}
+.ag-cam .c4{bottom:30%;inset-inline-end:12%;border-width:0 2.5px 2.5px 0;border-bottom-right-radius:8px}
+.ag-cam .ag-sh{position:absolute;bottom:7%;left:50%;width:50px;height:50px;margin-left:-25px;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;transition:transform .15s}
+.ag-cam .ag-sh b{width:38px;height:38px;border-radius:50%;background:#fff;transition:transform .15s}
+.ag-cam.press .ag-sh b{transform:scale(.8)}
+.ag-cam::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.ag-cam.flash::after{opacity:.95;transition:opacity .05s}
+.ag-b.u.ph img{display:block;width:100%;max-width:150px;height:auto;border-radius:10px}
+.ag-in i{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#ff3a40,#c9121a)}
+.ag4-d{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 14px 3px rgba(var(--rgb),.7);animation:agf 7s ease-in-out infinite;pointer-events:none}
+.ag4-d.d1{top:8%;inset-inline-start:-14%}.ag4-d.d2{bottom:14%;inset-inline-end:-16%;animation-delay:-2.5s;width:5px;height:5px}.ag4-d.d3{top:42%;inset-inline-end:-26%;animation-delay:-4.5s}
+@keyframes agf{0%,100%{transform:translate(0,0);opacity:.4}50%{transform:translate(14px,-26px);opacity:1}}
+.ag4-cta{margin-top:2px}
+html.deckon .ag4-in{padding-block:90px 34px}
+@media(max-height:800px){.ag4 .lead4{display:none}}
+@media(max-width:900px){
+ .ag4-in{gap:14px;padding-block:84px 30px}
+ .ag4-g{grid-template-columns:1fr;gap:14px}
+ .ag4-p{order:-1}.ag4 .mjp{width:min(62vw,calc((100svh - 360px)*.49),280px);min-width:0;border-radius:36px;padding:7px}.ag4 .mjp .scr{border-radius:29px}
+ .ag4-c{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:4px;margin-inline:calc(-1 * clamp(20px,5vw,72px));padding-inline:clamp(20px,5vw,72px);scrollbar-width:none}
+ .ag4-c::-webkit-scrollbar{display:none}
+ .ag4-c .ag4-k{flex:0 0 78%;scroll-snap-align:center;margin:0!important}
+ .ag4-d{display:none}
+}
+@media(prefers-reduced-motion:reduce){.ag4-d{animation:none}}
 @media(min-width:900px){.wa-f.in-app{bottom:20px}}
 .lg-bar{display:grid;gap:12px;justify-items:center;text-align:center;margin-top:28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14)}
 .lg-ig{display:inline-flex;padding:11px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:600;font-size:14px}
@@ -3546,7 +3615,7 @@ function curtain(fn){if(!HAS_GSAP()){fn();return}const c=document.createElement(
  gsap.timeline().fromTo(c,{clipPath:"circle(0% at 50% 50%)"},{clipPath:"circle(150% at 50% 50%)",duration:.7,ease:"power4.inOut"}).fromTo(c.querySelector("img"),{scale:.5,opacity:0},{scale:1,opacity:1,duration:.3},"-=.25").add(()=>{fn();window.scrollTo(0,0)}).to(c,{clipPath:"circle(0% at 50% 50%)",duration:.6,ease:"power4.inOut",delay:.1}).add(()=>c.remove())}
 
 /* ---------- chapters ---------- */
-const CH=()=>[["hook",T("البداية","Start")],["problem",T("المشكلة","The problem")],["coach",T("الحل","The fix")],["plan",T("الخطة","The plan")],["day",T("يومك","Your day")],["platform",T("المنصة","Platform")],["try",T("جرّب","Try it")],["library",T("المكتبة","Library")],["fuel",T("التغذية","Fuel")],["recipes",T("الوصفات","Recipes")],["meals",T("جرّب وصفة","Try a recipe")],["result",T("النتيجة","Results")],["pricing",T("الاشتراكات","Plans")],["store",T("المتجر","Store")],["start",T("ابدأ","Begin")]];
+const CH=()=>[["hook",T("البداية","Start")],["agent",T("المدرب الذكي","AI coach")],["problem",T("المشكلة","The problem")],["coach",T("الحل","The fix")],["plan",T("الخطة","The plan")],["day",T("يومك","Your day")],["platform",T("المنصة","Platform")],["try",T("جرّب","Try it")],["library",T("المكتبة","Library")],["fuel",T("التغذية","Fuel")],["recipes",T("الوصفات","Recipes")],["meals",T("جرّب وصفة","Try a recipe")],["result",T("النتيجة","Results")],["pricing",T("الاشتراكات","Plans")],["store",T("المتجر","Store")],["start",T("ابدأ","Begin")]];
 let DECK={i:0,busy:false,on:false,obs:null};
 const deckMode=()=>HAS_GSAP()&&!!window.Observer&&matchMedia("(min-width: 900px) and (min-height: 620px)").matches&&!matchMedia("(pointer: coarse) and (hover: none) and (max-width: 1100px)").matches;
 
@@ -4113,6 +4182,37 @@ function sTry(){const ar=isAr(),T=(a,e)=>ar?a:e,st=mjSteps(ar);
  <div class="ctas" data-a="up"><button class="pill red lg" data-start>${T("ابدأ 14 يوم مجانًا","Start 14 days free")} ${IC.arr}</button></div>
  <div class="tr4-app" data-a="up"><p><em>${T("قريبًا","Coming soon")}</em> ${T("التطبيق على App Store و Google Play. نزّله على جوالك واستخدمه بسرعة وبساطة.","The app on the App Store and Google Play. Install it on your phone and use it fast and simple.")}</p>${storeBadges()}</div></div>
  <div class="tr4-p" data-a="phone">${mjPhoneHTML(ar)}</div></div></section>`}
+/* ---------- Homepage: AI coach showcase ---------- */
+const AG={run:0,t:[]};
+function agentStop(){AG.run++;AG.t.forEach(clearTimeout);AG.t=[]}
+function agentScenes(ar){const T=(a,e)=>ar?a:e;return[
+ {u:"photo",a:`${T("كبسة دجاج تقريبًا","Chicken kabsa, roughly")}\n${T("720 سعرة · بروتين 38g · كارب 85g · دهون 22g","720 kcal · P 38g · C 85g · F 22g")}`,chip:[T("أضف لسعرات اليوم","Add to today"),T("أُضيفت لسعرات اليوم","Added to today")]},
+ {u:T("مشيت 8000 خطوة أمس","I walked 8000 steps yesterday"),a:T("تمام، عدّلتها لك.","Done, I updated it."),chip:[T("عدّل الخطوات","Update steps"),T("خطوات أمس: 8,000","Yesterday: 8,000 steps")]},
+ {u:T("وش آكل الليلة؟ أبي بروتين عالي","What do I eat tonight? High protein"),a:`${T("من كتابك Full Protein:","From your Full Protein book:")}\n${T("وعاء البروتين بالموز","Banana protein bowl")}\n${T("502 سعرة · بروتين 58g","502 kcal · P 58g")}`,chip:[T("أضف لسعرات اليوم","Add to today"),T("أُضيفت لسعرات اليوم","Added to today")]}]}
+function agentInit(){agentStop();const box=document.querySelector(".ag4 .ag-m");if(!box)return;const ar=isAr(),tok=AG.run,sc=agentScenes(ar);
+ const alive=()=>tok===AG.run&&document.body.contains(box),sl=ms=>new Promise(r=>AG.t.push(setTimeout(r,ms)));
+ const el=(c,h)=>{const d=document.createElement("div");d.className=c;d.innerHTML=h;box.appendChild(d);return d};
+ const PH='<img src="img/agent-kabsa.jpg" alt="" width="170" height="128">';
+ (async()=>{while(alive()){box.innerHTML="";for(const s of sc){if(!alive())return;
+   if(s.u==="photo"){const sc=box.parentNode,cam=document.createElement("div");cam.className="ag-cam";cam.innerHTML='<img src="img/agent-kabsa.jpg" alt=""><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><span class="ag-sh"><b></b></span><em></em>';sc.appendChild(cam);await sl(60);cam.classList.add("in");await sl(1500);if(!alive()){cam.remove();return}cam.classList.add("press");await sl(380);cam.classList.add("flash");await sl(260);cam.remove();if(!alive())return}
+   el("ag-b u"+(s.u==="photo"?" ph":""),s.u==="photo"?PH:esc(s.u));await sl(700);if(!alive())return;
+   const tp=el("ag-b a tp",'<span class="cx-dot"><i></i><i></i><i></i></span>');await sl(1100);if(!alive())return;tp.remove();
+   const a=el("ag-b a",`${esc(s.a).replace(/\n/g,"<br>")}<span class="ag-chip"><span class="x">${esc(s.chip[0])}</span><span class="y">&#10003; ${esc(s.chip[1])}</span></span>`);
+   await sl(1100);if(!alive())return;a.querySelector(".ag-chip").classList.add("ok");await sl(1900)}
+  if(!alive())return;await sl(1500);box.classList.add("fade");await sl(450);box.classList.remove("fade")}})()}
+function sAgent(){const ar=isAr(),T=(a,e)=>ar?a:e;
+ const K=[[T("صوّر وجبتك","Photo your meal"),T("صوّر أي وجبة، حتى برا البيت، والمدرب يقدّر سعراتها وماكروزها.","Snap any meal, even eating out, and the coach estimates calories and macros."),[T("كبسة، مندي، برغر، أي شي","Kabsa, mandi, burgers, anything"),T("تنضاف ليومك بضغطة","Added to your day in one tap"),T("تراجع لو ما عجبك الرقم","Undo if the number is off")]],
+  [T("عدّل بالكلام","Edit by talking"),T("قل له رقمك وهو يعدّله، بدل ما تدخله بيدك.","Tell it your number and it updates it, no typing into fields."),[T("الخطوات وسعرات اليوم","Steps and daily calories"),T("اليوم أو أمس","Today or yesterday"),T("يطلب تأكيدك قبل أي تغيير","Asks you before any change")]],
+  [T("وصفات من كتبك","Recipes from your books"),T("يختار لك من الكتب اللي اشتريتها حسب اللي باقي لك من ماكروز.","Picks from the books you own, based on the macros you have left."),[T("بروتين عالي وسعرات واطية","High protein, low calorie"),T("ماكروز كل وصفة جاهزة","Macros on every recipe"),T("تنضاف لليوم بضغطة","Add to today in one tap")]],
+  [T("يعرف رحلتك","Knows your journey"),T("يشوف أسبوعك وهدفك ويجاوبك على أي سؤال بالتمرين والتغذية.","Sees your week and goal and answers any training or nutrition question."),[T("تنشيف أو بناء عضل","Fat loss or muscle gain"),T("مبني على بياناتك أنت","Built on your own data"),T("قريبًا: تنبيهات وتحفيز بالتطبيق","Soon: reminders and nudges in the app")]]];
+ const card=(k,i)=>`<article class="ag4-k" data-a="up"><span class="n num">0${i+1}</span><h3>${k[0]}</h3><p>${k[1]}</p><ul>${k[2].map(x=>`<li>${x}</li>`).join("")}</ul></article>`;
+ return`<section class="ch dk ag4" data-k="agent" data-tr="zoom"><div class="tr-glow"></div><div class="ch-in ag4-in"><div class="ag4-h"><p class="eyebrow" data-a="up"><span class="dot"></span>${T("جديد · ضمن باقة Plus","New · included in Plus")}</p>
+ <h2 class="big4" data-a="mask">${words(ar?"مدرب ذكي !يتولى !كل شيء.":"An AI coach that !handles !everything.")}</h2>
+ <p class="lead4" data-a="up">${T("في باقة Plus يكون معك مدرب بالذكاء الاصطناعي: يعرف يومك، يحسب سعراتك من صورة، ويعدّل أرقامك بكلمة.","With Plus you get an AI coach that knows your day, counts calories from a photo, and updates your numbers with one sentence.")}</p></div>
+ <div class="ag4-g"><div class="ag4-c">${K.slice(0,2).map((k,i)=>card(k,i)).join("")}</div>
+ <div class="ag4-p" data-a="up"><div class="mjp"><div class="scr ag-s"><div class="ag-top"><span class="cx-orb"><i></i><i></i><i></i></span><b>${T("المدرب","Coach")}</b><small>ONEHARDSET</small></div><div class="ag-m"></div><div class="ag-in"><svg class="cm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg><span>${T("اسألني أي شي…","Ask me anything…")}</span><i></i></div></div></div><span class="ag4-d d1"></span><span class="ag4-d d2"></span><span class="ag4-d d3"></span></div>
+ <div class="ag4-c">${K.slice(2).map((k,i)=>card(k,i+2)).join("")}</div></div>
+ <div class="ctas ag4-cta" data-a="up"><button class="pill red lg" data-start>${T("ابدأ 14 يوم مجانًا","Start 14 days free")} ${IC.arr}</button></div></div></section>`}
 function mjVids(n,k,m){try{const P=mjPool();return P.sub.filter((o,i)=>i%m===k).slice(0,n).map(o=>`<video muted loop playsinline preload="none" data-mjv="${VPV(o.u)}" poster="${VTH(o.u)}"></video>`).join("")}catch(e){return""}}
 function sLib(){const ar=isAr(),T=(a,e)=>ar?a:e;let P;try{P=mjPool()}catch(e){return""}
  const nEx=DATA.N.length,nVid=P.all.length,cnt={};DATA.N.forEach((x,i)=>{const g=mgOf(i);cnt[g]=(cnt[g]||0)+1});
@@ -4143,7 +4243,7 @@ function tiersHTML(){const ar=isAr(),T=(a,e)=>ar?a:e,sar=t("sar"),f=n=>n.toLocal
  <button class="pill ${k==="plus"?"red":"ghost"} block" data-startplan="y" data-tier="${k}">${T("ابدأ 14 يوم مجانًا","Start 14 days free")}</button></div>`;
  return`<div class="bill4" data-a="up"><div><button data-bill="m">${T("شهري","Monthly")}</button><button data-bill="y" class="on">${T("سنوي","Yearly")} <em>-33%</em></button></div></div><div class="tsw"><button data-tsw="std">Standard</button><button data-tsw="plus" class="on">Plus</button></div>${card("std","Standard",T("كل اللي تحتاجه عشان تتدرب صح","All you need to train right"))}${card("plus","Plus",T("التدريب + مدرب ذكي + تغذية","Training + smart coach + nutrition"),T("الأكثر اختيارًا","Most chosen"))}`}
 /* nav + menu */
-function mjNav(){const ar=isAr(),T=(a,e)=>ar?a:e;const it=[[6,T("جرّب","Try")],[7,T("المكتبة","Library")],[3,T("الخطة","Plan")],[11,T("الاشتراك","Pricing")],[10,T("النتائج","Results")]];
+function mjNav(){const ar=isAr(),T=(a,e)=>ar?a:e;const it=[[7,T("جرّب","Try")],[8,T("المكتبة","Library")],[4,T("الخطة","Plan")],[12,T("الاشتراك","Pricing")],[11,T("النتائج","Results")]];
  return`<nav class="tb4-nav" aria-label="${T("الأقسام","Sections")}">${it.map(x=>`<button data-ch="${x[0]}">${x[1]}</button>`).join("")}<a class="ostore" href="https://onehardset.com" target="_blank" rel="noopener">${T("المتجر","Store")} ↗</a></nav>`}
 function mjMenu(){const ar=isAr(),T=(a,e)=>ar?a:e;return`<div class="mmenu4" id="mmenu4"><div class="mm-top"><img class="mono" src="${MONO}" alt="ONEHARDSET" width="40"><button class="x" data-mclose aria-label="${T("إغلاق","Close")}">✕</button></div><p class="mm-k">${T("تصفّح","Explore")}</p><div class="mm-g">${CH().map(([k,l],i)=>k==="start"?"":`<button data-ch="${i}" data-mclose style="--d:${i*30}ms"><span class="num">${String(i+1).padStart(2,"0")}</span><b>${l}</b></button>`).join("")}</div><div class="mm-cta"><button class="mm-st" data-start>${T("جرّب 14 يوم مجانًا","Try 14 days free")}</button><button class="mm-in" data-login>${T("عندك حساب؟ دخول","Have an account? Log in")}</button></div></div>`}
 /* binder */
@@ -4193,7 +4293,7 @@ function mjCursor(){
  (function f(){rx+=(x-rx)*.18;ry+=(y-ry)*.18;r.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(f)})();
 }
 
-function site(){return preloader()+topbar()+dots()+mjMenu()+`<main id="main" class="deck">${sHook()}${sProblem()}${sCoach()}${sPlan()}${sDay()}${sPlatform()}${sTry()}${sLib()}${sFuel()}${sRecipes()}${sMeals()}${sResult()}${sSubs()}${sStore()}${sStart()}</main>`}
+function site(){return preloader()+topbar()+dots()+mjMenu()+`<main id="main" class="deck">${sHook()}${sAgent()}${sProblem()}${sCoach()}${sPlan()}${sDay()}${sPlatform()}${sTry()}${sLib()}${sFuel()}${sRecipes()}${sMeals()}${sResult()}${sSubs()}${sStore()}${sStart()}</main>`}
 
 /* ---------- interactive bits ---------- */
 let demoReps=[10,10,9];
@@ -4332,6 +4432,7 @@ function runPreloader(done){const p=document.getElementById("pre");if(!p){done()
 
 function bindSite(){
  try{mjBind()}catch(e){console.warn("mjBind",e)}
+ try{agentInit()}catch(e){console.warn("agentInit",e)}
  R.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>setLang(isAr()?"en":"ar"));
  R.querySelectorAll("[data-theme-t]").forEach(b=>b.onclick=toggleTheme);
  R.querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>{stopDeck();curtain(onboard)});
@@ -5592,10 +5693,10 @@ async function cxSend(){const inp=document.getElementById("cx-in"),t=inp.value.t
  try{const{data,error}=await SB.cl.functions.invoke("coach",{body:{messages:hist,image:img||undefined,ctx:cxCtx()}});if(error){try{const j=await error.context.json();code=j.error||""}catch(_){code="net"}}else if(data&&data.error)code=data.error;else out=data}catch(e){code="net"}
  CX.busy=false;
  if(out){CX.msgs.push({r:"a",t:out.reply||"",a:(out.actions||[]).filter(a=>a.type!=="show_recipe"||(RCP[a.book]&&RCP[a.book][a.index]&&pkOwn(a.book)))})}
- else CX.msgs.push({r:"a",t:code==="limit"?(ar?"وصلت حدك اليومي من الرسائل. نكمل بكرة.":"You reached today's message limit. Let's continue tomorrow."):code==="not_configured"?(ar?"المدرب لسا ما اتفعّل. جرّب بعد شوي.":"The coach is not switched on yet. Try again soon."):(ar?"صار عندي خلل. جرّب مرة ثانية.":"Something went wrong. Try again.")});
+ else CX.msgs.push({r:"a",t:code==="limit"?(ar?"وصلت حدك اليومي من الرسائل. نكمل بكرة.":"You reached today's message limit. Let's continue tomorrow."):code==="plus"?(ar?"المدرب ضمن باقة Plus.":"The coach is part of the Plus plan."):code==="not_configured"?(ar?"المدرب لسا ما اتفعّل. جرّب بعد شوي.":"The coach is not switched on yet. Try again soon."):(ar?"صار عندي خلل. جرّب مرة ثانية.":"Something went wrong. Try again.")});
  cxSave();cxView()}
 function cxToggle(v){CX.open=v==null?!CX.open:v;cxBuild();const p=document.getElementById("cx-p");p.classList.toggle("on",CX.open);const fb=document.getElementById("cx-f");if(fb)fb.classList.toggle("open",CX.open);if(CX.open){cxView();setTimeout(()=>{try{document.getElementById("cx-in").focus({preventScroll:true})}catch(e){}},50)}}
-function coachSync(){let f=document.getElementById("cx-f");const show=CUR_VIEW==="app"&&!!S.user&&!S.demo&&SB.on&&!!SB.user&&S.view!=="admin";
+function coachSync(){let f=document.getElementById("cx-f");const show=CUR_VIEW==="app"&&!!S.user&&!S.demo&&SB.on&&!!SB.user&&S.view!=="admin"&&((S.user.tier==="plus"&&!!(S.user.sub&&S.user.sub.access))||sbStaffRole(SB.role));
  if(!f){f=document.createElement("button");f.id="cx-f";f.type="button";f.innerHTML='<span class="cx-orb"><i></i><i></i><i></i></span>';f.onclick=()=>cxToggle();document.body.appendChild(f)}
  f.setAttribute("aria-label",T("افتح المدرب","Open the coach"));f.style.display=show?"flex":"none";f.classList.toggle("in-app",CUR_VIEW==="app");f.classList.toggle("open",CX.open);
  if(!show&&CX.open)cxToggle(false);

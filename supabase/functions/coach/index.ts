@@ -122,8 +122,17 @@ Deno.serve(async (req) => {
   const hist: any[] = msgs.map((m: any) => ({ role: m?.role === "assistant" ? "assistant" : "user", content: String(m?.content ?? "").slice(0, 2000) }));
   const image = typeof b.image === "string" && /^data:image\/(jpeg|png|webp);base64,/.test(b.image) && b.image.length < 2_000_000 ? b.image : "";
 
-  // Daily message cap per user (atomic in the database).
   const db = createClient(SB_URL, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+
+  // The coach is a Plus feature (staff accounts can use it too, for testing).
+  const { data: pr } = await db.from("profiles").select("role").eq("id", user.id).maybeSingle();
+  if (!["owner", "manager", "support", "marketing"].includes(String(pr?.role))) {
+    const { data: sub } = await db.from("subscriptions").select("id").eq("user_id", user.id).eq("tier", "plus")
+      .in("status", ["trialing", "active", "past_due"]).limit(1);
+    if (!sub?.length) return json({ error: "plus" }, 403);
+  }
+
+  // Daily message cap per user (atomic in the database).
   const { data: okHit, error: he } = await db.rpc("coach_hit", { u: user.id, cap: CAP });
   if (he) { console.error("coach_hit", he.message); return json({ error: "usage" }, 500); }
   if (!okHit) return json({ error: "limit", cap: CAP }, 429);
