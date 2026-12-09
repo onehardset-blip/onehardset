@@ -2543,7 +2543,7 @@ html.deckon .pzk .pzt img,.pzk .pzt img{aspect-ratio:502/736!important;object-fi
 #cx-f.open .cx-orb{transform:scale(.9)}
 .pw-back{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:14px;cursor:pointer;margin-bottom:6px;justify-self:start}.pw-back:hover{background:rgba(255,255,255,.12)}
 
-#cx-f.in-app{bottom: + env(safe-area-inset-bottom,0px))}
+#cx-f.in-app{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 @media(min-width:900px){#cx-f.in-app{bottom:20px}}
 html[dir=ltr] #cx-f:not(.in-app){bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 #cx-p{--cxi:#f6f2f2;--cxm:#a79d9d;position:fixed;left:12px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:95;width:min(400px,calc(100vw - 24px));height:min(610px,calc(100dvh - 130px));display:none;flex-direction:column;color:var(--cxi);background:radial-gradient(120% 60% at 0% 0%,rgba(237,28,36,.22),transparent 60%),linear-gradient(180deg,#221a1b,#141010);border:1px solid rgba(237,28,36,.38);border-radius:24px;box-shadow:0 0 0 1px rgba(0,0,0,.4),0 24px 70px rgba(0,0,0,.55),0 0 50px rgba(237,28,36,.18);overflow:hidden;transform-origin:0 100%}
@@ -3142,7 +3142,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
 .ob-g{font-weight:700;margin-bottom:4px}
 .ob-or{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:13px;margin:6px 0 2px}.ob-or::before,.ob-or::after{content:"";flex:1;height:1px;background:var(--line)}
 .pw-tc{display:none}
-#pv-b{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:9000;display:flex;gap:6px;padding:5px;border-radius:99px;border:1px solid var(--line-2);background:var(--card);box-shadow:0 6px 20px rgba(0,0,0,.35)}#pv-b button{padding:8px 14px;border-radius:99px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}#pv-b button:first-child{background:var(--ink);color:var(--bg)}#pv-b.in-app{bottom:84px}@media(min-width:900px){#pv-b.in-app{bottom:16px}}.adm-sd nav .adm-go{margin-top:6px;border:1px dashed var(--line-2)!important}.adm-sd nav .adm-go:first-of-type{margin-top:14px}
+#pv-b{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:9000;display:flex;gap:6px;padding:5px;border-radius:99px;border:1px solid var(--line-2);background:var(--card);box-shadow:0 6px 20px rgba(0,0,0,.35)}#pv-b button{padding:8px 14px;border-radius:99px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}#pv-b button:first-child{background:var(--ink);color:var(--bg)}#pv-b.in-app{bottom:calc(88px + env(safe-area-inset-bottom,0px));left:auto;right:12px;transform:none}@media(min-width:900px){#pv-b.in-app{bottom:16px;left:50%;right:auto;transform:translateX(-50%)}}.adm-sd nav .adm-go{margin-top:6px;border:1px dashed var(--line-2)!important}.adm-sd nav .adm-go:first-of-type{margin-top:14px}
 .pw-chrome{display:none}
 @media (min-width:1000px){
 .pw{padding:44px 40px 56px;place-items:start center}
@@ -5851,7 +5851,7 @@ async function cxGuest(inp,t,ar,img){const lim=()=>CX.gm.push({r:"a",t:ar?"خل�
 function cxToggle(v){CX.open=v==null?!CX.open:v;cxBuild();const p=document.getElementById("cx-p");p.classList.toggle("on",CX.open);const fb=document.getElementById("cx-f");if(fb)fb.classList.toggle("open",CX.open);if(CX.open){cxView();setTimeout(()=>{try{document.getElementById("cx-in").focus({preventScroll:true})}catch(e){}},50)}}
 function pvEnter(t){t=t==="std"?"std":(t==="plus"?"plus":(S.pvt||"plus"));if(!(SB.on&&SB.user&&sbStaffRole(SB.role))){toast("للموظفين فقط");return}
  if(!S.user||!S.user.pv){S.demo=false;S.user={pv:1,name:"Plus (تجربة)",split:"ul",wp:0,tier:t,plan:"y",sex:"m",age:30,h:180,w:85,goal:"recomp",exp:2,trial:addDays(today(),-3),sub:{status:"active",tier:t,access:true}};S.calc={sex:"m",age:30,h:180,w:85,act:2,goal:"recomp"};seed();S.daily={[today()]:{cal:1640,pro:128,t:""}}}
- S.user.tier=t;if(S.user.sub){S.user.sub.tier=t;S.user.sub.access=true}S.pvt=t;S.demo=false;S.pv=1;S.view="app";S.tab="today";save();render();scrollTo({top:0})}
+ try{S.packs=S.packs||{};PACKS.forEach(p=>{S.packs[p.id]={exp:0,upd:true}})}catch(e){}S.user.tier=t;if(S.user.sub){S.user.sub.tier=t;S.user.sub.access=true}S.pvt=t;S.demo=false;S.pv=1;S.view="app";S.tab="today";save();render();scrollTo({top:0})}
 function pvSync(){let b=document.getElementById("pv-b");const staff=SB.on&&SB.user&&sbStaffRole(SB.role),on=staff&&((CUR_VIEW==="app"&&S.pv)||CUR_VIEW==="site");if(!on){if(b)b.remove();return}
  if(!b){b=document.createElement("div");b.id="pv-b";b.addEventListener("click",e=>{const x=e.target.closest("[data-pvgo]");if(!x)return;const g=x.dataset.pvgo;if(g==="app"){pvEnter(S.pvt);return}S.view=g;save();render();scrollTo(0,0)});document.body.appendChild(b)}
  b.className=CUR_VIEW==="app"?"in-app":"";const k=CUR_VIEW==="app"?"site":"app",l=CUR_VIEW==="app"?"الصفحة الرئيسية":"منصة التدريب";b.innerHTML=`<button type="button" data-pvgo="admin">← الإدارة</button><button type="button" data-pvgo="${k}">${l}</button>`}
