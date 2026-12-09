@@ -68,6 +68,7 @@ async function price(db: ReturnType<typeof admin>, uid: string, b: any) {
     // Several books in one invoice. Every item is {id, per}; the four together at one period use the bundle price.
     const raw = Array.isArray(b.items) ? b.items : [];
     const seen = new Set<string>();
+    const upd = raw.some((x: any) => !!x?.upd);
     let items: { id: string; per: number }[] = [];
     for (const x of raw) {
       const id = String(x?.id), per = Number(x?.per);
@@ -78,10 +79,10 @@ async function price(db: ReturnType<typeof admin>, uid: string, b: any) {
     if (items.length === PACK_IDS.length && items.every((x) => x.per === items[0].per)) items = [{ id: "all", per: items[0].per }];
     const plus = await activePlusTier(db, uid);
     const one = (x: { id: string; per: number }) => { const r = x.id === "all" ? PBUN[x.per] : PACK_PR[x.id][x.per]; return plus ? Math.round(r * (1 - PPLUS)) : r; };
-    const amount = items.reduce((t, x) => t + one(x), 0);
+    const amount = items.reduce((t, x) => t + one(x) + (upd ? (x.id === "all" ? UPB : UPA) : 0), 0);
     const lenOf = (per: number) => PER_MONTHS[per] === 0 ? "lifetime" : PER_MONTHS[per] === 12 ? "1 year" : `${PER_MONTHS[per]} months`;
-    const desc = "ONEHARDSET " + items.map((x) => `${NAMES[x.id]} (${lenOf(x.per)})`).join(", ");
-    return { amount, item: "packs-" + items.map((x) => `${x.id}${x.per}`).join("-"), desc: desc.slice(0, 250), meta: { kind: "packs", items, plus } };
+    const desc = "ONEHARDSET " + items.map((x) => `${NAMES[x.id]} (${lenOf(x.per)})`).join(", ") + (upd ? " + updates" : "");
+    return { amount, item: "packs-" + items.map((x) => `${x.id}${x.per}`).join("-") + (upd ? "-u" : ""), desc: desc.slice(0, 250), meta: { kind: "packs", items, upd, plus } };
   }
   return null;
 }
@@ -97,7 +98,7 @@ async function grant(db: ReturnType<typeof admin>, uid: string, m: any) {
     if (error) throw new Error("sub_" + error.code);
     return;
   }
-  if (m.kind === "packs") { for (const x of m.items || []) await grant(db, uid, { kind: "pack", id: x.id, per: x.per, upd: false }); return; }
+  if (m.kind === "packs") { for (const x of m.items || []) await grant(db, uid, { kind: "pack", id: x.id, per: x.per, upd: !!m.upd }); return; }
   const ids = m.id === "all" ? PACK_IDS : [m.id];
   const months = PER_MONTHS[m.per];
   const { data: cur } = await db.from("pack_grants").select("pack,exp,upd").eq("user_id", uid).in("pack", ids);
