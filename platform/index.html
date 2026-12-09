@@ -657,6 +657,8 @@ html[dir=rtl] .pill .arr{transform:scaleX(-1)}
 /* curtain + preloader */
 .curtain{position:fixed;inset:0;z-index:400;background:var(--red);display:grid;place-items:center}
 .curtain img{width:110px;filter:brightness(0) invert(1)}
+.ld{clip-path:circle(150% at 50% 50%)}.ld>div{display:grid;justify-items:center;gap:18px}.ld img{animation:ldp 1.3s ease-in-out infinite}.ld p{margin:0;color:#fff;font-size:15px;font-weight:600}
+@keyframes ldp{0%,100%{transform:scale(.9);opacity:.75}50%{transform:scale(1.06);opacity:1}}
 .pre{position:fixed;inset:0;z-index:500;background:#191717;color:#fff;display:grid;place-items:center;align-content:center;gap:18px}
 .pre img{width:72px}
 .pre b{font-size:clamp(64px,12vw,140px);font-weight:100;line-height:1;letter-spacing:-.05em}
@@ -2848,7 +2850,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
 /* paywall */
 .pw{min-height:100svh;display:grid;place-items:center;padding:28px 16px;background:var(--bg)}
 .pw-in{width:100%;max-width:460px;display:grid;gap:14px;text-align:center}
-.pw-logo{justify-self:center;margin-bottom:6px}
+.pw-logo{justify-self:center;margin:14px 0 10px}.pw-logo img{width:50px!important;height:auto}
 .pw-h{font-size:clamp(26px,6vw,36px);line-height:1.2;margin:0}
 .pw-seg{justify-self:center}
 .pw-tx{margin:-4px 0 0}
@@ -3352,7 +3354,7 @@ function render(){
  if(v!=="app")stopTimer();
  R.innerHTML=v==="site"?site():v==="signup"?signup():v==="admin"?admView():app();
  if(v==="site")bindSite();else if(v==="signup")bindSignup();else if(v==="admin"){}else bindApp();
- CUR_VIEW=v;try{seasonDecor();seoApply();consentBanner();if(LASTV!==v){LASTV=v;trkPage()}waSync();adevInject();saleStrip();document.documentElement.classList.toggle("is-admin",v==="admin")}catch(e){}
+ CUR_VIEW=v;ldHide();try{seasonDecor();seoApply();consentBanner();if(LASTV!==v){LASTV=v;trkPage()}waSync();adevInject();saleStrip();document.documentElement.classList.toggle("is-admin",v==="admin")}catch(e){}
  if(fid){const el=document.getElementById(fid);if(el&&el!==document.activeElement){try{el.focus({preventScroll:true});if(sel&&el.setSelectionRange)el.setSelectionRange(sel[0],sel[1])}catch(e){}}}
 }
 function setLang(l){S.lang=l;save();render()}
@@ -5435,8 +5437,10 @@ function pwBooks(){const T=(a,e)=>isAr()?a:e,plus=PW.tier==="plus",n=PWB.sel.len
   <button class="pw-all" data-pwall aria-pressed="${all}"><span class="pw-ck" aria-hidden="true"></span><span><b>${T("الأربعة كلها","All four")}</b><small>${T("خصم إضافي لما تاخذها كلها","Extra discount when you take all")}</small></span><span class="pw-allp"><span><b class="num">${bun}</b> ${sar}</span><span><s class="num">${sum}</s> <em class="chip r">${T("وفّر","Save")} ${Math.round((1-bun/sum)*100)}%</em></span></span></button>
   <div class="pw-bks">${PACKS.map(p=>{const on=PWB.sel.includes(p.id),old=plus?pkPrice(p.id,PWB.per,false):0;return`<div class="pw-bkc"><button data-pwbk="${p.id}" aria-pressed="${on}"><span class="pw-ck" aria-hidden="true"></span><img src="${PCOV[p.id]}" alt="" loading="lazy"><b>${esc(pkNm(p))}</b><small><span class="num">${pp(p.id)}</span> ${sar}${old?` <s class="num">${old}</s>`:""}</small></button><button class="pw-smp" data-pkprev="${p.id}">${T("شوف عينة","See a sample")}</button></div>`}).join("")}</div>
  </div></div>`}
-try{if(/[?&]code=/.test(location.search)){window.__authWait=1;setTimeout(()=>{if(window.__authWait){window.__authWait=0;try{render()}catch(e){}}},10000)}}catch(e){}
-try{if(new URLSearchParams(location.search).get("ms")==="1"){window.__subWait=1;setTimeout(()=>{if(window.__subWait){window.__subWait=0;try{render()}catch(e){}}},20000)}}catch(e){}
+function ldShow(txt){if(document.getElementById("ld"))return;const c=document.createElement("div");c.id="ld";c.className="curtain ld";c.innerHTML=`<div><img class="mono" src="${MONO}" alt="">${txt?`<p>${txt}</p>`:""}</div>`;document.body.appendChild(c)}
+function ldHide(){const c=document.getElementById("ld");if(!c||window.__authWait||window.__subWait||c.dataset.out)return;c.dataset.out=1;if(window.gsap&&!RM())gsap.to(c,{clipPath:"circle(0% at 50% 50%)",duration:.6,ease:"power4.inOut",delay:.15,onComplete:()=>c.remove()});else{c.style.transition="opacity .4s";c.style.opacity=0;setTimeout(()=>c.remove(),420)}}
+try{if(/[?&]code=/.test(location.search)){window.__authWait=1;ldShow("");setTimeout(()=>{if(window.__authWait){window.__authWait=0;try{render()}catch(e){}}},10000)}}catch(e){}
+try{if(new URLSearchParams(location.search).get("ms")==="1"){window.__subWait=1;ldShow(isAr()?"نفعّل تجربتك المجانية…":"Starting your free trial…");setTimeout(()=>{if(window.__subWait){window.__subWait=0;try{render()}catch(e){}}},20000)}}catch(e){}
 function payWall(){const T=(a,e)=>isAr()?a:e;
  if(!window.__subChecked&&!(S.user&&S.user.sub))return`<div class="pw"><div class="pw-in"><p class="hint">${T("نتحقق من اشتراكك…","Checking your plan…")}</p></div></div>`;
  const st=S.user.sub&&S.user.sub.status;const bad=st==="canceled"||st==="expired";
