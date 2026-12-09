@@ -2438,6 +2438,43 @@ html.deckon .pzk .pzt img,.pzk .pzt img{aspect-ratio:502/736!important;object-fi
 /* admin + legal */
 .wa-f{position:fixed;inset-inline-start:16px;bottom:16px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.28);transition:transform .2s}
 .wa-f:hover{transform:scale(1.07)}.wa-f.in-app{bottom:80px}
+/* AI coach: floating button bottom-left, chat panel */
+#cx-f{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:62;width:54px;height:54px;border-radius:50%;background:var(--red);color:#fff;border:0;display:none;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.3);cursor:pointer;transition:transform .2s}
+#cx-f:hover{transform:scale(1.07)}#cx-f svg{width:26px;height:26px}
+#cx-f.in-app{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+@media(min-width:900px){#cx-f.in-app{bottom:20px}}
+html[dir=ltr] #cx-f:not(.in-app){bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+#cx-p{position:fixed;left:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:95;width:min(390px,calc(100vw - 24px));height:min(580px,calc(100dvh - 120px));display:none;flex-direction:column;background:var(--card);color:var(--ink);border:1px solid var(--line-2);border-radius:20px;box-shadow:0 18px 60px rgba(0,0,0,.35);overflow:hidden}
+#cx-p.on{display:flex}
+@media(min-width:900px){#cx-p{bottom:84px}}
+.cx-h{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.cx-h b{font-size:15px;flex:1}.cx-h small{display:block;font-weight:400;color:var(--mute);font-size:11.5px;margin-top:2px}
+.cx-h button{background:none;border:0;color:var(--mute);font-size:20px;cursor:pointer;min-width:36px;min-height:36px}
+.cx-m{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.cx-b{max-width:88%;padding:9px 12px;border-radius:16px;font-size:14px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.cx-b.u{align-self:flex-end;background:var(--red);color:#fff;border-end-end-radius:4px}
+.cx-b.a{align-self:flex-start;background:var(--bg-3);border-end-start-radius:4px}
+.cx-b img{display:block;max-width:180px;border-radius:10px;margin-bottom:6px}
+.cx-act{align-self:flex-start;width:88%;border:1px solid var(--line-2);border-radius:14px;padding:10px 12px;font-size:13px;display:grid;gap:8px;background:var(--bg)}
+.cx-act b{font-size:13.5px}.cx-act .mc{color:var(--mute);font-size:12px}
+.cx-act ul{margin:0;padding-inline-start:18px;color:var(--mute);font-size:12px}
+.cx-act .bt{display:flex;gap:8px;flex-wrap:wrap}
+.cx-act button{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--red);background:var(--red);color:#fff;font-weight:600;font-size:13px;cursor:pointer}
+.cx-act button.g{background:none;color:var(--ink);border-color:var(--line-2)}
+.cx-act.done button.ok{display:none}.cx-act:not(.done) button.un{display:none}
+.cx-act .st{color:var(--ok,#1a9c5b);font-size:12px;font-weight:600;display:none}.cx-act.done .st{display:block}
+.cx-chips{display:flex;gap:6px;flex-wrap:wrap}
+.cx-chips button{border:1px solid var(--line-2);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:12.5px;cursor:pointer}
+.cx-f2{display:flex;align-items:center;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.cx-f2 input[type=text]{flex:1;min-width:0;height:42px;border:1px solid var(--line-2);border-radius:999px;padding:0 14px;background:var(--bg);color:var(--ink);font-size:16px}
+.cx-f2 button{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line-2);background:var(--bg);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cx-f2 button.s{background:var(--red);border-color:var(--red);color:#fff}
+.cx-f2 button:disabled{opacity:.5}
+.cx-pv{display:none;padding:8px 10px 0;position:relative}.cx-pv.on{display:block}
+.cx-pv img{height:64px;border-radius:10px}.cx-pv button{position:absolute;top:2px;inset-inline-start:2px;width:22px;height:22px;border-radius:50%;border:0;background:#000b;color:#fff;font-size:13px;cursor:pointer}
+.cx-dot{display:inline-flex;gap:4px}.cx-dot i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:cxd 1s infinite}.cx-dot i:nth-child(2){animation-delay:.15s}.cx-dot i:nth-child(3){animation-delay:.3s}
+@keyframes cxd{0%,60%,100%{opacity:.3}30%{opacity:1}}
+@media(max-width:560px){#cx-p{left:8px;width:calc(100vw - 16px);height:calc(100dvh - 100px);bottom:calc(8px + env(safe-area-inset-bottom,0px));border-radius:18px}}
 @media(min-width:900px){.wa-f.in-app{bottom:20px}}
 .lg-bar{display:grid;gap:12px;justify-items:center;text-align:center;margin-top:28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14)}
 .lg-ig{display:inline-flex;padding:11px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:600;font-size:14px}
@@ -3449,7 +3486,7 @@ function render(){
  R.innerHTML=v==="site"?site():v==="signup"?signup():v==="admin"?admView():app();
  if(oldHv){const nv=R.querySelector(".hv video");if(nv&&nv.getAttribute("src")===oldHv.getAttribute("src")){nv.replaceWith(oldHv);try{if(oldHv.paused)oldHv.play().catch(()=>{})}catch(e){}}}
  if(v==="site")bindSite();else if(v==="signup")bindSignup();else if(v==="admin"){}else bindApp();
- CUR_VIEW=v;ldHide();try{seasonDecor();seoApply();consentBanner();if(LASTV!==v){LASTV=v;trkPage()}waSync();adevInject();saleStrip();document.documentElement.classList.toggle("is-admin",v==="admin")}catch(e){}
+ CUR_VIEW=v;ldHide();try{seasonDecor();seoApply();consentBanner();if(LASTV!==v){LASTV=v;trkPage()}waSync();coachSync();adevInject();saleStrip();document.documentElement.classList.toggle("is-admin",v==="admin")}catch(e){}
  if(fid){const el=document.getElementById(fid);if(el&&el!==document.activeElement){try{el.focus({preventScroll:true});if(sel&&el.setSelectionRange)el.setSelectionRange(sel[0],sel[1])}catch(e){}}}
 }
 function setLang(l){S.lang=l;save();render()}
@@ -5471,6 +5508,57 @@ function inquiryModal(){const m=modal(`<p class="eyebrow">${T("تواصل معن
 /* ---------- floating WhatsApp + footer helpers ---------- */
 function adevInject(){document.querySelectorAll(".adev").forEach(x=>x.remove());if(CUR_VIEW!=="app")return;const h=document.querySelector(".mainw")||R;const b=document.createElement("button");b.className="adev";b.setAttribute("data-adev","");b.textContent="·";b.setAttribute("aria-label","admin");h.appendChild(b)}
 function waLink(){return"https://wa.me/"+ADM.cfg.wa+"?text="+encodeURIComponent(isAr()?"السلام عليكم، عندي استفسار عن منصة ونهاردست":"Hi, I have a question about the ONEHARDSET platform")}
+/* ---------- AI coach (floating chat, bottom-left) ---------- */
+const CX={open:false,busy:false,img:"",msgs:(()=>{try{return JSON.parse(localStorage.getItem("ohs.cx")||"[]")}catch(e){return[]}})()};
+const cxSave=()=>{try{localStorage.setItem("ohs.cx",JSON.stringify(CX.msgs.slice(-30).map(m=>({r:m.r,t:m.t,a:m.a}))))}catch(e){}};
+function cxCtx(){const tg=dkTargets(),o=S.calc?calcOut(S.calc):null,td=today(),d=(S.daily||{})[td]||{},st=(S.cut&&S.cut.st)||{};
+ const wk=[6,5,4,3,2,1,0].map(n=>{const x=addDays(td,-n),q=(S.daily||{})[x]||{};return{d:x,cal:q.cal||0,pro:q.pro||0,steps:st[x]||0,trained:q.t==="yes"||S.sessions.some(s=>s.d===x)}});
+ const wd=S.cut&&S.cut.w?Object.keys(S.cut.w).sort():[],own=PACKS.map(p=>p.id).filter(id=>pkOwn(id));
+ return{lang:L(),today:td,name:(S.user&&S.user.name)||"",goal:S.calc&&S.calc.goal,targets:tg,todayLog:{cal:d.cal||0,pro:d.pro||0,carb:d.carb||0,fat:d.fat||0},steps:st[td]||0,stepGoal:o?o.steps:null,week:wk,weight:wd.length?S.cut.w[wd[wd.length-1]]:null,split:S.user&&S.user.split,books:own,
+  recipes:own.flatMap(id=>(RCP[id]||[]).map((r,i)=>[id,i,r[0],Math.round(r[1]),Math.round(r[2]),Math.round(r[3]),Math.round(r[4])]))}}
+function cxShrink(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=rej;fr.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{const k=Math.min(1,1024/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.8))};im.src=fr.result};fr.readAsDataURL(file)})}
+function cxDay(d){return d===today()?"":` · ${d}`}
+function cxActHTML(a,i){const ar=isAr(),T=(x,y)=>ar?x:y;
+ if(a.type==="log_meal")return`<div class="cx-act${a.done?" done":""}" data-i="${i}"><b>${esc(a.name)}${cxDay(a.date)}</b><span class="mc">${a.kcal} ${T("سعرة","kcal")} · ${T("بروتين","P")} ${a.protein}g · ${T("كارب","C")} ${a.carb}g · ${T("دهون","F")} ${a.fat}g</span><span class="st">${T("تمت الإضافة","Added")}</span><div class="bt"><button class="ok" data-cxa="ok">${T("أضف لسعرات اليوم","Add to today")}</button><button class="un g" data-cxa="un">${T("تراجع","Undo")}</button></div></div>`;
+ if(a.type==="set_steps"){const old=((S.cut&&S.cut.st)||{})[a.date]||0;return`<div class="cx-act${a.done?" done":""}" data-i="${i}"><b>${T("الخطوات","Steps")}${cxDay(a.date)}</b><span class="mc">${nf(a.old!=null?a.old:old)} ← ${nf(a.steps)}</span><span class="st">${T("تم التعديل","Updated")}</span><div class="bt"><button class="ok" data-cxa="ok">${T("عدّل الخطوات","Update steps")}</button><button class="un g" data-cxa="un">${T("تراجع","Undo")}</button></div></div>`}
+ if(a.type==="show_recipe"){const r=(RCP[a.book]||[])[a.index];if(!r||!pkOwn(a.book))return"";return`<div class="cx-act${a.done?" done":""}" data-i="${i}"><b>${esc(r[0])}</b><span class="mc">${Math.round(r[1])} ${T("سعرة","kcal")} · ${T("بروتين","P")} ${Math.round(r[2])}g · ${T("كارب","C")} ${Math.round(r[3])}g · ${T("دهون","F")} ${Math.round(r[4])}g</span><ul>${(r[6]||[]).slice(0,6).map(x=>`<li>${esc(x)}</li>`).join("")}</ul><span class="st">${T("تمت الإضافة","Added")}</span><div class="bt"><button class="ok" data-cxa="ok">${T("أضف لسعرات اليوم","Add to today")}</button><button class="un g" data-cxa="un">${T("تراجع","Undo")}</button></div></div>`}
+ return""}
+function cxView(){const p=document.getElementById("cx-p");if(!p)return;const ar=isAr(),T=(x,y)=>ar?x:y,m=p.querySelector(".cx-m");
+ const body=CX.msgs.length?CX.msgs.map((x,i)=>x.r==="u"?`<div class="cx-b u">${x.img?`<img src="${x.img}" alt="">`:""}${esc(x.t||"")}</div>`:`${x.t?`<div class="cx-b a">${esc(x.t)}</div>`:""}${(x.a||[]).map((a,j)=>cxActHTML(a,i+"-"+j)).join("")}`).join(""):`<div class="cx-b a">${T("أنا مدربك الشخصي في ONEHARDSET. اسألني عن التمرين أو الأكل، صوّر وجبتك وأحسب لك سعراتها، أو قل لي خطواتك وأعدلها لك.","I'm your ONEHARDSET coach. Ask about training or food, snap a meal and I'll estimate the calories, or tell me your steps and I'll update them.")}</div><div class="cx-chips">${[T("وش آكل الليلة؟","What should I eat tonight?"),T("مشيت 8000 خطوة أمس","I walked 8000 steps yesterday"),T("كيف أسبوعي؟","How is my week going?")].map(x=>`<button data-cxc="${esc(x)}">${esc(x)}</button>`).join("")}</div>`;
+ m.innerHTML=body+(CX.busy?`<div class="cx-b a"><span class="cx-dot"><i></i><i></i><i></i></span></div>`:"");m.scrollTop=m.scrollHeight;
+ p.querySelector(".cx-pv").classList.toggle("on",!!CX.img);const pi=p.querySelector(".cx-pv img");if(pi)pi.src=CX.img||"";
+ p.querySelectorAll(".cx-f2 button").forEach(b=>b.disabled=CX.busy)}
+function cxBuild(){if(document.getElementById("cx-p"))return;const ar=isAr(),T=(x,y)=>ar?x:y;
+ const p=document.createElement("div");p.id="cx-p";p.setAttribute("role","dialog");p.setAttribute("aria-label",T("المدرب","Coach"));
+ p.innerHTML=`<div class="cx-h"><b>${T("المدرب","Coach")}<small>${T("يساعدك بالتمرين والأكل. الأرقام تقديرية.","Training and food help. Numbers are estimates.")}</small></b><button data-cxx aria-label="${T("إغلاق","Close")}">×</button></div><div class="cx-m"></div><div class="cx-pv"><img alt=""><button data-cxrm aria-label="${T("إزالة","Remove")}">×</button></div><form class="cx-f2"><button type="button" data-cxcam aria-label="${T("صوّر وجبة","Photo of a meal")}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><input type="text" id="cx-in" autocomplete="off" placeholder="${T("اكتب رسالتك…","Type a message…")}" maxlength="500"><button class="s" type="submit" aria-label="${T("إرسال","Send")}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="${ar?"transform:scaleX(-1)":""}"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button><input type="file" id="cx-file" accept="image/*" hidden></form>`;
+ document.body.appendChild(p);
+ p.addEventListener("click",e=>{
+  if(e.target.closest("[data-cxx]")){cxToggle(false);return}
+  if(e.target.closest("[data-cxcam]")){document.getElementById("cx-file").click();return}
+  if(e.target.closest("[data-cxrm]")){CX.img="";cxView();return}
+  const ch=e.target.closest("[data-cxc]");if(ch){document.getElementById("cx-in").value=ch.dataset.cxc;document.getElementById("cx-in").focus();return}
+  const b=e.target.closest("[data-cxa]");if(b){const card=b.closest(".cx-act"),[mi,ai]=card.dataset.i.split("-").map(Number),a=CX.msgs[mi]&&CX.msgs[mi].a[ai];if(a)cxApply(a,b.dataset.cxa==="ok");cxSave();cxView()}});
+ document.getElementById("cx-file").onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;try{CX.img=await cxShrink(f);cxView()}catch(_){toast(isAr()?"ما قدرت أقرأ الصورة":"Could not read the photo")}};
+ p.querySelector("form").onsubmit=e=>{e.preventDefault();cxSend()}}
+function cxApply(a,on){const f=(k,v)=>{const d=((S.daily=S.daily||{})[a.date]=S.daily[a.date]||{});d[k]=Math.max(0,Math.round((+d[k]||0)+v))};
+ if(a.type==="log_meal"||a.type==="show_recipe"){const m=a.type==="show_recipe"?(()=>{const r=RCP[a.book][a.index];return{kcal:r[1],pro:r[2],carb:r[3],fat:r[4]}})():{kcal:a.kcal,pro:a.protein,carb:a.carb,fat:a.fat};if(a.type==="show_recipe")a.date=a.date||today();const s=on?1:-1;f("cal",s*m.kcal);f("pro",s*m.pro);f("carb",s*m.carb);f("fat",s*m.fat)}
+ else if(a.type==="set_steps"){S.cut=S.cut||{};S.cut.st=S.cut.st||{};if(on){a.old=S.cut.st[a.date]||0;if(a.steps>0)S.cut.st[a.date]=a.steps;else delete S.cut.st[a.date]}else{if(a.old>0)S.cut.st[a.date]=a.old;else delete S.cut.st[a.date]}}
+ a.done=on;save();try{render()}catch(e){}}
+async function cxSend(){const inp=document.getElementById("cx-in"),t=inp.value.trim(),img=CX.img;if(CX.busy||(!t&&!img))return;const ar=isAr();
+ if(!SB.on||!SB.user){toast(ar?"سجّل دخولك أول":"Sign in first");return}
+ CX.msgs.push({r:"u",t:t||(ar?"(صورة وجبة)":"(meal photo)"),img});inp.value="";CX.img="";CX.busy=true;cxView();
+ const hist=CX.msgs.slice(-12).map(m=>({role:m.r==="u"?"user":"assistant",content:m.t||""}));let out=null,code="";
+ try{const{data,error}=await SB.cl.functions.invoke("coach",{body:{messages:hist,image:img||undefined,ctx:cxCtx()}});if(error){try{const j=await error.context.json();code=j.error||""}catch(_){code="net"}}else if(data&&data.error)code=data.error;else out=data}catch(e){code="net"}
+ CX.busy=false;
+ if(out){CX.msgs.push({r:"a",t:out.reply||"",a:(out.actions||[]).filter(a=>a.type!=="show_recipe"||(RCP[a.book]&&RCP[a.book][a.index]&&pkOwn(a.book)))})}
+ else CX.msgs.push({r:"a",t:code==="limit"?(ar?"وصلت حدك اليومي من الرسائل. نكمل بكرة.":"You reached today's message limit. Let's continue tomorrow."):code==="not_configured"?(ar?"المدرب لسا ما اتفعّل. جرّب بعد شوي.":"The coach is not switched on yet. Try again soon."):(ar?"صار عندي خلل. جرّب مرة ثانية.":"Something went wrong. Try again.")});
+ cxSave();cxView()}
+function cxToggle(v){CX.open=v==null?!CX.open:v;cxBuild();const p=document.getElementById("cx-p");p.classList.toggle("on",CX.open);if(CX.open){cxView();setTimeout(()=>{try{document.getElementById("cx-in").focus({preventScroll:true})}catch(e){}},50)}}
+function coachSync(){let f=document.getElementById("cx-f");const show=CUR_VIEW==="app"&&!!S.user&&!S.demo&&SB.on&&!!SB.user&&S.view!=="admin";
+ if(!f){f=document.createElement("button");f.id="cx-f";f.type="button";f.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg>';f.onclick=()=>cxToggle();document.body.appendChild(f)}
+ f.setAttribute("aria-label",T("افتح المدرب","Open the coach"));f.style.display=show?"flex":"none";f.classList.toggle("in-app",CUR_VIEW==="app");
+ if(!show&&CX.open)cxToggle(false);
+ const p=document.getElementById("cx-p");if(p&&CX.open)cxView()}
 function waSync(){let el=document.getElementById("wa-f");const show=(S.view!=="admin"&&CUR_VIEW!=="signup")&&!(typeof wActive==="function"&&CUR_VIEW==="app"&&S.user&&wActive());
  if(!el){el=document.createElement("a");el.id="wa-f";el.className="wa-f";el.target="_blank";el.rel="noopener";el.innerHTML='<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="#fff" d="M16 3C9.4 3 4 8.3 4 14.9c0 2.3.7 4.5 1.9 6.4L4 29l7.9-2c1.8 1 3.9 1.5 6.1 1.5 6.6 0 12-5.300 12-11.900S22.600 3 16 3zm0 21.800c-1.900 0-3.800-.5-5.400-1.500l-.4-.2-4.600 1.200 1.300-4.500-.3-.4c-1.100-1.700-1.600-3.600-1.600-5.600C5 9 10 4.200 16 4.200S27 9 27 14.900 22 24.800 16 24.800zm5.900-7.400c-.3-.2-1.900-.9-2.200-1-.3-.1-.5-.2-.7.200-.2.300-.8 1-1 1.200-.2.200-.4.200-.7.100-.3-.2-1.400-.5-2.600-1.600-1-.9-1.600-1.900-1.800-2.200-.2-.3 0-.5.100-.7l.5-.6c.1-.2.200-.3.300-.5.100-.2.100-.4 0-.6l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.100-.9.400-.3.300-1.200 1.200-1.200 2.900s1.200 3.300 1.400 3.500c.2.200 2.400 3.700 5.900 5.100.8.400 1.500.6 2 .7.800.3 1.600.2 2.200.1.700-.1 1.900-.8 2.200-1.500.3-.7.300-1.400.2-1.500-.1-.1-.3-.2-.6-.4z"/></svg>';document.body.appendChild(el)}
  el.href=waLink();el.setAttribute("aria-label",T("تواصل معنا على واتساب","Chat with us on WhatsApp"));el.style.display=show?"flex":"none";el.classList.toggle("in-app",CUR_VIEW==="app")}
@@ -5487,7 +5575,7 @@ document.addEventListener("click",e=>{const g=s=>e.target.closest(s);if(g("[data
 try{const q=new URLSearchParams(location.search),h=new URLSearchParams(location.hash.replace(/^#/,""));const r=(q.get("ref")||h.get("ref")||"").toUpperCase();if(r)localStorage.setItem("ohs.ref",r.replace(/[^A-Z0-9_-]/g,""))}catch(e){}
 addEventListener("hashchange",()=>{try{const h=new URLSearchParams(location.hash.replace(/^#/,""));if(h.get("invite"))invModal(h.get("invite"));else if(/^#admin$/i.test(location.hash))admEntry()}catch(e){}});
 applySeason();seoApply();
-setTimeout(()=>{try{if(window.__oerr)toast(T("تعذّر الدخول بقوقل. جرّب مرة ثانية.","Google sign-in failed. Please try again."))}catch(e){}try{trkLoad();consentBanner();waSync();adevInject();const h=new URLSearchParams(location.hash.replace(/^#/,""));if(h.get("invite"))invModal(h.get("invite"));else if(/^#admin$/i.test(location.hash))admEntry()}catch(e){console.warn("adm init",e)}},400);
+setTimeout(()=>{try{if(window.__oerr)toast(T("تعذّر الدخول بقوقل. جرّب مرة ثانية.","Google sign-in failed. Please try again."))}catch(e){}try{trkLoad();consentBanner();waSync();coachSync();adevInject();const h=new URLSearchParams(location.hash.replace(/^#/,""));if(h.get("invite"))invModal(h.get("invite"));else if(/^#admin$/i.test(location.hash))admEntry()}catch(e){console.warn("adm init",e)}},400);
 
 /*SBSTART*/
 /* ---------- Supabase layer (falls back to local mode when unreachable / in iframe) ---------- */
