@@ -202,7 +202,13 @@ Deno.serve(async (req) => {
   const today = dateOk(b.ctx?.today, ymd(new Date()));
   const last = hist[hist.length - 1];
   if (image) last.content = [{ type: "text", text: last.content || "(food photo)" }, { type: "image_url", image_url: { url: image, detail: "auto" } }];
-  const convo: any[] = [{ role: "system", content: system(b.ctx, today) }, ...hist];
+  // Long-term memory: short notes about this athlete, kept across weeks.
+  const { data: memRow } = await db.from("coach_memory").select("notes").eq("user_id", user.id).maybeSingle();
+  const notes = String(memRow?.notes ?? "").slice(0, 2500);
+  const memBlock = notes
+    ? "\n\nWhat you remember about this athlete from earlier conversations (use it naturally, e.g. refer back to past issues; never recite it as a list; if they correct something, trust the correction):\n" + notes
+    : "";
+  const convo: any[] = [{ role: "system", content: system(b.ctx, today) + memBlock }, ...hist];
 
   const actions: any[] = [];
   let reply = "";
@@ -234,5 +240,31 @@ Deno.serve(async (req) => {
     }
   }
   if (!reply && !actions.length) return json({ error: "ai_empty" }, 502);
+
+  // Update the memory in the background (best effort): merge old notes with this exchange.
+  const userMsg = typeof last.content === "string" ? last.content : String(last.content?.[0]?.text ?? "");
+  const memTask = (async () => {
+    try {
+      if (!userMsg.trim() || !reply) return;
+      const r = await fetch("https://api.openai.com/v1/chat/completions", {
+        method: "POST",
+        headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: MODEL, temperature: 0, max_tokens: 500,
+          messages: [
+            { role: "system", content: "You maintain long-term memory notes about ONE gym athlete for their coach. Input: current notes, the athlete's latest message, and the coach's reply. Output ONLY the updated notes as short bullet lines (max 1200 characters, same language as the athlete). Keep durable facts: injuries/pain and which exercise, equipment or schedule limits, preferences (foods, exercises, time), goals and their changes, recurring problems, plateaus, questions asked with the answer given, commitments. Drop small talk, one-off numbers that the app already tracks (today's calories, steps), and anything outdated or contradicted. Put the date (YYYY-MM-DD) at the start of a bullet when time matters. If nothing new is worth keeping, return the current notes unchanged." },
+            { role: "user", content: "Today: " + today + "\nCurrent notes:\n" + (notes || "(none)") + "\n\nAthlete said:\n" + userMsg.slice(0, 1200) + "\n\nCoach replied:\n" + reply.slice(0, 1200) },
+          ],
+        }),
+      });
+      const j = await r.json().catch(() => null);
+      const out = String(j?.choices?.[0]?.message?.content ?? "").trim().slice(0, 1500);
+      if (r.ok && out && out !== notes) {
+        await db.from("coach_memory").upsert({ user_id: user.id, notes: out, updated_at: new Date().toISOString() });
+      }
+    } catch (e) { console.error("coach_memory", String(e)); }
+  })();
+  try { (globalThis as any).EdgeRuntime?.waitUntil(memTask); } catch { /* ignore */ }
+  if (!(globalThis as any).EdgeRuntime) await memTask;
   return json({ reply, actions });
 });
