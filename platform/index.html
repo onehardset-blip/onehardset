@@ -2862,6 +2862,8 @@ html,body{overflow-x:hidden;overflow-x:clip}
 .pw{min-height:100svh;display:grid;place-items:center;padding:28px 16px;background:var(--bg)}
 .pw-in{width:100%;max-width:460px;display:grid;gap:14px;text-align:center}
 .pw-cols,.pw-ca,.pw-cc{display:grid;gap:14px}
+.pw-1s{margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg-2);font-size:13px;color:var(--ink-2);text-align:start}.pw-1s b{color:var(--ink)}
+.pw-mf{display:grid;gap:12px;text-align:start}.pw-mf .pw-mfs{display:grid;gap:6px;padding:12px 14px;border:1.5px solid var(--red);border-radius:16px;background:var(--bg-2)}.pw-mf .pw-mfs div{display:flex;justify-content:space-between;gap:10px;font-size:14px}.pw-mf .pw-mfs small{color:var(--mute);font-size:12px}.pw-mf .mysr-form{min-height:280px}
 .pw-2s{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:s;text-align:start}
 .pw-2s li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;column-gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg-2)}
 .pw-2s li::before{content:counter(s);grid-row:1/span 2;width:26px;height:26px;border-radius:99px;background:var(--red);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
@@ -5462,6 +5464,23 @@ async function sbPullPublic(){if(!SB.on)return;try{const{data}=await SB.cl.from(
 
 /* ---------- Moyasar checkout (server prices, hosted payment page) ---------- */
 const PAYK="ohs.paypend";
+function mysrLoad(){if(window.Moyasar)return Promise.resolve();return new Promise((ok,no)=>{const v="https://cdn.jsdelivr.net/npm/moyasar-payment-form@2.3.3/dist/";const l=document.createElement("link");l.rel="stylesheet";l.href=v+"moyasar.css";document.head.appendChild(l);const sc=document.createElement("script");sc.src=v+"moyasar.umd.min.js";sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+/* One-step checkout: the trial's card form runs on our page; once the card is saved, the books are charged to it. */
+async function pwCombo(){const T=(a,e)=>isAr()?a:e;if(window.__payBusy)return;window.__payBusy=1;const bk=pwbTotal(),plan=TIERP[PW.tier][PW.plan];
+ try{const{data,error}=await SB.cl.functions.invoke("moyasar",{body:{action:"sub_start",tier:PW.tier,plan:PW.plan,origin:location.origin}});
+  if(data&&data.already){window.__payBusy=0;let b=null;try{b=JSON.parse(sessionStorage.getItem(PWBK)||"null");sessionStorage.removeItem(PWBK)}catch(x){}await entSync();if(b&&b.length)await pwBooksCharge(b);return}
+  if(error||!data||!data.id)throw error||new Error("sub");
+  let pk="",amt=100;try{const ps=await(await fetch("https://api.moyasar.com/v1/public_subscriptions/"+data.id)).json();pk=ps.account&&ps.account.publishable_key||"";if(ps.amount_due>0)amt=ps.amount_due}catch(x){}
+  if(!pk){location.href=data.url;return}
+  await mysrLoad();window.__payBusy=0;
+  modal(`<div class="pw-mf"><p class="eyebrow">${T("الدفع الآمن عبر ميسر","Secure payment by Moyasar")}</p><h2>${T("أدخل بطاقتك مرة وحدة","Enter your card once")}</h2><div class="pw-mfs"><div><span>${T("كتب الوصفات وتحديثاتها","Recipe books and updates")}</span><b class="num">${bk} ${t("sar")}</b></div><small>${T("تنخصم الحين من نفس البطاقة","Charged now to the same card")}</small><div><span>${T("الاشتراك","Plan")}: ${PW.tier==="plus"?"Plus":T("عادي","Standard")}</span><b class="num">${plan} ${t("sar")}</b></div><small>${T("بعد 14 يوم، ونذكّرك قبلها. نحجز 1 ريال للتحقق من البطاقة ويرجع لك.","After 14 days, with a reminder first. A 1 SAR card check is released.")}</small></div><div class="mysr-form"></div></div>`,"wide");
+  Moyasar.init({element:".mysr-form",amount:amt,currency:"SAR",description:"ONEHARDSET "+(PW.tier==="plus"?"Plus":"Standard"),publishable_api_key:pk,callback_url:location.origin+"/?ms=1",subscription_id:data.id,methods:["creditcard"],supported_networks:["mada","visa","mastercard"],credit_card:{save_card:true},language:isAr()?"ar":"en"});
+ }catch(e){console.warn("pwCombo",e);window.__payBusy=0;closeModal();toast(T("تعذّر فتح الدفع. جرّب مرة ثانية.","Couldn't open the payment. Please try again."))}}
+async function pwBooksCharge(bks){const T=(a,e)=>isAr()?a:e;toast(T("بدأت تجربتك! نخصم الكتب من بطاقتك…","Trial started! Charging the books to your card…"));
+ try{const{data}=await SB.cl.functions.invoke("moyasar",{body:{action:"sub_books",items:bks,origin:location.origin}});
+  if(data&&data.paid){await entSync();S.view="app";S.tab="today";save();try{render()}catch(x){}toast(T("تم! بدأت تجربتك والكتب صارت عندك.","Done! Your trial has started and the books are yours."));return}
+  if(data&&data.url){location.href=data.url;return}}catch(e){console.warn("sub_books",e)}
+ toast(T("ما قدرنا نخصم الكتب من البطاقة. نكمل في صفحة الدفع…","Couldn't charge the books to the card. Opening the payment page…"));setTimeout(()=>payGo({kind:"packs",items:bks}),1400)}
 async function payGo(item){const T=(a,e)=>isAr()?a:e;
  if(!SB.on){toast(T("الدفع غير متاح الحين. جرّب بعد شوي.","Payments are unavailable right now. Try again shortly."));return}
  if(!SB.user||sbStaffRole(SB.role)){try{sessionStorage.setItem(PAYK,JSON.stringify(item))}catch(e){}closeModal();toast(T("سجّل دخولك عشان تكمل الشراء.","Sign in to finish your purchase."));setTimeout(()=>{try{loginModal()}catch(e){}},250);return}
@@ -5510,7 +5529,7 @@ function ldHide(){const c=document.getElementById("ld");if(!c||window.__authWait
 // Opening the app while signed in (also coming back from the payment page): keep the HS loader up until we know the plan, so the dashboard never flashes.
 try{if(S&&S.view==="app"&&S.user&&!S.demo&&!/[?&](code|ms)=/.test(location.search)||/[?&]ms=0/.test(location.search)){window.__bootWait=1;ldShow("");setTimeout(()=>{if(window.__bootWait){window.__bootWait=0;try{render()}catch(e){}}},7000)}}catch(e){}
 try{if(/[?&]code=/.test(location.search)){window.__authWait=1;ldShow("");setTimeout(()=>{if(window.__authWait){window.__authWait=0;try{render()}catch(e){}}},10000)}}catch(e){}
-try{if(new URLSearchParams(location.search).get("ms")==="1"){window.__subWait=1;ldShow((()=>{let b=0;try{b=!!sessionStorage.getItem(PWBK)}catch(e){}return b?(isAr()?"نفعّل تجربتك… وبعدها ننقلك لدفع الكتب":"Starting your trial… then on to the books"):(isAr()?"نفعّل تجربتك المجانية…":"Starting your free trial…")})());setTimeout(()=>{if(window.__subWait){window.__subWait=0;try{render()}catch(e){}}},20000)}}catch(e){}
+try{if(new URLSearchParams(location.search).get("ms")==="1"){window.__subWait=1;ldShow((()=>{let b=0;try{b=!!sessionStorage.getItem(PWBK)}catch(e){}return b?(isAr()?"نفعّل تجربتك وندفع الكتب…":"Starting your trial and paying for the books…"):(isAr()?"نفعّل تجربتك المجانية…":"Starting your free trial…")})());setTimeout(()=>{if(window.__subWait){window.__subWait=0;try{render()}catch(e){}}},20000)}}catch(e){}
 function payWall(){const T=(a,e)=>isAr()?a:e;
  if(!window.__subChecked&&!(S.user&&S.user.sub))return`<div class="pw"><div class="pw-in"><p class="hint">${T("نتحقق من اشتراكك…","Checking your plan…")}</p></div></div>`;
  const st=S.user.sub&&S.user.sub.status;const bad=st==="canceled"||st==="expired";
@@ -5531,8 +5550,8 @@ function payWall(){const T=(a,e)=>isAr()?a:e;
   ${PACKS.every(x=>pkOwn(x.id))?"":`<div class="pw-cb">${pwBooks()}</div>`}
   <div class="pw-cc">
   ${pwBill(bad)}
-  ${PWB.sel.length&&!bad?`<ol class="pw-2s"><li><b>${T("تسجّل بطاقتك للتجربة","Add your card for the trial")}</b><span>${T("ما ينسحب شي الحين، والاشتراك يبدأ بعد 14 يوم.","Nothing is charged now; the plan starts after 14 days.")}</span></li><li><b>${T("تدفع الكتب","Pay for the books")} <span class="num">${pwbTotal()}</span> ${t("sar")}</b><span>${T("ننقلك لها تلقائيًا أول ما تسجّل البطاقة.","We take you there right after the card step.")}</span></li></ol>`:""}
-  <button class="btn btn-r block lg" data-pwgo>${bad?T("رجّع اشتراكي","Restart my plan"):PWB.sel.length?T("ابدأ التجربة، بعدها ادفع الكتب","Start the trial, then pay for the books"):T("ابدأ تجربتي المجانية","Start my free trial")}</button>
+  ${PWB.sel.length&&!bad?`<p class="pw-1s">${T(`تدخل بطاقتك مرة وحدة: ينخصم <b class="num">${pwbTotal()}</b> ريال للكتب الحين، والاشتراك يبدأ بعد 14 يوم.`,`Enter your card once: <b class="num">${pwbTotal()}</b> SAR for the books now, the plan starts after 14 days.`)}</p>`:""}
+  <button class="btn btn-r block lg" data-pwgo>${bad?T("رجّع اشتراكي","Restart my plan"):PWB.sel.length?T("ابدأ التجربة وادفع الكتب","Start the trial and pay for the books"):T("ابدأ تجربتي المجانية","Start my free trial")}</button>
   <p class="hint pw-fine">${bad?T(`ينسحب ${p} ريال الحين.`,`${p} SAR is charged now.`):T(`بعد 14 يوم ينسحب ${p} ريال، ونذكّرك قبلها.`,`After 14 days you're charged ${p} SAR. We'll remind you first.`)} ${ob("payNote")}</p>
   <button class="btn btn-o block lg pw-bonly" data-pwbonly>${T("أبي الكتب بس، بدون اشتراك التدريب","Just the books, no training plan")}</button>
   </div></div>
@@ -5547,7 +5566,7 @@ document.addEventListener("click",e=>{const T=(a,b)=>isAr()?a:b;
  if(e.target.closest("[data-pwall]")){PWB.sel=PWB.sel.length===PACKS.length?[]:PACKS.map(p=>p.id);render();return}
  const bk=e.target.closest("[data-pwbk]");if(bk){const id=bk.dataset.pwbk;PWB.sel=PWB.sel.includes(id)?PWB.sel.filter(x=>x!==id):PWB.sel.concat(id);render();return}
  if(e.target.closest("[data-pwbonly]")){if(!PWB.sel.length){const b=document.querySelector(".pw-bks");if(b)b.scrollIntoView({behavior:"smooth",block:"center"});toast(isAr()?"اختر الكتب اللي تبيها أول":"Pick the books you want first");return}payGo({kind:"packs",items:PWB.sel.map(id=>({id,per:PWB.per,upd:UPD}))});return}
- if(e.target.closest("[data-pwgo]")){try{if(PWB.sel.length)sessionStorage.setItem(PWBK,JSON.stringify(PWB.sel.map(id=>({id,per:PWB.per,upd:UPD}))));else sessionStorage.removeItem(PWBK)}catch(x){}payGo({kind:"plan",tier:PW.tier,plan:PW.plan});return}
+ if(e.target.closest("[data-pwgo]")){try{if(PWB.sel.length)sessionStorage.setItem(PWBK,JSON.stringify(PWB.sel.map(id=>({id,per:PWB.per,upd:UPD}))));else sessionStorage.removeItem(PWBK)}catch(x){}if(PWB.sel.length&&SB.on&&SB.user)pwCombo();else payGo({kind:"plan",tier:PW.tier,plan:PW.plan});return}
  if(e.target.closest("[data-pwbooks]")){window.__pwShow=0;S.user.plan="none";S.tab="books";save();render();return}
  if(e.target.closest("[data-pwout]")){(async()=>{try{await SB.cl.auth.signOut()}catch(x){}SB.user=null;S.user=null;S.view="site";save();render();scrollTo(0,0)})();return}
  if(e.target.closest("[data-subcancel]")){modal(`<p class="eyebrow">${T("إلغاء الاشتراك","Cancel plan")}</p><h2>${T("متأكد تبي تلغي؟","Cancel your plan?")}</h2><p class="hint" style="margin:8px 0 16px">${T("ما ينسحب منك شي بعد الحين، ويبقى حسابك شغّال لين نهاية الفترة الحالية. تقدر ترجعه قبلها.","You won't be charged again, and your access stays until the end of the current period. You can undo this before then.")}</p><div style="display:grid;gap:8px"><button class="btn btn-r block" data-subcancelok>${T("ألغِ الاشتراك","Cancel plan")}</button><button class="btn btn-o block" data-x>${T("رجوع","Back")}</button></div>`);return}
@@ -5565,7 +5584,7 @@ async function payAfterLogin(){const T=(a,e)=>isAr()?a:e;if(!SB.user||sbStaffRol
  if(ms!==null){try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
   let ok=false;for(let i=0;i<6&&!ok;i++){await entSync();ok=subOk();if(!ok&&ms==="1")await new Promise(r=>setTimeout(r,2000));else break}window.__subWait=0;if(!ok){try{render()}catch(e){}}
   let bks=null;try{bks=JSON.parse(sessionStorage.getItem(PWBK)||"null");sessionStorage.removeItem(PWBK)}catch(e){}
-  if(ok&&bks&&bks.length){toast(T("بدأت تجربتك! نكمل دفع الكتب…","Trial started! Now the books…"));setTimeout(()=>payGo({kind:"packs",items:bks}),1200);return}
+  if(ok&&bks&&bks.length){await pwBooksCharge(bks);return}
   if(ok){S.view="app";S.tab="today";save();try{render()}catch(e){}toast(S.user.sub.status==="trialing"?T("بدأت تجربتك المجانية. 14 يوم كاملة لك!","Your 14-day free trial has started!"):T("اشتراكك فعّال.","Your plan is active."))}
   else if(ms==="1")toast(T("ما اكتمل تسجيل البطاقة. جرّب مرة ثانية.","Card setup didn't finish. Please try again."));
   return}

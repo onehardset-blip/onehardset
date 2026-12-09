@@ -225,7 +225,47 @@ async function subAction(sk: string, req: Request, b: any) {
       return { status: 502, body: { error: "moyasar_" + r.status, detail: r.body?.message ?? null } };
     }
     await db.from("subscriptions").update({ moyasar_id: r.body.id }).eq("id", row.id);
-    return { status: 200, body: { ok: true, url: `https://checkout.moyasar.com/subscriptions/${r.body.id}` } };
+    return { status: 200, body: { ok: true, id: r.body.id, url: `https://checkout.moyasar.com/subscriptions/${r.body.id}` } };
+  }
+
+  // Books bought together with a trial: charged right away to the card the subscription just saved.
+  if (b.action === "sub_books") {
+    const origin = String(b.origin || "");
+    if (!ORIGIN_OK(origin)) return { status: 400, body: { error: "origin" } };
+    const cur: any = await subSync(sk, db, user.id);
+    if (!cur.access || !cur.moyasar_id) return { status: 400, body: { error: "no_sub" } };
+    const sr = await moyasar(sk, `/subscriptions/${cur.moyasar_id}`);
+    const token = sr.body?.token_id;
+    if (!token) return { status: 409, body: { error: "no_token" } };
+    const p = await price(db, user.id, { kind: "packs", items: b.items });
+    if (!p) return { status: 400, body: { error: "item" } };
+    const { data: o, error: oe } = await db.from("orders").insert({ user_id: user.id, item: p.item, amount: p.amount, status: "pending", meta: { ...p.meta, via: "payment" } }).select("id").single();
+    if (oe || !o) return { status: 500, body: { error: "order_" + oe?.code } };
+    const pr = await moyasar(sk, "/payments", {
+      method: "POST",
+      body: JSON.stringify({
+        amount: p.amount * 100,
+        currency: "SAR",
+        description: p.desc,
+        callback_url: `${origin}/?mp=${o.id}`,
+        source: { type: "token", token },
+        metadata: { order_id: o.id, user_id: user.id, item: p.item },
+      }),
+    });
+    if (!pr.ok || !pr.body?.id) {
+      console.error("books_pay", pr.status, JSON.stringify(pr.body));
+      await db.from("orders").update({ status: "failed" }).eq("id", o.id);
+      return { status: 502, body: { error: "moyasar_" + pr.status, detail: pr.body?.message ?? null } };
+    }
+    await db.from("orders").update({ payment_id: pr.body.id }).eq("id", o.id);
+    if (pr.body.status === "paid") {
+      const c = await confirm(sk, pr.body.id);
+      return { status: c.status === 200 ? 200 : c.status, body: { ok: c.status === 200, paid: true, amount: p.amount } };
+    }
+    const url = pr.body.source?.transaction_url;
+    if (pr.body.status === "initiated" && url) return { status: 200, body: { ok: true, url } };
+    await db.from("orders").update({ status: "failed" }).eq("id", o.id);
+    return { status: 402, body: { error: "declined", detail: pr.body.source?.message ?? null } };
   }
 
   if (b.action === "sub_cancel" || b.action === "sub_resume") {
@@ -248,7 +288,7 @@ async function confirm(sk: string, invoiceId: string) {
   const { data: o } = await db.from("orders").select("id,user_id,amount,status,meta").eq("payment_id", invoiceId).maybeSingle();
   if (!o) return { status: 404, body: { error: "order" } };
   if (o.status === "paid") return { status: 200, body: { ok: true, repeated: true, kind: o.meta?.kind } };
-  const r = await moyasar(sk, `/invoices/${invoiceId}`);
+  const r = await moyasar(sk, o.meta?.via === "payment" ? `/payments/${invoiceId}` : `/invoices/${invoiceId}`);
   if (!r.ok) return { status: 502, body: { error: "moyasar_" + r.status } };
   const inv = r.body;
   if (inv.status !== "paid") return { status: 402, body: { error: "not_paid", status: inv.status } };
