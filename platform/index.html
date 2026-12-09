@@ -3507,7 +3507,7 @@ const PACKS=[
 ];
 const PPER=[["شهر","1 month",1],["3 أشهر","3 months",3],["سنة","1 year",12],["مدى الحياة","Lifetime",0]];
 // Book discounts never stack: all four = PBUN (about 30% off) for everyone; yearly Plus gets 25% off one book or PBUNP (50% off) for all four.
-const PBUN=[59,119,249,299],PBUNP=[44,88,179,219],PPLUS=.25;let UPD=true;const UPA=9,UPB=24;const bunPr=(i,plus)=>plus?PBUNP[i]:PBUN[i];const pkAdd=id=>UPD?(id==="all"?UPB:UPA):0,pkL=i=>pkList(i)+(UPD?4*UPA:0);
+const PBUN=[59,119,249,299],PBUNP=[44,88,179,219],PPLUS=.25;let UPD=true;const UPA=9,UPB=36;/* updates: 9 per book, never discounted */const bunPr=(i,plus)=>plus?PBUNP[i]:PBUN[i];const pkAdd=id=>UPD?(id==="all"?UPB:UPA):0,pkL=i=>pkList(i)+(UPD?4*UPA:0);
 const pkNm=p=>isAr()?p.ar:p.en,pkDe=p=>isAr()?p.da:p.de;
 const pkPlus=()=>{const u=S.user,sb=u&&u.sub;if(sb&&sb.access)return sb.tier==="plus"&&sb.plan==="y";if(u&&(u.booksOnly||u.plan==="none"||(SB.on&&SB.user)))return false;return tierNow()==="plus"&&!(S.ob&&S.ob.d&&S.ob.d.plan==="m")};
 const pkPrice=(id,i,plus)=>{if(id==="all")return bunPr(i,plus);const raw=PACKS.find(p=>p.id===id).pr[i];return plus?Math.round(raw*(1-PPLUS)):raw};
@@ -5425,7 +5425,7 @@ function pwBill(bad){const T=(a,e)=>isAr()?a:e,plus=PW.tier==="plus"&&PW.plan===
  return`<div class="pw-bill"><p class="eyebrow">${T("ملخص طلبك","Your order")}</p>
   ${row(T("الاشتراك","Plan")+": "+tn,p,bad?T("ينسحب اليوم","Charged today"):T("ينسحب بعد 14 يوم","Charged after 14 days"))}
   ${n?row(T("كتب الوصفات","Recipe books")+` (${n}) · `+(PWB.per===3?T("مدى الحياة","Lifetime"):T("سنة","1 year")),books,T("تندفع اليوم","Paid today"),books<full?full:0):""}
-  ${n&&UPD?row(T("تحديثات المستقبل","Future updates")+` (${UPA} × ${n})`,updA,T("تندفع اليوم","Paid today"),all?n*UPA:0):""}
+  ${n&&UPD?row(T("تحديثات المستقبل","Future updates")+` (${UPA} × ${n})`,updA,T("تندفع اليوم","Paid today"),0):""}
   <div class="tot"><span>${T("تدفع اليوم","Due today")}</span><b><span class="num">${now}</span> ${sar}</b></div>
   ${bad?"":`<div class="lat"><span>${T("بعد 14 يوم","After 14 days")}</span><b><span class="num">${p}</span> ${sar}</b></div>`}
  </div>`}
