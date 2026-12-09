@@ -2861,6 +2861,21 @@ html,body{overflow-x:hidden;overflow-x:clip}
 /* paywall */
 .pw{min-height:100svh;display:grid;place-items:center;padding:28px 16px;background:var(--bg)}
 .pw-in{width:100%;max-width:460px;display:grid;gap:14px;text-align:center}
+.pw-cols,.pw-ca,.pw-cc{display:grid;gap:14px}
+@media (min-width:1000px){
+.pw{padding:40px 32px}
+.pw-in{max-width:1080px}
+.pw-in>.hint:not(.pw-fine){max-width:620px;margin-inline:auto}
+.pw-cols{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:auto 1fr;grid-template-areas:"a b" "c b";gap:20px 28px;align-items:start;margin-top:8px}
+.pw-ca{grid-area:a}
+.pw-cb{grid-area:b;background:var(--bg-2);border:1px solid var(--line);border-radius:22px;padding:6px 20px 20px}
+.pw-cb .pw-bk{border-top:0;margin-top:0}
+.pw-cb .pw-bks{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px}
+.pw-cb .pw-smp{font-size:12px;padding-inline:4px}
+.pw-cb .pw-bkc{display:flex;flex-direction:column;gap:8px}.pw-cb .pw-bkc>button:first-child{flex:1}
+.pw-cc{grid-area:c;position:sticky;top:24px}
+.pw-cols:not(:has(.pw-cb)){grid-template-areas:"a c";}
+}
 .pw-logo{justify-self:center;margin:14px 0 10px}.pw-logo img{width:50px!important;height:auto}
 .pw-h{font-size:clamp(26px,6vw,36px);line-height:1.2;margin:0}
 .pw-seg{justify-self:center}
@@ -5467,14 +5482,18 @@ function payWall(){const T=(a,e)=>isAr()?a:e;
   <p class="eyebrow">${bad?T("انتهى اشتراكك","Your plan has ended"):T("خطوة أخيرة","One last step")}</p>
   <h2 class="pw-h">${bad?T("رجّع اشتراكك وكمّل من حيث وقفت.","Restart your plan and pick up where you left off."):T("اختر باقتك وابدأ 14 يوم مجانًا.","Choose your plan and start 14 days free.")}</h2>
   <p class="hint">${T("تحط بطاقتك الحين وما ينسحب شي من الاشتراك. بعد 14 يوم يبدأ اشتراكك تلقائيًا، وتقدر تلغي قبلها من حسابك بضغطة.","Add your card now, nothing is charged for the plan. Your plan starts automatically after 14 days, and you can cancel before then in one tap.")}</p>
+  <div class="pw-cols"><div class="pw-ca">
   <div class="seg pw-seg" role="group">${tiers.map(([k,l])=>`<button data-pwtier="${k}" aria-pressed="${PW.tier===k}">${l}</button>`).join("")}</div>
   <ul class="pw-ft2">${[[0,T("برنامج تمرين كامل حسب هدفك وأيامك","A full program for your goal and days")],[0,T("فيديو مدرب يشرح كل تمرين","Coach video for every exercise")],[0,T("مكتبة التمارين كاملة","The full exercise library")],[0,T("تسجيل أوزانك وعدّاتك ومؤقت الراحة","Log weights and reps, with a rest timer")],[0,T("متابعة تقدمك وحصصك المنجزة","Track your progress and sessions")],[0,T("سجل InBody: العضل والدهون","InBody log: muscle and fat")],[0,T("عربي وإنجليزي بضغطة","Arabic and English in one tap")],[1,T("المدرب الذكي يحدد وزنك وعدّاتك لكل حصة حسب أدائك","Smart coach sets your weight and reps each session from your performance")],[1,T("حاسبة السعرات والماكروز حسب هدفك","Calorie and macro calculator for your goal")],[1,T("متتبع الميني كت 16 أسبوع مع متوسط أسبوعي","16-week Mini Cut tracker with weekly averages")],[1,T("مع السنوي: خصم 25% على أي كتاب و50% على الأربعة","On yearly: 25% off any book, 50% off all four")]].map(([p,l])=>{const on=!p||PW.tier==="plus";return`<li class="${on?"":"off"}${p&&on?" px":""}"><span class="pw-fi" aria-hidden="true"></span><span>${l}</span>${p?`<em>Plus</em>`:""}</li>`}).join("")}</ul>
   <div class="pw-pl">${[["m",T("شهري","Monthly")],["y",T("سنوي","Yearly")]].map(([k,l])=>`<button class="pw-o" data-pwplan="${k}" aria-pressed="${PW.plan===k}"><b>${l}</b><span><b class="num">${TIERP[PW.tier][k]}</b> ${t("sar")} / ${k==="y"?T("سنة","yr"):T("شهر","mo")}</span>${k==="y"?`<small>${T("وفّر","Save")} ${Math.round((1-TIERP[PW.tier].y/(TIERP[PW.tier].m*12))*100)}%</small>`:""}</button>`).join("")}</div>
-  ${PACKS.every(x=>pkOwn(x.id))?"":pwBooks()}
+  </div>
+  ${PACKS.every(x=>pkOwn(x.id))?"":`<div class="pw-cb">${pwBooks()}</div>`}
+  <div class="pw-cc">
   ${pwBill(bad)}
   <button class="btn btn-r block lg" data-pwgo>${bad?T("رجّع اشتراكي","Restart my plan"):T("ابدأ تجربتي المجانية","Start my free trial")}</button>
   <p class="hint pw-fine">${bad?T(`ينسحب ${p} ريال الحين.`,`${p} SAR is charged now.`):T(`بعد 14 يوم ينسحب ${p} ريال، ونذكّرك قبلها.`,`After 14 days you're charged ${p} SAR. We'll remind you first.`)} ${ob("payNote")}</p>
   <button class="btn btn-o block lg pw-bonly" data-pwbonly>${T("أبي الكتب بس، بدون اشتراك التدريب","Just the books, no training plan")}</button>
+  </div></div>
   <div class="pw-ft">${ownsPack()?`<button class="btn btn-o sm" data-pwbooks>${T("كتبي","My books")}</button>`:""}<button class="btn btn-o sm" data-site>${T("الموقع","Website")}</button><button class="btn btn-o sm" data-pwout>${T("تسجيل خروج","Sign out")}</button></div>
  </div></div>`}
 document.addEventListener("click",e=>{const T=(a,b)=>isAr()?a:b;
