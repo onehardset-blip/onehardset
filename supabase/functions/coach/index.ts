@@ -184,16 +184,20 @@ Deno.serve(async (req) => {
 
   // The coach is a Plus feature (staff accounts can use it too, for testing).
   const { data: pr } = await db.from("profiles").select("role").eq("id", user.id).maybeSingle();
-  if (!["owner", "manager", "support", "marketing"].includes(String(pr?.role))) {
+  const isStaff = ["owner", "manager", "support", "marketing"].includes(String(pr?.role));
+  if (!isStaff) {
     const { data: sub } = await db.from("subscriptions").select("id").eq("user_id", user.id).eq("tier", "plus")
       .in("status", ["trialing", "active", "past_due"]).limit(1);
     if (!sub?.length) return json({ error: "plus" }, 403);
   }
 
   // Daily message cap per user (atomic in the database).
-  const { data: okHit, error: he } = await db.rpc("coach_hit", { u: user.id, cap: CAP });
-  if (he) { console.error("coach_hit", he.message); return json({ error: "usage" }, 500); }
-  if (!okHit) return json({ error: "limit", cap: CAP }, 429);
+  // Staff accounts (testing) have no daily cap.
+  if (!isStaff) {
+    const { data: okHit, error: he } = await db.rpc("coach_hit", { u: user.id, cap: CAP });
+    if (he) { console.error("coach_hit", he.message); return json({ error: "usage" }, 500); }
+    if (!okHit) return json({ error: "limit", cap: CAP }, 429);
+  }
 
   const today = dateOk(b.ctx?.today, ymd(new Date()));
   const last = hist[hist.length - 1];
