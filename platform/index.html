@@ -3698,7 +3698,7 @@ function render(){
  R.innerHTML=v==="site"?site():v==="signup"?signup():v==="admin"?admView():app();
  if(oldHv){const nv=R.querySelector(".hv video");if(nv&&nv.getAttribute("src")===oldHv.getAttribute("src")){nv.replaceWith(oldHv);try{if(oldHv.paused)oldHv.play().catch(()=>{})}catch(e){}}}
  if(v==="site")bindSite();else if(v==="signup")bindSignup();else if(v==="admin"){}else bindApp();
- CUR_VIEW=v;ldHide();try{seasonDecor();seoApply();consentBanner();if(LASTV!==v){LASTV=v;trkPage()}waSync();coachSync();adevInject();saleStrip();document.documentElement.classList.toggle("is-admin",v==="admin")}catch(e){}
+ CUR_VIEW=v;if(v!=="site"){try{stopDeck()}catch(e){}document.documentElement.classList.remove("deckon")}ldHide();try{seasonDecor();seoApply();consentBanner();if(LASTV!==v){LASTV=v;trkPage()}waSync();coachSync();adevInject();saleStrip();document.documentElement.classList.toggle("is-admin",v==="admin")}catch(e){}
  if(fid){const el=document.getElementById(fid);if(el&&el!==document.activeElement){try{el.focus({preventScroll:true});if(sel&&el.setSelectionRange)el.setSelectionRange(sel[0],sel[1])}catch(e){}}}
 }
 function setLang(l){S.lang=l;save();render()}
