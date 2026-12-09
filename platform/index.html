@@ -2867,7 +2867,10 @@ html,body{overflow-x:hidden;overflow-x:clip}
 .pw-all{position:relative}.pw-all .pw-ck{position:static;flex:none}.pw-all[aria-pressed=true]{border-color:var(--red)}.pw-all[aria-pressed=true] .pw-ck{background:var(--red);border-color:var(--red)}.pw-all[aria-pressed=true] .pw-ck::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
 .pw-allp{flex:none;display:grid;justify-items:end;gap:3px;font-size:12px;white-space:nowrap}.pw-allp b{font-size:18px}.pw-allp s{font-size:11px;color:var(--mute)}.pw-allp em{font-style:normal;font-size:10px;margin-top:2px}
 .pw-sum{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px;font-size:13px}.pw-sum>div{display:flex;justify-content:space-between;gap:10px}.pw-sum s{color:var(--mute);font-size:11px;margin-inline-start:4px}.pw-sum .tot{font-size:15px;border-top:1px dashed var(--line);padding-top:6px}.pw-sum .hint{margin:0;font-size:11.5px}
-.pw-bonly{font-size:15px;margin-top:14px}
+.pw-bonly{font-size:15px;border:1.5px solid var(--red)!important;color:var(--red)!important;background:transparent!important}
+.pw-bill{display:grid;gap:9px;border:1.5px solid var(--red);border-radius:18px;padding:14px;background:var(--bg-2);text-align:start}.pw-bill .eyebrow{margin:0}
+.pw-bill>div{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font-size:13.5px}.pw-bill>div>span{display:grid;gap:1px}.pw-bill small{font-size:11px;color:var(--mute)}.pw-bill b{white-space:nowrap}.pw-bill s{color:var(--mute);font-size:11px;margin-inline-start:4px}
+.pw-bill .tot{border-top:1px dashed var(--line);padding-top:10px;font-size:16px}.pw-bill .tot b{color:var(--red);font-size:18px}.pw-bill .lat{font-size:12.5px;color:var(--mute)}
 .pw-ft2{list-style:none;margin:0;padding:12px 14px;display:grid;gap:9px;border:1px solid var(--line);border-radius:16px;background:var(--bg-2);text-align:start}
 .pw-ft2 li{display:flex;align-items:center;gap:10px;font-size:13.5px;line-height:1.45}.pw-ft2 li>span:nth-child(2){flex:1}
 .pw-fi{flex:none;width:20px;height:20px;border-radius:50%;background:var(--red);position:relative}.pw-fi::after{content:"";position:absolute;left:7px;top:4px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
@@ -5410,6 +5413,18 @@ const needPay=()=>!!(SB.on&&SB.user&&!S.demo&&!sbStaffRole(SB.role)&&S.user&&!su
 const fmtD=d=>d?new Date(d).toLocaleDateString(isAr()?"ar-SA-u-ca-gregory-nu-latn":"en-GB",{day:"numeric",month:"long",year:"numeric"}):"";
 let PW={tier:"plus",plan:"y"};let PWB={per:2,sel:[]};const PWBK="ohs.pwbooks";
 const pwbTotal=()=>{const plus=PW.tier==="plus",n=PWB.sel.length,all=n===PACKS.length,u=UPD&&n?(all?UPB:n*UPA):0;if(all){const r=PBUN[PWB.per];return(plus?Math.round(r*(1-PPLUS)):r)+u}return PWB.sel.reduce((t,id)=>t+pkPrice(id,PWB.per,plus),0)+u};
+function pwBill(bad){const T=(a,e)=>isAr()?a:e,plus=PW.tier==="plus",n=PWB.sel.length,all=n===PACKS.length,sar=t("sar");
+ const pp=id=>pkPrice(id,PWB.per,plus),sum=PWB.sel.reduce((t,id)=>t+pp(id),0),bun=plus?Math.round(PBUN[PWB.per]*(1-PPLUS)):PBUN[PWB.per];
+ const books=all?bun:sum,updA=UPD&&n?(all?UPB:n*UPA):0,p=TIERP[PW.tier][PW.plan],now=books+updA+(bad?p:0);
+ const row=(l,v,sub,old)=>`<div><span>${l}${sub?`<small>${sub}</small>`:""}</span><b><span class="num">${v}</span> ${sar}${old?` <s class="num">${old}</s>`:""}</b></div>`;
+ const tn=(PW.tier==="plus"?"Plus":T("العادي","Standard"))+" · "+(PW.plan==="y"?T("سنة","1 year"):T("شهر","1 month"));
+ return`<div class="pw-bill"><p class="eyebrow">${T("ملخص طلبك","Your order")}</p>
+  ${row(T("الاشتراك","Plan")+": "+tn,p,bad?T("ينسحب اليوم","Charged today"):T("ينسحب بعد 14 يوم","Charged after 14 days"))}
+  ${n?row(T("كتب الوصفات","Recipe books")+` (${n}) · `+(PWB.per===3?T("مدى الحياة","Lifetime"):T("سنة","1 year")),books,T("تندفع اليوم","Paid today"),all?sum:0):""}
+  ${n&&UPD?row(T("تحديثات المستقبل","Future updates")+` (${UPA} × ${n})`,updA,T("تندفع اليوم","Paid today"),all?n*UPA:0):""}
+  <div class="tot"><span>${T("تدفع اليوم","Due today")}</span><b><span class="num">${now}</span> ${sar}</b></div>
+  ${bad?"":`<div class="lat"><span>${T("بعد 14 يوم","After 14 days")}</span><b><span class="num">${p}</span> ${sar}</b></div>`}
+ </div>`}
 function pwBooks(){const T=(a,e)=>isAr()?a:e,plus=PW.tier==="plus",n=PWB.sel.length,all=n===PACKS.length,sar=t("sar");
  const pp=id=>pkPrice(id,PWB.per,plus),sum=PACKS.reduce((t,p)=>t+pp(p.id),0),bun=plus?Math.round(PBUN[PWB.per]*(1-PPLUS)):PBUN[PWB.per];
  const books=all?bun:PWB.sel.reduce((t,id)=>t+pp(id),0),updA=UPD&&n?(all?UPB:n*UPA):0;
@@ -5419,8 +5434,7 @@ function pwBooks(){const T=(a,e)=>isAr()?a:e,plus=PW.tier==="plus",n=PWB.sel.len
   <button class="pw-upd" data-pwupd role="switch" aria-checked="${UPD}"><span class="pw-uh"><span class="pw-sw"><i></i></span><span class="pw-ut"><b>${T("تحديثات المستقبل","Future updates")}</b><small>${T("كل وصفة نضيفها بعدين توصلك","Every recipe we add later reaches you")}</small></span><em class="num">+${UPA} ${sar}</em></span><span class="pw-ups" aria-hidden="true"><span class="pw-upt"><span>${T("اليوم","Today")}</span><span>${T("بعد شهر","+1 month")}</span><span>${T("بعد 3 أشهر","+3 months")}</span></span><span class="pw-upg">${["pro_9","pro_14","fun_10"].map(k=>`<span class="uc"><img src="${RIM[k]}" alt=""></span>`).join("")}${["smo_9_0","fun_20","sau_7"].map((k,n)=>`<span class="uc un" style="--d:${n*.7}s"><img src="${RIM[k]}" alt=""><b>${T("جديد","NEW")}</b><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span>`).join("")}</span><span class="pw-upm">${UPD?T("وصلتك وصفات جديدة هذا الشهر","New recipes reached you this month"):T("مقفل: ما وصلك أي شي من الجديد","Locked: none of the new recipes reached you")}</span></span></button>
   <button class="pw-all" data-pwall aria-pressed="${all}"><span class="pw-ck" aria-hidden="true"></span><span><b>${T("الأربعة كلها","All four")}</b><small>${T("خصم إضافي لما تاخذها كلها","Extra discount when you take all")}</small></span><span class="pw-allp"><span><b class="num">${bun}</b> ${sar}</span><span><s class="num">${sum}</s> <em class="chip r">${T("وفّر","Save")} ${Math.round((1-bun/sum)*100)}%</em></span></span></button>
   <div class="pw-bks">${PACKS.map(p=>{const on=PWB.sel.includes(p.id),old=plus?pkPrice(p.id,PWB.per,false):0;return`<div class="pw-bkc"><button data-pwbk="${p.id}" aria-pressed="${on}"><span class="pw-ck" aria-hidden="true"></span><img src="${PCOV[p.id]}" alt="" loading="lazy"><b>${esc(pkNm(p))}</b><small><span class="num">${pp(p.id)}</span> ${sar}${old?` <s class="num">${old}</s>`:""}</small></button><button class="pw-smp" data-pkprev="${p.id}">${T("شوف عينة","See a sample")}</button></div>`}).join("")}</div>
-  ${n?`<div class="pw-sum"><div><span>${T("الكتب","Books")} (${n})</span><b><span class="num">${books}</span> ${sar}${all?` <s class="num">${sum}</s>`:""}</b></div>${UPD?`<div><span>${T("التحديثات","Updates")} (${UPA} × ${n})</span><b><span class="num">${updA}</span> ${sar}${all?` <s class="num">${n*UPA}</s>`:""}</b></div>`:""}<div class="tot"><span>${T("المجموع","Total")}</span><b><span class="num">${books+updA}</span> ${sar}</b></div><p class="hint">${T("تندفع مباشرة بعد ما تبدأ تجربتك المجانية.","Paid right after your free trial starts.")}</p></div>`:""}
- </div><button class="btn btn-r block lg pw-bonly" data-pwbonly>${T("أبي الكتب بس، بدون اشتراك التدريب","Just the books, no training plan")}</button></div>`}
+ </div></div>`}
 try{if(/[?&]code=/.test(location.search)){window.__authWait=1;setTimeout(()=>{if(window.__authWait){window.__authWait=0;try{render()}catch(e){}}},10000)}}catch(e){}
 try{if(new URLSearchParams(location.search).get("ms")==="1"){window.__subWait=1;setTimeout(()=>{if(window.__subWait){window.__subWait=0;try{render()}catch(e){}}},20000)}}catch(e){}
 function payWall(){const T=(a,e)=>isAr()?a:e;
@@ -5432,13 +5446,15 @@ function payWall(){const T=(a,e)=>isAr()?a:e;
   <button class="brand pw-logo" data-site aria-label="ONEHARDSET"><img class="mono" src="${MONO}" alt="" width="34"></button>
   <p class="eyebrow">${bad?T("انتهى اشتراكك","Your plan has ended"):T("خطوة أخيرة","One last step")}</p>
   <h2 class="pw-h">${bad?T("رجّع اشتراكك وكمّل من حيث وقفت.","Restart your plan and pick up where you left off."):T("اختر باقتك وابدأ 14 يوم مجانًا.","Choose your plan and start 14 days free.")}</h2>
-  <p class="hint">${T("تحط بطاقتك الحين وما ينسحب شي. بعد 14 يوم يبدأ اشتراكك تلقائيًا، وتقدر تلغي قبلها من حسابك بضغطة.","Add your card now, nothing is charged. Your plan starts automatically after 14 days, and you can cancel before then in one tap.")}</p>
+  <p class="hint">${T("تحط بطاقتك الحين وما ينسحب شي من الاشتراك. بعد 14 يوم يبدأ اشتراكك تلقائيًا، وتقدر تلغي قبلها من حسابك بضغطة.","Add your card now, nothing is charged for the plan. Your plan starts automatically after 14 days, and you can cancel before then in one tap.")}</p>
   <div class="seg pw-seg" role="group">${tiers.map(([k,l])=>`<button data-pwtier="${k}" aria-pressed="${PW.tier===k}">${l}</button>`).join("")}</div>
   <ul class="pw-ft2">${[[0,T("برنامج تمرين كامل حسب هدفك وأيامك","A full program for your goal and days")],[0,T("فيديو مدرب يشرح كل تمرين","Coach video for every exercise")],[0,T("مكتبة التمارين كاملة","The full exercise library")],[0,T("تسجيل أوزانك وعدّاتك ومؤقت الراحة","Log weights and reps, with a rest timer")],[0,T("متابعة تقدمك وحصصك المنجزة","Track your progress and sessions")],[0,T("سجل InBody: العضل والدهون","InBody log: muscle and fat")],[0,T("عربي وإنجليزي بضغطة","Arabic and English in one tap")],[1,T("المدرب الذكي يحدد وزنك وعدّاتك لكل حصة حسب أدائك","Smart coach sets your weight and reps each session from your performance")],[1,T("حاسبة السعرات والماكروز حسب هدفك","Calorie and macro calculator for your goal")],[1,T("متتبع الميني كت 16 أسبوع مع متوسط أسبوعي","16-week Mini Cut tracker with weekly averages")],[1,T("خصم 25% على كل كتب الوصفات","25% off every recipe book")]].map(([p,l])=>{const on=!p||PW.tier==="plus";return`<li class="${on?"":"off"}${p&&on?" px":""}"><span class="pw-fi" aria-hidden="true"></span><span>${l}</span>${p?`<em>Plus</em>`:""}</li>`}).join("")}</ul>
   <div class="pw-pl">${[["m",T("شهري","Monthly")],["y",T("سنوي","Yearly")]].map(([k,l])=>`<button class="pw-o" data-pwplan="${k}" aria-pressed="${PW.plan===k}"><b>${l}</b><span><b class="num">${TIERP[PW.tier][k]}</b> ${t("sar")} / ${k==="y"?T("سنة","yr"):T("شهر","mo")}</span>${k==="y"?`<small>${T("وفّر","Save")} ${Math.round((1-TIERP[PW.tier].y/(TIERP[PW.tier].m*12))*100)}%</small>`:""}</button>`).join("")}</div>
+  ${pwBooks()}
+  ${pwBill(bad)}
   <button class="btn btn-r block lg" data-pwgo>${bad?T("رجّع اشتراكي","Restart my plan"):T("ابدأ تجربتي المجانية","Start my free trial")}</button>
   <p class="hint pw-fine">${bad?T(`ينسحب ${p} ريال الحين.`,`${p} SAR is charged now.`):T(`بعد 14 يوم ينسحب ${p} ريال، ونذكّرك قبلها.`,`After 14 days you're charged ${p} SAR. We'll remind you first.`)} ${ob("payNote")}</p>
-  ${pwBooks()}
+  <button class="btn btn-o block lg pw-bonly" data-pwbonly>${T("أبي الكتب بس، بدون اشتراك التدريب","Just the books, no training plan")}</button>
   <div class="pw-ft">${ownsPack()?`<button class="btn btn-o sm" data-pwbooks>${T("كتبي","My books")}</button>`:""}<button class="btn btn-o sm" data-site>${T("الموقع","Website")}</button><button class="btn btn-o sm" data-pwout>${T("تسجيل خروج","Sign out")}</button></div>
  </div></div>`}
 document.addEventListener("click",e=>{const T=(a,b)=>isAr()?a:b;
