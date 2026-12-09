@@ -448,6 +448,7 @@ html[lang=ar] .goalhero small{letter-spacing:0;font-size:13px}
 .pstep{display:grid;grid-template-columns:30px 1fr;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
 .pstep .pn{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:13px}
 .pstep .pb{display:grid;gap:10px;min-width:0}
+@media(max-width:700px){.pstep{grid-template-columns:minmax(0,1fr)}.pstep .pn{display:none}}
 .pstep .pb>label{font-size:14px;font-weight:600}
 .prow2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .prow{display:flex;align-items:center;gap:8px}
