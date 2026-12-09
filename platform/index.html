@@ -2862,6 +2862,10 @@ html,body{overflow-x:hidden;overflow-x:clip}
 .pw{min-height:100svh;display:grid;place-items:center;padding:28px 16px;background:var(--bg)}
 .pw-in{width:100%;max-width:460px;display:grid;gap:14px;text-align:center}
 .pw-cols,.pw-ca,.pw-cc{display:grid;gap:14px}
+.pw-2s{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:s;text-align:start}
+.pw-2s li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;column-gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg-2)}
+.pw-2s li::before{content:counter(s);grid-row:1/span 2;width:26px;height:26px;border-radius:99px;background:var(--red);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.pw-2s b{font-size:14px}.pw-2s li>span{font-size:12.5px;color:var(--mute)}
 .ob-g{font-weight:700;margin-bottom:4px}
 .ob-or{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:13px;margin:6px 0 2px}.ob-or::before,.ob-or::after{content:"";flex:1;height:1px;background:var(--line)}
 .pw-tc{display:none}
@@ -5501,7 +5505,7 @@ function ldHide(){const c=document.getElementById("ld");if(!c||window.__authWait
 // Opening the app while signed in (also coming back from the payment page): keep the HS loader up until we know the plan, so the dashboard never flashes.
 try{if(S&&S.view==="app"&&S.user&&!S.demo&&!/[?&](code|ms)=/.test(location.search)||/[?&]ms=0/.test(location.search)){window.__bootWait=1;ldShow("");setTimeout(()=>{if(window.__bootWait){window.__bootWait=0;try{render()}catch(e){}}},7000)}}catch(e){}
 try{if(/[?&]code=/.test(location.search)){window.__authWait=1;ldShow("");setTimeout(()=>{if(window.__authWait){window.__authWait=0;try{render()}catch(e){}}},10000)}}catch(e){}
-try{if(new URLSearchParams(location.search).get("ms")==="1"){window.__subWait=1;ldShow(isAr()?"نفعّل تجربتك المجانية…":"Starting your free trial…");setTimeout(()=>{if(window.__subWait){window.__subWait=0;try{render()}catch(e){}}},20000)}}catch(e){}
+try{if(new URLSearchParams(location.search).get("ms")==="1"){window.__subWait=1;ldShow((()=>{let b=0;try{b=!!sessionStorage.getItem(PWBK)}catch(e){}return b?(isAr()?"نفعّل تجربتك… وبعدها ننقلك لدفع الكتب":"Starting your trial… then on to the books"):(isAr()?"نفعّل تجربتك المجانية…":"Starting your free trial…")})());setTimeout(()=>{if(window.__subWait){window.__subWait=0;try{render()}catch(e){}}},20000)}}catch(e){}
 function payWall(){const T=(a,e)=>isAr()?a:e;
  if(!window.__subChecked&&!(S.user&&S.user.sub))return`<div class="pw"><div class="pw-in"><p class="hint">${T("نتحقق من اشتراكك…","Checking your plan…")}</p></div></div>`;
  const st=S.user.sub&&S.user.sub.status;const bad=st==="canceled"||st==="expired";
@@ -5522,7 +5526,8 @@ function payWall(){const T=(a,e)=>isAr()?a:e;
   ${PACKS.every(x=>pkOwn(x.id))?"":`<div class="pw-cb">${pwBooks()}</div>`}
   <div class="pw-cc">
   ${pwBill(bad)}
-  <button class="btn btn-r block lg" data-pwgo>${bad?T("رجّع اشتراكي","Restart my plan"):T("ابدأ تجربتي المجانية","Start my free trial")}</button>
+  ${PWB.sel.length&&!bad?`<ol class="pw-2s"><li><b>${T("تسجّل بطاقتك للتجربة","Add your card for the trial")}</b><span>${T("ما ينسحب شي الحين، والاشتراك يبدأ بعد 14 يوم.","Nothing is charged now; the plan starts after 14 days.")}</span></li><li><b>${T("تدفع الكتب","Pay for the books")} <span class="num">${pwbTotal()}</span> ${t("sar")}</b><span>${T("ننقلك لها تلقائيًا أول ما تسجّل البطاقة.","We take you there right after the card step.")}</span></li></ol>`:""}
+  <button class="btn btn-r block lg" data-pwgo>${bad?T("رجّع اشتراكي","Restart my plan"):PWB.sel.length?T("ابدأ التجربة، بعدها ادفع الكتب","Start the trial, then pay for the books"):T("ابدأ تجربتي المجانية","Start my free trial")}</button>
   <p class="hint pw-fine">${bad?T(`ينسحب ${p} ريال الحين.`,`${p} SAR is charged now.`):T(`بعد 14 يوم ينسحب ${p} ريال، ونذكّرك قبلها.`,`After 14 days you're charged ${p} SAR. We'll remind you first.`)} ${ob("payNote")}</p>
   <button class="btn btn-o block lg pw-bonly" data-pwbonly>${T("أبي الكتب بس، بدون اشتراك التدريب","Just the books, no training plan")}</button>
   </div></div>
