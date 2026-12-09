@@ -2958,7 +2958,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
 .pw-sum{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px;font-size:13px}.pw-sum>div{display:flex;justify-content:space-between;gap:10px}.pw-sum s{color:var(--mute);font-size:11px;margin-inline-start:4px}.pw-sum .tot{font-size:15px;border-top:1px dashed var(--line);padding-top:6px}.pw-sum .hint{margin:0;font-size:11.5px}
 .pw-bk>.pw-seg{display:flex;width:max-content;margin:0 auto 12px}
 .pw-bonly{font-size:15px;border:1.5px solid var(--red)!important;color:var(--red)!important;background:transparent!important}
-.pw-bill{display:grid;gap:9px;border:1.5px solid var(--red);border-radius:18px;padding:14px;background:var(--bg-2);text-align:start}.pw-bill .eyebrow{margin:0}
+.pw-bill{display:grid;gap:9px;border:1.5px solid var(--red);border-radius:18px;padding:14px;background:var(--bg-2);text-align:start}.pw-bill .eyebrow{margin:0}.pw-code{display:flex;gap:8px}.pw-code input{flex:1;min-width:0;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);padding:0 12px;font:inherit;text-transform:uppercase}.pw-cbad{color:var(--red)}
 .pw-bill>div{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font-size:13.5px}.pw-bill>div>span{display:grid;gap:1px}.pw-bill small{font-size:11px;color:var(--mute)}.pw-bill b{white-space:nowrap}.pw-bill s{color:var(--mute);font-size:11px;margin-inline-start:4px}
 .pw-bill .tot{border-top:1px dashed var(--line);padding-top:10px;font-size:16px}.pw-bill .tot b{color:var(--red);font-size:18px}.pw-bill .lat{font-size:12.5px;color:var(--mute)}
 .pw-ft2{list-style:none;margin:0;padding:12px 14px;display:grid;gap:9px;border:1px solid var(--line);border-radius:16px;background:var(--bg-2);text-align:start}
@@ -3795,7 +3795,7 @@ function pkModal(id,per){const ar=isAr(),T=(a,e)=>ar?a:e,plus=pkPlus();
  ${p?`<button class="btn btn-o block" data-pkprev="${p.id}">${T("شوف وصفة كاملة مجانًا","Preview a full recipe free")}</button>`:""}
  <div class="seg pk-seg" role="group">${PPER.map((x,i)=>i<2?"":`<button data-pkmper="${i}" aria-pressed="${i===per0}">${ar?x[0]:x[1]}</button>`).join("")}</div>
  <button class="pkm-up" data-pkmupd role="switch" aria-checked="${UU}"><i></i><span><b>${T("تحديثات المستقبل","Future updates")}</b><small>${T("وصفات جديدة تجيك تلقائيًا","New recipes delivered to you")}</small></span><em>+${id==="all"?UPB:UPA} ${t("sar")}</em></button>
- <div class="pkm-pr"><div class="pkc-p"><b class="num" data-pmp>${pr}</b><small>${t("sar")}</small>${old?`<s class="num">${old}</s>`:""}${plus?`<span class="chip r">Plus −25%</span>`:""}</div><button class="btn btn-ink" data-pkgo="${id}" data-per="${per0}" data-upd="${UU?1:0}">${T("اشترِ الحين","Buy now")}</button></div>`);
+ <div class="pkm-pr"><div class="pkc-p"><b class="num" data-pmp>${pr}</b><small>${t("sar")}</small>${old?`<s class="num">${old}</s>`:""}${plus?`<span class="chip r">Plus −25%</span>`:""}</div><button class="btn btn-ink" data-pkgo="${id}" data-per="${per0}" data-upd="${UU?1:0}">${T("اشترِ الحين","Buy now")}</button></div>`);
  let CI=per0;const up=()=>{const x=pkPrice(id,CI,plus)+ua();m.querySelector("[data-pmp]").textContent=x;const o=m.querySelector(".pkc-p s");if(o)o.textContent=pkList(CI)+(UU?4*UPA:0);const g=m.querySelector("[data-pkgo]");g.dataset.per=CI;g.dataset.upd=UU?1:0};
  m.addEventListener("click",e=>{const u=e.target.closest("[data-pkmupd]");if(u){UU=!UU;u.setAttribute("aria-checked",String(UU));up();return}const b=e.target.closest("[data-pkmper]");if(!b)return;CI=+b.dataset.pkmper;m.querySelectorAll("[data-pkmper]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));up()});return m}
 document.addEventListener("click",e=>{const w=e.target.closest("[data-upd]:not([data-pkgo])");if(w){UPD=!UPD;w.setAttribute("aria-checked",String(UPD));const u=w.closest(".upd");if(u)u.dataset.on=UPD?"1":"0";const root=w.closest(".ch");if(root)pkSel(root,+root.dataset.pki||2);return}const g=e.target.closest("[data-pkper]");if(g){const root=g.closest(".ch,.sheet");if(root)pkSel(root,+g.dataset.pkper);return}
@@ -5509,10 +5509,11 @@ async function pwCombo(){const T=(a,e)=>isAr()?a:e;if(window.__payBusy)return;wi
   Moyasar.init({element:".mysr-form",amount:amt,currency:"SAR",description:"ONEHARDSET "+(PW.tier==="plus"?"Plus":"Standard"),publishable_api_key:pk,callback_url:location.origin+"/?ms=1",subscription_id:data.id,methods:["creditcard"],supported_networks:["mada","visa","mastercard"],credit_card:{save_card:true},language:isAr()?"ar":"en"});
  }catch(e){console.warn("pwCombo",e);window.__payBusy=0;closeModal();toast(T("تعذّر فتح الدفع. جرّب مرة ثانية.","Couldn't open the payment. Please try again."))}}
 async function pwBooksCharge(bks){const T=(a,e)=>isAr()?a:e;toast(T("بدأت تجربتك! نخصم الكتب من بطاقتك…","Trial started! Charging the books to your card…"));
- try{const{data}=await SB.cl.functions.invoke("moyasar",{body:{action:"sub_books",items:bks,origin:location.origin}});
+ try{const{data}=await SB.cl.functions.invoke("moyasar",{body:{action:"sub_books",items:bks,code:pwcStored(),origin:location.origin}});
   if(data&&data.paid){await entSync();S.view="app";S.tab="today";save();try{render()}catch(x){}toast(T("تم! بدأت تجربتك والكتب صارت عندك.","Done! Your trial has started and the books are yours."));return}
   if(data&&data.url){location.href=data.url;return}}catch(e){console.warn("sub_books",e)}
- toast(T("ما قدرنا نخصم الكتب من البطاقة. نكمل في صفحة الدفع…","Couldn't charge the books to the card. Opening the payment page…"));setTimeout(()=>payGo({kind:"packs",items:bks}),1400)}
+ toast(T("ما قدرنا نخصم الكتب من البطاقة. نكمل في صفحة الدفع…","Couldn't charge the books to the card. Opening the payment page…"));setTimeout(()=>payGo({kind:"packs",items:bks,code:pwcStored()}),1400)}
+const pwcStored=()=>{try{return sessionStorage.getItem(PWCK)||""}catch(x){return""}};
 async function payGo(item){const T=(a,e)=>isAr()?a:e;
  if(!SB.on){toast(T("الدفع غير متاح الحين. جرّب بعد شوي.","Payments are unavailable right now. Try again shortly."));return}
  if(!SB.user||sbStaffRole(SB.role)){try{sessionStorage.setItem(PAYK,JSON.stringify(item))}catch(e){}closeModal();toast(T("سجّل دخولك عشان تكمل الشراء.","Sign in to finish your purchase."));setTimeout(()=>{try{loginModal()}catch(e){}},250);return}
@@ -5532,8 +5533,9 @@ const subOk=()=>!!(S.user&&S.user.sub&&S.user.sub.access);
 const ownsPack=()=>PACKS.some(p=>pkOwn(p.id));
 const needPay=()=>!!(SB.on&&SB.user&&!S.demo&&!sbStaffRole(SB.role)&&S.user&&!subOk());
 const fmtD=d=>d?new Date(d).toLocaleDateString(isAr()?"ar-SA-u-ca-gregory-nu-latn":"en-GB",{day:"numeric",month:"long",year:"numeric"}):"";
-let PW={tier:"plus",plan:"y"};let PWB={per:2,sel:[]};const PWBK="ohs.pwbooks";
-const pwbTotal=()=>{const plus=PW.tier==="plus"&&PW.plan==="y",n=PWB.sel.length,all=n===PACKS.length,u=UPD&&n?(all?UPB:n*UPA):0;if(all)return bunPr(PWB.per,plus)+u;return PWB.sel.reduce((t,id)=>t+pkPrice(id,PWB.per,plus),0)+u};
+let PW={tier:"plus",plan:"y"};let PWB={per:2,sel:[]};const PWBK="ohs.pwbooks",PWCK="ohs.pwcode";let PWC={code:"",amt:0,base:0,key:"",bad:0};
+const pwcKey=()=>JSON.stringify([PW.tier,PW.plan,PWB.per,UPD,PWB.sel.slice().sort()]),pwcOn=()=>!!(PWC.code&&PWC.amt&&PWC.key===pwcKey()&&PWB.sel.length);
+const pwbTotal=()=>{if(pwcOn())return PWC.amt;const plus=PW.tier==="plus"&&PW.plan==="y",n=PWB.sel.length,all=n===PACKS.length,u=UPD&&n?(all?UPB:n*UPA):0;if(all)return bunPr(PWB.per,plus)+u;return PWB.sel.reduce((t,id)=>t+pkPrice(id,PWB.per,plus),0)+u};
 function pwBill(bad){const T=(a,e)=>isAr()?a:e,plus=PW.tier==="plus"&&PW.plan==="y",n=PWB.sel.length,all=n===PACKS.length,sar=t("sar");
  const pp=id=>pkPrice(id,PWB.per,plus),sum=PWB.sel.reduce((t,id)=>t+pp(id),0),full=PWB.sel.reduce((t,id)=>t+pkPrice(id,PWB.per,false),0),bun=bunPr(PWB.per,plus);
  const books=all?bun:sum,updA=UPD&&n?(all?UPB:n*UPA):0,p=TIERP[PW.tier][PW.plan],now=books+updA+(bad?p:0);
@@ -5543,7 +5545,9 @@ function pwBill(bad){const T=(a,e)=>isAr()?a:e,plus=PW.tier==="plus"&&PW.plan===
   ${row(T("الاشتراك","Plan")+": "+tn,p,bad?T("ينسحب اليوم","Charged today"):T("ينسحب بعد 14 يوم","Charged after 14 days"))}
   ${n?row(T("كتب الوصفات","Recipe books")+` (${n}) · `+(PWB.per===3?T("مدى الحياة","Lifetime"):T("سنة","1 year")),books,T("تندفع اليوم","Paid today"),books<full?full:0):""}
   ${n&&UPD?row(T("تحديثات المستقبل","Future updates")+` (${UPA} × ${n})`,updA,T("تندفع اليوم","Paid today"),0):""}
-  <div class="tot"><span>${T("تدفع اليوم","Due today")}</span><b><span class="num">${now}</span> ${sar}</b></div>
+  ${n&&pwcOn()?row(T("كود الخصم","Discount code")+": "+esc(PWC.code),"−"+(PWC.base-PWC.amt),"",0):""}
+  ${n&&!bad?`<div class="pw-code"><input id="pw-code" class="ltr" placeholder="${T("كود خصم (اختياري)","Discount code (optional)")}" value="${esc(PWC.code||(S.ob&&S.ob.d&&S.ob.d.code)||"")}" autocomplete="off" autocapitalize="characters"><button class="btn btn-o sm" data-pwcode>${T("تطبيق","Apply")}</button></div>${PWC.bad?`<small class="pw-cbad">${T("الكود غير صالح لهذا الطلب","This code isn't valid for this order")}</small>`:""}`:""}
+  <div class="tot"><span>${T("تدفع اليوم","Due today")}</span><b><span class="num">${n&&pwcOn()?now-(PWC.base-PWC.amt):now}</span> ${sar}</b></div>
   ${bad?"":`<div class="lat"><span>${T("بعد 14 يوم","After 14 days")}</span><b><span class="num">${p}</span> ${sar}</b></div>`}
  </div>`}
 function pwBooks(){const T=(a,e)=>isAr()?a:e,plus=PW.tier==="plus"&&PW.plan==="y",n=PWB.sel.length,all=n===PACKS.length,sar=t("sar");
@@ -5597,8 +5601,10 @@ document.addEventListener("click",e=>{const T=(a,b)=>isAr()?a:b;
  if(e.target.closest("[data-pwupd]")){UPD=!UPD;render();return}
  if(e.target.closest("[data-pwall]")){PWB.sel=PWB.sel.length===PACKS.length?[]:PACKS.map(p=>p.id);render();return}
  const bk=e.target.closest("[data-pwbk]");if(bk){const id=bk.dataset.pwbk;PWB.sel=PWB.sel.includes(id)?PWB.sel.filter(x=>x!==id):PWB.sel.concat(id);render();return}
- if(e.target.closest("[data-pwbonly]")){if(!PWB.sel.length){const b=document.querySelector(".pw-bks");if(b)b.scrollIntoView({behavior:"smooth",block:"center"});toast(isAr()?"اختر الكتب اللي تبيها أول":"Pick the books you want first");return}payGo({kind:"packs",items:PWB.sel.map(id=>({id,per:PWB.per,upd:UPD}))});return}
- if(e.target.closest("[data-pwgo]")){try{if(PWB.sel.length)sessionStorage.setItem(PWBK,JSON.stringify(PWB.sel.map(id=>({id,per:PWB.per,upd:UPD}))));else sessionStorage.removeItem(PWBK)}catch(x){}if(PWB.sel.length&&SB.on&&SB.user)pwCombo();else payGo({kind:"plan",tier:PW.tier,plan:PW.plan});return}
+ if(e.target.closest("[data-pwbonly]")){if(!PWB.sel.length){const b=document.querySelector(".pw-bks");if(b)b.scrollIntoView({behavior:"smooth",block:"center"});toast(isAr()?"اختر الكتب اللي تبيها أول":"Pick the books you want first");return}payGo({kind:"packs",items:PWB.sel.map(id=>({id,per:PWB.per,upd:UPD})),code:pwcOn()?PWC.code:""});return}
+ if(e.target.closest("[data-pwcode]")){const v=((document.getElementById("pw-code")||{}).value||"").trim().toUpperCase().replace(/[^A-Z0-9_-]/g,"");if(!v){PWC={code:"",amt:0,base:0,key:"",bad:0};render();return}if(!SB.on||!SB.user){toast(isAr()?"سجّل دخولك عشان تطبّق الكود":"Sign in to apply the code");return}
+  SB.cl.functions.invoke("moyasar",{body:{action:"sub_code",code:v,items:PWB.sel.map(id=>({id,per:PWB.per,upd:UPD}))}}).then(({data})=>{if(data&&data.ok){PWC={code:v,amt:data.amount,base:data.base,key:pwcKey(),bad:0};toast(isAr()?"تم تطبيق الكود":"Code applied")}else PWC={code:v,amt:0,base:0,key:"",bad:1};render()}).catch(()=>toast(isAr()?"تعذّر التحقق من الكود":"Couldn't check the code"));return}
+ if(e.target.closest("[data-pwgo]")){try{sessionStorage.setItem(PWCK,pwcOn()?PWC.code:"");if(PWB.sel.length)sessionStorage.setItem(PWBK,JSON.stringify(PWB.sel.map(id=>({id,per:PWB.per,upd:UPD}))));else sessionStorage.removeItem(PWBK)}catch(x){}if(PWB.sel.length&&SB.on&&SB.user)pwCombo();else payGo({kind:"plan",tier:PW.tier,plan:PW.plan});return}
  if(e.target.closest("[data-pwbooks]")){window.__pwShow=0;S.user.plan="none";S.tab="books";save();render();return}
  if(e.target.closest("[data-pwout]")){(async()=>{try{await SB.cl.auth.signOut()}catch(x){}SB.user=null;sbWipe();S.view="site";save();render();scrollTo(0,0)})();return}
  if(e.target.closest("[data-subcancel]")){modal(`<p class="eyebrow">${T("إلغاء الاشتراك","Cancel plan")}</p><h2>${T("متأكد تبي تلغي؟","Cancel your plan?")}</h2><p class="hint" style="margin:8px 0 16px">${T("ما ينسحب منك شي بعد الحين، ويبقى حسابك شغّال لين نهاية الفترة الحالية. تقدر ترجعه قبلها.","You won't be charged again, and your access stays until the end of the current period. You can undo this before then.")}</p><div style="display:grid;gap:8px"><button class="btn btn-r block" data-subcancelok>${T("ألغِ الاشتراك","Cancel plan")}</button><button class="btn btn-o block" data-x>${T("رجوع","Back")}</button></div>`);return}

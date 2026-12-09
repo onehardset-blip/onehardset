@@ -89,6 +89,21 @@ async function price(db: ReturnType<typeof admin>, uid: string, b: any) {
   return null;
 }
 
+// Discount code from the promo_codes table, applied to a book price. Returns null when the code isn't usable.
+async function withCode(db: ReturnType<typeof admin>, p: any, raw: unknown) {
+  const code = String(raw ?? "").trim().toUpperCase();
+  if (!code) return p;
+  const { data: c } = await db.from("promo_codes").select("*").eq("code", code).maybeSingle();
+  if (!c || !c.active) return null;
+  if (c.exp && c.exp < ymd(new Date())) return null;
+  if (c.max_uses && c.uses >= c.max_uses) return null;
+  if (c.min && p.amount < Number(c.min)) return null;
+  const v = Number(c.value);
+  let amount = c.kind === "pct" ? Math.round(p.amount * (1 - v / 100)) : c.kind === "fixed" ? p.amount - v : v;
+  amount = Math.max(1, Math.min(p.amount, Math.round(amount)));
+  return { ...p, amount, base: p.amount, meta: { ...p.meta, code, base: p.amount } };
+}
+
 async function grant(db: ReturnType<typeof admin>, uid: string, m: any) {
   const today = new Date();
   if (m.kind === "plan") {
@@ -229,6 +244,14 @@ async function subAction(sk: string, req: Request, b: any) {
   }
 
   // Books bought together with a trial: charged right away to the card the subscription just saved.
+  if (b.action === "sub_code") {
+    const p0 = await price(db, user.id, { kind: "packs", items: b.items });
+    if (!p0) return { status: 400, body: { error: "item" } };
+    const p = await withCode(db, p0, b.code);
+    if (!p) return { status: 200, body: { ok: false } };
+    return { status: 200, body: { ok: true, amount: p.amount, base: p0.amount } };
+  }
+
   if (b.action === "sub_books") {
     const origin = String(b.origin || "");
     if (!ORIGIN_OK(origin)) return { status: 400, body: { error: "origin" } };
@@ -237,8 +260,10 @@ async function subAction(sk: string, req: Request, b: any) {
     const sr = await moyasar(sk, `/subscriptions/${cur.moyasar_id}`);
     const token = sr.body?.token_id;
     if (!token) return { status: 409, body: { error: "no_token" } };
-    const p = await price(db, user.id, { kind: "packs", items: b.items });
-    if (!p) return { status: 400, body: { error: "item" } };
+    const p0 = await price(db, user.id, { kind: "packs", items: b.items });
+    if (!p0) return { status: 400, body: { error: "item" } };
+    const p = await withCode(db, p0, b.code);
+    if (!p) return { status: 400, body: { error: "code" } };
     const { data: o, error: oe } = await db.from("orders").insert({ user_id: user.id, item: p.item, amount: p.amount, status: "pending", meta: { ...p.meta, via: "payment" } }).select("id").single();
     if (oe || !o) return { status: 500, body: { error: "order_" + oe?.code } };
     const pr = await moyasar(sk, "/payments", {
@@ -298,7 +323,7 @@ async function confirm(sk: string, invoiceId: string) {
   const { data: claimed } = await db.from("orders").update({ status: "paid", paid_at: new Date().toISOString() })
     .eq("id", o.id).eq("status", "pending").select("id");
   if (!claimed || !claimed.length) return { status: 200, body: { ok: true, repeated: true, kind: o.meta?.kind } };
-  try { await grant(db, o.user_id, o.meta); }
+  try { await grant(db, o.user_id, o.meta); if (o.meta?.code) await db.rpc("promo_use", { c: o.meta.code }); }
   catch (e) {
     await db.from("orders").update({ status: "pending", paid_at: null }).eq("id", o.id);
     return { status: 500, body: { error: String((e as Error).message) } };
@@ -347,8 +372,10 @@ Deno.serve(async (req) => {
     const origin = String(b.origin || "");
     if (!ORIGIN_OK(origin)) return json({ error: "origin" }, 400);
     const db = admin();
-    const p = await price(db, user.id, b);
-    if (!p) return json({ error: "item" }, 400);
+    const p0 = await price(db, user.id, b);
+    if (!p0) return json({ error: "item" }, 400);
+    const p = await withCode(db, p0, b.code);
+    if (!p) return json({ error: "code" }, 400);
 
     const { data: o, error: oe } = await db.from("orders").insert({ user_id: user.id, item: p.item, amount: p.amount, status: "pending", meta: p.meta }).select("id").single();
     if (oe || !o) return json({ error: "order_" + oe?.code }, 500);
