@@ -5410,7 +5410,7 @@ async function entSync(){if(!SB.on||!SB.user||!S.user)return;
  try{const[a,b]=await Promise.all([SB.cl.functions.invoke("moyasar",{body:{action:"sub_sync"}}),SB.cl.from("pack_grants").select("pack,exp,upd")]);
   const sub=a.data;if(sub&&sub.status){S.user.sub=sub;if(sub.access){S.user.plan=sub.plan;S.user.tier=sub.tier;S.user.booksOnly=false;if(sub.status==="trialing"&&sub.trial_ends_at)S.user.trial=addDays(String(sub.trial_ends_at).slice(0,10),-14)}}
   (b.data||[]).forEach(g=>{S.packs=S.packs||{};S.packs[g.pack]={upd:!!g.upd,exp:g.exp===null?0:g.exp}});
-  window.__subChecked=1;save();try{render()}catch(e){}}catch(e){window.__subChecked=1;console.warn("entSync",e)}}
+  window.__subChecked=1;window.__bootWait=0;save();try{render()}catch(e){}}catch(e){window.__subChecked=1;window.__bootWait=0;try{render()}catch(x){}console.warn("entSync",e)}}
 /* paywall: a signed-in customer needs a running trial or paid plan to use training */
 const subOk=()=>!!(S.user&&S.user.sub&&S.user.sub.access);
 const ownsPack=()=>PACKS.some(p=>pkOwn(p.id));
@@ -5441,7 +5441,9 @@ function pwBooks(){const T=(a,e)=>isAr()?a:e,plus=PW.tier==="plus"&&PW.plan==="y
   <button class="pw-upd" data-pwupd role="switch" aria-checked="${UPD}"><span class="pw-uh"><span class="pw-sw"><i></i></span><span class="pw-ut"><b>${T("تحديثات المستقبل","Future updates")}</b><small>${T("كل وصفة نضيفها بعدين توصلك","Every recipe we add later reaches you")}</small></span><em class="num">+${UPA} ${sar}</em></span><span class="pw-ups" aria-hidden="true"><span class="pw-upt"><span>${T("اليوم","Today")}</span><span>${T("بعد شهر","+1 month")}</span><span>${T("بعد 3 أشهر","+3 months")}</span></span><span class="pw-upg">${["pro_9","pro_14","fun_10"].map(k=>`<span class="uc"><img src="${RIM[k]}" alt=""></span>`).join("")}${["smo_9_0","fun_20","sau_7"].map((k,n)=>`<span class="uc un" style="--d:${n*.7}s"><img src="${RIM[k]}" alt=""><b>${T("جديد","NEW")}</b><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span>`).join("")}</span><span class="pw-upm">${UPD?T("وصلتك وصفات جديدة هذا الشهر","New recipes reached you this month"):T("مقفل: ما وصلك أي شي من الجديد","Locked: none of the new recipes reached you")}</span></span></button>
  </div></div>`}
 function ldShow(txt){if(document.getElementById("ld"))return;const c=document.createElement("div");c.id="ld";c.className="curtain ld";c.innerHTML=`<div><img class="mono" src="${MONO}" alt="">${txt?`<p>${txt}</p>`:""}</div>`;document.body.appendChild(c)}
-function ldHide(){const c=document.getElementById("ld");if(!c||window.__authWait||window.__subWait||c.dataset.out)return;c.dataset.out=1;if(window.gsap&&!RM())gsap.to(c,{clipPath:"circle(0% at 50% 50%)",duration:.6,ease:"power4.inOut",delay:.15,onComplete:()=>c.remove()});else{c.style.transition="opacity .4s";c.style.opacity=0;setTimeout(()=>c.remove(),420)}}
+function ldHide(){const c=document.getElementById("ld");if(!c||window.__authWait||window.__subWait||window.__bootWait||c.dataset.out)return;c.dataset.out=1;if(window.gsap&&!RM())gsap.to(c,{clipPath:"circle(0% at 50% 50%)",duration:.6,ease:"power4.inOut",delay:.15,onComplete:()=>c.remove()});else{c.style.transition="opacity .4s";c.style.opacity=0;setTimeout(()=>c.remove(),420)}}
+// Opening the app while signed in (also coming back from the payment page): keep the HS loader up until we know the plan, so the dashboard never flashes.
+try{if(S&&S.view==="app"&&S.user&&!S.demo&&!/[?&](code|ms)=/.test(location.search)||/[?&]ms=0/.test(location.search)){window.__bootWait=1;ldShow("");setTimeout(()=>{if(window.__bootWait){window.__bootWait=0;try{render()}catch(e){}}},7000)}}catch(e){}
 try{if(/[?&]code=/.test(location.search)){window.__authWait=1;ldShow("");setTimeout(()=>{if(window.__authWait){window.__authWait=0;try{render()}catch(e){}}},10000)}}catch(e){}
 try{if(new URLSearchParams(location.search).get("ms")==="1"){window.__subWait=1;ldShow(isAr()?"نفعّل تجربتك المجانية…":"Starting your free trial…");setTimeout(()=>{if(window.__subWait){window.__subWait=0;try{render()}catch(e){}}},20000)}}catch(e){}
 function payWall(){const T=(a,e)=>isAr()?a:e;
@@ -5500,7 +5502,7 @@ async function payAfterLogin(){const T=(a,e)=>isAr()?a:e;if(!SB.user||sbStaffRol
  if(pend)setTimeout(()=>payGo(pend),600)}
 async function sbOnSession(ses,ev){
  if(!SB.on)return;
- if(!ses||!ses.user){SB.user=null;SB.role=null;if(window.__authWait&&ev==="INITIAL_SESSION"){window.__authWait=0;try{render()}catch(e){}}return}
+ if(!ses||!ses.user){SB.user=null;SB.role=null;if((window.__authWait||window.__bootWait)&&ev==="INITIAL_SESSION"){window.__authWait=0;window.__bootWait=0;try{render()}catch(e){}}return}
  window.__authWait=0;
  if(SB.invHash&&(ev==="SIGNED_IN"||ev==="INITIAL_SESSION")&&!SB.invDone){SB.invDone=1;try{history.replaceState(null,"",location.pathname)}catch(x){}[900,2500].forEach(ms=>setTimeout(()=>{if(!document.getElementById("np-f"))sbNewPw()},ms))}if((ev==="SIGNED_IN"||ev==="INITIAL_SESSION")&&sbIsRec(ses)&&!SB.recDone){SB.recDone=1;[900,2500].forEach(ms=>setTimeout(()=>{if(!document.getElementById("np-f"))sbNewPw()},ms))}
  if(SB.user&&SB.user.id===ses.user.id&&ev!=="SIGNED_IN"&&ev!=="INITIAL_SESSION")return;
