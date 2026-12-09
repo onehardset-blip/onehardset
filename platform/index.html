@@ -2567,9 +2567,25 @@ html[dir=ltr] #cx-f:not(.in-app){bottom:calc(84px + env(safe-area-inset-bottom,0
 .ag-cam.flash::after{opacity:.95;transition:opacity .05s}
 .ag-b.u.ph img{display:block;width:100%;max-width:150px;height:auto;border-radius:10px}
 .ag-in i.sd{flex:none;width:24px;height:24px;border-radius:50%;background:#f7f5f5;color:#141111;display:grid;place-items:center}
+.ag4-pt{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.ag4-pt i{position:absolute;width:calc(5px*var(--z));height:calc(5px*var(--z));border-radius:50%;background:var(--red);box-shadow:0 0 calc(12px*var(--z)) calc(2px*var(--z)) rgba(var(--rgb),.65);animation:agDrift 8s ease-in-out infinite alternate,agTw 3s ease-in-out infinite alternate}
+@keyframes agDrift{from{transform:translate(0,0)}to{transform:translate(var(--dx),var(--dy))}}
+@keyframes agTw{from{opacity:.15}to{opacity:.95}}
+@media(prefers-reduced-motion:reduce){.ag4-pt i{animation:none;opacity:.5}}
 .ag4-d{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 14px 3px rgba(var(--rgb),.7);animation:agf 7s ease-in-out infinite;pointer-events:none}
 .ag4-d.d1{top:8%;inset-inline-start:-14%}.ag4-d.d2{bottom:14%;inset-inline-end:-16%;animation-delay:-2.5s;width:5px;height:5px}.ag4-d.d3{top:42%;inset-inline-end:-26%;animation-delay:-4.5s}
 @keyframes agf{0%,100%{transform:translate(0,0);opacity:.4}50%{transform:translate(14px,-26px);opacity:1}}
+.ag4-n{display:flex;align-items:center;gap:14px;width:min(100%,820px);padding:12px 18px;border-radius:18px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(120deg,rgba(var(--rgb),.16),rgba(255,255,255,.03) 55%);text-align:start}
+.ag4-n .bl{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--rgb),.2);color:var(--red)}
+.ag4-n div{flex:1}.ag4-n b{font-size:15px}.ag4-n p{margin:2px 0 0;font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.72)}
+.ag4-n em{flex:none;font-style:normal;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:99px;border:1px solid rgba(var(--rgb),.5);color:#fff;background:rgba(var(--rgb),.18)}
+.ag-nts{position:absolute;top:16px;left:8px;right:8px;z-index:6;display:grid;gap:6px;pointer-events:none}
+.ag-nt{display:flex;gap:8px;padding:9px 10px;border-radius:16px;background:rgba(48,42,42,.94);backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.5);transform:translateY(-130%);opacity:0;transition:transform .5s cubic-bezier(.2,1.2,.4,1),opacity .3s}
+.ag-nt.in{transform:none;opacity:1}
+.ag-nt .ic{flex:none;width:26px;height:26px;border-radius:7px;background:#141111;display:grid;place-items:center;overflow:hidden}.ag-nt .ic img{width:18px;height:auto}
+.ag-nt small{display:flex;justify-content:space-between;font-size:8.5px;color:var(--pm);letter-spacing:.06em}.ag-nt small em{font-style:normal}
+.ag-nt strong{display:block;font-size:11px;margin-top:1px}.ag-nt p{margin:1px 0 0;font-size:10px;line-height:1.45;color:rgba(255,255,255,.75)}
+@media(max-width:900px){.ag4-n{flex-wrap:wrap;gap:10px;padding:11px 14px}.ag4-n div{flex:1 1 60%}}
 .ag4-cta{margin-top:2px}
 html.deckon .ag4-in{padding-block:90px 34px}
 @media(max-height:800px){.ag4 .lead4{display:none}}
@@ -4184,7 +4200,7 @@ function sTry(){const ar=isAr(),T=(a,e)=>ar?a:e,st=mjSteps(ar);
  <div class="tr4-p" data-a="phone">${mjPhoneHTML(ar)}</div></div></section>`}
 /* ---------- Homepage: AI coach showcase ---------- */
 const AG={run:0,t:[]};
-function agentStop(){AG.run++;AG.t.forEach(clearTimeout);AG.t=[]}
+function agentStop(){AG.run++;AG.t.forEach(clearTimeout);AG.t=[];document.querySelectorAll(".ag-cam,.ag-nts").forEach(x=>x.remove())}
 function agentScenes(ar){const T=(a,e)=>ar?a:e;return[
  {u:"photo",a:`${T("كبسة دجاج تقريبًا","Chicken kabsa, roughly")}\n${T("720 سعرة · بروتين 38g · كارب 85g · دهون 22g","720 kcal · P 38g · C 85g · F 22g")}`,chip:[T("أضف لسعرات اليوم","Add to today"),T("أُضيفت لسعرات اليوم","Added to today")]},
  {u:T("مشيت 8000 خطوة أمس","I walked 8000 steps yesterday"),a:T("تمام، عدّلتها لك.","Done, I updated it."),chip:[T("عدّل الخطوات","Update steps"),T("خطوات أمس: 8,000","Yesterday: 8,000 steps")]},
@@ -4199,19 +4215,26 @@ function agentInit(){agentStop();const box=document.querySelector(".ag4 .ag-m");
    const tp=el("ag-b a tp",'<span class="cx-dot"><i></i><i></i><i></i></span>');await sl(1100);if(!alive())return;tp.remove();
    const a=el("ag-b a",`${esc(s.a).replace(/\n/g,"<br>")}<span class="ag-chip"><span class="x">${esc(s.chip[0])}</span><span class="y">&#10003; ${esc(s.chip[1])}</span></span>`);
    await sl(1100);if(!alive())return;a.querySelector(".ag-chip").classList.add("ok");await sl(1900)}
-  if(!alive())return;await sl(1500);box.classList.add("fade");await sl(450);box.classList.remove("fade")}})()}
+  if(!alive())return;await sl(1200);box.classList.add("fade");await sl(450);
+  const nt=document.createElement("div");nt.className="ag-nts";box.parentNode.appendChild(nt);
+  for(const n of agentNotifs(ar)){if(!alive()){nt.remove();return}const d=document.createElement("div");d.className="ag-nt";d.innerHTML=`<span class="ic"><img src="${MONO}" alt=""></span><div><small><b>ONEHARDSET</b><em>${ar?"الآن":"now"}</em></small><strong>${esc(n[0])}</strong><p>${esc(n[1])}</p></div>`;nt.appendChild(d);await sl(120);d.classList.add("in");await sl(2300)}
+  await sl(900);nt.remove();box.classList.remove("fade")}})()}
+function agentDots(){let s=7,r=()=>(s=(s*16807)%2147483647)/2147483647,o="";for(let i=0;i<46;i++){const z=.4+r()*1.1;o+=`<i style="left:${(r()*100).toFixed(1)}%;top:${(r()*100).toFixed(1)}%;--z:${z.toFixed(2)};--dx:${Math.round((r()-.5)*70)}px;--dy:${Math.round(-30-r()*90)}px;animation-duration:${(5+r()*8).toFixed(1)}s,${(2+r()*4).toFixed(1)}s;animation-delay:${(-r()*10).toFixed(1)}s,${(-r()*5).toFixed(1)}s"></i>`}return o}
+function agentNotifs(ar){const T=(a,e)=>ar?a:e;return[[T("وقت تمرينك","Workout time"),T("عادةً تتمرن الساعة 5:30. صدرك جاهز اليوم، يلا؟","You usually train at 5:30. Chest is ready today. Let's go?")],[T("صباح الخير","Good morning"),T("لا تنسى تزن وزنك اليوم على الريق.","Do not forget your fasted weigh-in today.")],[T("ما سجلت خطوات اليوم","No steps logged today"),T("ربع ساعة مشي بس تفرق. قوم تحرك.","Even 15 minutes of walking counts. Get moving.")],[T("المدرب الذكي","AI coach"),T("باقي لك 38g بروتين اليوم. أقترح عليك وجبة من كتابك؟","You have 38g protein left today. Want a recipe from your book?")]]}
 function sAgent(){const ar=isAr(),T=(a,e)=>ar?a:e;
  const K=[[T("صوّر وجبتك","Photo your meal"),T("صوّر أي وجبة، حتى برا البيت، والمدرب يقدّر سعراتها وماكروزها.","Snap any meal, even eating out, and the coach estimates calories and macros."),[T("كبسة، مندي، برغر، أي شي","Kabsa, mandi, burgers, anything"),T("تنضاف ليومك بضغطة","Added to your day in one tap"),T("تراجع لو ما عجبك الرقم","Undo if the number is off")]],
   [T("عدّل بالكلام","Edit by talking"),T("قل له رقمك وهو يعدّله، بدل ما تدخله بيدك.","Tell it your number and it updates it, no typing into fields."),[T("الخطوات وسعرات اليوم","Steps and daily calories"),T("اليوم أو أمس","Today or yesterday"),T("يطلب تأكيدك قبل أي تغيير","Asks you before any change")]],
   [T("وصفات من كتبك","Recipes from your books"),T("يختار لك من الكتب اللي اشتريتها حسب اللي باقي لك من ماكروز.","Picks from the books you own, based on the macros you have left."),[T("بروتين عالي وسعرات واطية","High protein, low calorie"),T("ماكروز كل وصفة جاهزة","Macros on every recipe"),T("تنضاف لليوم بضغطة","Add to today in one tap")]],
   [T("يعرف رحلتك","Knows your journey"),T("يشوف أسبوعك وهدفك ويجاوبك على أي سؤال بالتمرين والتغذية.","Sees your week and goal and answers any training or nutrition question."),[T("تنشيف أو بناء عضل","Fat loss or muscle gain"),T("مبني على بياناتك أنت","Built on your own data"),T("قريبًا: تنبيهات وتحفيز بالتطبيق","Soon: reminders and nudges in the app")]]];
  const card=(k,i)=>`<article class="ag4-k" data-a="up"><span class="n num">0${i+1}</span><h3>${k[0]}</h3><p>${k[1]}</p><ul>${k[2].map(x=>`<li>${x}</li>`).join("")}</ul></article>`;
- return`<section class="ch dk ag4" data-k="agent" data-tr="zoom"><div class="tr-glow"></div><div class="ch-in ag4-in"><div class="ag4-h"><p class="eyebrow" data-a="up"><span class="dot"></span>${T("جديد · ضمن باقة Plus","New · included in Plus")}</p>
+ return`<section class="ch dk ag4" data-k="agent" data-tr="zoom"><div class="tr-glow"></div><div class="ag4-pt" aria-hidden="true">${agentDots()}</div><div class="ch-in ag4-in"><div class="ag4-h"><p class="eyebrow" data-a="up"><span class="dot"></span>${T("ضمن باقة Plus","Included in Plus")}</p>
  <h2 class="big4" data-a="mask">${words(ar?"مدرب ذكي !يتولى !كل شيء.":"An AI coach that !handles !everything.")}</h2>
  <p class="lead4" data-a="up">${T("في باقة Plus يكون معك مدرب بالذكاء الاصطناعي: يعرف يومك، يحسب سعراتك من صورة، ويعدّل أرقامك بكلمة.","With Plus you get an AI coach that knows your day, counts calories from a photo, and updates your numbers with one sentence.")}</p></div>
  <div class="ag4-g"><div class="ag4-c">${K.slice(0,2).map((k,i)=>card(k,i)).join("")}</div>
- <div class="ag4-p" data-a="up"><div class="mjp"><div class="scr ag-s"><div class="ag-top"><span class="cx-orb"><i></i><i></i><i></i></span><b>${T("المدرب","Coach")}</b></div><div class="ag-m"></div><div class="ag-in"><span>${T("اسألني أي شي…","Ask me anything…")}</span><svg class="cm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg><i class="sd"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></i></div></div></div><span class="ag4-d d1"></span><span class="ag4-d d2"></span><span class="ag4-d d3"></span></div>
+ <div class="ag4-p" data-a="up"><div class="mjp"><div class="scr ag-s"><div class="ag-top"><span class="cx-orb"><i></i><i></i><i></i></span><b>${T("المدرب","Coach")}</b></div><div class="ag-m"></div><div class="ag-in"><span>${T("اسألني أي شي…","Ask me anything…")}</span><svg class="cm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg><i class="sd"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></i></div></div></div></div>
  <div class="ag4-c">${K.slice(2).map((k,i)=>card(k,i+2)).join("")}</div></div>
+
+ <div class="ag4-n" data-a="up"><span class="bl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><div><b>${T("تنبيهات ذكية بالتطبيق","Smart app notifications")}</b><p>${T("تذكير بتمرينك كل يوم حسب عادتك، وتنبيه لو كنت خامل ولا مشيت، وتذكير بوزنك على الريق أول ما تصحى.","A reminder for your workout at your usual time, a nudge when you have been idle, and a fasted weigh-in reminder when you wake up.")}</p></div><em>${T("في Standard و Plus","In Standard and Plus")}</em></div>
  <div class="ctas ag4-cta" data-a="up"><button class="pill red lg" data-start>${T("ابدأ 14 يوم مجانًا","Start 14 days free")} ${IC.arr}</button></div></div></section>`}
 function mjVids(n,k,m){try{const P=mjPool();return P.sub.filter((o,i)=>i%m===k).slice(0,n).map(o=>`<video muted loop playsinline preload="none" data-mjv="${VPV(o.u)}" poster="${VTH(o.u)}"></video>`).join("")}catch(e){return""}}
 function sLib(){const ar=isAr(),T=(a,e)=>ar?a:e;let P;try{P=mjPool()}catch(e){return""}
