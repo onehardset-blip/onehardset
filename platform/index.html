@@ -5594,10 +5594,10 @@ async function payAfterLogin(){const T=(a,e)=>isAr()?a:e;if(!SB.user||sbStaffRol
  if(pend)setTimeout(()=>payGo(pend),600)}
 async function sbOnSession(ses,ev){
  if(!SB.on)return;
- if(!ses||!ses.user){SB.user=null;SB.role=null;if((window.__authWait||window.__bootWait)&&ev==="INITIAL_SESSION"){window.__authWait=0;window.__bootWait=0;try{render()}catch(e){}}return}
+ if(!ses||!ses.user){SB.user=null;SB.role=null;SB.pulled=0;if((window.__authWait||window.__bootWait)&&ev==="INITIAL_SESSION"){window.__authWait=0;window.__bootWait=0;try{render()}catch(e){}}return}
  window.__authWait=0;
  if(SB.invHash&&(ev==="SIGNED_IN"||ev==="INITIAL_SESSION")&&!SB.invDone){SB.invDone=1;try{history.replaceState(null,"",location.pathname)}catch(x){}[900,2500].forEach(ms=>setTimeout(()=>{if(!document.getElementById("np-f"))sbNewPw()},ms))}if((ev==="SIGNED_IN"||ev==="INITIAL_SESSION")&&sbIsRec(ses)&&!SB.recDone){SB.recDone=1;[900,2500].forEach(ms=>setTimeout(()=>{if(!document.getElementById("np-f"))sbNewPw()},ms))}
- if(SB.user&&SB.user.id===ses.user.id&&ev!=="SIGNED_IN"&&ev!=="INITIAL_SESSION")return;
+ if(SB.user&&SB.user.id===ses.user.id&&(SB.pulled===ses.user.id||ev!=="SIGNED_IN"&&ev!=="INITIAL_SESSION"))return;/* repeat SIGNED_IN (tab focus) must not re-pull and overwrite unsaved local edits */
  SB.user=ses.user;
  let pr=null;try{const r=await SB.cl.from("profiles").select("*").eq("id",ses.user.id).maybeSingle();pr=r.data}catch(e){}
  SB.role=(pr&&pr.role)||"customer";
@@ -5615,7 +5615,7 @@ async function sbOnSession(ses,ev){
   return}
  // customer: pull cloud state
  try{
-  const r=await SB.cl.from("user_state").select("data,updated_at").eq("user_id",ses.user.id).maybeSingle();
+  const r=await SB.cl.from("user_state").select("data,updated_at").eq("user_id",ses.user.id).maybeSingle();SB.pulled=ses.user.id;
   SB.pulling=true;
   if(r.data&&r.data.data&&r.data.data.user){const c=r.data.data;const keep={view:S.view};Object.assign(S,c);S.demo=false;S.ob=null;if(S.view==="admin"||S.view==="signup")S.view="site";save();SB.pulling=false;
    if(!/#.*(demo)/i.test(location.hash)){S.view="app";S.tab=S.tab||"today"}save();render();scrollTo(0,0)}
