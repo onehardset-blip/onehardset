@@ -3031,7 +3031,7 @@ en:{
  avg:"Avg",chg:"Change",steps:"10K steps",trained:"Trained",
  inbody:"InBody log",smm:"Muscle mass",fm:"Fat mass",add:"Add",
  acc_h:"Account",lang_lbl:"Language",split_lbl:"Training split",plan_lbl:"Membership",status_trial:"Free trial",
- reset:"Reset demo data",reset_done:"Data reset",logout:"Back to website",get_app:"Get the app",
+ reset:"Start over from week 1",reset_done:"Fresh start: you're on week 1",logout:"Back to website",get_app:"Get the app",
  ob_h:"Start your 14 days",ob_name:"Your name",ob_split:"Pick your split",ob_wp:"Your weak point (for arms day)",ob_go:"Start training",
  saved:"Saved",logged:"Set logged",
  k_up:"You hit the top of the range on every set. Add {inc} kg and rebuild from {lo} reps.",
@@ -3109,7 +3109,7 @@ ar:{
  avg:"المتوسط",chg:"الفرق",steps:"10 آلاف خطوة",trained:"تمرنت",
  inbody:"سجل InBody",smm:"الكتلة العضلية",fm:"كتلة الدهون",add:"إضافة",
  acc_h:"الحساب",lang_lbl:"اللغة",split_lbl:"نظام التمرين",plan_lbl:"الاشتراك",status_trial:"تجربة مجانية",
- reset:"مسح البيانات التجريبية",reset_done:"تم المسح",logout:"الرجوع للموقع",get_app:"حمّل التطبيق",
+ reset:"ابدأ من جديد (الأسبوع 1)",reset_done:"بدأت من جديد، أنت الحين في الأسبوع 1",logout:"الرجوع للموقع",get_app:"حمّل التطبيق",
  ob_h:"ابدأ الـ 14 يوم",ob_name:"اسمك",ob_split:"اختر نظامك",ob_wp:"نقطة ضعفك (ليوم الذراع)",ob_go:"يلا نبدأ",
  saved:"تم الحفظ",logged:"تم تسجيل المجموعة",
  k_up:"وصلت لأعلى النطاق في كل المجموعات. زِد {inc} كجم وابدأ من {lo} عدّات.",
@@ -3422,7 +3422,9 @@ function render(){
  if(v!=="site"&&typeof stopLenis==="function")stopLenis();
  if(v!==CUR_VIEW){document.body.style.overflow="";document.querySelectorAll(".mnav").forEach(x=>x.remove())}
  if(v!=="app")stopTimer();
+ const oldHv=v==="site"&&CUR_VIEW==="site"?R.querySelector(".hv video"):null;/* keep the playing hero video across re-renders (settings sync, sign-in) so it does not flash back to the poster */
  R.innerHTML=v==="site"?site():v==="signup"?signup():v==="admin"?admView():app();
+ if(oldHv){const nv=R.querySelector(".hv video");if(nv&&nv.getAttribute("src")===oldHv.getAttribute("src")){nv.replaceWith(oldHv);try{if(oldHv.paused)oldHv.play().catch(()=>{})}catch(e){}}}
  if(v==="site")bindSite();else if(v==="signup")bindSignup();else if(v==="admin"){}else bindApp();
  CUR_VIEW=v;ldHide();try{seasonDecor();seoApply();consentBanner();if(LASTV!==v){LASTV=v;trkPage()}waSync();adevInject();saleStrip();document.documentElement.classList.toggle("is-admin",v==="admin")}catch(e){}
  if(fid){const el=document.getElementById(fid);if(el&&el!==document.activeElement){try{el.focus({preventScroll:true});if(sel&&el.setSelectionRange)el.setSelectionRange(sel[0],sel[1])}catch(e){}}}
@@ -4571,7 +4573,7 @@ function vAcc(){const u=S.user;const left=trialLeft();const tp=themePref();
  <div class="stack">${noSub()?`<section class="card"><h3 class="sec-t">${t("plan_lbl")}</h3><div class="kv"><span>${T("الحالة","Status")}</span><b>${T("اشتراك التدريب متوقف","Training plan is off")}</b></div><p class="hint" style="margin:10px 0 14px">${T("كتبك مفتوحة وما تتأثر. تقدر ترجع للتدريب وقت ما تبي ومعاك أرقامك.","Your books are unaffected. Come back to training any time.")}</p><button class="btn btn-r block" data-plans>${T("فعّل التدريب","Start training")}</button></section>`:`<section class="card"><h3 class="sec-t">${t("plan_lbl")}</h3><div class="kv"><span>${T("الحالة","Status")}</span><b>${subOk()?({trialing:t("status_trial"),active:T("فعّال","Active"),past_due:T("متأخر الدفع","Payment overdue")}[S.user.sub.status]||t("status_trial")):t("status_trial")}</b></div><div class="kv"><span>${T("الباقة المختارة","Selected plan")}</span><b>${planName(u.plan||"y")} · <span class="num">${planP(u.plan||"y")}</span> ${t("sar")}</b></div>${subOk()?subBox():`<div class="kv"><span>${t("trial_end")}</span><b class="num">${addDays(u.trial,14)}</b></div>
   <div class="bar" style="margin:14px 0"><i style="width:${(14-left)/14*100}%"></i></div>`+`<button class="btn btn-r block" data-plans>${t("upgrade")}</button><button class="btn btn-o block" data-stopsub style="margin-top:8px">${T("أوقف اشتراك التدريب · كتبك تبقى لك","Stop training plan · keep your books")}</button>`}</section>`}
  <section class="card"><h3 class="sec-t">${t("get_app")}</h3>${storeBadges()}<p class="hint" style="margin-top:10px">${t("soon")}</p></section>
- <section class="card"><h3 class="sec-t">${T("بياناتك","Your data")}</h3><p class="hint" style="margin-bottom:14px">${T("كل سجلاتك محفوظة على هذا الجهاز. انسخها كنسخة احتياطية واحفظها بمكان آمن.","Your logs are stored on this device. Copy a backup any time and keep it somewhere safe.")}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-o sm" data-export>${IC.dl} ${T("انسخ نسخة احتياطية","Copy a backup")}</button><button class="btn btn-o sm" data-reset>${t("reset")}</button>${SB.user&&!sbStaffRole(SB.role)?`<button class="btn btn-o sm" data-sblo>${T("تسجيل الخروج","Log out")}</button>`:""}<button class="btn btn-o sm" data-site>${IC.out} ${t("logout")}</button></div></section></div></div>`}
+ <section class="card"><h3 class="sec-t">${T("بياناتك","Your data")}</h3><p class="hint" style="margin-bottom:14px">${T("كل سجلاتك محفوظة على هذا الجهاز. انسخها كنسخة احتياطية واحفظها بمكان آمن.","Your logs are stored on this device. Copy a backup any time and keep it somewhere safe.")}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-o sm" data-export>${IC.dl} ${T("انسخ نسخة احتياطية","Copy a backup")}</button><button class="btn btn-o sm" data-reset style="color:var(--red);border-color:var(--red)">${t("reset")}</button>${SB.user&&!sbStaffRole(SB.role)?`<button class="btn btn-o sm" data-sblo>${T("تسجيل الخروج","Log out")}</button>`:""}<button class="btn btn-o sm" data-site>${IC.out} ${t("logout")}</button></div></section></div></div>`}
 function subBox(){const T=(a,e)=>isAr()?a:e,x=S.user.sub;const nxt=x.status==="trialing"?x.trial_ends_at:x.current_period_end;
  return`<div class="kv"><span>${x.cancel_at_period_end?T("ينتهي اشتراكك","Plan ends"):x.status==="trialing"?T("أول سحب","First charge"):T("التجديد القادم","Next renewal")}</span><b class="num">${fmtD(nxt)}</b></div>${x.status==="past_due"?`<p class="hint" style="color:var(--red)">${T("ما قدرنا نسحب من بطاقتك. حدّثها من الإيميل اللي وصلك من ميسر.","We couldn't charge your card. Update it from the Moyasar email.")}</p>`:""}
  ${x.cancel_at_period_end?`<button class="btn btn-r block" data-subresume style="margin-top:12px">${T("رجّع اشتراكي","Keep my plan")}</button>`:`<button class="btn btn-o block" data-subcancel style="margin-top:12px">${T("إلغاء الاشتراك","Cancel plan")}</button>`}`}
@@ -4698,8 +4700,13 @@ function bindApp(){
  const un=ws.querySelector("[data-uname]");if(un)un.onchange=()=>{const v=un.value.trim();if(v){S.user.name=v;save();render();toast(t("saved"))}else un.value=S.user.name};
  const ex=ws.querySelector("[data-export]");if(ex)ex.onclick=()=>{const txt=JSON.stringify(S);const fallback=()=>{modal(`<p class="eyebrow">${T("نسخة احتياطية","Backup")}</p><h2>${T("انسخ النص واحفظه","Copy and save this text")}</h2><textarea id="bk-txt" class="inp" rows="8" readonly data-focus>${esc(txt)}</textarea>`);const ta=document.getElementById("bk-txt");ta.select()};
   try{navigator.clipboard.writeText(txt).then(()=>toast(T("تم نسخ بياناتك","Your data was copied")),fallback)}catch(e){fallback()}};
- const rs=ws.querySelector("[data-reset]");if(rs)rs.onclick=()=>{if(rs.dataset.arm!=="1"){rs.dataset.arm="1";rs.textContent=T("اضغط مرة ثانية للتأكيد","Tap again to confirm");rs.classList.add("btn-r");rs.classList.remove("btn-o");setTimeout(()=>{if(rs.isConnected){rs.dataset.arm="";rs.textContent=t("reset");rs.classList.remove("btn-r");rs.classList.add("btn-o")}},4000);return}
-  S.logs={};S.sessions=[];S.swaps={};S.demo=false;S.active=null;S.woHidden=false;S.daily={};S.cut={start:today(),base:S.cut.base,bf:S.cut.bf,pro:S.cut.pro,carb:S.cut.carb,fat:S.cut.fat,w:{},g:{}};S.ib=[];save();render();toast(t("reset_done"))};
+ const rs=ws.querySelector("[data-reset]");if(rs)rs.onclick=()=>{const m=modal(`<p class="eyebrow" style="color:var(--red)">${T("بداية جديدة","Fresh start")}</p><h2>${T("تبدأ من الأسبوع 1؟","Start over from week 1?")}</h2>
+  <p class="hint" style="margin:10px 0 6px">${T("بينمسح: كل الحصص المنجزة والأوزان المسجلة، سجل الوزن والقياسات، والأكل المسجل.","This erases: all completed sessions and logged weights, your weight and InBody history, and logged food.")}</p>
+  <p class="hint" style="margin-bottom:16px">${T("يبقى: حسابك واشتراكك وكتبك، وطولك ووزنك الحالي وهدفك ونظامك.","Kept: your account, plan and books, plus your height, current weight, goal and split.")}</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-r" data-rsok>${T("إيه، ابدأ من جديد","Yes, start over")}</button><button class="btn btn-o" data-rsno>${T("لا، خلّها","No, keep it")}</button></div>`);
+  const box=m;const no=box.querySelector("[data-rsno]");if(no)no.onclick=()=>closeModal();
+  box.querySelector("[data-rsok]").onclick=()=>{const c=S.cut||{},wNow=+(S.user&&S.user.w)||+c.base||0;
+  S.logs={};S.sessions=[];S.swaps={};S.demo=false;S.active=null;S.woHidden=false;S.daily={};S.cut={start:today(),base:wNow||c.base,bf:c.bf||20,pro:c.pro||1.8,carb:c.carb||2,fat:c.fat||.5,w:wNow?{[today()]:wNow}:{},g:{}};S.ib=[];if(S.cut.st)delete S.cut.st;closeModal();S.tab="today";save();render();scrollTo(0,0);toast(t("reset_done"))};};
 }
 function bindWorkout(ws){const pr=ws.querySelector(".protected");["copy","cut","contextmenu","dragstart"].forEach(ev=>pr.addEventListener(ev,e=>e.preventDefault()));
  ws.querySelector("[data-quit]").onclick=()=>{S.woHidden=true;stopTimer();save();render();toast(T("التمرين محفوظ. تقدر تكمّله من «اليوم».","Workout saved. Resume it from Today."))};
