@@ -3142,7 +3142,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
 .ob-g{font-weight:700;margin-bottom:4px}
 .ob-or{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:13px;margin:6px 0 2px}.ob-or::before,.ob-or::after{content:"";flex:1;height:1px;background:var(--line)}
 .pw-tc{display:none}
-#pv-b{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:9000;padding:8px 16px;border-radius:99px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35)}.adm-try{font-weight:700;color:var(--red)}
+#pv-b{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:9000;display:flex;gap:6px;padding:5px;border-radius:99px;border:1px solid var(--line-2);background:var(--card);box-shadow:0 6px 20px rgba(0,0,0,.35)}#pv-b button{padding:8px 14px;border-radius:99px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}#pv-b button:first-child{background:var(--ink);color:var(--bg)}#pv-b.in-app{bottom:84px}@media(min-width:900px){#pv-b.in-app{bottom:16px}}.adm-sd nav .adm-go{margin-top:6px;border:1px dashed var(--line-2)!important}.adm-sd nav .adm-go:first-of-type{margin-top:14px}
 .pw-chrome{display:none}
 @media (min-width:1000px){
 .pw{padding:44px 40px 56px;place-items:start center}
@@ -5449,8 +5449,8 @@ async function admPullReal(){if(!admLive()||Date.now()-ADMPULL<60000)return;ADMP
 function admView(){if(!admSess()){S.view="site";save();return site()}if(admLive()){if(!ADM.seeded)ADM.seeded=true;setTimeout(admPullReal,0)}else admSeed();const u=admSess();const tabs=ROLE_TABS[u.role]||[];if(!tabs.includes(ADMUI.tab))ADMUI.tab=tabs[0];
  const body={ov:vOv,cust:vCust,sales:vSales,camp:vCamp,prod:vProd,codes:vCodes,aff:vAff,ads:vAds,seo:vSeo,themes:vThemes,tix:vTix,team:vTeam,cfg:vCfg}[ADMUI.tab]();
  const nt=ADM.tickets.filter(t=>t.status==="new").length;
- return`<div class="adm" dir="rtl"><aside class="adm-sd"><div class="adm-br"><img class="mono" src="${MONO}" alt="" width="30"><b>ONEHARDSET</b></div><span class="adm-sl">لوحة الإدارة</span><nav>${tabs.map(t=>`<button data-admtab="${t}" class="${ADMUI.tab===t?"on":""}">${icoS(t)}<span>${TAB_L[t]}</span>${t==="tix"&&nt?`<i>${nt}</i>`:""}</button>`).join("")}</nav>
- <div class="adm-me"><div class="adm-av"><b>${esc((u.name||"A").trim().charAt(0).toUpperCase())}</b><small>${esc(u.name)}<em>${ROLES[u.role]}</em></small></div><div class="adm-act"><button class="adm-l adm-try" data-admtry>تجربة المنصة كمشترك Plus</button><button class="adm-l" data-admsite>العودة للموقع</button>${SB.on&&SB.user?`<button class="adm-l" data-admpw>كلمة المرور</button>`:""}<button class="adm-l" data-admout>تسجيل الخروج</button></div></div></aside><main class="adm-mn" id="main">${body}</main></div>`}
+ return`<div class="adm" dir="rtl"><aside class="adm-sd"><div class="adm-br"><img class="mono" src="${MONO}" alt="" width="30"><b>ONEHARDSET</b></div><span class="adm-sl">لوحة الإدارة</span><nav>${tabs.map(t=>`<button data-admtab="${t}" class="${ADMUI.tab===t?"on":""}">${icoS(t)}<span>${TAB_L[t]}</span>${t==="tix"&&nt?`<i>${nt}</i>`:""}</button>`).join("")}${admLive()?`<button class="adm-go" data-admtry="plus"><span>تجربة المنصة كمشترك Plus</span></button><button class="adm-go" data-admtry="std"><span>تجربة المنصة كمشترك عادي</span></button><button class="adm-go" data-admsite><span>الصفحة الرئيسية للموقع</span></button>`:""}</nav>
+ <div class="adm-me"><div class="adm-av"><b>${esc((u.name||"A").trim().charAt(0).toUpperCase())}</b><small>${esc(u.name)}<em>${ROLES[u.role]}</em></small></div><div class="adm-act"><button class="adm-l" data-admsite>العودة للموقع</button>${SB.on&&SB.user?`<button class="adm-l" data-admpw>كلمة المرور</button>`:""}<button class="adm-l" data-admout>تسجيل الخروج</button></div></div></aside><main class="adm-mn" id="main">${body}</main></div>`}
 function admBind(){/* delegated */}
 document.addEventListener("click",e=>{const g=s=>e.target.closest(s);
  if(g("[data-login]")){loginModal();return}
@@ -5459,7 +5459,7 @@ document.addEventListener("click",e=>{const g=s=>e.target.closest(s);
  let x;if(x=g("[data-admseason]")){actLog("تغيير الثيم إلى "+x.dataset.admseason);ADM.cfg.season=x.dataset.admseason;admSave();applySeason();render();return}
  if(x=g("[data-admtab]")){ADMUI.tab=x.dataset.admtab;ADMUI.tk=null;ADMUI.cu=null;render();return}
  if(g("[data-admpw]")){sbChangePw();return}if(g("[data-admout]")){ADM.sess=null;admSave();sbLogout();S.view="site";save();render();scrollTo(0,0);return}
- if(g("[data-admtry]")){pvEnter();return}
+ if(x=g("[data-admtry]")){pvEnter(x.dataset.admtry);return}
  if(g("[data-admsite]")){S.view="site";save();render();return}
  if(x=g("[data-admrange] button")){admSetP(x.dataset.v);return}
  if(x=g("[data-admcm]")){ADMUI.cu=x.dataset.admcm;render();scrollTo(0,0);return}
@@ -5788,7 +5788,7 @@ function waLink(){return"https://wa.me/"+ADM.cfg.wa+"?text="+encodeURIComponent(
 /* ---------- AI coach (floating chat, bottom-left) ---------- */
 const CX={open:false,busy:false,img:"",msgs:(()=>{try{return JSON.parse(localStorage.getItem("ohs.cx")||"[]")}catch(e){return[]}})()};
 CX.gm=[];const CXG=5,cxGN=()=>{try{const s=JSON.parse(localStorage.getItem("ohs.cxg")||"null");return s&&s.d===new Date().toISOString().slice(0,10)?s.n:0}catch(e){return 0}},cxGInc=()=>{try{localStorage.setItem("ohs.cxg",JSON.stringify({d:new Date().toISOString().slice(0,10),n:cxGN()+1}))}catch(e){}};
-const cxEnt=()=>!!S.user&&!S.demo&&SB.on&&!!SB.user&&S.view!=="admin"&&((S.user.tier==="plus"&&!!(S.user.sub&&S.user.sub.access))||sbStaffRole(SB.role));
+const cxEnt=()=>!!S.user&&!S.demo&&SB.on&&!!SB.user&&S.view!=="admin"&&((S.user.tier==="plus"&&!!(S.user.sub&&S.user.sub.access))||(sbStaffRole(SB.role)&&!(S.pv&&S.user.tier!=="plus")));
 const cxM=()=>cxEnt()?CX.msgs:CX.gm;
 const cxSave=()=>{try{localStorage.setItem("ohs.cx",JSON.stringify(CX.msgs.slice(-30).map(m=>({r:m.r,t:m.t,a:m.a}))))}catch(e){}};
 function cxCtx(){const tg=dkTargets(),o=S.calc?calcOut(S.calc):null,td=today(),d=(S.daily||{})[td]||{},st=(S.cut&&S.cut.st)||{};
@@ -5849,11 +5849,12 @@ async function cxGuest(inp,t,ar,img){const lim=()=>CX.gm.push({r:"a",t:ar?"خل�
  else CX.gm.push({r:"a",t:code==="not_configured"?(ar?"المدرب لسا ما اتفعّل. جرّب بعد شوي.":"The coach is not switched on yet. Try again soon."):(ar?"صار عندي خلل. جرّب مرة ثانية.":"Something went wrong. Try again.")});
  cxView()}
 function cxToggle(v){CX.open=v==null?!CX.open:v;cxBuild();const p=document.getElementById("cx-p");p.classList.toggle("on",CX.open);const fb=document.getElementById("cx-f");if(fb)fb.classList.toggle("open",CX.open);if(CX.open){cxView();setTimeout(()=>{try{document.getElementById("cx-in").focus({preventScroll:true})}catch(e){}},50)}}
-function pvEnter(){if(!(SB.on&&SB.user&&sbStaffRole(SB.role))){toast("للموظفين فقط");return}
- if(!S.user||!S.user.pv){S.demo=false;S.user={pv:1,name:"Plus (تجربة)",split:"ul",wp:0,tier:"plus",plan:"y",sex:"m",age:30,h:180,w:85,goal:"recomp",exp:2,trial:addDays(today(),-3),sub:{status:"active",tier:"plus",access:true}};S.calc={sex:"m",age:30,h:180,w:85,act:2,goal:"recomp"};seed();S.daily={[today()]:{cal:1640,pro:128,t:""}}}
- S.demo=false;S.pv=1;S.view="app";S.tab="today";save();render();scrollTo({top:0})}
-function pvSync(){let b=document.getElementById("pv-b");const on=CUR_VIEW==="app"&&S.pv&&SB.on&&SB.user&&sbStaffRole(SB.role);if(!on){if(b)b.remove();return}
- if(!b){b=document.createElement("button");b.id="pv-b";b.type="button";b.addEventListener("click",()=>{S.view="admin";save();render();scrollTo(0,0)});document.body.appendChild(b)}b.textContent="← العودة للإدارة · وضع تجربة Plus"}
+function pvEnter(t){t=t==="std"?"std":(t==="plus"?"plus":(S.pvt||"plus"));if(!(SB.on&&SB.user&&sbStaffRole(SB.role))){toast("للموظفين فقط");return}
+ if(!S.user||!S.user.pv){S.demo=false;S.user={pv:1,name:"Plus (تجربة)",split:"ul",wp:0,tier:t,plan:"y",sex:"m",age:30,h:180,w:85,goal:"recomp",exp:2,trial:addDays(today(),-3),sub:{status:"active",tier:t,access:true}};S.calc={sex:"m",age:30,h:180,w:85,act:2,goal:"recomp"};seed();S.daily={[today()]:{cal:1640,pro:128,t:""}}}
+ S.user.tier=t;if(S.user.sub){S.user.sub.tier=t;S.user.sub.access=true}S.pvt=t;S.demo=false;S.pv=1;S.view="app";S.tab="today";save();render();scrollTo({top:0})}
+function pvSync(){let b=document.getElementById("pv-b");const staff=SB.on&&SB.user&&sbStaffRole(SB.role),on=staff&&((CUR_VIEW==="app"&&S.pv)||CUR_VIEW==="site");if(!on){if(b)b.remove();return}
+ if(!b){b=document.createElement("div");b.id="pv-b";b.addEventListener("click",e=>{const x=e.target.closest("[data-pvgo]");if(!x)return;const g=x.dataset.pvgo;if(g==="app"){pvEnter(S.pvt);return}S.view=g;save();render();scrollTo(0,0)});document.body.appendChild(b)}
+ b.className=CUR_VIEW==="app"?"in-app":"";const k=CUR_VIEW==="app"?"site":"app",l=CUR_VIEW==="app"?"الصفحة الرئيسية":"منصة التدريب";b.innerHTML=`<button type="button" data-pvgo="admin">← الإدارة</button><button type="button" data-pvgo="${k}">${l}</button>`}
 function coachSync(){try{pvSync()}catch(e){}let f=document.getElementById("cx-f");const show=(CUR_VIEW==="app"&&cxEnt())||(CUR_VIEW==="site"&&!!SB.on);
  if(!f){f=document.createElement("button");f.id="cx-f";f.type="button";f.innerHTML='<span class="cx-orb"><i></i><i></i><i></i></span>';f.onclick=()=>cxToggle();document.body.appendChild(f)}
  f.setAttribute("aria-label",T("افتح المدرب","Open the coach"));f.style.display=show?"flex":"none";f.classList.toggle("in-app",CUR_VIEW==="app");f.classList.toggle("open",CX.open);
