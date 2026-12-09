@@ -25,7 +25,7 @@ const PACK_IDS = Object.keys(PACK_PR);
 const PBUN = [59, 119, 249, 299];
 const PBUNP = [44, 88, 179, 219];
 const PER_MONTHS = [1, 3, 12, 0]; // 0 = lifetime
-const PPLUS = 0.25, UPA = 9, UPB = 24;
+const PPLUS = 0.25, UPA = 9, UPB = 36; // updates: 9 per book, never discounted
 const NAMES: Record<string, string> = { pro: "Full Protein", fun: "Fun Calories", smo: "High-Protein Smoothies", sau: "Healthy Sauces", all: "All four recipe packs" };
 
 const ORIGIN_OK = (o: string) =>
