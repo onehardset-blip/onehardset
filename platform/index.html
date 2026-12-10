@@ -4963,19 +4963,16 @@ async function logHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r=>
 /* a rope from the bottom of the tag to the hand; it hangs and swings behind the hand as it moves */
 let ropeN=0;function ropeHint(el,n){const i=n.querySelector("i"),b=n.querySelector("b"),id="rope"+(++ropeN),NS="http://www.w3.org/2000/svg",s=document.createElementNS(NS,"svg");s.setAttribute("class","tr4-rope");s.setAttribute("aria-hidden","true");
  s.innerHTML='<mask id="'+id+'" maskUnits="userSpaceOnUse" x="-400" y="-300" width="900" height="800"><rect x="-400" y="-300" width="900" height="800" fill="#fff"/><rect rx="10" fill="#000"/></mask><g mask="url(#'+id+')" fill="none" stroke-linecap="round"><path stroke="rgba(0,0,0,.45)" stroke-width="2.6"/><path stroke="#f0a43a" stroke-width="1.5"/></g>';
- n.appendChild(s);const hole=s.querySelector("mask rect+rect"),cord=s.querySelectorAll("g path");const N=26;let P=null,Q=null,len=0,raf=0,U=null,S=0;
+ n.appendChild(s);const hole=s.querySelector("mask rect+rect"),cord=s.querySelectorAll("g path");let M=null,U=null,raf=0;
  const draw=()=>{if(!el.isConnected)return;raf=requestAnimationFrame(draw);const o=n.getBoundingClientRect(),q=b.getBoundingClientRect(),r=i.firstElementChild.getBoundingClientRect();if(!o.width||!n.offsetWidth)return;const k=o.width/n.offsetWidth,X=v=>(v-o.left)/k,Y=v=>(v-o.top)/k;
-  const hx=X(r.left+r.width*13.3/24),by=Y(r.top+r.height*20.8/24),ax=X(q.left+q.width/2),up=U=(U===null?0:U)+(Math.max(0,Math.min(1,(Y(q.top)+30-by)/60))-(U===null?0:U))*.07,ay=Y(q.bottom)-2-(q.height/k-4)*up,floor=Y(q.bottom)+1+(Math.max(0,by-Y(q.bottom))+75)*(1-up),dist=Math.hypot(hx-ax,by-ay),want=dist+Math.max(1,Math.min(28,dist*.3-8));
-  /* a real rope: a chain of points under gravity, tied to the tag and the hand. It hangs, trails when pulled and
-     settles by itself. Its length follows the reach slowly, so it pays out and reels in */
-  if(P&&Math.hypot(hx-P[N-1].x,by-P[N-1].y)>70)P=null;
-  if(!P){len=want;Q=null;P=Array.from({length:N},(_,j)=>{const t=j/(N-1),x=ax+(hx-ax)*t,y=Math.min(floor,ay+(by-ay)*t+Math.sin(t*Math.PI)*30);return{x,y,px:x,py:y}})}
-  S+=(want-dist-S)*.05;len+=(dist+S-len)*(dist+S>len?.2:.07);
-  for(let j=1;j<N-1;j++){const p=P[j],vx=Math.max(-2,Math.min(2,(p.x-p.px)*.4)),vy=Math.max(-2,Math.min(2,(p.y-p.py)*.4));p.px=p.x;p.py=p.y;p.x+=vx;p.y=Math.min(floor,p.y+vy+1)}
-  const seg=len/(N-1),A=P[0],B=P[N-1];A.x=ax;A.y=ay;B.x=hx;B.y=by;
-  for(let it=0;it<30;it++)for(let j=0;j<N-1;j++){const p=P[j],o=P[j+1],dx=o.x-p.x,dy=o.y-p.y,m=Math.hypot(dx,dy)||1,k=(m-seg)/m,wp=j?(j+1<N-1?.5:1):0,wo=j+1<N-1?(j?.5:1):0;p.x+=dx*k*wp;p.y+=dy*k*wp;o.x-=dx*k*wo;o.y-=dy*k*wo;if(wp&&p.y>floor)p.y=floor;if(wo&&o.y>floor)o.y=floor}
-  if(!Q)Q=P.map(p=>({x:p.x,y:p.y}));for(let j=0;j<N;j++){const t=j/(N-1),w=Math.max(.14,1-4*Math.min(t,1-t));Q[j].x+=(P[j].x-Q[j].x)*w;Q[j].y+=(P[j].y-Q[j].y)*w}
-  let d="M"+A.x+" "+A.y;for(let j=1;j<N-1;j++)d+="Q"+Q[j].x.toFixed(1)+" "+Q[j].y.toFixed(1)+" "+((Q[j].x+Q[j+1].x)/2).toFixed(1)+" "+((Q[j].y+Q[j+1].y)/2).toFixed(1);d+="L"+B.x+" "+B.y;cord.forEach(p=>p.setAttribute("d",d));
+  const hx=X(r.left+r.width*13.3/24),by=Y(r.top+r.height*20.8/24),ax=X(q.left+q.width/2);
+  U=(U===null?0:U)+(Math.max(0,Math.min(1,(Y(q.top)+30-by)/60))-(U===null?0:U))*.07;
+  const up=U,ay=Y(q.bottom)-2-(q.height/k-4)*up,dist=Math.hypot(hx-ax,by-ay),floor=Y(q.bottom)+(Math.max(0,by-Y(q.bottom))+60)*(1-up);
+  /* one single curve, so it can never kink: only its belly has weight, trailing behind and settling without a bounce */
+  const sag=Math.min(46,8+dist*.3)*(1-.55*up),tx=(ax+hx)/2+(ax<hx?-1:1)*Math.min(48,Math.abs(ay-by)*.26),ty=Math.min(floor,(ay+by)/2+sag+Math.abs(ay-by)*.25*(1-up));
+  if(!M)M={x:tx,y:ty};M.x+=(tx-M.x)*.09;M.y+=(ty-M.y)*.09;
+  let ox=(M.x-(ax+hx)/2)*4/3,oy=(M.y-(ay+by)/2)*4/3;const far=Math.hypot(ox,oy);if(far>80){ox*=80/far;oy*=80/far}
+  const d="M"+ax+" "+ay+"C"+(ax+ox)+" "+(ay+oy)+" "+(hx+ox)+" "+(by+oy)+" "+hx+" "+by;cord.forEach(p=>p.setAttribute("d",d));
 
   for(const[a,v] of [["x",X(q.left)],["y",Y(q.top)],["width",q.width/k],["height",q.height/k]])hole.setAttribute(a,v);
   s.style.opacity=getComputedStyle(i).opacity};
