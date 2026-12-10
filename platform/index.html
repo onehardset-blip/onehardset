@@ -1784,6 +1784,7 @@ html[dir=rtl] .plan.tier .price{justify-content:flex-end}
 .xp-o{display:flex;gap:8px}.xp-o button{flex:1;padding:12px 6px;border-radius:99px;border:1px solid rgba(128,120,120,.4);background:none;color:inherit;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .xp-o button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .xp-pin{padding:13px;border:0;border-radius:99px;background:#c9121a;color:#fff;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+html.framed .lc.lk video{filter:blur(9px) brightness(.45)}html.framed .lc.lk b,html.framed .lc.lk small{filter:blur(6px);user-select:none}.lib-more{text-align:center;margin:18px 0 4px;font-size:13px;color:var(--pm)}
 .iph-img{position:absolute;top:50px;left:0;width:393px;height:calc(100% - 50px);object-fit:cover;object-position:top;display:block}
 .iph.lite iframe{pointer-events:auto}
 html.framed,html.framed body{overflow-x:hidden;overscroll-behavior:auto}
@@ -5052,7 +5053,11 @@ function libItems(){if(window.__lib)return window.__lib;const seen=new Set(),out
 const LIBFREE=6,FRAME_OK="[data-tab],[data-wk],[data-dkd],[data-go],[data-nav],[data-swap],[data-vid],[data-jump],[data-mclose],.cx-x,summary";
 function libGrid(){const q=libQ.trim().toLowerCase();const items=libItems().filter(x=>(libG==="all"||x.g===libG)&&(!q||x.en.toLowerCase().includes(q)||DATA.N[x.id][1].includes(libQ.trim())));
  if(!items.length)return`<div class="empty">${T("ما لقينا حركة بهالاسم.","No movement matches that.")}</div>`;
- return`<div class="lgrid">${items.map(x=>{const lk=(S.demo||!!window.__FRAME)&&!libItems().slice(0,LIBFREE).some(y=>y.id===x.id);return`<button class="lc${lk?" lk":""}" data-vid="${x.id}"><span class="th"><video muted playsinline preload="none" poster="${VTH(x.u)}" ${lk?"":`data-lz="${VPV(x.u)}#t=0.6" data-ap="0"`} disablepictureinpicture></video><span class="g">${MGN[x.g][isAr()?1:0]}</span><span class="pi">${lk?"🔒":IC.play}</span></span><span><b>${esc(N(x.id))}</b>${isAr()?`<small>${esc(x.en)}</small>`:""}</span></button>`}).join("")}</div>`}
+ const free=new Set(libItems().slice(0,LIBFREE).map(y=>y.id));
+ /* homepage preview: only a taste of the library, the rest stays out of sight */
+ const list=window.__FRAME?items.filter(x=>free.has(x.id)).concat(items.filter(x=>!free.has(x.id)).slice(0,6)):items;
+ const more=window.__FRAME?`<p class="lib-more">🔒 ${T("باقي المكتبة داخل المنصة","The rest of the library is inside the platform")}</p>`:"";
+ return`<div class="lgrid">${list.map(x=>{const lk=(S.demo||!!window.__FRAME)&&!free.has(x.id);return`<button class="lc${lk?" lk":""}" data-vid="${x.id}"><span class="th"><video muted playsinline preload="none" poster="${VTH(x.u)}" ${lk?"":`data-lz="${VPV(x.u)}#t=0.6" data-ap="0"`} disablepictureinpicture></video><span class="g">${MGN[x.g][isAr()?1:0]}</span><span class="pi">${lk?"🔒":IC.play}</span></span><span><b>${esc(N(x.id))}</b>${isAr()?`<small>${esc(x.en)}</small>`:""}</span></button>`}).join("")}</div>${more}`}
 function vLib(){const gs=["all","chest","back","shoulders","arms","legs","core"];const n=libItems().length;
  return`${pgH(T(`${n} حركة · فيديو الكوتش`,`${n} movements · coach video`),T("مكتبة الحركات","Movement library"))}
  <div class="lib-tools"><label class="srch"><span class="sr">${T("ابحث","Search")}</span>${IC.search}<input class="inp" id="libq" type="search" value="${esc(libQ)}" placeholder="${T("ابحث عن حركة… (عربي أو English)","Search a movement… (Arabic or English)")}" autocomplete="off"></label>
