@@ -1778,6 +1778,7 @@ html body .ch .iph .tr4-hint i::before,html body .ch .iph .tr4-hint i::after{dis
 html body .ch .iph .tr4-hint i svg{width:32px;height:32px;filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 5px rgba(0,0,0,.9))}
 html body .ch .iph .tr4-hint b{color:#f0a43a;margin-top:-6px;position:relative;z-index:1;border:1.5px solid #f0a43a;border-radius:10px;padding:2px 5px;line-height:1.45;white-space:nowrap;font-size:9px!important}/* a hollow amber tag the hand is tied to */
 html body .ch .iph .tr4-hint:not(.lft) b{right:11px}/* stay clear of the screen edge */
+html body .ch[data-k="problem"] .iph .tr4-hint:not(.lft) b{right:0}/* centred between the two lists */
 html body .ch .iph .tr4-hint i svg{stroke-width:1.125}
 .tr4-rope{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;z-index:0;pointer-events:none}
 @keyframes tr4bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -5002,7 +5003,7 @@ function tapHints(){if(!matchMedia("(max-width:899px)").matches)return;const T=(
   if(el.closest('[data-k="coach"]')){n.querySelector("b").innerHTML=T("تفرّج الشرح أول<br>بعدين تحكّم بنفسك","Watch it first,<br>then take over");coachHand(el,n)}
   if(el.closest('[data-k="problem"]')){n.querySelector("b").innerHTML=T("تفرّج الشرح أول<br>بعدين تحكّم بنفسك","Watch it first,<br>then take over");logHand(el,n)}
   const place=()=>{const r=el.getBoundingClientRect();if(!r.width)return;
-   const c=el.closest('[data-k="problem"]');if(c){const a=c.querySelector(".pv-c.old .pv-n"),b=c.querySelector(".pv-c.new .pv-n");if(a&&b){const p=a.getBoundingClientRect(),q=b.getBoundingClientRect(),k=r.width/el.offsetWidth;n.style.left=((p.right+q.left)/2-r.left)/k-n.offsetWidth/2+"px";n.style.right="auto";n.style.top=(p.top-r.top)/k-52+"px"}return}const R=innerWidth-r.right,L=r.left,left=L>R+8;n.classList.toggle("lft",left);const o=-Math.max(0,Math.min(86,(left?L:R)-4))+"px";n.style.left=left?o:"auto";n.style.right=left?"auto":o};place();setTimeout(place,1500);setTimeout(place,3000)})}
+   const c=el.closest('[data-k="problem"]');if(c){const a=c.querySelector(".pv-c.old .pv-n"),b=c.querySelector(".pv-c.new .pv-n");if(a&&b){const p=a.getBoundingClientRect(),q=b.getBoundingClientRect(),k=r.width/el.offsetWidth;n.style.left=((p.right+q.left)/2-r.left)/k-n.offsetWidth/2+"px";n.style.right="auto";n.style.top=(p.top-r.top)/k-27+"px"}return}const R=innerWidth-r.right,L=r.left,left=L>R+8;n.classList.toggle("lft",left);const o=-Math.max(0,Math.min(86,(left?L:R)-4))+"px";n.style.left=left?o:"auto";n.style.right=left?"auto":o};place();setTimeout(place,1500);setTimeout(place,3000)})}
 function iphInit(){clearInterval(window.__iphiv);ghInit();tapHints();if(!document.querySelector(".iph:not(.gh)"))return;const go=()=>{clearInterval(window.__iphiv);iphScan();window.__iphiv=setInterval(iphScan,600)};
  if(iphLite()&&scrollY<innerHeight/2){const first=()=>{if(scrollY<innerHeight/2)return;removeEventListener("scroll",first,true);go();warmUp()};addEventListener("scroll",first,{capture:true,passive:true})}else{go();setTimeout(warmUp,1500)}}
 addEventListener("resize",()=>document.querySelectorAll(".iph").forEach(iphFit));
