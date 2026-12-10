@@ -1776,7 +1776,7 @@ html body .ch.ch.ch[data-k="try"] .tr4-d.in{animation:tr4in .35s ease both}
 html body .ch .iph .tr4-hint i{background:none!important;box-shadow:none!important;color:#f0a43a}
 html body .ch .iph .tr4-hint i::before,html body .ch .iph .tr4-hint i::after{display:none!important}
 html body .ch .iph .tr4-hint i svg{width:32px;height:32px;filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 5px rgba(0,0,0,.9))}
-html body .ch .iph .tr4-hint b{color:#f0a43a;margin-top:-6px;position:relative;z-index:1;border:1.5px solid #f0a43a;border-radius:16px;padding:7px 12px;line-height:1.5;white-space:nowrap;background:rgba(240,164,58,.07);box-shadow:0 0 14px -4px rgba(240,164,58,.45),inset 0 0 10px -6px rgba(240,164,58,.7)}/* a hollow amber tag the hand is tied to */
+html body .ch .iph .tr4-hint b{color:#f0a43a;margin-top:-6px;position:relative;z-index:1;border:1px solid rgba(240,164,58,.5);border-radius:14px;padding:5px 10px;line-height:1.45;white-space:nowrap}/* a hollow amber tag the hand is tied to */
 .tr4-rope{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;z-index:0;pointer-events:none}
 @keyframes tr4bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes tr4in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
@@ -4956,13 +4956,15 @@ async function logHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r=>
 /* phones: every live phone gets the tapping hand beside it */
 /* a rope from the bottom of the tag to the hand; it hangs and swings behind the hand as it moves */
 let ropeN=0;function ropeHint(el,n){const i=n.querySelector("i"),b=n.querySelector("b"),id="rope"+(++ropeN),NS="http://www.w3.org/2000/svg",s=document.createElementNS(NS,"svg");s.setAttribute("class","tr4-rope");s.setAttribute("aria-hidden","true");
- s.innerHTML='<mask id="'+id+'" maskUnits="userSpaceOnUse" x="-400" y="-300" width="900" height="800"><rect x="-400" y="-300" width="900" height="800" fill="#fff"/><rect rx="16" fill="#000"/></mask><g mask="url(#'+id+')" fill="none" stroke-linecap="round"><path stroke="rgba(0,0,0,.65)" stroke-width="3.8"/><path stroke="#b9761f" stroke-width="2.2"/><path stroke="#ffc56e" stroke-width="2.2" stroke-dasharray="2 4"/></g><ellipse rx="6.5" ry="2.4" fill="none" stroke="#f0a43a" stroke-width="1.8"/><circle r="3" fill="#2a1a06" stroke="#f0a43a" stroke-width="1.6"/>';
+ s.innerHTML='<mask id="'+id+'" maskUnits="userSpaceOnUse" x="-400" y="-300" width="900" height="800"><rect x="-400" y="-300" width="900" height="800" fill="#fff"/><rect rx="14" fill="#000"/></mask><g mask="url(#'+id+')" fill="none" stroke-linecap="round"><path stroke="rgba(0,0,0,.45)" stroke-width="2.6"/><path stroke="#f0a43a" stroke-opacity=".85" stroke-width="1.2"/></g><ellipse rx="5.5" ry="2" fill="none" stroke="#f0a43a" stroke-width="1.2"/><circle r="2" fill="#f0a43a"/>';
  n.appendChild(s);const hole=s.querySelector("mask rect+rect"),cord=s.querySelectorAll("g path"),cuff=s.querySelector("ellipse"),knot=s.querySelector("circle");let sx=0,vx=0,px=null,raf=0;
  const draw=()=>{if(!el.isConnected)return;raf=requestAnimationFrame(draw);const o=n.getBoundingClientRect(),q=b.getBoundingClientRect(),r=i.getBoundingClientRect();if(!o.width||!n.offsetWidth)return;const k=o.width/n.offsetWidth,X=v=>(v-o.left)/k,Y=v=>(v-o.top)/k;
-  const ax=X(q.left+q.width/2),ay=Y(q.bottom),hx=X(r.left+r.width/2)+2,hy=Y(r.top+r.height/2)+11,by=hy+2.4,sag=Math.min(46,22+Math.hypot(hx-ax,by-ay)*.12);
+  const hx=X(r.left+r.width/2)+2,hy=Y(r.top+r.height/2)+11,by=hy+2,L=X(q.left),R=X(q.right),T=Y(q.top),M=(T+Y(q.bottom))/2;
+  /* tied to whichever edge of the tag faces the hand: its top, or the side the hand has gone to */
+  const side=hy>T-4?(hx<L?-1:hx>R?1:0):0,ax=side<0?L:side>0?R:(L+R)/2,ay=side?M:T,len=Math.min(44,10+Math.hypot(hx-ax,by-ay)*.22);
   /* the slack swings behind the hand, then settles */
-  if(px===null)px=hx;vx=(vx+(px-hx)*.35-sx*.06)*.88;sx=Math.max(-40,Math.min(40,sx+vx));px=hx;
-  const d="M"+ax+" "+ay+"C"+(ax+sx*.5)+" "+(ay+sag)+" "+(hx+sx)+" "+(by+sag)+" "+hx+" "+by;cord.forEach(p=>p.setAttribute("d",d));
+  if(px===null)px=hx;vx=(vx+(px-hx)*.3-sx*.06)*.88;sx=Math.max(-30,Math.min(30,sx+vx));px=hx;
+  const d="M"+ax+" "+ay+"C"+(ax+side*len)+" "+(ay-(side?0:len))+" "+(hx+sx)+" "+(by+len)+" "+hx+" "+by;cord.forEach(p=>p.setAttribute("d",d));
   cuff.setAttribute("cx",hx);cuff.setAttribute("cy",hy);knot.setAttribute("cx",ax);knot.setAttribute("cy",ay);
   for(const[a,v] of [["x",X(q.left)],["y",Y(q.top)],["width",q.width/k],["height",q.height/k]])hole.setAttribute(a,v);
   s.style.opacity=getComputedStyle(i).opacity};
