@@ -1917,6 +1917,9 @@ html body .ml-bd.ml-bd .pw-bkc small{grid-area:p;justify-self:start;align-self:s
 html body .ml-bd.ml-bd .pw-bkc small .num{font-size:22px!important;font-weight:300;color:var(--ink)}
 html body .ml-bd.ml-bd .pw-bkc img{grid-area:i;width:100%!important;margin:8px 0 0!important;border-radius:13px}
 }
+/* the coach phone shows a Plus feature, so Al-Ghoul sits on its left at the bottom of the screen */
+html.framed.fr-coach:has(.app.wo) #cx-f{display:flex!important;position:fixed!important;right:auto!important;left:14px!important;top:auto!important;bottom:92px!important;z-index:40}
+html.framed.fr-coach:has(.app.wo) #cx-f.open{display:none!important}
 /* phones: the try-it phone is the same size as the coach phone above it */
 @media(max-width:899px){html body .ch.ch[data-k="try"] .tr4-p .iph{height:min(512px,-104px + 80svh)!important}}
 /* plans: pick a card, then one start button, like a checkout */
@@ -2901,8 +2904,8 @@ html.deckon .pzk .pzt img,.pzk .pzt img{aspect-ratio:502/736!important;object-fi
 @keyframes cxA{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(48%,38%) scale(1.2)}}
 @keyframes cxB{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-50%,-34%) scale(1.15)}}
 @keyframes cxC{0%,100%{transform:translate(0,0)}33%{transform:translate(-30%,40%)}66%{transform:translate(38%,-26%)}}
-#cx-f{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:62;width:62px;height:62px;padding:0;border:0;background:none;display:none;align-items:center;justify-content:center;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.5,.5,1);-webkit-tap-highlight-color:transparent}
-#cx-f .cx-orb{--s:58px}
+#cx-f{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:62;width:44px;height:44px;padding:0;border:0;background:none;display:none;align-items:center;justify-content:center;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.5,.5,1);-webkit-tap-highlight-color:transparent}
+#cx-f .cx-orb{--s:44px}
 #cx-f::before{content:"";position:absolute;inset:2px;border-radius:50%;background:rgba(220,47,54,0.303);animation:cxRing 2.8s ease-out infinite;pointer-events:none}
 #cx-f::after{content:"";position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,rgba(220,47,54,0.193),transparent 68%);pointer-events:none;animation:cxGlow 3.4s ease-in-out infinite}
 @keyframes cxRing{0%{transform:scale(1);opacity:.55}100%{transform:scale(2);opacity:0}}
@@ -4711,7 +4714,8 @@ function frameStop(){FR.run++;FR.t.forEach(clearTimeout);FR.t=[]}
 function frameGo(screen){const p=screen.split(":"),k=p[0];frameStop();closeModal();bkClose();stopTimer();if(CX.open)cxToggle(false);
  if(k==="log"){S.view="app";S.tab="today";startWorkout(0,0);window.__pg=1;render();document.documentElement.classList.add("fr-log");setTimeout(()=>scrollTo(0,0),500);return}
  if(k==="ex"||k==="coach"){S.view="app";S.tab="today";startWorkout(0,0);{const e=S.active.ex[0],r=recommend(e.id,exObj(prog()[0].days[0].ex[0]));e.sets.slice(0,2).forEach((s,j)=>{const g=r.sets[j];if(g&&g.w>0){s.w=String(g.w);s.r=String(parseInt(g.r)||10);s.rpe=j?"9":"8";s.done=true}})}window.__pg=1;render();
-  if(k==="coach")setTimeout(()=>{const e=document.querySelector(".srow");if(e)scrollTo({top:Math.max(0,e.getBoundingClientRect().top+scrollY-260),behavior:"smooth"})},700);else scrollTo(0,0);return}
+  if(k==="coach")document.documentElement.classList.add("fr-coach");
+ if(k==="coach")setTimeout(()=>{const e=document.querySelector(".srow");if(e)scrollTo({top:Math.max(0,e.getBoundingClientRect().top+scrollY-260),behavior:"smooth"})},700);else scrollTo(0,0);return}
  S.active=null;S.woHidden=false;S.view="app";S.tab={lib:"lib",nut:"nut",book:"nut",progress:"progress"}[k]||"today";render();scrollTo(0,0);
  if(k==="book")pkBook(p[1]||"pro",pkSamp(p[1]||"pro"),true);
  if(k==="chat")frameChat()}
@@ -5240,7 +5244,7 @@ function vProg(){const P=prog();const p=nextPos();if(selWk==null||!P[selWk]||((S
 /* ---------- library ---------- */
 let libQ="",libG="all";
 function libItems(){if(window.__lib)return window.__lib;const seen=new Set(),out=[];for(const k in VIDEOS){const id=idOf(k);if(id<0||seen.has(VIDEOS[k]))continue;seen.add(VIDEOS[k]);out.push({id,en:k,u:VIDEOS[k],g:mgOf(id)})}return window.__lib=out}
-const LIBFREE=6,FRAME_OK="[data-quit],[data-dkq],[data-tab],[data-wk],[data-dkd],[data-go],[data-nav],[data-swap],[data-vid],[data-jump],[data-mclose],#cx-f,.cx-x,[data-bkpg],[data-bkst],[data-bkreset],[data-bkone],[data-ba],summary";
+const LIBFREE=6,FRAME_OK="[data-quit],[data-dkq],[data-tab],[data-wk],[data-dkd],[data-go],[data-nav],[data-swap],[data-vid],[data-jump],[data-mclose],#cx-f,.cx-x,[data-cxx],[data-bkpg],[data-bkst],[data-bkreset],[data-bkone],[data-ba],summary";
 function libGrid(){const q=libQ.trim().toLowerCase();const items=libItems().filter(x=>(libG==="all"||x.g===libG)&&(!q||x.en.toLowerCase().includes(q)||DATA.N[x.id][1].includes(libQ.trim())));
  if(!items.length)return`<div class="empty">${T("ما لقينا حركة بهالاسم.","No movement matches that.")}</div>`;
  const free=new Set(libItems().slice(0,LIBFREE).map(y=>y.id));
@@ -6321,7 +6325,7 @@ async function cxGuest(inp,t,ar,img){const lim=()=>CX.gm.push({r:"a",t:ar?"خل�
  cxView()}
 function cxToggle(v){CX.open=v==null?!CX.open:v;cxBuild();const p=document.getElementById("cx-p");p.classList.toggle("on",CX.open);const fb=document.getElementById("cx-f");if(fb)fb.classList.toggle("open",CX.open);if(CX.open){cxView();if(window.__FRAME){cxLock(p);return}setTimeout(()=>{try{document.getElementById("cx-in").focus({preventScroll:true})}catch(e){}},50)}}
 /* homepage phone: Al-Ghoul opens to look at, typing waits for the free trial */
-function cxLock(p){p.querySelectorAll("input,textarea,button:not(.cx-x)").forEach(x=>x.disabled=true);const i=p.querySelector("#cx-in");if(i)i.placeholder=isAr()?"الكتابة متاحة في التجربة المجانية":"Typing opens with the free trial"}
+function cxLock(p){p.querySelectorAll("input,textarea,button:not([data-cxx])").forEach(x=>x.disabled=true);const i=p.querySelector("#cx-in");if(i)i.placeholder=isAr()?"الكتابة متاحة في التجربة المجانية":"Typing opens with the free trial"}
 function pvEnter(t){t=t==="std"?"std":(t==="plus"?"plus":(S.pvt||"plus"));if(!(SB.on&&SB.user&&sbStaffRole(SB.role))){toast("للموظفين فقط");return}
  if(!S.user||!S.user.pv){S.demo=false;S.user={pv:1,name:"Plus (تجربة)",split:"ul",wp:0,tier:t,plan:"y",sex:"m",age:30,h:180,w:85,goal:"recomp",exp:2,trial:addDays(today(),-3),sub:{status:"active",tier:t,access:true}};S.calc={sex:"m",age:30,h:180,w:85,act:2,goal:"recomp"};seed();S.daily={[today()]:{cal:1640,pro:128,t:""}}}
  try{S.packs=S.packs||{};PACKS.forEach(p=>{S.packs[p.id]={exp:0,upd:true}})}catch(e){}S.user.tier=t;if(S.user.sub){S.user.sub.tier=t;S.user.sub.access=true}S.pvt=t;S.demo=false;S.pv=1;S.view="app";S.tab="today";save();render();scrollTo({top:0})}
