@@ -4870,7 +4870,7 @@ async function demoHand(el,n,steps=DEMO){const i=n.querySelector("i"),sl=ms=>new
  i.getAnimations().forEach(a=>a.cancel())}
 /* coach phone: start on an option the coach has never seen, switch to the main exercise so the
    suggestion appears, then open the past weeks. [what to do, selector, which one, distance from the top] */
-const NOTE=".pg.on .note",HIST=".pg.on .more2",NAME=".pg.on .xt",COACH=[["read",NOTE],["tap",SW,0],["read",NAME,0,330],["read",NOTE],["swipe",HIST+" summary",0,300],["tap",HIST+" .toggle-ico"],["read",HIST+" .fld",0,150],["shut",HIST],["tap",SW,2],["read",NAME,0,330],["read",NOTE],["tap",SW,1],["read",NAME,0,330]];
+const NOTE=".pg.on .note",HIST=".pg.on .more2",NAME=".pg.on .xt",COACH=[["read",NOTE],["tap",SW,0],["read",NAME,0,900],["read",NOTE],["swipe",HIST+" summary",0,300],["tap",HIST+" .toggle-ico"],["read",HIST+" .fld",0,150],["shut",HIST],["tap",SW,2],["read",NAME,0,900],["read",NOTE],["tap",SW,1],["read",NAME,0,900]];
 async function coachHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r=>setTimeout(r,ms)),off=()=>el.classList.contains("used")||el.__touched;let at="translate(0px,0px) scale(1)",k=0,seen=null;
  const move=async(to,ms)=>{const a=i.animate([{transform:at},{transform:to}],{duration:ms,easing:"cubic-bezier(.5,0,.2,1)",fill:"forwards"});at=to;await a.finished.catch(()=>{})};
  while(el.isConnected&&!off()){await sl([NOTE,NAME,HIST+" .toggle-ico",HIST+" .fld"].includes(COACH[k%COACH.length][1])?30:400);
@@ -4896,18 +4896,21 @@ async function coachHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r
    const px=q.left+q.width/2,py=act==="read"?Math.min(q.bottom+30,w.innerHeight-110):q.top+q.height/2;
    const to=`translate(${Math.round(f.left+px*s+2-(p.left+i.offsetLeft+i.offsetWidth/2))}px,${Math.round(f.top+py*s+11-(p.top+i.offsetTop+i.offsetHeight/2))}px)`;
    const mv=move(to+" scale(1)",sel===HIST+" .toggle-ico"?120:fast?350:800);if(act!=="read")await mv;if(off())break;
-   if(act==="tap"){tapRing(w,t,450);await move(to+" scale(.74)",160);if(off())break;const at0=w.scrollY;t.click();/* choosing an option redraws the page: stay where we were */w.scrollTo(0,at0);const up=move(to+" scale(1)",200);w.scrollTo(0,at0);if(sel!==SW)await up;}
+   if(act==="tap"){tapRing(w,t,450,()=>all(sel)[nth||0]);await move(to+" scale(.74)",160);if(off())break;const at0=w.scrollY;t.click();/* choosing an option redraws the page: stay where we were */w.scrollTo(0,at0);const up=move(to+" scale(1)",200);w.scrollTo(0,at0);await up;if(sel===SW)await sl(100);}
    else if(act==="read"){if(sel!==NOTE){t.style.borderRadius="14px";t.style.padding="10px"}const on="0 0 0 1.5px #fff, 0 0 10px 2px rgba(255,255,255,.4)",no="0 0 0 0 rgba(255,255,255,0)";
     const ms=sel===NAME?2200:3600;(sel===NAME?[t,t.previousElementSibling]:[t]).forEach(x=>x&&x.animate([{boxShadow:no,offset:0},{boxShadow:on,offset:.12},{boxShadow:on,offset:.88},{boxShadow:no,offset:1}],{duration:ms}));await sl(ms)}
    else await sl(1800)}catch(e){}}
  i.getAnimations().forEach(a=>a.cancel())}
 /* the white pulse on a pressed button is its own layer: pressing can redraw the button or clip a shadow
    drawn on it, which made the glow flicker and break */
-function tapRing(w,x,ms=420){const q=x.getBoundingClientRect(),r=w.document.createElement("i"),rad=w.getComputedStyle(x).borderRadius;r.setAttribute("aria-hidden","true");
+function tapRing(w,x,ms=420,find){const q=x.getBoundingClientRect(),r=w.document.createElement("i"),rad=w.getComputedStyle(x).borderRadius;r.setAttribute("aria-hidden","true");
  /* part of the page, so it scrolls with its button; only the bottom bars stay put */
  let fixed=false;for(let n=x;n&&n!==w.document.body;n=n.parentElement)if(/fixed|sticky/.test(w.getComputedStyle(n).position)){fixed=true;break}
  r.style.cssText="position:"+(fixed?"fixed":"absolute")+";margin:0;pointer-events:none;z-index:2147482000;left:0;top:0;width:"+q.width+"px;height:"+q.height+"px;border-radius:"+(parseFloat(rad)?rad:"12px");w.document.body.appendChild(r);
- {const o=r.getBoundingClientRect();r.style.left=q.left-o.left+"px";r.style.top=q.top-o.top+"px"}
+ /* follow the button every frame: switching exercise redraws it, and the row can sit higher or lower */
+ const stick=()=>{const b=find?find():x;if(!b||!b.isConnected)return;const p=b.getBoundingClientRect(),o=r.getBoundingClientRect();
+  r.style.left=(parseFloat(r.style.left)||0)+p.left-o.left+"px";r.style.top=(parseFloat(r.style.top)||0)+p.top-o.top+"px";r.style.width=p.width+"px";r.style.height=p.height+"px"};
+ stick();const loop=()=>{if(!r.isConnected)return;stick();w.requestAnimationFrame(loop)};w.requestAnimationFrame(loop);
  const sh=(a,b,c,d)=>"0 0 0 "+a+"px rgba(255,255,255,"+b+"), 0 0 "+c+"px "+(c/3)+"px rgba(255,255,255,"+d+")";
  r.animate([{boxShadow:sh(0,0,0,0)},{boxShadow:sh(1.5,1,8,.4),offset:.3},{boxShadow:sh(3,0,8,0)}],{duration:ms,easing:"ease-out",fill:"forwards"}).onfinish=()=>r.remove();return r}
 /* comparison phone: a whole walk through a workout. Switch between the three options, log every set
@@ -4927,8 +4930,8 @@ async function logHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r=>
    const scroll=async(x,y,ms=t(500))=>{const to=Math.max(0,x.getBoundingClientRect().top+w.scrollY-y);if(Math.abs(to-w.scrollY)>8){w.scrollTo({top:to,behavior:"smooth"});await sl(ms)}};
    let ring;const press=async b=>{const q=b.getBoundingClientRect(),f=fr.getBoundingClientRect(),s=f.width/fr.offsetWidth,p=n.getBoundingClientRect();
     const to=`translate(${Math.round(f.left+(q.left+q.width/2)*s+2-(p.left+i.offsetLeft+i.offsetWidth/2))}px,${Math.round(f.top+(q.top+q.height/2)*s+11-(p.top+i.offsetTop+i.offsetHeight/2))}px)`;
-    await move(to+" scale(1)",t(520));if(off())return false;ring=tapRing(w,b,Math.max(280,t(420)));await move(to+" scale(.74)",t(140));if(off())return false;return to};
-   const name=async()=>{const x=one(".pg.on .xt");if(!x)return;await scroll(x,330);x.style.borderRadius="14px";x.style.padding="10px";glow(x,1500);glow(x.previousElementSibling,1500);await sl(1500)};
+    await move(to+" scale(1)",t(520));if(off())return false;ring=tapRing(w,b,Math.max(280,t(420)),act==="swap"?()=>w.document.querySelectorAll(".pg.on [data-swap]")[sel]:null);await move(to+" scale(.74)",t(140));if(off())return false;return to};
+   const name=async()=>{const x=one(".pg.on .xt");if(!x)return;if(w.scrollY>8){w.scrollTo({top:0,behavior:"smooth"});await sl(600)}x.style.borderRadius="14px";x.style.padding="10px";glow(x,1500);glow(x.previousElementSibling,1500);await sl(1500)};
    if(act==="next"){const nx=one("#plnext");if(!nx)continue;const to=await press(nx);if(!to)break;w.__tour=1;nx.click();w.__tour=0;await move(to+" scale(1)",160);await sl(700);await name();await sl(600);continue}
    const target=act==="swap"?[...w.document.querySelectorAll(".pg.on [data-swap]")][sel]:one(sel);
    if(!target)continue;
@@ -4938,7 +4941,7 @@ async function logHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r=>
    if(act==="rpe"){target.value=arg;target.dispatchEvent(new w.Event("input"))}
    else{const y=w.scrollY;target.click();if(act==="swap")w.scrollTo(0,y);if(sel.includes&&sel.includes("data-skip")&&ring)ring.remove()}
    await move(to+" scale(1)",t(160));
-   if(act==="swap")await name();else await sl(t(typeof arg==="number"?arg:sel.startsWith(".timer")?400:320))}catch(e){}}
+   if(act==="swap"){await sl(260);if(ring)ring.remove();await name()}else await sl(t(typeof arg==="number"?arg:sel.startsWith(".timer")?400:320))}catch(e){}}
  i.getAnimations().forEach(a=>a.cancel())}
 /* phones: every live phone gets the tapping hand beside it */
 function tapHints(){if(!matchMedia("(max-width:899px)").matches)return;const T=(a,e)=>isAr()?a:e;
