@@ -1906,6 +1906,17 @@ html body .home-cart .pw-code input:not(:placeholder-shown){direction:ltr}
 html body .home-cart .pw-code+small{text-align:center}
 }
 .pz-sub{margin:6px 0 0;font-size:17px;line-height:1.7}
+/* phones: a book card is built like a plan card: name, circle and price on the grey, cover under them */
+@media(max-width:899px){
+html body .ch[data-k="pricing"] .ml-bd.ml-bd{padding-top:10px!important}
+html body .ml-bd.ml-bd .pw-bkc button{grid-template-rows:auto auto auto;display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n c" "p c" "i i";align-content:start;gap:2px 6px;padding:12px 10px 10px!important;text-align:start!important;background:var(--card)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.03),0 14px 34px -20px rgba(0,0,0,.7)}
+html body .ml-bd.ml-bd .pw-bkc button[aria-pressed=true]{box-shadow:0 0 0 1px var(--red)}
+html body .ml-bd.ml-bd .pw-bkc .pw-ck{grid-area:c;position:static!important;align-self:start;margin:0!important}
+html body .ml-bd.ml-bd .pw-bkc b{grid-area:n;text-align:start!important;font-size:13.5px!important;line-height:1.45;margin:0!important;min-height:1.5em;align-self:start;justify-self:start;width:auto!important;display:block!important;height:auto!important;padding:0!important}
+html body .ml-bd.ml-bd .pw-bkc small{grid-area:p;justify-self:start;align-self:start;display:block!important;width:auto!important;height:auto!important;min-height:0!important;padding:0!important;text-align:start!important;margin:0!important;line-height:1.4!important;font-size:12px}
+html body .ml-bd.ml-bd .pw-bkc small .num{font-size:22px!important;font-weight:300;color:var(--ink)}
+html body .ml-bd.ml-bd .pw-bkc img{grid-area:i;width:100%!important;margin:8px 0 0!important;border-radius:13px}
+}
 /* phones: the try-it phone is the same size as the coach phone above it */
 @media(max-width:899px){html body .ch.ch[data-k="try"] .tr4-p .iph{height:min(512px,-104px + 80svh)!important}}
 /* plans: pick a card, then one start button, like a checkout */
@@ -4518,8 +4529,8 @@ function cartTake(){try{const c=JSON.parse(localStorage.getItem(CARTK)||"null");
 function mlbHTML(){const T=(a,e)=>isAr()?a:e,plus=mlbPlus()||(!subOk()&&HOME.tier==="plus"&&HOME.plan==="y"),n=MLB.sel.length,all=n===PACKS.length,sar=t("sar"),per=MLB.per;
  const pp=id=>pkPrice(id,per,plus),sum=PACKS.reduce((t,p)=>t+pkPrice(p.id,per,false),0),bun=bunPr(per,plus),total=(all?bun:MLB.sel.reduce((t,id)=>t+pp(id),0))+(UPD&&n?(all?UPB:n*UPA):0);
  return`<p class="eyebrow">${T("اجمعها ووفّر","Bundle and save")}</p><p class="hint">${T("اختر كتاب أو أكثر وادفع مرة وحدة. الأربعة كلها بخصم.","Pick one or more books and pay once. All four come at a discount.")}</p>
- <div class="seg pw-seg" role="group">${[[2,T("سنة","1 year")],[3,T("مدى الحياة","Lifetime")]].map(([k,l])=>`<button type="button" data-mlbper="${k}" aria-pressed="${per===k}">${l}</button>`).join("")}</div>
  <div class="pw-bks">${PACKS.map(p=>`<div class="pw-bkc"><button type="button" data-mlbk="${p.id}" aria-pressed="${MLB.sel.includes(p.id)}"><span class="pw-ck" aria-hidden="true"></span><img src="${PCOV[p.id]}" alt="" loading="lazy"><b>${esc(pkNm(p))}</b><small><span class="num">${pp(p.id)}</span> ${sar}</small></button></div>`).join("")}</div>
+ <div class="seg pw-seg" role="group">${[[2,T("سنة","1 year")],[3,T("مدى الحياة","Lifetime")]].map(([k,l])=>`<button type="button" data-mlbper="${k}" aria-pressed="${per===k}">${l}</button>`).join("")}</div>
  <button type="button" class="pw-all" data-mlball aria-pressed="${all}"><span class="pw-ck" aria-hidden="true"></span><span><b>${T("الأربعة كلها","All four")}</b><small>${T("خصم إضافي لما تاخذها كلها","Extra discount when you take all")}</small></span><span class="pw-allp"><span><b class="num">${bun}</b> ${sar}</span><span><s class="num">${sum}</s> <em class="chip r">${T("وفّر","Save")} ${Math.round((1-bun/sum)*100)}%</em></span></span></button>
  ${updCard("data-mlbu")}
  ${subOk()?`<button type="button" class="btn btn-r block lg" data-mlbgo>${n?T(`ادفع ${total} ${sar}`,`Pay ${total} ${sar}`):T("اختر الكتب أول","Pick your books first")}</button>`:homeCart()}`}
