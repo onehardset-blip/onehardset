@@ -1828,7 +1828,8 @@ html[dir=rtl] .plan.tier .price{justify-content:flex-end}
 .gh-c{top:218px!important;transform-origin:0 100%;transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1)}
 .iph.gh:not(.open) .gh-c{opacity:0;transform:scale(.12);pointer-events:none}
 .iph.gh:not(.open) .iph-img{filter:brightness(.85)}
-.gh-orb{position:absolute;left:15px;top:702px;width:60px;height:60px;z-index:2;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;pointer-events:auto;transition:opacity .3s}
+.gh-orb .cx-orb{--s:44px;display:block;animation:none;box-shadow:0 0 22px 3px rgba(220,47,54,.33),inset -4px -6px 13px rgba(70,0,4,.55),inset 3px 3px 9px rgba(255,255,255,.45)}
+.gh-orb{position:absolute;left:14px;bottom:88px;width:44px;height:44px;z-index:2;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;pointer-events:auto;transition:opacity .3s}
 .iph.gh.open .gh-orb{opacity:0;pointer-events:none}
 .gh-nt{position:absolute;left:10px;right:10px;top:60px;z-index:4;display:flex;gap:11px;align-items:flex-start;padding:12px 14px;border-radius:22px;background:rgba(48,42,42,.94);color:#f7f5f5;box-shadow:0 18px 40px -14px rgba(0,0,0,.7);opacity:0;transform:translateY(-130%);transition:opacity .4s,transform .55s cubic-bezier(.2,.9,.3,1);pointer-events:none}
 .gh-nt.in{opacity:1;transform:none}
@@ -4774,8 +4775,8 @@ function iph(screen,touch){const lite=iphLite();return`<div class="iph${touch?" 
 /* the comparison phone: one exercise screen on its own, so it loads at once and has nowhere else to go */
 const XP=["Cuffed Behind-The-Back Lateral Raise","Cross-Body Cable Y-Raise","DB Lateral Raise"];
 function ghPhone(){const ar=isAr(),T=(a,e)=>ar?a:e,sc=agentScenes(ar),q=[T("صوّر وجبتي","Photo my meal"),T("مشيت 8000 خطوة","I walked 8000 steps"),T("وش آكل الليلة؟","What do I eat tonight?")];
- return iph("today").replace('class="iph','class="iph gh').replace(/<img[^>]*iph-img[^>]*>/,"").replace('<div class="iph-in">',`<div class="iph-in"><img class="iph-img" loading="lazy" decoding="async" src="${iphShot("today")}" alt="">
- <button type="button" class="gh-orb" aria-label="${T("افتح الغول","Open Al-Ghoul")}"></button>
+ return iph("today").replace('class="iph','class="iph gh').replace(/<img[^>]*iph-img[^>]*>/,"").replace('<div class="iph-in">',`<div class="iph-in"><img class="iph-img" loading="lazy" decoding="async" src="${iphShot("today0")}" alt="">
+ <button type="button" class="gh-orb" aria-label="${T("افتح الغول","Open Al-Ghoul")}"><span class="cx-orb"><i></i><i></i><i></i></span></button>
  <div class="gh-c" dir="${ar?"rtl":"ltr"}"><div class="gh-h"><i></i><div><b>${T("الغول","Al-Ghoul")}</b><small>${T("تجربة، اضغط أو اكتب","Demo: tap or type")}</small></div></div>
  <button type="button" class="gh-try">${T("جرّب بنفسك","Try it yourself")}</button>
  <div class="gh-m" data-lenis-prevent><div class="gh-b a">${T("هلا، أنا الغول. اختر سؤال من تحت أو اكتب لي.","Hi, I am Al-Ghoul. Pick a question below or type.")}</div></div>
@@ -4870,9 +4871,10 @@ function tapHints(){if(!matchMedia("(max-width:899px)").matches)return;const T=(
     if(v.bottom<innerHeight*.3||v.top>innerHeight*.7||!await steady(el)){setTimeout(press,500);return}const shut=!el.classList.contains("open"),b=el.querySelector(shut?".gh-orb":".gh-try"),q=b&&b.getBoundingClientRect(),p=n.getBoundingClientRect();
     if(!q||!q.width||!p.width||!el.classList.contains("auto")){setTimeout(press,500);return}
     if(shut)setTimeout(()=>{if(el.classList.contains("auto")&&el.__open)el.__open()},2100);
-    Object.assign(s.style,{left:q.left-p.left+"px",top:q.top-p.top+"px",width:q.width+"px",height:q.height+"px"});
+    /* the small round button hides under the fingertip, so its glow is drawn a bit wider */
+    const g=shut?7:0;Object.assign(s.style,{left:q.left-p.left-g+"px",top:q.top-p.top-g+"px",width:q.width+g*2+"px",height:q.height+g*2+"px"});
     /* the fingertip sits a little up and left of the circle's centre */
-    const to=`translate(${Math.round(q.left+q.width/2+3-(p.left+i.offsetLeft+i.offsetWidth/2))}px,${Math.round(q.top+q.height/2+8-(p.top+i.offsetTop+i.offsetHeight/2))}px) rotate(-14deg)`,home="translate(0px,0px) rotate(0deg)",o={duration:4000};
+    const to=`translate(${q.left+q.width/2+(shut?0:3)-(p.left+i.offsetLeft+i.offsetWidth/2)}px,${q.top+q.height/2+(shut?0:8)-(p.top+i.offsetTop+i.offsetHeight/2)}px) rotate(-14deg)`,home="translate(0px,0px) rotate(0deg)",o={duration:4000};
     i.animate([{transform:home+" scale(1)",offset:0},{transform:home+" scale(1)",offset:.18,easing:"cubic-bezier(.5,0,.2,1)"},{transform:to+" scale(1.06)",offset:.44},{transform:to+" scale(.78)",offset:.5},{transform:to+" scale(.78)",offset:.6},{transform:to+" scale(1)",offset:.68,easing:"cubic-bezier(.5,0,.2,1)"},{transform:home+" scale(1)",offset:.9},{transform:home+" scale(1)",offset:1}],o).onfinish=press;
     s.animate([{opacity:0,boxShadow:"0 0 0 0 #fff",offset:0},{opacity:0,boxShadow:"0 0 0 0 #fff",offset:.42},{opacity:1,boxShadow:"0 0 0 3px #fff, 0 0 18px 6px rgba(255,255,255,.55)",offset:.48},{opacity:1,boxShadow:"0 0 0 3px #fff, 0 0 18px 6px rgba(255,255,255,.55)",offset:.6},{opacity:0,boxShadow:"0 0 0 12px rgba(255,255,255,0)",offset:.76},{opacity:0,boxShadow:"0 0 0 0 #fff",offset:1}],o)};
    setTimeout(press,1600)}
@@ -4963,7 +4965,7 @@ function agentInit(){agentStop();const box=document.querySelector(".ag4 .ag-m");
   for(const n of agentNotifs(ar)){if(!alive()){nt.remove();return}const d=document.createElement("div");d.className="ag-nt";d.innerHTML=`<span class="ic"><img loading="lazy" decoding="async" src="${MONO}" alt=""></span><div><small><b>ONEHARDSET</b><em>${ar?"الآن":"now"}</em></small><strong>${esc(n[0])}</strong><p>${esc(n[1])}</p></div>`;nt.appendChild(d);await sl(120);d.classList.add("in");await sl(2300)}
   await sl(900);nt.remove();box.classList.remove("fade")}})()}
 function agentDots(){let s=7,r=()=>(s=(s*16807)%2147483647)/2147483647,o="";for(let i=0;i<46;i++){const z=.4+r()*1.1;o+=`<i style="left:${(r()*100).toFixed(1)}%;top:${(r()*100).toFixed(1)}%;--z:${z.toFixed(2)};--dx:${Math.round((r()-.5)*70)}px;--dy:${Math.round(-30-r()*90)}px;animation-duration:${(5+r()*8).toFixed(1)}s,${(2+r()*4).toFixed(1)}s;animation-delay:${(-r()*10).toFixed(1)}s,${(-r()*5).toFixed(1)}s"></i>`}return o}
-function agentNotifs(ar){const T=(a,e)=>ar?a:e;return[[T("وقت تمرينك","Workout time"),T("عادةً تتمرن الساعة 5:30. صدرك جاهز اليوم، يلا؟","You usually train at 5:30. Chest is ready today. Let's go?")],[T("صباح الخير","Good morning"),T("لا تنسى تزن وزنك اليوم على الريق.","Do not forget your fasted weigh-in today.")],[T("ما سجلت خطوات اليوم","No steps logged today"),T("ربع ساعة مشي بس تفرق. قوم تحرك.","Even 15 minutes of walking counts. Get moving.")],[T("الغول","Al-Ghoul"),T("باقي لك 38g بروتين اليوم. أقترح عليك وجبة من كتابك؟","You have 38g protein left today. Want a recipe from your book?")]]}
+function agentNotifs(ar){const T=(a,e)=>ar?a:e;return[[T("وقت تمرينك","Workout time"),T("عادةً تتمرن الساعة 5:30. صدرك جاهز اليوم، يلا؟","You usually train at 5:30. Chest is ready today. Let's go?")],[T("صباح الخير","Good morning"),T("لا تنسى تزن وزنك اليوم على الريق.","Do not forget your fasted weigh-in today.")],[T("باقي لك 1,000 خطوة","1,000 steps to go"),T("ربع ساعة مشي وتقفل هدف اليوم. قوم تحرك.","A 15 minute walk closes today's goal. Get moving.")],[T("الغول","Al-Ghoul"),T("باقي لك 38g بروتين اليوم. أقترح عليك وجبة من كتابك؟","You have 38g protein left today. Want a recipe from your book?")]]}
 function sAgent(){const ar=isAr(),T=(a,e)=>ar?a:e;
  const K=[[T("صوّر وجبتك","Photo your meal"),T("صوّر أي وجبة، حتى برا البيت، والغول يقدّر سعراتها وماكروزها.","Snap any meal, even eating out, and Al-Ghoul estimates calories and macros."),[T("كبسة، مندي، برغر، أي شي","Kabsa, mandi, burgers, anything"),T("تنضاف ليومك بضغطة","Added to your day in one tap"),T("تراجع لو ما عجبك الرقم","Undo if the number is off")]],
   [T("عدّل بالكلام","Edit by talking"),T("قل له رقمك وهو يعدّله، بدل ما تدخله بيدك.","Tell it your number and it updates it, no typing into fields."),[T("الخطوات وسعرات اليوم","Steps and daily calories"),T("اليوم أو أمس","Today or yesterday"),T("يطلب تأكيدك قبل أي تغيير","Asks you before any change")]],
