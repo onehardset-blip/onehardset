@@ -4904,7 +4904,10 @@ async function coachHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r
 /* the white pulse on a pressed button is its own layer: pressing can redraw the button or clip a shadow
    drawn on it, which made the glow flicker and break */
 function tapRing(w,x,ms=420){const q=x.getBoundingClientRect(),r=w.document.createElement("i"),rad=w.getComputedStyle(x).borderRadius;r.setAttribute("aria-hidden","true");
- r.style.cssText="position:fixed;pointer-events:none;z-index:2147482000;left:"+q.left+"px;top:"+q.top+"px;width:"+q.width+"px;height:"+q.height+"px;border-radius:"+(parseFloat(rad)?rad:"12px");w.document.body.appendChild(r);
+ /* part of the page, so it scrolls with its button; only the bottom bars stay put */
+ let fixed=false;for(let n=x;n&&n!==w.document.body;n=n.parentElement)if(/fixed|sticky/.test(w.getComputedStyle(n).position)){fixed=true;break}
+ r.style.cssText="position:"+(fixed?"fixed":"absolute")+";margin:0;pointer-events:none;z-index:2147482000;left:0;top:0;width:"+q.width+"px;height:"+q.height+"px;border-radius:"+(parseFloat(rad)?rad:"12px");w.document.body.appendChild(r);
+ {const o=r.getBoundingClientRect();r.style.left=q.left-o.left+"px";r.style.top=q.top-o.top+"px"}
  const sh=(a,b,c,d)=>"0 0 0 "+a+"px rgba(255,255,255,"+b+"), 0 0 "+c+"px "+(c/3)+"px rgba(255,255,255,"+d+")";
  r.animate([{boxShadow:sh(0,0,0,0)},{boxShadow:sh(3,1,12,.5),offset:.3},{boxShadow:sh(6,0,12,0)}],{duration:ms,easing:"ease-out",fill:"forwards"}).onfinish=()=>r.remove();return r}
 /* comparison phone: a whole walk through a workout. Switch between the three options, log every set
