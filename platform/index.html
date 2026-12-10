@@ -1766,6 +1766,8 @@ body:has(#demo-bar) #cx-f.in-app{bottom:calc(146px + env(safe-area-inset-bottom,
 .pzk .pzt.all .pz-ck{position:static}
 @media(max-width:700px){.pzk .pzt:not(.all) .pz-ck{top:auto;bottom:16px;inset-inline-end:16px}.pzk .pzt.all{gap:8px;padding:14px 12px!important}.pzk .pzt.all .pzt-t{gap:8px}.pzk .pzt.all .pzt-t b{font-size:15px!important;white-space:nowrap}.pzk .pzt.all .pzt-t small{font-size:11px;white-space:nowrap}.pzk .pzt.all .pzt-t em{font-size:11px;white-space:nowrap;padding-inline:8px}}
 .pzk .pz-pk [data-pzbuy]{margin-top:12px}
+.lc.lk .th{filter:grayscale(.8) brightness(.55)}
+.lc.lk .th .pi{opacity:1}
 .ml-bd{display:none}
 @media(max-width:899px){.ml-bd.pw-bk{display:grid;width:100%;gap:10px}}
 .ml-bd .pw-bkc>button{position:relative;display:grid;gap:4px;justify-items:center;padding:8px 8px 12px;border:1.5px solid var(--line);border-radius:18px;background:var(--card);color:inherit;font:inherit;text-align:center;cursor:pointer}
@@ -4964,9 +4966,10 @@ function vProg(){const P=prog();const p=nextPos();if(selWk==null||!P[selWk]||((S
 /* ---------- library ---------- */
 let libQ="",libG="all";
 function libItems(){if(window.__lib)return window.__lib;const seen=new Set(),out=[];for(const k in VIDEOS){const id=idOf(k);if(id<0||seen.has(VIDEOS[k]))continue;seen.add(VIDEOS[k]);out.push({id,en:k,u:VIDEOS[k],g:mgOf(id)})}return window.__lib=out}
+const LIBFREE=6,FRAME_TAPS=12;
 function libGrid(){const q=libQ.trim().toLowerCase();const items=libItems().filter(x=>(libG==="all"||x.g===libG)&&(!q||x.en.toLowerCase().includes(q)||DATA.N[x.id][1].includes(libQ.trim())));
  if(!items.length)return`<div class="empty">${T("ما لقينا حركة بهالاسم.","No movement matches that.")}</div>`;
- return`<div class="lgrid">${items.map(x=>`<button class="lc" data-vid="${x.id}"><span class="th"><video muted playsinline preload="none" poster="${VTH(x.u)}" data-lz="${VPV(x.u)}#t=0.6" data-ap="0" disablepictureinpicture></video><span class="g">${MGN[x.g][isAr()?1:0]}</span><span class="pi">${IC.play}</span></span><span><b>${esc(N(x.id))}</b>${isAr()?`<small>${esc(x.en)}</small>`:""}</span></button>`).join("")}</div>`}
+ return`<div class="lgrid">${items.map(x=>{const lk=(S.demo||!!window.__FRAME)&&!libItems().slice(0,LIBFREE).some(y=>y.id===x.id);return`<button class="lc${lk?" lk":""}" data-vid="${x.id}"><span class="th"><video muted playsinline preload="none" poster="${VTH(x.u)}" ${lk?"":`data-lz="${VPV(x.u)}#t=0.6" data-ap="0"`} disablepictureinpicture></video><span class="g">${MGN[x.g][isAr()?1:0]}</span><span class="pi">${lk?"🔒":IC.play}</span></span><span><b>${esc(N(x.id))}</b>${isAr()?`<small>${esc(x.en)}</small>`:""}</span></button>`}).join("")}</div>`}
 function vLib(){const gs=["all","chest","back","shoulders","arms","legs","core"];const n=libItems().length;
  return`${pgH(T(`${n} حركة · فيديو الكوتش`,`${n} movements · coach video`),T("مكتبة الحركات","Movement library"))}
  <div class="lib-tools"><label class="srch"><span class="sr">${T("ابحث","Search")}</span>${IC.search}<input class="inp" id="libq" type="search" value="${esc(libQ)}" placeholder="${T("ابحث عن حركة… (عربي أو English)","Search a movement… (Arabic or English)")}" autocomplete="off"></label>
@@ -6366,6 +6369,9 @@ document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
  if(t.closest("[data-demo-go]")){e.preventDefault();e.stopPropagation();document.getElementById("demo-sheet")?.remove();if(window.__FRAME&&parent!==window){try{parent.stopDeck&&parent.stopDeck();parent.curtain(parent.onboard)}catch(x){}return}S.demo=false;try{curtain(onboard)}catch(x){onboard()}return}
  if(t.closest("[data-demo-x]")){document.getElementById("demo-sheet")?.remove();return}
  if(t.id==="demo-sheet"){t.remove();return}
+ if(window.__FRAME){const hit=t.closest("button,a,[role=button],input,select,textarea,label,summary");if(!hit)return;let n=0;
+  if(e.isTrusted)try{n=parent.__frameTaps=(parent.__frameTaps||0)+1}catch(x){n=window.__frameTaps=(window.__frameTaps||0)+1}
+  if(n>FRAME_TAPS||hit.classList.contains("lk")){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();demoSheet()}return}
  if(!isDemo())return;
  {const g=t.closest("[data-go]");if(g&&R.contains(g)&&(g.closest(".b-act")||g.dataset.go==="0,0")&&typeof startWorkout==="function"){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();startWorkout(0,0);return}}
  const hit=t.closest("button,a,[role=button],input,select,textarea,label,summary");if(!hit||hit.closest(DEMO_OK)||!R.contains(hit))return;
