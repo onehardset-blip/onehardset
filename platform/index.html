@@ -4001,7 +4001,7 @@ function curtain(fn){if(!HAS_GSAP()){fn();return}const c=document.createElement(
  gsap.timeline().fromTo(c,{clipPath:"circle(0% at 50% 50%)"},{clipPath:"circle(150% at 50% 50%)",duration:.7,ease:"power4.inOut"}).fromTo(c.querySelector("img"),{scale:.5,opacity:0},{scale:1,opacity:1,duration:.3},"-=.25").add(()=>{fn();window.scrollTo(0,0)}).to(c,{clipPath:"circle(0% at 50% 50%)",duration:.6,ease:"power4.inOut",delay:.1}).add(()=>c.remove())}
 
 /* ---------- chapters ---------- */
-const CH=()=>chOrder([["hook",T("البداية","Start")],["agent",T("الغول","Al-Ghoul")],["problem",T("المشكلة","The problem")],["coach",T("الحل","The fix")],["plan",T("الخطة","The plan")],["day",T("يومك","Your day")],["platform",T("المنصة","Platform")],["try",T("جرّب","Try it")],["library",T("المكتبة","Library")],["fuel",T("التغذية","Fuel")],["recipes",T("الوصفات","Recipes")],["meals",T("جرّب وصفة","Try a recipe")],["result",T("النتيجة","Results")],["pricing",T("الاشتراكات","Plans")],["store",T("المتجر","Store")],["start",T("ابدأ","Begin")]]);
+const CH=()=>chOrder([["hook",T("البداية","Start")],["agent",T("الغول","Al-Ghoul")],["problem",T("المشكلة","The problem")],["coach",T("الحل","The fix")],["plan",T("الخطة","The plan")],["day",T("يومك","Your day")],["try",T("جرّب","Try it")],["library",T("المكتبة","Library")],["fuel",T("التغذية","Fuel")],["recipes",T("الوصفات","Recipes")],["meals",T("جرّب وصفة","Try a recipe")],["result",T("النتيجة","Results")],["pricing",T("الاشتراكات","Plans")],["store",T("المتجر","Store")],["start",T("ابدأ","Begin")]]);
 /* phones: plans come before the books, so both can be bought in one run down the page */
 function chOrder(L){if(!matchMedia("(max-width:899px)").matches)return L;const take=k=>L.splice(L.findIndex(x=>x[0]===k),1)[0],p=take("pricing"),i=L.findIndex(x=>x[0]==="meals");L[i]=["meals",T("الكتب","Books")];L.splice(i,0,p);return L}
 let DECK={i:0,busy:false,on:false,obs:null};
@@ -4132,11 +4132,6 @@ function mockDash(){const ar=isAr();const bars=[38,52,0,64,47,0,72];const R1=44,
  <div class="mk-c mk-rings"><small>${T("نشاط اليوم","Today")}</small><svg viewBox="0 0 110 110">${[[R1,.82,"var(--red)"],[R2,.6,"#f7f5f5"],[R3,.4,"#7d7575"]].map(([r,p,c])=>`<circle cx="55" cy="55" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="8"/><circle class="mk-arc" cx="55" cy="55" r="${r}" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C(r)*p} ${C(r)}" transform="rotate(-90 55 55)"/>`).join("")}</svg><b class="num">2,347 <small>kcal</small></b></div>
  <div class="mk-c mk-bars"><small>${t("vol")}</small><div>${bars.map((h,i)=>`<i style="--h:${h}%" class="${i===6?"on":""}"></i>`).join("")}</div><b class="num">36,321 kg</b></div>
  <div class="mk-c mk-list"><small>${t("nextw")}</small>${[["ex_lat",ar?"رفع جانبي":"Lateral raise","12.5 kg × 11/11/10"],["ex_curl",ar?"كيرل بار":"EZ curl","30 kg × 10/10/9"],["ex_hack",ar?"هاك سكوات":"Hack squat","105 kg × 8/8/8"]].map(([im,n,v])=>`<div><img loading="lazy" decoding="async" src="${IMG(im)}" alt=""><span>${n}</span><b class="num">${v}</b></div>`).join("")}</div></div></div></div>`}
-function sPlatform(){const F=[[IC.bolt,t("f1h")],[IC.lib,t("f2h")],[IC.nut,t("f4h")],[IC.lock,t("f5h")],[IC.progress,t("progress_h")],[IC.apple,t("app_h")]];
- return`<section class="ch dk plat" data-k="platform" data-tr="zoom"><div class="ch-in plat4"><div class="pl4-h"><p class="eyebrow" data-a="up">${t("feat_eye")}</p><h2 class="big4" data-a="mask">${words(isAr()?"كل شي في !مكان !واحد.":"Everything in !one !place.")}</h2></div>
- <div class="pl4-st" data-a="mock"><div class="pf-mock">${mockDash()}</div></div>
- <div class="pl4-f">${F.map(f=>`<span class="chip4" data-a="chip">${f[0]}${f[1]}</span>`).join("")}</div></div></section>`}
-
 /* ---------- recipe packs ---------- */
 const PCOV={"pro":"a/540d6bf65d0b7d50.jpg","fun":"a/af17256d1162a6d4.jpg","smo":"a/smo-cover-c.jpg","sau":"a/1b3d38d394022966.jpg"};
 const PCOVL={"pro":"a/b091469427eba4ae.jpg","fun":"a/be4b7369e95de074.jpg","smo":"a/54d8420da27a772f.jpg","sau":"a/cb359063bcf15deb.jpg"};
@@ -4753,7 +4748,7 @@ function mjCursor(){
  (function f(){rx+=(x-rx)*.18;ry+=(y-ry)*.18;r.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(f)})();
 }
 
-function site(){return preloader()+topbar()+dots()+mjMenu()+`<main id="main" class="deck">${sHook()}${sAgent()}${sProblem()}${sCoach()}${sPlan()}${sDay()}${sPlatform()}${sTry()}${sLib()}${sFuel()}${sRecipes()}${matchMedia("(max-width:899px)").matches?sSubs()+sMeals()+sResult():sMeals()+sResult()+sSubs()}${sStore()}${sStart()}</main>`}
+function site(){return preloader()+topbar()+dots()+mjMenu()+`<main id="main" class="deck">${sHook()}${sAgent()}${sProblem()}${sCoach()}${sPlan()}${sDay()}${sTry()}${sLib()}${sFuel()}${sRecipes()}${matchMedia("(max-width:899px)").matches?sSubs()+sMeals()+sResult():sMeals()+sResult()+sSubs()}${sStore()}${sStart()}</main>`}
 
 /* ---------- interactive bits ---------- */
 let demoReps=[10,10,9];
