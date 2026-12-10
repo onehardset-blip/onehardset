@@ -4958,7 +4958,7 @@ function coachStory(){const d=addDays(today(),-7);let n=0;
   let kind=["up","down","reps"][n++%3];if(kind==="down"&&rnd(w*.93,stepFor(id))>=w)kind="reps";
   const sets=parseInt(ex.sets)||3,rpeL=parseRPE(ex.rpe2),rpeE=parseRPE(ex.rpe1),r=kind==="up"?rx.hi:kind==="down"?Math.max(1,rx.lo-3):rx.lo;
   const st=stepFor(id),w1=Math.max(st,rnd(w-st,st)),week=(wi,ago,ww,rr,hard)=>({d:addDays(today(),-ago),wi,rx:{lo:rx.lo,hi:rx.hi,rpe:rpeL},sets:Array.from({length:sets},(_,i)=>({w:ww,r:rr,rpe:hard?10:i<sets-1?rpeE:rpeL}))});
-  S.logs[id]=[week(0,21,w1,Math.max(1,rx.hi-1)),week(1,14,w1,rx.hi),{...week(2,7,w,r,kind==="down"),d}]})}
+  S.logs[id]=[{...week(0,21,w1,Math.max(1,rx.hi-1)),plan:{w:w1,r:rx.lo}},week(1,14,w1,rx.hi),{...week(2,7,w,r,kind==="down"),d}]})}
 function frameBoot(){S.lang=window.__FLANG;enterDemo();S.demo=false;Object.assign(S.user,{tier:"plus",plan:"y",sex:"m",age:29,h:178,w:92,goal:"cut"});syncWeight();if(S.calc)delete S.calc.syncMsg;S.packs={};render();frameGo(window.__FRAME);try{window.frameElement&&window.frameElement.__ready&&window.frameElement.__ready()}catch(e){}}
 function mjPool(){
  const keys=Object.keys(VIDEOS);const idOf=n=>DATA.N.findIndex(x=>x[0]===n);
@@ -5682,7 +5682,7 @@ function exCard(ex,i,n){const A=S.active;const st=A.ex[i];const id=st.id;const r
 function histBox(id,ex){const h=S.logs[id]||[];if(!h.length)return`<p class="hint">${ck("tb_none")}</p>`;
  const u=exU(id),sw=(w,r)=>fw(w>0?dv(w,u):w,r);
  const rows=h.map((x,k)=>({x,k})).slice(-4).reverse().map(({x,k})=>{const did=x.sets.filter(q=>q.r>0).map(q=>`<span class="hs">${sw(q.w,q.r)}${q.rpe?`<i class="${q.rpe>=10?"f":""}">@${q.rpe}</i>`:""}</span>`).join("");const sg=sugAt(id,ex,k).sets;const sug=sg.length?(sg[0].w!=null?fw(sg[0].w>0?tv(sg[0].w,u):sg[0].w,sg[0].r)+(sg.length>1?" ×"+sg.length:""):String(sg[0].r)):"–";
-  return`<tr><td><b>${x.wi!=null?x.wi+1:"–"}</b><br><small class="mute">${esc(x.d||"")}</small></td><td style="white-space:normal">${did}</td><td class="mute">${k===0?"—":sug}</td></tr>`}).join("");
+  return`<tr><td><b>${x.wi!=null?x.wi+1:"–"}</b><br><small class="mute">${esc(x.d||"")}</small></td><td style="white-space:normal">${did}</td><td class="mute">${x.plan?fw(tv(x.plan.w,u),x.plan.r)+" ×"+x.sets.length:k===0?"—":sug}</td></tr>`}).join("");
  return`<div class="fld"><span class="lbl">${ck("tb_hist")} <small class="mute">(${u==="lb"?T("باوند","lb"):T("كجم","kg")})</small></span><div class="tbl-w"><table class="tbl num"><thead><tr><th>${ck("tb_wk")}</th><th>${ck("tb_did")}</th><th>${ck("tb_sug")}</th></tr></thead><tbody>${rows}</tbody></table></div></div>`}
 let TIMER=null;
 function startTimer(sec){stopTimer();let left=sec,total=sec;const el=document.createElement("div");el.className="timer";el.setAttribute("role","timer");el.setAttribute("aria-live","off");
