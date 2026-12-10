@@ -4985,7 +4985,7 @@ let ropeN=0;function ropeHint(el,n){const i=n.querySelector("i"),b=n.querySelect
   s.style.opacity=getComputedStyle(i).opacity};
  if(window.IntersectionObserver)new IntersectionObserver(es=>{cancelAnimationFrame(raf);if(es[es.length-1].isIntersecting)draw()}).observe(el);else draw()}
 /* the recipe phone tour: change the amounts you used, watch the calories follow, then put them back */
-const RC_TOUR=[["read",".bk-mac",0,330,1800],["tap",".bk-eb",0,330],...[0,0,0,1,1].map((x,k)=>["tap",'[data-bkst="1"]',x,360,k&&k!==3]),["tap",".bk-eb",0,330],["read",".bk-mac",0,330,2600],["tap",".bk-adj [data-bkreset]",0,420],["read",".bk-mac",0,330,1500]];
+const RC_TOUR=[["read",".bk-mac",0,330,1800],["tap",".bk-eb",0,330],...[0,0,0,1,1].map((x,k)=>["tap",'[data-bkst="1"]',x,360,k&&k!==3]),["tap",".bk-eb",0,330],["read",".bk-mac",0,330,2600],["tap",".bk-adj [data-bkreset]",0,420],["read",".bk-mac",0,330,1500],["read",".bk-sl",0,170,1800],["read","div.bk-al",0,280,2200],["read",".bk-tip",0,200,3400]];
 async function recipeHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r=>setTimeout(r,ms)),off=()=>el.classList.contains("used")||el.__touched;let at="translate(0px,0px) scale(1)",k=0,seen=null;
  const move=async(to,ms)=>{const a=i.animate([{transform:at},{transform:to}],{duration:ms,easing:"cubic-bezier(.5,0,.2,1)",fill:"forwards"});at=to;await a.finished.catch(()=>{})};
  while(el.isConnected&&!off()){await sl(350);
@@ -4999,7 +4999,7 @@ async function recipeHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(
    if(Math.abs(to2-sc.scrollTop)>8){sc.scrollTo({top:to2,behavior:"smooth"});await sl(850)}
    const q=t.getBoundingClientRect(),f=fr.getBoundingClientRect(),s=f.width/fr.offsetWidth,p=n.getBoundingClientRect();
    /* when reading, the finger waits under the numbers instead of covering them */
-   const py=act==="read"?q.bottom+30:q.top+q.height/2;
+   const py=act==="read"?Math.min(q.bottom+30,w.innerHeight*.66):q.top+q.height/2;
    const to=`translate(${Math.round(f.left+(q.left+q.width/2)*s+2-(p.left+i.offsetLeft+i.offsetWidth/2))}px,${Math.round(f.top+py*s+11-(p.top+i.offsetTop+i.offsetHeight/2))}px)`;
    const quick=act==="tap"&&x;await move(to+" scale(1)",quick?120:650);if(off())break;
    if(act==="tap"){tapRing(w,t,quick?280:420,()=>all(sel)[nth]);await move(to+" scale(.74)",quick?90:160);if(off())break;t.click();await move(to+" scale(1)",quick?110:200)}
