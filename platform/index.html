@@ -1066,6 +1066,17 @@ html[dir=ltr] .ch-bg.side{inset:0 0 0 auto}
 .wk10 .dl i{height:40%;align-self:end;background:repeating-linear-gradient(135deg,var(--bg-3) 0 6px,var(--line-2) 6px 12px)}
 .wk10 .b2 i{height:100%;align-self:end;background:var(--red)}
 .wk10>div:nth-child(2) i{height:76%}.wk10>div:nth-child(3) i{height:82%}.wk10>div:nth-child(4) i{height:88%}.wk10>div:nth-child(7) i{height:92%}.wk10>div:nth-child(6) i{height:86%}
+.wk10>div{cursor:pointer;transition:opacity .25s}
+.wk10 i{position:relative;transform-origin:bottom}
+.wk10 u{position:absolute;left:0;right:0;top:6px;text-align:center;text-decoration:none;font-size:11px;font-weight:700;color:var(--bg)}
+.wk10 .dl u{color:var(--ink)}
+.wk10 .b2 u{color:#fff}
+.wk10>div.dim{opacity:.35}
+.wk10>div.sel span{color:var(--ink)}
+.cycle i{cursor:pointer}
+.cycle i.on{outline:3px solid var(--red);outline-offset:2px}
+.ps-d{min-height:22px;font-size:13px;color:var(--mute);margin:10px 0 0}
+.ps-d b{color:var(--ink)}
 .wk10-l{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--mute)}
 .wk10-l span{display:flex;align-items:center;gap:8px}
 .wk10-l i{width:12px;height:12px;border-radius:4px;display:inline-block}
@@ -4044,16 +4055,32 @@ function sCoach(){const ar=isAr();const S3=ar?[["سجّل","الوزن والع�
  <p class="lead4 c4-l" data-a="up">${T("يحفظ عدّاتك وأوزانك وشدة تمرينك، ويعطيك الرقم الجاي من تعبيتك خلال الأسابيع. توصل للبروجريسيف أوفرلود بأفضل طريقة.","It remembers your reps, loads and effort, then gives you the next number from what you log over the weeks. You reach progressive overload the best way.")}</p><p class="c4-tag" data-a="up"><span>${T("تتمرن","Train")}</span> <b>${T("أذكى","smarter")}</b>${T("، مو أشد.",", not harder.")}</p>
  <ol class="c4-s">${S3.map((s,i)=>`<li data-a="up"><span class="num">0${i+1}</span><div><b>${s[0]}</b><small>${s[1]}</small></div></li>`).join("")}</ol></div>
  <div class="c4-ph" data-a="phone"><div class="c4-orbit" aria-hidden="true"><i class="r1"></i><i class="r2"></i><i class="r3"></i><span class="n n1"></span><span class="n n2"></span><span class="n n3"></span></div><span class="c4-chip k1 num" dir="ltr">55 kg × 10</span><span class="c4-chip k2 num" dir="ltr">RPE 8</span><span class="c4-chip k3 num" dir="ltr">+2.5 kg</span>${iph("coach")}</div></div></section>`}
-let planSplit="ul";
-function planSplitHtml(){const k=planSplit,w=DATA.P[k][0],tr=w.days.filter(d=>!d.r).length,st=stats(k);
+let planSplit="ul",planWk=null,planDay=null;
+const wkSets=(k,i)=>DATA.P[k][i].days.reduce((n,d)=>n+d.ex.reduce((m,e)=>m+(parseInt(e[3])||0),0),0);
+function planDayText(){const T=(a,e)=>isAr()?a:e;if(planDay==null)return T("اضغط على يوم أو على أسبوع وشوف تفاصيله","Tap a day or a week to see it");
+ const d=DATA.P[planSplit][planWk||0].days[planDay],name=d.n[isAr()?1:0];return d.r?`<b>${esc(name)}</b> · ${T("راحة وتعافي","rest and recovery")}`:`<b>${esc(name)}</b> · ${d.ex.length} ${T("تمارين","exercises")} · ${d.ex.reduce((m,e)=>m+(parseInt(e[3])||0),0)} ${T("مجموعة","sets")}`}
+function planSplitHtml(){const k=planSplit,w=DATA.P[k][planWk||0],tr=w.days.filter(d=>!d.r).length,st=stats(k);
  return`<div class="ps-tabs" role="group">${["ppl","ul","fb"].map(x=>`<button data-ps="${x}" aria-pressed="${x===k}"><b>${PROG[x].tag}</b><small>${PROG[x][L()]}</small></button>`).join("")}</div>
- <div class="ps-body"><p>${t(k+"_who")}</p>${cycleViz(k)}<div class="ps-n"><span><b class="num">${tr}</b>${t("sessions")}</span><span><b class="num">${w.days.length}</b>${t("days")} ${t("per")}</span><span><b class="num">${nf(st.sets)}</b>${T("مجموعة في 10 أسابيع","sets in 10 weeks")}</span></div></div>`}
-function cycleViz(k){const days=DATA.P[k][0].days;const lab=d=>{const e=d.n[0];if(d.r)return"R";if(/Pull/.test(e))return"PL";if(/Push/.test(e))return"PS";if(/Legs/.test(e))return"LG";if(/Arms/.test(e))return"AR";if(/Upper/.test(e))return"UP";if(/Lower/.test(e))return"LO";return"FB"};
- return`<div class="cycle" style="--n:${days.length}">${days.map(d=>`<i class="${d.r?"":"t"}" title="${esc(d.n[isAr()?1:0])}">${lab(d)}</i>`).join("")}</div>`}
+ <div class="ps-body"><p>${t(k+"_who")}</p>${cycleViz(k)}<p class="ps-d" aria-live="polite">${planDayText()}</p><div class="ps-n"><span><b class="num">${tr}</b>${t("sessions")}</span><span><b class="num">${w.days.length}</b>${t("days")} ${t("per")}</span><span><b class="num">${nf(planWk==null?st.sets:wkSets(k,planWk))}</b>${planWk==null?T("مجموعة في 10 أسابيع","sets in 10 weeks"):T("مجموعة في الأسبوع ","sets in week ")+(planWk+1)}</span></div></div>`}
+/* split, week and day are all tappable; the numbers count to their new values and the columns grow again */
+function planBind(){const ps=document.getElementById("ps");if(!ps)return;const sec=ps.closest(".ch"),bars=[...sec.querySelectorAll(".wk10>div")],calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ const count=(el,from,to)=>{if(calm||from===to||!el)return;const t0=performance.now(),step=t=>{const p=Math.min(1,(t-t0)/500);el.textContent=nf(Math.round(from+(to-from)*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+ const nums=()=>[...ps.querySelectorAll(".ps-n b")].map(b=>+b.textContent.replace(/[^0-9]/g,"")||0);
+ const draw=grow=>{const old=nums();ps.innerHTML=planSplitHtml();const now=nums();ps.querySelectorAll(".ps-n b").forEach((b,i)=>count(b,old[i],now[i]));
+  bars.forEach((c,i)=>{c.classList.toggle("sel",planWk===i);c.classList.toggle("dim",planWk!=null&&planWk!==i);const u=c.querySelector("u"),v=wkSets(planSplit,i);count(u,+u.textContent||0,v);u.textContent=v;
+   if(grow&&!calm)c.querySelector("i").animate([{transform:"scaleY(.15)"},{transform:"scaleY(1)"}],{duration:480,delay:i*35,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"})})};
+ const pop=()=>{if(!calm)ps.querySelectorAll(".cycle i").forEach((c,i)=>c.animate([{transform:"scale(0)"},{transform:"scale(1)"}],{duration:420,delay:i*35,easing:"cubic-bezier(.34,1.56,.64,1)",fill:"backwards"}))};
+ ps.addEventListener("click",e=>{const b=e.target.closest("[data-ps]"),d=e.target.closest("[data-pd]");
+  if(b){planSplit=b.dataset.ps;planDay=null;draw(true);pop();ps.querySelector(`[data-ps="${planSplit}"]`)?.focus()}
+  else if(d){planDay=planDay===+d.dataset.pd?null:+d.dataset.pd;draw(false)}});
+ ps.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-pd]")){e.preventDefault();e.target.click()}});
+ bars.forEach((c,i)=>{c.setAttribute("role","button");c.tabIndex=0;c.onclick=()=>{planWk=planWk===i?null:i;draw(false)};c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();c.onclick()}}});}
+function cycleViz(k){const days=DATA.P[k][planWk||0].days;const lab=d=>{const e=d.n[0];if(d.r)return"R";if(/Pull/.test(e))return"PL";if(/Push/.test(e))return"PS";if(/Legs/.test(e))return"LG";if(/Arms/.test(e))return"AR";if(/Upper/.test(e))return"UP";if(/Lower/.test(e))return"LO";return"FB"};
+ return`<div class="cycle" style="--n:${days.length}">${days.map((d,x)=>`<i class="${d.r?"":"t"}${planDay===x?" on":""}" data-pd="${x}" role="button" tabindex="0" title="${esc(d.n[isAr()?1:0])}">${lab(d)}</i>`).join("")}</div>`}
 function sPlan(){const ar=isAr();
  return`<section class="ch" data-k="plan" data-tr="side"><div class="ch-in plan4">
  <div class="p4-h"><p class="eyebrow" data-a="up">${T("الخطة","The plan")}</p><h2 class="big4" data-a="mask">${words(ar?"10 أسابيع.<br>!كل !أسبوع !له !هدف.":"10 weeks.<br>!Every !week !has !a !job.")}</h2></div>
- <div class="wk10" data-a="weeks">${[52,60,68,76,38,72,80,88,94,100].map((h,i)=>`<div class="${i<4?"b1":i===4?"dl":"b2"}"><span class="num">W${i+1}</span><i style="--h:${h}%"></i></div>`).join("")}</div>
+ <div class="wk10" data-a="weeks">${[52,60,68,76,38,72,80,88,94,100].map((h,i)=>`<div class="${i<4?"b1":i===4?"dl":"b2"}"><span class="num">W${i+1}</span><i style="--h:${h}%"><u class="num">${wkSets(planSplit,i)}</u></i></div>`).join("")}</div>
  <div class="wk10-l" data-a="up"><span><i class="b1"></i>${t("block1")}</span><span><i class="dl"></i>${t("deload")}</span><span><i class="b2"></i>${t("block2")}</span></div>
  <div class="p4-g"><div class="ps card4" id="ps" data-a="up">${planSplitHtml()}</div>
  <div class="kp4" data-a="up">${[[3,T("أنظمة بنفس الفوليوم","splits, same volume")],[DATA.N.length,T("تمرين وبديل","exercises & swaps")],[VID_N,T("فيديو من الكوتش","coach videos")],[14,T("يوم تجربة مجانية","free trial days")]].map(([n,l])=>`<div><b class="num" data-cu="${n}">${n}</b><span>${l}</span></div>`).join("")}</div></div></div></section>`}
@@ -4866,7 +4893,7 @@ function bindSite(){
  R.querySelectorAll("[data-demo]").forEach(b=>b.onclick=()=>{stopDeck();curtain(enterDemo)});
  R.querySelectorAll("[data-faq]").forEach(b=>b.onclick=faqModal);
  R.querySelectorAll("[data-ch]").forEach(b=>b.onclick=()=>{const n=+b.dataset.ch;if(DECK.on)deckGo(n);else document.querySelectorAll(".ch")[n]?.scrollIntoView({behavior:RM()?"auto":"smooth"})});
- const ps=document.getElementById("ps");if(ps)ps.addEventListener("click",e=>{const b=e.target.closest("[data-ps]");if(!b)return;planSplit=b.dataset.ps;ps.innerHTML=planSplitHtml();if(HAS_GSAP())gsap.from(ps.querySelectorAll(".cycle i"),{scale:0,duration:.5,stagger:.03,ease:"back.out(2)"});ps.querySelector(`[data-ps="${planSplit}"]`)?.focus()});
+ planBind();
  coachDemo();slInit();dayMapInit();
  if(!HAS_GSAP()){stopDeck();document.documentElement.classList.add("snap");setChrome(0);return}
  const deck=deckMode();document.documentElement.classList.toggle("snap",!deck);
