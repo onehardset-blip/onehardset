@@ -1828,6 +1828,8 @@ html body .rc-pair .rc-ph .iph{width:100%;max-width:230px;height:auto}
 @media(max-width:899px){html body .ch[data-k="meals"] .ml-v{display:none!important}}
 /* phones: books are bought from the picker below the plans, so the plans block has no recipe tab */
 @media(max-width:899px){html body .ch[data-k="pricing"] .sb-tabs{display:none!important}}
+/* phones: the try-it text comes first, the phone under it */
+@media(max-width:899px){html body .ch.ch.ch[data-k="try"] .tr4{display:flex!important;flex-direction:column!important}html body .ch.ch.ch[data-k="try"] .tr4>.tr4-t{order:1!important}html body .ch.ch.ch[data-k="try"] .tr4>.tr4-p{order:2!important}}
 .iph-img{position:absolute;top:50px;left:0;width:393px;height:calc(100% - 50px);object-fit:cover;object-position:top;display:block}
 .iph.lite iframe{pointer-events:auto}
 html.framed,html.framed body{overflow-x:hidden;overscroll-behavior:auto}
