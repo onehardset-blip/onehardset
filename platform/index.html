@@ -4968,11 +4968,12 @@ let ropeN=0;function ropeHint(el,n){const i=n.querySelector("i"),b=n.querySelect
   const hx=X(r.left+r.width*13.3/24),by=Y(r.top+r.height*20.8/24),ax=X(q.left+q.width/2);
   U=(U===null?0:U)+(Math.max(0,Math.min(1,(Y(q.top)+30-by)/60))-(U===null?0:U))*.07;
   const up=U,ay=Y(q.bottom)-2-(q.height/k-4)*up,dist=Math.hypot(hx-ax,by-ay),floor=Y(q.bottom)+(Math.max(0,by-Y(q.bottom))+60)*(1-up);
-  /* one single curve, so it can never kink: only its belly has weight, trailing behind and settling without a bounce */
-  const sag=Math.min(46,8+dist*.3)*(1-.55*up),tx=(ax+hx)/2+(ax<hx?-1:1)*Math.min(48,Math.abs(ay-by)*.26),ty=Math.min(floor,(ay+by)/2+sag+Math.abs(ay-by)*.25*(1-up));
-  if(!M)M={x:tx,y:ty};M.x+=(tx-M.x)*.09;M.y+=(ty-M.y)*.09;
-  let ox=(M.x-(ax+hx)/2)*4/3,oy=(M.y-(ay+by)/2)*4/3;const far=Math.hypot(ox,oy);if(far>80){ox*=80/far;oy*=80/far}
-  const d="M"+ax+" "+ay+"C"+(ax+ox)+" "+(ay+oy)+" "+(hx+ox)+" "+(by+oy)+" "+hx+" "+by;cord.forEach(p=>p.setAttribute("d",d));
+  /* one single curve, so it can never kink. It hangs like a rope: high above, it lies out from the tag and then
+     rises straight up into the hand from below; beside it, it droops. Only the two handles have weight */
+  const rise=ay-by,sag=Math.min(46,8+dist*.3),mix=(a,b)=>a+(b-a)*up;
+  const t=[mix(ax,ax+(hx-ax)*.8),Math.min(floor,mix(ay+sag,ay-rise*.08)),mix(hx,hx+(hx-ax)*.05),Math.min(floor,mix(by+sag,by+rise*.65))];
+  if(!M)M=t.slice();for(let j=0;j<4;j++){M[j]+=(t[j]-M[j])*.09;M[j]=Math.max(t[j]-34,Math.min(t[j]+34,M[j]))}
+  const d="M"+ax+" "+ay+"C"+M[0]+" "+M[1]+" "+M[2]+" "+M[3]+" "+hx+" "+by;cord.forEach(p=>p.setAttribute("d",d));
 
   for(const[a,v] of [["x",X(q.left)],["y",Y(q.top)],["width",q.width/k],["height",q.height/k]])hole.setAttribute(a,v);
   s.style.opacity=getComputedStyle(i).opacity};
