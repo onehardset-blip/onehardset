@@ -1828,12 +1828,12 @@ html[dir=rtl] .plan.tier .price{justify-content:flex-end}
 .iph-sb i{position:absolute;left:50%;top:11px;width:122px;height:34px;margin-left:-61px;background:#000;border-radius:20px}
 .iph iframe{position:absolute;top:50px;left:0;width:393px;height:calc(100% - 50px);border:0;opacity:0;transition:opacity .4s;pointer-events:none}
 .iph iframe.on{opacity:1}
-.iph.gh .iph-img{filter:brightness(.5)}
+.iph.gh .iph-img,.iph.gh iframe{filter:brightness(.5)}
 .gh-c{position:absolute;left:10px;right:10px;bottom:14px;top:118px;display:flex;flex-direction:column;border-radius:30px;overflow:hidden;background:rgba(24,18,18,.96);border:1px solid rgba(255,255,255,.12);color:#f7f5f5;font-size:16px;box-shadow:0 -20px 60px rgba(0,0,0,.5)}
 /* closed: the platform and the agent button; open: a chat sheet with room above it for notifications */
 .gh-c{top:218px!important;transform-origin:0 100%;transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1)}
 .iph.gh:not(.open) .gh-c{opacity:0;transform:scale(.12);pointer-events:none}
-.iph.gh:not(.open) .iph-img{filter:brightness(.85)}
+.iph.gh:not(.open) .iph-img,.iph.gh:not(.open) iframe{filter:brightness(.85)}
 .gh-orb .cx-orb{--s:44px;display:block;animation:none;box-shadow:0 0 22px 3px rgba(220,47,54,.33),inset -4px -6px 13px rgba(70,0,4,.55),inset 3px 3px 9px rgba(255,255,255,.45)}
 .gh-orb{position:absolute;left:14px;bottom:88px;width:44px;height:44px;z-index:2;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;pointer-events:auto;transition:opacity .3s}
 .iph.gh.open .gh-orb{opacity:0;pointer-events:none}
@@ -4818,6 +4818,8 @@ function ghInit(){document.querySelectorAll(".iph.gh:not(.xp)").forEach(el=>{if(
  /* the app's reminders drop in above the chat */
  const nts=agentNotifs(ar);let nk=0;const note=()=>{if(!el.isConnected){clearInterval(niv);return}const r=el.getBoundingClientRect();if(r.bottom<innerHeight*.3||r.top>innerHeight*.7)return;const x=nts[nk++%nts.length],d=document.createElement("div");d.className="gh-nt";d.dir=ar?"rtl":"ltr";d.innerHTML=`<span class="gh-ic"><s></s></span><div><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div>`;el.querySelector(".iph-in").appendChild(d);setTimeout(()=>d.classList.add("in"),40);setTimeout(()=>{d.classList.remove("in");setTimeout(()=>d.remove(),600)},3900)};
  const niv=setInterval(note,5200);setTimeout(note,2200);
+ const live=()=>{const inn=el.querySelector(".iph-in"),c=el.querySelector(".gh-c");if(!inn||!c||inn.querySelector("iframe"))return;const fr=document.createElement("iframe");fr.title="ONEHARDSET";fr.tabIndex=-1;fr.setAttribute("aria-hidden","true");let up=0;const show=()=>{if(!up){up=1;fr.classList.add("on")}};fr.__ready=()=>setTimeout(show,250);fr.onload=()=>setTimeout(show,700);fr.src=iphSrc("today");inn.insertBefore(fr,c)};
+ if(window.IntersectionObserver&&!window.__FRAME){const io=new IntersectionObserver(es=>{if(es[es.length-1].isIntersecting){io.disconnect();live()}},{rootMargin:"60% 0px"});io.observe(el)}
  const takeOver=()=>{el.__open();if(!auto)return;auto=false;run++;el.classList.remove("auto");box.innerHTML=hello;box.setAttribute("aria-live","polite");inp.value=""};
  el.querySelector(".gh-try").onclick=takeOver;
  /* the camera sends the sample meal photo */
@@ -4933,17 +4935,20 @@ function tapHints(){if(!matchMedia("(max-width:899px)").matches)return;const T=(
   const n=el.lastElementChild;
   if(el.classList.contains("gh")||el.closest('[data-k="try"],[data-k="problem"],[data-k="coach"]'))n.classList.add("drv");
   if(el.classList.contains("gh")){n.insertAdjacentHTML("beforeend","<s></s>");n.querySelector("b").innerHTML=T("اضغط وتحكّم<br>بنفسك","Tap and<br>take over");
-   const i=n.querySelector("i"),s=n.querySelector("s"),press=async()=>{if(!el.isConnected)return;const v=el.getBoundingClientRect();
-    if(v.bottom<innerHeight*.3||v.top>innerHeight*.7||!await steady(el)){setTimeout(press,500);return}const shut=!el.classList.contains("open"),b=el.querySelector(shut?".gh-orb":".gh-try"),q=b&&b.getBoundingClientRect(),p=n.getBoundingClientRect();
-    if(!q||!q.width||!p.width||!el.classList.contains("auto")){setTimeout(press,500);return}
-    if(shut)setTimeout(()=>{if(el.classList.contains("auto")&&el.__open)el.__open()},2100);
+   const i=n.querySelector("i"),s=n.querySelector("s");let wait=0,anims=[];const later=ms=>{clearTimeout(wait);wait=setTimeout(press,ms)},press=()=>{if(!el.isConnected)return;const v=el.getBoundingClientRect();
+    if(v.bottom<innerHeight*.3||v.top>innerHeight*.75){later(150);return}const shut=!el.classList.contains("open"),b=el.querySelector(shut?".gh-orb":".gh-try"),q=b&&b.getBoundingClientRect(),p=n.getBoundingClientRect();
+    if(!q||!q.width||!p.width||!el.classList.contains("auto")){later(150);return}
+    if(shut)setTimeout(()=>{if(el.classList.contains("auto")&&!el.classList.contains("open")&&el.__open)el.__open()},1300);
     /* the small round button hides under the fingertip, so its glow is drawn a bit wider */
     const g=shut?7:0;Object.assign(s.style,{left:q.left-p.left-g+"px",top:q.top-p.top-g+"px",width:q.width+g*2+"px",height:q.height+g*2+"px"});
     /* the fingertip sits a little up and left of the circle's centre */
     const to=`translate(${q.left+q.width/2+4-(p.left+i.offsetLeft+i.offsetWidth/2)}px,${q.top+q.height/2+9-(p.top+i.offsetTop+i.offsetHeight/2)}px) rotate(-14deg)`,home="translate(0px,0px) rotate(0deg)",o={duration:4000};
-    i.animate([{transform:home+" scale(1)",offset:0},{transform:home+" scale(1)",offset:.18,easing:"cubic-bezier(.5,0,.2,1)"},{transform:to+" scale(1.06)",offset:.44},{transform:to+" scale(.78)",offset:.5},{transform:to+" scale(.78)",offset:.6},{transform:to+" scale(1)",offset:.68,easing:"cubic-bezier(.5,0,.2,1)"},{transform:home+" scale(1)",offset:.9},{transform:home+" scale(1)",offset:1}],o).onfinish=press;
-    s.animate([{opacity:0,boxShadow:"0 0 0 0 #fff",offset:0},{opacity:0,boxShadow:"0 0 0 0 #fff",offset:.42},{opacity:1,boxShadow:"0 0 0 3px #fff, 0 0 18px 6px rgba(255,255,255,.55)",offset:.48},{opacity:1,boxShadow:"0 0 0 3px #fff, 0 0 18px 6px rgba(255,255,255,.55)",offset:.6},{opacity:0,boxShadow:"0 0 0 12px rgba(255,255,255,0)",offset:.76},{opacity:0,boxShadow:"0 0 0 0 #fff",offset:1}],o)};
-   setTimeout(press,1600)}
+    const go=i.animate([{transform:home+" scale(1)",offset:0,easing:"cubic-bezier(.4,0,.2,1)"},{transform:to+" scale(1.06)",offset:.24},{transform:to+" scale(.78)",offset:.3},{transform:to+" scale(.78)",offset:.4},{transform:to+" scale(1)",offset:.48,easing:"cubic-bezier(.5,0,.2,1)"},{transform:home+" scale(1)",offset:.72},{transform:home+" scale(1)",offset:1}],o);go.onfinish=press;
+    anims=[go,s.animate([{opacity:0,boxShadow:"0 0 0 0 #fff",offset:0},{opacity:0,boxShadow:"0 0 0 0 #fff",offset:.22},{opacity:1,boxShadow:"0 0 0 3px #fff, 0 0 18px 6px rgba(255,255,255,.55)",offset:.28},{opacity:1,boxShadow:"0 0 0 3px #fff, 0 0 18px 6px rgba(255,255,255,.55)",offset:.42},{opacity:0,boxShadow:"0 0 0 12px rgba(255,255,255,0)",offset:.58},{opacity:0,boxShadow:"0 0 0 0 #fff",offset:1}],o)]};
+   /* the chat opening or closing moves the target: drop the old pulse at once instead of leaving it behind */
+   let was=el.classList.contains("open");new MutationObserver(()=>{const now=el.classList.contains("open");if(now===was)return;was=now;anims.forEach(a=>a.cancel());later(now?500:150)}).observe(el,{attributes:true,attributeFilter:["class"]});
+   if(window.IntersectionObserver)new IntersectionObserver(es=>{if(es[es.length-1].isIntersecting&&!anims.some(a=>a.playState==="running"))later(0)},{threshold:.3}).observe(el);
+   later(100)}
   if(el.closest('[data-k="try"]'))demoHand(el,n);
   if(el.closest('[data-k="coach"]')){n.querySelector("b").innerHTML=T("اضغط وتحكّم<br>بنفسك","Tap and<br>take over");coachHand(el,n)}
   if(el.closest('[data-k="problem"]')){n.querySelector("b").innerHTML=T("اضغط وتحكّم<br>بنفسك","Tap and<br>take over");logHand(el,n)}
