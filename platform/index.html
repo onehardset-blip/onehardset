@@ -1752,6 +1752,10 @@ html[dir=rtl] .plan.tier .price{justify-content:flex-end}
 html.framed,html.framed body{overflow-x:hidden;overscroll-behavior:auto}
 html.framed .main-in,html.framed .main-in>*,html.framed .main-in>*>*,html.framed .pl>*,html.framed .pl-body>*{animation:none!important}
 .iph iframe{max-width:393px;min-width:393px}
+/* in the homepage phones the workout ends at its last button: no tab-bar room, staff dot or floating coach under it */
+html.framed .adev{display:none!important}
+html.framed .app.wo .main-in{padding-bottom:16px!important}
+html.framed:has(.app.wo) #cx-f{display:none!important}
 .iph.touch iframe{pointer-events:auto}
 html.framed .wa-f,html.framed #demo-bar,html.framed #cb-f,html.framed #pre,html.framed .curtain,html.framed #ohsSm,html.framed #mcd{display:none!important}
 /* old way on the left, the phone on the right, the cross on top of the sheets */
