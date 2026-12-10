@@ -4871,13 +4871,14 @@ async function demoHand(el,n,steps=DEMO){const i=n.querySelector("i"),sl=ms=>new
 const NOTE=".pg.on .note",HIST=".pg.on .more2",COACH=[["read",NOTE],["tap",SW,0],["read",NOTE],["swipe",HIST+" summary",0,300],["tap",HIST+" .toggle-ico"],["read",HIST+" .fld",0,150],["shut",HIST],["tap",SW,2]];
 async function coachHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r=>setTimeout(r,ms)),off=()=>el.classList.contains("used")||el.__touched;let at="translate(0px,0px) scale(1)",k=0,seen=null;
  const move=async(to,ms)=>{const a=i.animate([{transform:at},{transform:to}],{duration:ms,easing:"cubic-bezier(.5,0,.2,1)",fill:"forwards"});at=to;await a.finished.catch(()=>{})};
- while(el.isConnected&&!off()){await sl(COACH[k%COACH.length][1]===HIST+" .toggle-ico"?30:400);
+ while(el.isConnected&&!off()){await sl([HIST+" .toggle-ico",HIST+" .fld"].includes(COACH[k%COACH.length][1])?30:400);
   const fr=el.querySelector("iframe"),r=el.getBoundingClientRect();
   if(!fr||!fr.classList.contains("on"))continue;
   try{const w=fr.contentWindow,all=s=>[...w.document.querySelectorAll(s)].filter(x=>x.getClientRects().length);
    /* before anyone looks: put the first exercise on its second option */
    if(fr!==seen){const o=all(SW)[2];if(!o)continue;o.click();seen=fr;k=0;await sl(900)}
-   if(r.bottom<innerHeight*.35||r.top>innerHeight*.65||(COACH[k%COACH.length][1]!==HIST+" .toggle-ico"&&!await steady(el)))continue;
+   if(r.bottom<innerHeight*.35||r.top>innerHeight*.65||(![HIST+" .toggle-ico",HIST+" .fld"].includes(COACH[k%COACH.length][1])&&!await steady(el)))continue;
+   const fast=COACH[k%COACH.length][1]===HIST+" .fld";
    const[act,sel,nth,y]=COACH[k%COACH.length];k++;
    if(act==="shut"){const d=w.document.querySelector(sel);if(d)d.open=false;continue}
    const t=all(sel)[nth||0];if(!t)continue;
@@ -4887,13 +4888,13 @@ async function coachHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r
     w.scrollTo({top:to2,behavior:"smooth"});
     await move(`translate(${Math.round(f.left+(q.left+q.width/2)*s+2-(p.left+i.offsetLeft+i.offsetWidth/2))}px,${Math.round(f.top+(q.top+q.height/2-(to2-w.scrollY))*s+11-(p.top+i.offsetTop+i.offsetHeight/2))}px) scale(1)`,850);continue}
    const sw=all(SW)[0],anchor=sel===NOTE||sel===SW?sw:y!=null?t:null;
-   if(anchor){const to=Math.max(0,anchor.getBoundingClientRect().top+w.scrollY-(y!=null?y:190));if(Math.abs(to-w.scrollY)>8){w.scrollTo({top:to,behavior:"smooth"});await sl(800)}}
+   if(anchor){const to=Math.max(0,anchor.getBoundingClientRect().top+w.scrollY-(y!=null?y:190));if(Math.abs(to-w.scrollY)>8){w.scrollTo({top:to,behavior:"smooth"});await sl(fast?320:800)}}
    const q=t.getBoundingClientRect(),f=fr.getBoundingClientRect(),s=f.width/fr.offsetWidth,p=n.getBoundingClientRect();
    /* when reading, the finger waits under the words instead of covering them */
    const px=q.left+q.width/2,py=act==="read"?Math.min(q.bottom+30,w.innerHeight-110):q.top+q.height/2;
    const to=`translate(${Math.round(f.left+px*s+2-(p.left+i.offsetLeft+i.offsetWidth/2))}px,${Math.round(f.top+py*s+11-(p.top+i.offsetTop+i.offsetHeight/2))}px)`;
-   await move(to+" scale(1)",sel===HIST+" .toggle-ico"?120:800);if(off())break;
-   if(act==="tap"){if(sel!==SW){t.animate([{boxShadow:"0 0 0 0 rgba(255,255,255,0)",borderRadius:"50%"},{boxShadow:"0 0 0 4px #fff, 0 0 18px 8px rgba(255,255,255,.6)",borderRadius:"50%",offset:.4},{boxShadow:"0 0 0 14px rgba(255,255,255,0)",borderRadius:"50%"}],{duration:900})}await move(to+" scale(.74)",160);if(off())break;const at0=w.scrollY;t.click();/* choosing an option redraws the page: stay where we were */w.scrollTo(0,at0);await move(to+" scale(1)",200);w.scrollTo(0,at0);await sl(500)}
+   await move(to+" scale(1)",sel===HIST+" .toggle-ico"?120:fast?280:800);if(off())break;
+   if(act==="tap"){if(sel!==SW){t.animate([{boxShadow:"0 0 0 0 rgba(255,255,255,0)",borderRadius:"50%"},{boxShadow:"0 0 0 4px #fff, 0 0 18px 8px rgba(255,255,255,.6)",borderRadius:"50%",offset:.4},{boxShadow:"0 0 0 14px rgba(255,255,255,0)",borderRadius:"50%"}],{duration:900})}await move(to+" scale(.74)",160);if(off())break;const at0=w.scrollY;t.click();/* choosing an option redraws the page: stay where we were */w.scrollTo(0,at0);await move(to+" scale(1)",200);w.scrollTo(0,at0);await sl(sel===SW?500:0)}
    else if(act==="read"){if(sel!==NOTE){t.style.borderRadius="14px";t.style.padding="10px"}const on="0 0 0 2px #fff, 0 0 20px 5px rgba(255,255,255,.5)",no="0 0 0 0 rgba(255,255,255,0)";
     t.animate([{boxShadow:no,offset:0},{boxShadow:on,offset:.12},{boxShadow:on,offset:.88},{boxShadow:no,offset:1}],{duration:3600});await sl(3600)}
    else await sl(1800)}catch(e){}}
