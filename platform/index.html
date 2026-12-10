@@ -1888,7 +1888,7 @@ html body .ch.ch.ch[data-k="recipes"] .rc-pair .rc-hint{display:none!important}
 html body .ch.ch.ch[data-k="recipes"] .rc-pair .rc-ph{flex:none!important;width:100%}
 html body .ch.ch.ch[data-k="recipes"] .rc-pair .rc-ph .iph{max-width:280px!important}
 }
-.pz-tr b{color:var(--red);font-weight:700}
+.pz-tr b{font-weight:600}
 .home-cart .pw-code+small{display:block;margin:-4px 0 8px}
 /* phones: a slimmer all-four box with a price the size of the others, and the trial terms in their own box */
 @media(max-width:899px){
@@ -1897,7 +1897,13 @@ html body .pw-all.pw-all .pw-allp{gap:1px!important}
 html body .pw-all.pw-all .pw-allp b,html body .pw-all.pw-all .pw-allp b.num{font-size:19px!important;line-height:1.2!important}
 html body .pw-all.pw-all .pw-allp s{font-size:11px!important}
 html body .pw-all.pw-all .pw-allp em{padding:1px 7px!important;margin:0!important;min-height:0!important}
-html body .ch[data-k="pricing"] .pz-l.pz-tr{border:1px solid rgba(var(--rgb),.55);background:rgba(var(--rgb),.1);border-radius:14px;padding:11px 13px;font-size:14px;line-height:1.75;opacity:1}
+html body .ml-bd.ml-bd .pw-seg{display:grid!important;grid-template-columns:1fr 1fr;width:100%!important;max-width:none!important;justify-self:stretch;align-self:stretch;margin-inline:0!important}
+html body .ml-bd.ml-bd .pw-seg button{width:100%;justify-content:center;text-align:center;min-height:42px}
+html body .home-cart .pw-code{display:block!important;position:relative}
+html body .home-cart .pw-code input{width:100%!important;box-sizing:border-box;padding-inline:84px!important;text-align:center!important;direction:rtl}
+html body .home-cart .pw-code .btn{position:absolute;inset-inline-end:5px;top:50%;transform:translateY(-50%);margin:0!important;min-height:0!important;height:34px;padding:0 14px!important;width:auto!important}
+html body .home-cart .pw-code input:not(:placeholder-shown){direction:ltr}
+html body .home-cart .pw-code+small{text-align:center}
 }
 /* phones: the try-it phone is the same size as the coach phone above it */
 @media(max-width:899px){html body .ch.ch[data-k="try"] .tr4-p .iph{height:min(512px,-104px + 80svh)!important}}
