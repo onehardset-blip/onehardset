@@ -4546,11 +4546,12 @@ function ghInit(){document.querySelectorAll(".iph.gh:not(.xp)").forEach(el=>{if(
 function iphSrc(screen){const t=themePref();return location.pathname+"?frame="+screen+"&lang="+L()+(t==="system"?"":"&theme="+t)}
 function iphFit(el){const s=el.querySelector(".iph-s"),i=el.querySelector(".iph-in");if(!s.clientWidth)return;const k=s.clientWidth/393;el.style.setProperty("--s",k);i.style.height=s.clientHeight/k+"px"}
 /* only phones near the screen run an app; the rest are empty shells */
-function iphMount(el){const fr=document.createElement("iframe");fr.title="ONEHARDSET";if(!el.classList.contains("touch")&&!el.classList.contains("lite"))fr.tabIndex=-1;fr.onload=()=>setTimeout(()=>{fr.classList.add("on");if(el.__want){try{fr.contentWindow.frameGo(el.__want)}catch(e){}}try{fr.contentWindow.addEventListener("pointerdown",()=>el.__touched=1)}catch(e){}},500);fr.src=iphSrc(el.dataset.frame);el.querySelector(".iph-in").appendChild(fr)}
+function iphMount(el){const fr=document.createElement("iframe");fr.title="ONEHARDSET";if(!el.classList.contains("touch")&&!el.classList.contains("lite"))fr.tabIndex=-1;let up=0;const show=()=>{if(up)return;up=1;fr.classList.add("on");if(el.__want){try{fr.contentWindow.frameGo(el.__want)}catch(e){}}try{fr.contentWindow.addEventListener("pointerdown",()=>el.__touched=1)}catch(e){}};fr.__ready=()=>setTimeout(show,120);fr.onload=()=>setTimeout(show,500);fr.src=iphSrc(el.dataset.frame);el.querySelector(".iph-in").appendChild(fr)}
 /* desktop runs the phones near the screen; phones and tablets run only the one the visitor is looking at */
 function iphScan(){const vh=innerHeight,all=[...document.querySelectorAll(".iph:not(.gh)")].map(el=>{const c=el.closest(".ch"),r=el.getBoundingClientRect(),cs=c&&getComputedStyle(c),shown=r.width>0&&!(cs&&(cs.visibility==="hidden"||+cs.opacity<.05));
-  return{el,lite:el.classList.contains("lite"),near:shown&&r.bottom>-vh*.5&&r.top<vh*1.5,see:shown?Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0))/Math.min(r.height,vh):0}});
+  return{el,lite:el.classList.contains("lite"),ahead:shown&&r.top>=vh*.5&&r.top<vh*2.5?r.top:0,near:shown&&r.bottom>-vh*.5&&r.top<vh*1.5,see:shown?Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0))/Math.min(r.height,vh):0}});
  let best=null;all.forEach(o=>{if(o.lite&&o.see>.2&&(!best||o.see>best.see))best=o});
+ if(!best)all.forEach(o=>{if(o.lite&&o.ahead&&(!best||o.ahead<best.ahead))best=o});
  if(best){best.el.__used=Date.now()}
  const keep=all.filter(o=>o.lite&&o.el.__used&&o.el.querySelector("iframe")).sort((a,b)=>b.el.__used-a.el.__used).slice(0,best&&!best.el.querySelector("iframe")?1:2).map(o=>o.el);
  all.forEach(o=>{const el=o.el;let fr=el.querySelector("iframe");if(o.near)iphFit(el);
@@ -4581,7 +4582,7 @@ function frameChat(){const tok=FR.run,sl=ms=>new Promise(r=>FR.t.push(setTimeout
   for(let i=0;i<sc.length;i++){const s=sc[i];if(tok!==FR.run)return;CX.msgs.push(s.u==="photo"?{r:"u",t:"",img:"img/agent-kabsa.jpg"}:{r:"u",t:s.u});CX.busy=true;cxView();await sl(1500);if(tok!==FR.run)return;CX.busy=false;
    const a=acts[i]?{...acts[i]}:null;CX.msgs.push({r:"a",t:s.a,a:a?[a]:[]});cxView();await sl(1700);if(a){a.done=true;cxView()}await sl(1500)}
   await sl(3000)}})()}
-function frameBoot(){S.lang=window.__FLANG;enterDemo();S.demo=false;Object.assign(S.user,{tier:"plus",plan:"y",sex:"m",age:29,h:178,w:92,goal:"cut"});syncWeight();if(S.calc)delete S.calc.syncMsg;S.packs={};render();frameGo(window.__FRAME)}
+function frameBoot(){S.lang=window.__FLANG;enterDemo();S.demo=false;Object.assign(S.user,{tier:"plus",plan:"y",sex:"m",age:29,h:178,w:92,goal:"cut"});syncWeight();if(S.calc)delete S.calc.syncMsg;S.packs={};render();frameGo(window.__FRAME);try{window.frameElement&&window.frameElement.__ready&&window.frameElement.__ready()}catch(e){}}
 function mjPool(){
  const keys=Object.keys(VIDEOS);const idOf=n=>DATA.N.findIndex(x=>x[0]===n);
  const eqOf=n=>/Barbell|^BB |Smith|EZ/.test(n)?"bar":/^DB |Dumbbell|^1-Arm DB/.test(n)?"db":/Cable|Pulldown|Pressdown|Pull-Around|Row/.test(n)?"cable":/Machine|Hack|Leg Press|Leg Ext|Leg Curl|Pec|Hip|Calf/.test(n)?"mach":"bw";
