@@ -4805,7 +4805,7 @@ function ghPhone(){const ar=isAr(),T=(a,e)=>ar?a:e,sc=agentScenes(ar),q=[T("صو
 function ghInit(){document.querySelectorAll(".iph.gh:not(.xp)").forEach(el=>{if(el.__gh)return;el.__gh=1;iphFit(el);if(window.ResizeObserver)new ResizeObserver(()=>iphFit(el)).observe(el);
  const ar=isAr(),T=(a,e)=>ar?a:e,sc=agentScenes(ar),box=el.querySelector(".gh-m"),form=el.querySelector(".gh-f"),inp=form.querySelector("input");let busy=false,n=0;
  const add=(cls,html)=>{const d=document.createElement("div");d.className="gh-b "+cls;d.innerHTML=html;box.appendChild(d);box.scrollTop=box.scrollHeight;return d};
- const cta=()=>`${T("هذي تجربة قصيرة. الغول الكامل يعرف أرقامك ويرد على أي سؤال داخل المنصة.","This is a short demo. The full Al-Ghoul knows your numbers and answers anything inside the platform.")}<button type="button" class="gh-go" data-start>${T("ابدأ 14 يوم مجانًا","Start 14 days free")}</button>`;
+ const cta=()=>`${T("هذي تجربة قصيرة. الغول الكامل يعرف أرقامك ويرد على أي سؤال داخل المنصة.","This is a short demo. The full Al-Ghoul knows your numbers and answers anything inside the platform.")}<button type="button" class="gh-go">${T("ابدأ 14 يوم مجانًا","Start 14 days free")}</button>`;
  /* the demo has one meal photo: it is sent once, from the camera or its quick button */
  const say=(i,text)=>{const photo=i===0&&!text;if(busy||(photo&&el.__sent))return;if(photo){el.__sent=1;el.querySelectorAll('.gh-cam,[data-gh="0"]').forEach(b=>b.disabled=true)}busy=true;n++;const s=sc[i];add("u",i===0&&!text?'<img src="img/agent-kabsa.jpg" alt="" width="170" height="128">':esc(text||s.u));
   const tp=add("a tp","<i></i><i></i><i></i>");setTimeout(()=>{tp.remove();
@@ -4838,6 +4838,10 @@ function ghInit(){document.querySelectorAll(".iph.gh:not(.xp)").forEach(el=>{if(
  /* the camera sends the sample meal photo */
  el.querySelector(".gh-cam").onclick=()=>{takeOver();say(0)};inp.addEventListener("focus",takeOver);
  if(window.IntersectionObserver)new IntersectionObserver(es=>{const on=es[es.length-1].isIntersecting;if(!auto)return;run++;if(on)play(run)},{threshold:.35}).observe(el);else play(run);
+ /* the offer inside the chat takes the visitor down to the plans to pick one (it is added after the page is
+    wired up, so it needs its own handler) */
+ box.addEventListener("click",e=>{if(!e.target.closest(".gh-go"))return;const all=[...document.querySelectorAll(".ch")],k=all.findIndex(c=>c.dataset.k==="pricing");
+  if(k<0){stopDeck();curtain(onboard)}else if(DECK.on)deckGo(k);else all[k].scrollIntoView({behavior:RM()?"auto":"smooth"})});
  box.addEventListener("click",e=>{const b=e.target.closest(".gh-ok");if(b&&!b.disabled){b.disabled=true;b.textContent="✓ "+b.dataset.done}});
  form.onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!v||busy)return;inp.value="";
   say(/خطو|مشي|step|walk/i.test(v)?1:/آكل|اكل|عشا|غدا|فطور|وصف|بروتين|eat|dinner|protein|recipe/i.test(v)?2:/كبس|مندي|برجر|برغر|وجب|صور|meal|photo|kabsa|burger/i.test(v)?0:-1,v)}})}
