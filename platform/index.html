@@ -1834,8 +1834,9 @@ html body .srow.srow select:has(option[value=""]:checked){color:var(--faint);fon
 .mg-row b{display:block;height:100%;border-radius:99px;background:var(--red)}
 .mg-row em{font-style:normal;font-weight:700;text-align:end}
 /* compare phone: a shorter video so the set rows show */
-html.fr-log body .xh{aspect-ratio:16/8}
-html.fr-log body .wa-f,html.fr-log body #cx-f,html.fr-log body .pin-r,html.fr-log body .note,html.fr-log body .xt+.px+.chip,html.fr-log body .main-in .chip.r{display:none!important}
+html.fr-log body .wa-f,html.fr-log body #cx-f{display:none!important}
+/* body scrolls inside the frame, so the sticky next-exercise bar is pinned by hand */
+html.fr-log body .pl-nav{position:fixed!important;left:16px;right:16px;bottom:14px;margin:0!important;z-index:30}
 /* Al-Ghoul demo: plays by itself until "try it yourself" */
 .gh-try{display:none}
 .iph.gh.auto .gh-try{display:block;position:absolute;z-index:3;top:92px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:12px 26px;border:0;border-radius:99px;background:linear-gradient(135deg,#ff3a40,#c9121a);color:#fff;font-family:inherit;font-size:17px;font-weight:700;box-shadow:0 10px 30px rgba(var(--rgb),.5);cursor:pointer;pointer-events:auto}
@@ -1850,6 +1851,42 @@ html body .ch.ch.ch[data-k="problem"] .pv-c .pv-lb{align-self:end}
 html body .ch.ch.ch[data-k="problem"] .pv-c .pv-n{align-self:start;margin:0}
 html body .ch.ch.ch[data-k="problem"] .pv-c.old .pv-pdf{display:flex!important;flex-direction:column;gap:8px;width:100%!important;height:0!important;min-height:100%!important;aspect-ratio:auto!important;margin:0;transform:none}
 html body .ch.ch.ch[data-k="problem"] .pv-c.old .pv-pdf .pv-pg{flex:1 1 0;min-height:0;width:100%!important;height:0!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:left top!important}
+}
+/* phones: only the tables, no white page around them, tilted and floating (the crop is x 33-560, y 19-324 of the 900x436 page) */
+@media(max-width:899px){
+html body .ch.ch.ch[data-k="problem"] .pv-c.old .pv-pdf{display:flex!important;flex-direction:column;justify-content:space-evenly;direction:ltr;overflow:visible!important;background:none!important;box-shadow:none!important}
+html body .ch.ch.ch[data-k="problem"] .pv-c.old .pv-pdf .pv-pg{flex:none;align-self:flex-start;width:170.8%!important;max-width:none!important;height:auto!important;aspect-ratio:900/436!important;margin:-3.6% 0 -21.3% -6.3%;background:none;border-radius:0;box-shadow:none;clip-path:inset(4.36% 37.8% 25.7% 3.67% round 5px);transform-origin:32.9% 39.3%;rotate:5deg;animation:pvTb 5s ease-in-out infinite}
+html body .ch.ch.ch[data-k="problem"] .pv-c.old .pv-pdf .pv-pg:nth-of-type(3){rotate:-5deg;animation-delay:-1.7s}
+html body .ch.ch.ch[data-k="problem"] .pv-c.old .pv-pdf .pv-pg:nth-of-type(4){animation-delay:-3.3s}
+}
+@keyframes pvTb{50%{translate:0 -8px}}
+@media(prefers-reduced-motion:reduce){html body .ch.ch.ch[data-k="problem"] .pv-c.old .pv-pdf .pv-pg{animation:none}}
+/* phones: the coach text is compact, three steps side by side, and the phone right under them */
+@media(max-width:899px){
+html body .ch.ch.ch[data-k="coach"]{min-height:0!important;padding-top:26px!important;padding-bottom:18px!important}
+html body .ch.ch.ch[data-k="coach"] .ch-in{gap:14px!important;padding-top:0!important;padding-bottom:0!important;min-height:0!important}
+html body .ch.ch.ch[data-k="coach"] .c4-t{gap:10px!important}
+html body .ch.ch.ch[data-k="coach"] .c4-t>*{margin-top:0!important;margin-bottom:0!important}
+html body .ch.ch.ch[data-k="coach"] .c4-s{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important;margin-top:4px!important}
+html body .ch.ch.ch[data-k="coach"] .c4-s li{grid-template-columns:1fr;gap:3px;align-content:start;padding:10px 9px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.04)}
+html body .ch.ch.ch[data-k="coach"] .c4-s li>span{padding:0;font-size:11px}
+html body .ch.ch.ch[data-k="coach"] .c4-s b{font-size:14px;line-height:1.4}
+html body .ch.ch.ch[data-k="coach"] .c4-s small{display:block;font-size:11px!important;line-height:1.55!important}
+html body .ch.ch.ch[data-k="coach"] .c4-ph{margin-top:0!important}
+}
+/* phones: the dishes are a swipeable row of large straight cards, with the recipe phone under it */
+@media(max-width:899px){
+html body .ch.ch.ch[data-k="recipes"] .rc-pair{flex-direction:column!important;align-items:stretch!important;gap:14px!important}
+html body .ch.ch.ch[data-k="recipes"] .rc-pair .rc-c{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:flex-start!important;flex:none!important;gap:10px!important;width:calc(100% + 36px)!important;max-width:none!important;margin:0 -18px!important;padding:4px 18px 12px!important;height:auto!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:18px;scrollbar-width:none}
+html body .ch.ch.ch[data-k="recipes"] .rc-pair .rc-c::-webkit-scrollbar{display:none}
+html body .ch.ch.ch[data-k="recipes"] .rc-pair .rc-i{flex:0 0 42%!important;width:42%!important;aspect-ratio:4/5!important;transform:none!important;scroll-snap-align:start;border-radius:18px;overflow:hidden}
+html body .ch.ch.ch[data-k="recipes"] .rc-pair .rc-i img{animation:none!important;box-shadow:none!important;border-radius:18px}
+html body .ch.ch.ch[data-k="recipes"] .rc-pair .rc-i::before{content:"";position:absolute;inset:40% 0 0;border-radius:0 0 18px 18px;background:linear-gradient(transparent,rgba(0,0,0,.88));z-index:1;pointer-events:none}
+html body .ch.ch.ch[data-k="recipes"] .rc-pair .rc-i::after{content:attr(aria-label);position:absolute;inset-inline:10px;bottom:34px;z-index:2;color:#fff;font-size:12px;font-weight:600;line-height:1.45;text-align:start;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body .ch.ch.ch[data-k="recipes"] .rc-pair .rc-i .rc-kc{z-index:2;inset-inline-start:10px!important;inset-inline-end:auto!important;left:auto!important;bottom:9px!important;background:var(--red)}
+html body .ch.ch.ch[data-k="recipes"] .rc-pair .rc-hint{display:none!important}
+html body .ch.ch.ch[data-k="recipes"] .rc-pair .rc-ph{flex:none!important;width:100%}
+html body .ch.ch.ch[data-k="recipes"] .rc-pair .rc-ph .iph{max-width:280px!important}
 }
 /* phones: the try-it phone is the same size as the coach phone above it */
 @media(max-width:899px){html body .ch.ch[data-k="try"] .tr4-p .iph{height:min(512px,-104px + 80svh)!important}}
@@ -4107,7 +4144,7 @@ function sProblem(){const ar=isAr(),T=(a,e)=>ar?a:e;
  ${pvHTML(ar)}</div></div></section>`}
 function sCoach(){const ar=isAr();const S3=ar?[["سجّل","الوزن والعدّات والجهد. عشر ثواني بين المجموعات."],["يحلل","يقارن أداءك بالنطاق ويحسب أقصى وزن متوقع."],["يعطيك الرقم","وزن وعدّات كل مجموعة قبل ما تبدأ."]]:[["Log","Weight, reps and effort. Ten seconds between sets."],["It reads","Checks you against the range and updates your max."],["You get the number","Weight and reps for every set before you start."]];
  return`<section class="ch dk red4" data-k="coach" data-tr="circle"><div class="ag4-pt" aria-hidden="true">${agentDots()}</div><div class="ch-bg side"><img loading="lazy" decoding="async" src="a/f6a441181d12a1bc.webp" alt="" style="object-position:50% 30%"></div><div class="ch-sh coach-sh"></div><div class="ch-in coach4">
- <div class="c4-t"><p class="eyebrow" data-a="up">${T("الحل · ضمن باقة Plus","The fix · included in Plus")}</p><h2 class="big4" data-a="mask">${words(ar?"مدرب !يحفظ<br>!كل !عدّة.":"A coach that !remembers<br>!every !set.")}</h2>
+ <div class="c4-t"><p class="eyebrow" data-a="up">${T("الحل · ضمن باقة Plus","The fix · included in Plus")}</p><h2 class="big4" data-a="mask">${words(ar?(matchMedia("(max-width:899px)").matches?"مدرب !يحفظ !كل !عدّة.":"مدرب !يحفظ<br>!كل !عدّة."):"A coach that !remembers<br>!every !set.")}</h2>
  <p class="lead4 c4-l" data-a="up">${T("يحفظ عدّاتك وأوزانك وشدة تمرينك، ويعطيك الرقم الجاي من تعبيتك خلال الأسابيع. توصل للبروجريسيف أوفرلود بأفضل طريقة.","It remembers your reps, loads and effort, then gives you the next number from what you log over the weeks. You reach progressive overload the best way.")}</p><p class="c4-tag" data-a="up"><span>${T("تتمرن","Train")}</span> <b>${T("أذكى","smarter")}</b>${T("، مو أشد.",", not harder.")}</p>
  <ol class="c4-s">${S3.map((s,i)=>`<li data-a="up"><span class="num">0${i+1}</span><div><b>${s[0]}</b><small>${s[1]}</small></div></li>`).join("")}</ol></div>
  <div class="c4-ph" data-a="phone"><div class="c4-orbit" aria-hidden="true"><i class="r1"></i><i class="r2"></i><i class="r3"></i><span class="n n1"></span><span class="n n2"></span><span class="n n3"></span></div><span class="c4-chip k1 num" dir="ltr">55 kg × 10</span><span class="c4-chip k2 num" dir="ltr">RPE 8</span><span class="c4-chip k3 num" dir="ltr">+2.5 kg</span>${iph("coach")}</div></div></section>`}
@@ -4640,7 +4677,7 @@ function warmUp(){if(window.__FRAME||window.__warm||(navigator.connection&&navig
 const FR={run:0,t:[]};
 function frameStop(){FR.run++;FR.t.forEach(clearTimeout);FR.t=[]}
 function frameGo(screen){const p=screen.split(":"),k=p[0];frameStop();closeModal();bkClose();stopTimer();if(CX.open)cxToggle(false);
- if(k==="log"){S.view="app";S.tab="today";startWorkout(0,0);window.__pg=1;render();document.documentElement.classList.add("fr-log");setTimeout(()=>{const e=[...document.querySelectorAll(".xh")].find(x=>x.offsetHeight);if(e)scrollTo(0,Math.max(0,e.getBoundingClientRect().top+scrollY-8))},500);return}
+ if(k==="log"){S.view="app";S.tab="today";startWorkout(0,0);window.__pg=1;render();document.documentElement.classList.add("fr-log");setTimeout(()=>scrollTo(0,0),500);return}
  if(k==="ex"||k==="coach"){S.view="app";S.tab="today";startWorkout(0,0);{const e=S.active.ex[0],r=recommend(e.id,exObj(prog()[0].days[0].ex[0]));e.sets.slice(0,2).forEach((s,j)=>{const g=r.sets[j];if(g&&g.w>0){s.w=String(g.w);s.r=String(parseInt(g.r)||10);s.rpe=j?"9":"8";s.done=true}})}window.__pg=1;render();
   if(k==="coach")setTimeout(()=>{const e=document.querySelector(".srow");if(e)scrollTo({top:Math.max(0,e.getBoundingClientRect().top+scrollY-260),behavior:"smooth"})},700);else scrollTo(0,0);return}
  S.active=null;S.woHidden=false;S.view="app";S.tab={lib:"lib",nut:"nut",book:"nut",progress:"progress"}[k]||"today";render();scrollTo(0,0);
@@ -5171,7 +5208,7 @@ function vProg(){const P=prog();const p=nextPos();if(selWk==null||!P[selWk]||((S
 /* ---------- library ---------- */
 let libQ="",libG="all";
 function libItems(){if(window.__lib)return window.__lib;const seen=new Set(),out=[];for(const k in VIDEOS){const id=idOf(k);if(id<0||seen.has(VIDEOS[k]))continue;seen.add(VIDEOS[k]);out.push({id,en:k,u:VIDEOS[k],g:mgOf(id)})}return window.__lib=out}
-const LIBFREE=6,FRAME_OK="[data-quit],[data-dkq],[data-tab],[data-wk],[data-dkd],[data-go],[data-nav],[data-swap],[data-vid],[data-jump],[data-mclose],.cx-x,summary";
+const LIBFREE=6,FRAME_OK="[data-quit],[data-dkq],[data-tab],[data-wk],[data-dkd],[data-go],[data-nav],[data-swap],[data-vid],[data-jump],[data-mclose],#cx-f,.cx-x,[data-bkpg],[data-bkst],[data-bkreset],[data-bkone],[data-ba],summary";
 function libGrid(){const q=libQ.trim().toLowerCase();const items=libItems().filter(x=>(libG==="all"||x.g===libG)&&(!q||x.en.toLowerCase().includes(q)||DATA.N[x.id][1].includes(libQ.trim())));
  if(!items.length)return`<div class="empty">${T("ما لقينا حركة بهالاسم.","No movement matches that.")}</div>`;
  const free=new Set(libItems().slice(0,LIBFREE).map(y=>y.id));
@@ -6250,7 +6287,9 @@ async function cxGuest(inp,t,ar,img){const lim=()=>CX.gm.push({r:"a",t:ar?"خل�
  else if(code==="guest_limit")lim();
  else CX.gm.push({r:"a",t:code==="not_configured"?(ar?"المدرب لسا ما اتفعّل. جرّب بعد شوي.":"The coach is not switched on yet. Try again soon."):(ar?"صار عندي خلل. جرّب مرة ثانية.":"Something went wrong. Try again.")});
  cxView()}
-function cxToggle(v){CX.open=v==null?!CX.open:v;cxBuild();const p=document.getElementById("cx-p");p.classList.toggle("on",CX.open);const fb=document.getElementById("cx-f");if(fb)fb.classList.toggle("open",CX.open);if(CX.open){cxView();setTimeout(()=>{try{document.getElementById("cx-in").focus({preventScroll:true})}catch(e){}},50)}}
+function cxToggle(v){CX.open=v==null?!CX.open:v;cxBuild();const p=document.getElementById("cx-p");p.classList.toggle("on",CX.open);const fb=document.getElementById("cx-f");if(fb)fb.classList.toggle("open",CX.open);if(CX.open){cxView();if(window.__FRAME){cxLock(p);return}setTimeout(()=>{try{document.getElementById("cx-in").focus({preventScroll:true})}catch(e){}},50)}}
+/* homepage phone: Al-Ghoul opens to look at, typing waits for the free trial */
+function cxLock(p){p.querySelectorAll("input,textarea,button:not(.cx-x)").forEach(x=>x.disabled=true);const i=p.querySelector("#cx-in");if(i)i.placeholder=isAr()?"الكتابة متاحة في التجربة المجانية":"Typing opens with the free trial"}
 function pvEnter(t){t=t==="std"?"std":(t==="plus"?"plus":(S.pvt||"plus"));if(!(SB.on&&SB.user&&sbStaffRole(SB.role))){toast("للموظفين فقط");return}
  if(!S.user||!S.user.pv){S.demo=false;S.user={pv:1,name:"Plus (تجربة)",split:"ul",wp:0,tier:t,plan:"y",sex:"m",age:30,h:180,w:85,goal:"recomp",exp:2,trial:addDays(today(),-3),sub:{status:"active",tier:t,access:true}};S.calc={sex:"m",age:30,h:180,w:85,act:2,goal:"recomp"};seed();S.daily={[today()]:{cal:1640,pro:128,t:""}}}
  try{S.packs=S.packs||{};PACKS.forEach(p=>{S.packs[p.id]={exp:0,upd:true}})}catch(e){}S.user.tier=t;if(S.user.sub){S.user.sub.tier=t;S.user.sub.access=true}S.pvt=t;S.demo=false;S.pv=1;S.view="app";S.tab="today";save();render();scrollTo({top:0})}
