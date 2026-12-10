@@ -138,6 +138,7 @@ html .ag4-pt i{box-shadow:none!important}
 }
 html .btn[data-pwgo]{background:var(--red);color:#fff}html .btn[data-pwgo]:hover{opacity:.9}
 html .pw-bonly{border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft2)}html .pw-bonly:hover{border-color:var(--red)}
+.pin-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-2px 0 4px}.pin-r small{font-size:12px}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
 html,body{background:var(--bg);color:var(--ink)}
@@ -3544,6 +3545,8 @@ function recommend(id,ex){
 const prog=()=>DATA.P[S.user.split];
 function exObj(a){return{id:a[0],tech:a[1],wu:a[2],sets:a[3],reps:a[4],rpe1:a[5],rpe2:a[6],rest:a[7],s1:a[8],s2:a[9]}}
 function wpOptions(id){const n=NE(id);const wp=DATA.WP[S.user.wp||0];if(/^Weak Point Exercise 1/.test(n))return wp.a;if(/^Weak Point Exercise 2/.test(n))return wp.b;return null}
+function pinKey(ex){return wpOptions(ex.id)?"wp"+(NE(ex.id).includes("2")?2:1)+"_"+(S.user.wp||0):ex.id}
+function primaryOf(ex){const o=wpOptions(ex.id);return o?o[0]:ex.id}
 function chosen(ex){const opts=wpOptions(ex.id);if(opts){const k="wp"+(NE(ex.id).includes("2")?2:1)+"_"+(S.user.wp||0);return S.swaps[k]??opts[0]}return S.swaps[ex.id]??ex.id}
 function trainingDays(){const out=[];prog().forEach((w,wi)=>w.days.forEach((d,di)=>{if(!d.r)out.push({wi,di})}));return out}
 function isDone(wi,di){return S.sessions.some(s=>s.split===S.user.split&&s.wi===wi&&s.di===di)}
@@ -5021,7 +5024,7 @@ function exCard(ex,i,n){const A=S.active;const st=A.ex[i];const id=st.id;const r
  <div class="xt"><h2>${esc(N(id))}</h2>${ar?`<div class="en">${esc(NE(id))}</div>`:""}</div>
  <div class="px">${px(t("work"),esc(ex.sets)+" × "+esc(ex.reps))}${px("RPE",esc(ex.rpe2||ex.rpe1||"–"))}${px(t("rest"),ex.rest?esc(restF(ex.rest)):"–")}${px(t("warm"),esc(String(ex.wu||"0").replace("-","–")))}</div>
  ${techN||opts?`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${techN?`<button class="chip r" data-tech="${ex.tech}">${IC.bolt.replace("<svg",'<svg width="12" height="12"')} ${esc(techN)}</button>`:""}${opts?`<span class="chip">${t("wp_pick")}: ${esc(DATA.WP[S.user.wp||0].m[ar?1:0])} · ${t("wp_choose")}</span>`:""}</div>`:""}
- ${subs.length>1?`<div class="swaps" role="group" aria-label="${t("swap_lbl")}">${subs.map((s,k)=>`<button class="swap" data-swap="${i}|${s}" aria-pressed="${s===id}">${k===0&&!opts?t("orig")+": ":""}${esc(N(s))}</button>`).join("")}</div>`:""}
+ ${subs.length>1?`<div class="swaps" role="group" aria-label="${t("swap_lbl")}">${subs.map((s,k)=>`<button class="swap" data-swap="${i}|${s}" aria-pressed="${s===id}">${k===0&&!opts?t("orig")+": ":""}${esc(N(s))}</button>`).join("")}</div>`:""}${(()=>{const k=pinKey(ex),pri=primaryOf(ex),pin=S.swaps[k];if(id===pin&&id!==pri)return`<div class="pin-r"><span class="chip r">${T("مثبّت لك","Pinned for you")} ✓</span><button class="btn btn-o sm" data-unpin="${i}">${T("إلغاء التثبيت","Unpin")}</button></div>`;if(id!==pri)return`<div class="pin-r"><button class="btn btn-r sm" data-pin="${i}">${T("ثبّت هذا التمرين لي","Pin this exercise for me")}</button><small class="mute">${T("يصير هو الافتراضي في الأسابيع الجاية","Becomes your default in the coming weeks")}</small></div>`;if(pin!==undefined&&pin!==pri)return`<div class="pin-r"><button class="btn btn-o sm" data-unpin="${i}">${T("رجّع الأساسي كافتراضي","Make the main exercise the default")}</button></div>`;return""})()}
  <div class="note ${rec.kind==="cal"?"cal":""}">${IC.bolt}<span>${esc(rec.note)}</span></div>
  <div class="shead" aria-hidden="true"><span>#</span><span>${t("kg")}</span><span>${t("reps")}</span><span>RPE</span><span>✓</span></div>
  <div class="sets">${st.sets.map((s,k)=>{const tg=rec.sets[k]||rec.sets[rec.sets.length-1];const tgs=tg.w!=null?`${fmt(tg.w)} kg × ${tg.r}`:`${tg.r}`;
@@ -5131,8 +5134,8 @@ function bindWorkout(ws){const pr=ws.querySelector(".protected");["copy","cut","
  ws.querySelectorAll("[data-vid]").forEach(b=>b.onclick=()=>videoModal(+b.dataset.vid));
  ws.querySelectorAll("[data-tech]").forEach(b=>b.onclick=()=>techModal(+b.dataset.tech));
  ws.querySelectorAll("[data-swap]").forEach(b=>b.onclick=()=>{const[i,s]=b.dataset.swap.split("|").map(Number);const D=prog()[S.active.wi].days[S.active.di];const ex=exObj(D.ex[i]);
-  const opts=wpOptions(ex.id);if(opts)S.swaps["wp"+(NE(ex.id).includes("2")?2:1)+"_"+(S.user.wp||0)]=s;else S.swaps[ex.id]=s;
   const r=recommend(s,ex);S.active.ex[i]={id:s,sets:r.sets.map(()=>({w:"",r:"",rpe:"",done:false}))};save();render()});
+ ws.querySelectorAll("[data-pin],[data-unpin]").forEach(b=>b.onclick=()=>{const i=+(b.dataset.pin??b.dataset.unpin);const D=prog()[S.active.wi].days[S.active.di];const ex=exObj(D.ex[i]);const k=pinKey(ex),pri=primaryOf(ex);if(b.dataset.pin!==undefined){const cur=S.active.ex[i].id;if(cur===pri)delete S.swaps[k];else S.swaps[k]=cur;save();render();toast(T("تم تثبيت التمرين. بيظهر لك دايماً في الأسابيع الجاية.","Pinned. It will be your exercise in the coming weeks."))}else{delete S.swaps[k];save();render();toast(T("رجع التمرين الأساسي كاختيار افتراضي.","The main exercise is the default again."))}});
  ws.querySelectorAll("[data-fill]").forEach(b=>b.onclick=()=>{const[i,k]=b.dataset.fill.split("|").map(Number);const D=prog()[S.active.wi].days[S.active.di];const ex=exObj(D.ex[i]);const r=recommend(S.active.ex[i].id,ex);const tg=r.sets[k]||r.sets[0];const s=S.active.ex[i].sets[k];
   if(tg.w!=null)s.w=tg.w;if(typeof tg.r==="number")s.r=tg.r;save();const row=b.closest(".srow");row.querySelector('[data-f="w"]').value=s.w;row.querySelector('[data-f="r"]').value=s.r});
  ws.querySelectorAll(".srow[data-s]").forEach(row=>{const[i,k]=row.dataset.s.split("|").map(Number);row.querySelectorAll("[data-f]").forEach(inp=>inp.onchange=inp.oninput=()=>{S.active.ex[i].sets[k][inp.dataset.f]=inp.value;save()})});
