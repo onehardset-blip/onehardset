@@ -1848,6 +1848,9 @@ html body .ring-r .qadd button{flex:none;height:38px;min-height:0;min-width:0;pa
 .ring-t .dk-q::after{content:"";position:absolute;inset:-9px}
 .ring-t .dk-q[aria-expanded="true"]{background:var(--red);border-color:var(--red);color:#fff}
 html body .ring-r .ring-t .dk-n:not(.on){display:none}
+/* exercise numbers (sets, RPE, rest, warm-up): label and value share the centre of their box */
+html body .px.px>div{text-align:center;align-items:center;justify-items:center}
+html body .px.px>div>small,html body .px.px>div>b{display:block;width:100%;text-align:center}
 /* phones: the try-it text comes first, the phone under it */
 @media(max-width:899px){html body .ch.ch.ch[data-k="try"] .tr4{display:flex!important;flex-direction:column!important}html body .ch.ch.ch[data-k="try"] .tr4>.tr4-t{order:1!important}html body .ch.ch.ch[data-k="try"] .tr4>.tr4-p{order:2!important}}
 .iph-img{position:absolute;top:50px;left:0;width:393px;height:calc(100% - 50px);object-fit:cover;object-position:top;display:block}
