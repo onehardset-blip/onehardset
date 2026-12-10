@@ -4845,19 +4845,15 @@ function iphGo(el,screen){if(!el)return;el.__want=screen;if(el.classList.contain
 /* the try-it hand really presses things: [tile, button, which one, screen to open first] */
 /* [tile, button, which one, screen to open first, then look down the page]. No videos: they would make noise. */
 const TB=".tabbar [data-tab]",SW=".pg.on [data-swap]",DEMO=[[0,TB,1,"today",1],[2,TB,2,0,1],[4,TB,3,0,1],[3,TB,4,0,1],[0,TB,0],[0,"[data-go]",0],[1,'[data-nav="1"]',0],[1,SW,1],[1,SW,2],[1,SW,0],[1,'[data-nav="1"]',0]];
-/* under the comparison phone: choose option 2, then add weight as if logging a set */
-const LOGDEMO=[[0,SW,2],[0,".pg.on .srow [data-step^=\"w|1\"]",0],[0,".pg.on .srow [data-step^=\"w|1\"]",0],[0,".pg.on .srow [data-step^=\"w|1\"]",0],[0,SW,0]];
 const steady=async el=>{const a=el.getBoundingClientRect();await new Promise(r=>setTimeout(r,600));const b=el.getBoundingClientRect();return b.width>0&&Math.abs(a.top-b.top)<1&&Math.abs(a.left-b.left)<1&&Math.abs(a.width-b.width)<1};
 async function demoHand(el,n,steps=DEMO){const i=n.querySelector("i"),sl=ms=>new Promise(r=>setTimeout(r,ms)),off=()=>el.classList.contains("used")||el.__picked;let at="translate(0px,0px) scale(1)",k=0;
  const move=async(to,ms)=>{const a=i.animate([{transform:at},{transform:to}],{duration:ms,easing:"cubic-bezier(.5,0,.2,1)",fill:"forwards"});at=to;await a.finished.catch(()=>{})};
  while(el.isConnected&&!off()){await sl(900);
   const fr=el.querySelector("iframe"),r=el.getBoundingClientRect();
   if(!fr||!fr.classList.contains("on")||r.bottom<innerHeight*.35||r.top>innerHeight*.65)continue;
-  if(steps===LOGDEMO&&k&&!(k%steps.length)&&n.classList.contains("drv")){await move("translate(0px,0px) scale(1)",800);await sl(1600);if(off())break}
   const[tile,sel,nth,go,look]=steps[k%steps.length];
   if(!await steady(el))continue;
   try{const w=fr.contentWindow;if(go){w.document.documentElement.classList.remove("fr-log");w.frameGo(go);await sl(1100)}
-   if(steps===LOGDEMO){const a=w.document.querySelector(".pg.on .swaps");if(a){const y=Math.max(0,a.getBoundingClientRect().top+w.scrollY-230);if(Math.abs(y-w.scrollY)>8){w.scrollTo({top:y,behavior:"smooth"});await sl(650)}}}
    const t=[...w.document.querySelectorAll(sel)].filter(x=>x.getClientRects().length)[nth||0];if(!t){k++;continue}
    let q=t.getBoundingClientRect();if(q.top<0||q.bottom>w.innerHeight){t.scrollIntoView({block:"center",behavior:"smooth"});await sl(600);q=t.getBoundingClientRect()}
    if(el.__tile)el.__tile(tile);
@@ -4900,6 +4896,35 @@ async function coachHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r
     const ms=sel===NAME?2200:3600;(sel===NAME?[t,t.previousElementSibling]:[t]).forEach(x=>x&&x.animate([{boxShadow:no,offset:0},{boxShadow:on,offset:.12},{boxShadow:on,offset:.88},{boxShadow:no,offset:1}],{duration:ms}));await sl(ms)}
    else await sl(1800)}catch(e){}}
  i.getAnimations().forEach(a=>a.cancel())}
+/* comparison phone: a whole walk through a workout. Switch between the three options, log every set
+   (weight, reps, effort, done), use the rest timer, move to the next exercise, then start again */
+const LOG_TOUR=[["swap",1],["swap",2],["swap",0],...[0,1,2].flatMap(k=>{const r='.pg.on .srow[data-s="0|'+k+'"] ';return[["tap",r+'[data-step^="w|1"]'],["tap",r+'[data-step^="r|-1"]'],["rpe",r+"select",["8","8.5","9"][k]],["tap",r+"[data-ck]"],["tap",".timer [data-p15]",900],["tap",".timer [data-skip]"]]}),["next"],["reset"]];
+async function logHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r=>setTimeout(r,ms)),off=()=>el.classList.contains("used")||el.__touched||el.__picked;let at="translate(0px,0px) scale(1)",k=0,seen=null;
+ const move=async(to,ms)=>{const a=i.animate([{transform:at},{transform:to}],{duration:ms,easing:"cubic-bezier(.5,0,.2,1)",fill:"forwards"});at=to;await a.finished.catch(()=>{})};
+ const on="0 0 0 3px #fff, 0 0 18px 6px rgba(255,255,255,.55)",no="0 0 0 0 rgba(255,255,255,0)";
+ const glow=(x,ms)=>x&&x.animate([{boxShadow:no,offset:0},{boxShadow:on,offset:.15},{boxShadow:on,offset:.85},{boxShadow:no,offset:1}],{duration:ms});
+ while(el.isConnected&&!off()){await sl(150);
+  const fr=el.querySelector("iframe"),r=el.getBoundingClientRect();
+  if(!fr||!fr.classList.contains("on")||r.bottom<innerHeight*.35||r.top>innerHeight*.65)continue;
+  try{const w=fr.contentWindow,one=s=>[...w.document.querySelectorAll(s)].find(x=>x.getClientRects().length);
+   if(fr!==seen){seen=fr;k=LOG_TOUR.length-1}
+   const[act,sel,arg]=LOG_TOUR[k%LOG_TOUR.length];k++;
+   if(act==="reset"){w.frameGo("log");await sl(1300);continue}
+   const scroll=async(x,y,ms=500)=>{const to=Math.max(0,x.getBoundingClientRect().top+w.scrollY-y);if(Math.abs(to-w.scrollY)>8){w.scrollTo({top:to,behavior:"smooth"});await sl(ms)}};
+   const press=async t=>{const q=t.getBoundingClientRect(),f=fr.getBoundingClientRect(),s=f.width/fr.offsetWidth,p=n.getBoundingClientRect();
+    const to=`translate(${Math.round(f.left+(q.left+q.width/2)*s+2-(p.left+i.offsetLeft+i.offsetWidth/2))}px,${Math.round(f.top+(q.top+q.height/2)*s+11-(p.top+i.offsetTop+i.offsetHeight/2))}px)`;
+    await move(to+" scale(1)",520);if(off())return false;glow(t,700);await move(to+" scale(.74)",140);if(off())return false;return to};
+   const name=async()=>{const x=one(".pg.on .xt");if(!x)return;await scroll(x,330);x.style.borderRadius="14px";x.style.padding="10px";glow(x,1500);glow(x.previousElementSibling,1500);await sl(1500)};
+   if(act==="next"){const t=one("#plnext");if(!t)continue;const to=await press(t);if(!to)break;w.__tour=1;t.click();w.__tour=0;await move(to+" scale(1)",160);await sl(700);await name();await sl(600);continue}
+   const target=act==="swap"?[...w.document.querySelectorAll(".pg.on [data-swap]")][sel]:one(sel);
+   if(!target)continue;
+   if(act==="swap")await scroll(target,520);else if(!sel.startsWith(".timer"))await scroll(target.closest(".srow"),230);
+   const to=await press(target);if(!to)break;
+   if(act==="rpe"){target.value=arg;target.dispatchEvent(new w.Event("input"))}
+   else{const y=w.scrollY;target.click();if(act==="swap")w.scrollTo(0,y)}
+   await move(to+" scale(1)",160);
+   if(act==="swap")await name();else await sl(typeof arg==="number"?arg:sel.startsWith(".timer")?400:320)}catch(e){}}
+ i.getAnimations().forEach(a=>a.cancel())}
 /* phones: every live phone gets the tapping hand beside it */
 function tapHints(){if(!matchMedia("(max-width:899px)").matches)return;const T=(a,e)=>isAr()?a:e;
  document.querySelectorAll(".ch .iph").forEach(el=>{if(el.querySelector(":scope>.tr4-hint"))return;el.insertAdjacentHTML("beforeend",`<span class="tr4-hint" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5V4.8a1.6 1.6 0 0 1 3.2 0V10l5.2 1.1a2 2 0 0 1 1.5 2.3l-.9 5.1a3 3 0 0 1-3 2.500h-3.4a3 3 0 0 1-2.4-1.200l-3.5-4.700a1.6 1.6 0 0 1 2.4-2.100z"/></svg></i><b>${T("تحكّم<br>بالجوال","Tap the<br>phone")}</b></span>`);
@@ -4921,7 +4946,7 @@ function tapHints(){if(!matchMedia("(max-width:899px)").matches)return;const T=(
    setTimeout(press,1600)}
   if(el.closest('[data-k="try"]'))demoHand(el,n);
   if(el.closest('[data-k="coach"]')){n.querySelector("b").innerHTML=T("اضغط وتحكّم<br>بنفسك","Tap and<br>take over");coachHand(el,n)}
-  if(el.closest('[data-k="problem"]')){n.querySelector("b").innerHTML=T("اضغط وتحكّم<br>بنفسك","Tap and<br>take over");demoHand(el,n,LOGDEMO)}
+  if(el.closest('[data-k="problem"]')){n.querySelector("b").innerHTML=T("اضغط وتحكّم<br>بنفسك","Tap and<br>take over");logHand(el,n)}
   const place=()=>{const r=el.getBoundingClientRect();if(!r.width)return;
    const c=el.closest('[data-k="problem"]');if(c){const a=c.querySelector(".pv-c.old .pv-n"),b=c.querySelector(".pv-c.new .pv-n");if(a&&b){const p=a.getBoundingClientRect(),q=b.getBoundingClientRect(),k=r.width/el.offsetWidth;n.style.left=((p.right+q.left)/2-r.left)/k-n.offsetWidth/2+"px";n.style.right="auto";n.style.top=(p.top-r.top)/k-6+"px"}return}const R=innerWidth-r.right,L=r.left,left=L>R+8;n.classList.toggle("lft",left);const o=-Math.max(0,Math.min(86,(left?L:R)-4))+"px";n.style.left=left?o:"auto";n.style.right=left?"auto":o};place();setTimeout(place,1500);setTimeout(place,3000)})}
 function iphInit(){clearInterval(window.__iphiv);ghInit();tapHints();if(!document.querySelector(".iph:not(.gh)"))return;const go=()=>{clearInterval(window.__iphiv);iphScan();window.__iphiv=setInterval(iphScan,600)};
@@ -4935,7 +4960,7 @@ function warmUp(){if(window.__FRAME||window.__warm||(navigator.connection&&navig
 const FR={run:0,t:[]};
 function frameStop(){FR.run++;FR.t.forEach(clearTimeout);FR.t=[]}
 function frameGo(screen){const p=screen.split(":"),k=p[0];frameStop();closeModal();bkClose();stopTimer();if(CX.open)cxToggle(false);
- if(k==="log"){S.view="app";S.tab="today";startWorkout(0,0);window.__pg=1;render();document.documentElement.classList.add("fr-log");setTimeout(()=>scrollTo(0,0),500);return}
+ if(k==="log"){S.view="app";S.tab="today";S.active=null;startWorkout(0,0);window.__pg=1;render();document.documentElement.classList.add("fr-log");setTimeout(()=>scrollTo(0,0),500);return}
  if(k==="ex"||k==="coach"){S.view="app";S.tab="today";if(k==="coach")coachStory();startWorkout(0,0);{const e=S.active.ex[0],r=recommend(e.id,exObj(prog()[0].days[0].ex[0]));e.sets.slice(0,2).forEach((s,j)=>{const g=r.sets[j];if(g&&g.w>0){s.w=String(g.w);s.r=String(parseInt(g.r)||10);s.rpe=j?"9":"8";s.done=true}})}window.__pg=1;render();
   if(k==="coach")document.documentElement.classList.add("fr-coach");
  if(k==="coach")setTimeout(()=>{const e=document.querySelector(".srow");if(e)scrollTo({top:Math.max(0,e.getBoundingClientRect().top+scrollY-260),behavior:"smooth"})},700);else scrollTo(0,0);return}
@@ -6926,10 +6951,10 @@ document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
  /* homepage preview: moving between sections is free; anything that changes data is quietly ignored */
  if(window.__FRAME){const hit=t.closest("button,a,[role=button],input,select,textarea,label,summary");
   if(hit&&hit.matches("[data-cxcam]")){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();frameSnap();return}/* the phones that explain a workout stay on that exercise: no back, no next, no jumping */
-  const stay=/^(coach|log)$/.test(window.__FRAME)&&hit&&hit.matches(window.__FRAME==="log"?"[data-quit],[data-nav],[data-jump]":"[data-quit],[data-jump]");
+  const stay=!window.__tour&&/^(coach|log)$/.test(window.__FRAME)&&hit&&hit.matches(window.__FRAME==="log"?"[data-quit],[data-nav],[data-jump]":"[data-quit],[data-jump]");
   /* after Next or Back in the coach phone, bring the new suggestion into view */
   if(window.__FRAME==="coach"&&hit&&hit.matches("[data-nav]"))setTimeout(()=>{const n=document.querySelector(".pg.on .note");if(n)scrollTo({top:Math.max(0,n.getBoundingClientRect().top+scrollY-230),behavior:"smooth"})},650);
-  if(!hit||(!stay&&!hit.matches("button.vid")&&hit.matches(FRAME_OK)&&!hit.classList.contains("lk"))||(window.__FRAME==="log"&&hit.matches(".srow *,[data-fill],[data-unit],.uex button")))return;
+  if(!hit||(!stay&&!hit.matches("button.vid")&&hit.matches(FRAME_OK)&&!hit.classList.contains("lk"))||(window.__FRAME==="log"&&hit.matches(".srow *,[data-fill],[data-unit],.uex button,.timer button")))return;
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();return}
  if(!isDemo())return;
  {const g=t.closest("[data-go]");if(g&&R.contains(g)&&(g.closest(".b-act")||g.dataset.go==="0,0")&&typeof startWorkout==="function"){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();startWorkout(0,0);return}}
