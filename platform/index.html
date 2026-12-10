@@ -1870,10 +1870,14 @@ html body .ch.ch.ch[data-k="meals"] .ch-in{padding-top:8px!important;margin-top:
 html body .ch.ch.ch[data-k="pricing"] .ch-in{padding-bottom:4px!important}
 }
 html body .plans4 .plan.tier li.pl{font-weight:inherit}
-/* picking books looks like picking a plan: a ring that fills with a red dot */
-html body .pz-ck,html body .pw-ck{width:24px!important;height:24px!important;border-radius:50%!important;border:2px solid rgba(200,195,195,.75)!important;background:rgba(20,18,18,.45)!important}
-html body [aria-pressed="true"] .pz-ck,html body [aria-pressed="true"] .pw-ck{border-color:var(--red)!important;background:radial-gradient(circle,var(--red) 0 5.5px,#fff 6.5px)!important}
+/* picking books looks exactly like picking a plan: same ring, same red frame */
+html body .pz-ck,html body .pw-ck{width:22px!important;height:22px!important;border-radius:50%!important;border:2px solid rgba(128,120,120,.55)!important;background:none!important;box-sizing:border-box!important}
+html body [aria-pressed="true"] .pz-ck,html body [aria-pressed="true"] .pw-ck{border-color:var(--red)!important;background:radial-gradient(circle,var(--red) 0 5px,transparent 6px)!important}
 html body .pz-ck::after,html body .pw-ck::after{content:none!important}
+html body .ml-bd .pw-bkc>button,html body .pzk .pzt{border-width:1px!important;border-radius:20px!important}
+html body .ml-bd .pw-bkc>button[aria-pressed="true"],html body .pzk .pzt[aria-pressed="true"]{border-color:var(--red)!important;box-shadow:0 0 0 1px var(--red)!important}
+.home-cart{display:grid;gap:10px;margin-top:6px}.home-cart .hint{text-align:center;margin:0}
+@media(max-width:899px){html body .ch.ch[data-k="pricing"] .pk-co{display:none!important}}
 /* phones: the try-it text comes first, the phone under it */
 @media(max-width:899px){html body .ch.ch.ch[data-k="try"] .tr4{display:flex!important;flex-direction:column!important}html body .ch.ch.ch[data-k="try"] .tr4>.tr4-t{order:1!important}html body .ch.ch.ch[data-k="try"] .tr4>.tr4-p{order:2!important}}
 .iph-img{position:absolute;top:50px;left:0;width:393px;height:calc(100% - 50px);object-fit:cover;object-position:top;display:block}
@@ -4438,17 +4442,29 @@ document.addEventListener("click",e=>{const box=e.target.closest&&e.target.close
 /* bundle picker under the book covers on phones: the same boxes as the payment page */
 const MLB={per:2,sel:[]};
 const mlbPlus=()=>{const s=S.user&&S.user.sub;return!!(s&&s.access&&s.tier==="plus"&&s.plan==="y")};
-function mlbHTML(){const T=(a,e)=>isAr()?a:e,plus=mlbPlus(),n=MLB.sel.length,all=n===PACKS.length,sar=t("sar"),per=MLB.per;
+let HOME={tier:"plus",plan:"y"};const CARTK="ohs.cart";
+function homeCart(){const T=(a,e)=>isAr()?a:e,n=MLB.sel.length,keep=[PW,PWB];
+ PW=HOME;PWB={per:MLB.per,sel:MLB.sel.slice()};const bill=pwBill(false,true);[PW,PWB]=keep;
+ const p=TIERP[HOME.tier][HOME.plan],solo=(n===PACKS.length?bunPr(MLB.per,false):MLB.sel.reduce((a,id)=>a+pkPrice(id,MLB.per,false),0))+(UPD&&n?(n===PACKS.length?UPB:n*UPA):0);
+ return`<div class="home-cart">${bill}<button type="button" class="btn btn-r block lg" data-cartgo>${n?T("ابدأ التجربة وادفع الكتب","Start the trial and pay for the books"):T("ابدأ تجربتي المجانية","Start my free trial")}</button>
+ <p class="hint">${T(`بعد 14 يوم ينسحب ${p} ريال، ونذكّرك قبلها. عندك كود خصم؟ تحطه في صفحة الدفع.`,`After 14 days you're charged ${p} SAR. We'll remind you first. Have a code? Add it on the payment page.`)}</p>
+ ${n?`<button type="button" class="btn btn-o block" data-mlbgo>${T(`الكتب بس بدون اشتراك · ${solo} ${t("sar")}`,`Just the books, no plan · ${solo} ${t("sar")}`)}</button>`:""}</div>`}
+const cartDraw=()=>document.querySelectorAll(".ml-bd").forEach(b=>b.innerHTML=mlbHTML());
+function cartGo(){const c={tier:HOME.tier,plan:HOME.plan,per:MLB.per,sel:MLB.sel.slice(),upd:UPD,at:Date.now()};try{localStorage.setItem(CARTK,JSON.stringify(c))}catch(e){}
+ stopDeck();curtain(()=>{if(needPay()){S.view="app";save();render();scrollTo(0,0);return}onboard();if(S.ob&&S.ob.d){Object.assign(S.ob.d,{tier:c.tier,plan:c.plan,bkp:c.per});if(!SB.on)S.ob.d.bk=c.sel;save()}})}
+function cartTake(){try{const c=JSON.parse(localStorage.getItem(CARTK)||"null");if(!c)return;localStorage.removeItem(CARTK);if(Date.now()-c.at>864e5)return;PW={tier:c.tier,plan:c.plan};PWB={per:c.per,sel:(c.sel||[]).filter(id=>PACKS.some(p=>p.id===id))};UPD=!!c.upd}catch(e){}}
+function mlbHTML(){const T=(a,e)=>isAr()?a:e,plus=mlbPlus()||(!subOk()&&HOME.tier==="plus"&&HOME.plan==="y"),n=MLB.sel.length,all=n===PACKS.length,sar=t("sar"),per=MLB.per;
  const pp=id=>pkPrice(id,per,plus),sum=PACKS.reduce((t,p)=>t+pkPrice(p.id,per,false),0),bun=bunPr(per,plus),total=(all?bun:MLB.sel.reduce((t,id)=>t+pp(id),0))+(UPD&&n?(all?UPB:n*UPA):0);
  return`<p class="eyebrow">${T("اجمعها ووفّر","Bundle and save")}</p><p class="hint">${T("اختر كتاب أو أكثر وادفع مرة وحدة. الأربعة كلها بخصم.","Pick one or more books and pay once. All four come at a discount.")}</p>
  <div class="seg pw-seg" role="group">${[[2,T("سنة","1 year")],[3,T("مدى الحياة","Lifetime")]].map(([k,l])=>`<button type="button" data-mlbper="${k}" aria-pressed="${per===k}">${l}</button>`).join("")}</div>
  <div class="pw-bks">${PACKS.map(p=>`<div class="pw-bkc"><button type="button" data-mlbk="${p.id}" aria-pressed="${MLB.sel.includes(p.id)}"><span class="pw-ck" aria-hidden="true"></span><img src="${PCOV[p.id]}" alt="" loading="lazy"><b>${esc(pkNm(p))}</b><small><span class="num">${pp(p.id)}</span> ${sar}</small></button></div>`).join("")}</div>
  <button type="button" class="pw-all" data-mlball aria-pressed="${all}"><span class="pw-ck" aria-hidden="true"></span><span><b>${T("الأربعة كلها","All four")}</b><small>${T("خصم إضافي لما تاخذها كلها","Extra discount when you take all")}</small></span><span class="pw-allp"><span><b class="num">${bun}</b> ${sar}</span><span><s class="num">${sum}</s> <em class="chip r">${T("وفّر","Save")} ${Math.round((1-bun/sum)*100)}%</em></span></span></button>
  ${updCard("data-mlbu")}
- <button type="button" class="btn btn-r block lg" data-mlbgo>${n?T(`ادفع ${total} ${sar}`,`Pay ${total} ${sar}`):T("اختر الكتب أول","Pick your books first")}</button>`}
+ ${subOk()?`<button type="button" class="btn btn-r block lg" data-mlbgo>${n?T(`ادفع ${total} ${sar}`,`Pay ${total} ${sar}`):T("اختر الكتب أول","Pick your books first")}</button>`:homeCart()}`}
 document.addEventListener("click",e=>{const box=e.target.closest&&e.target.closest(".ml-bd");if(!box)return;const b=e.target.closest("button");if(!b)return;
  if(b.dataset.mlbper)MLB.per=+b.dataset.mlbper;else if(b.dataset.mlbk){const id=b.dataset.mlbk;MLB.sel=MLB.sel.includes(id)?MLB.sel.filter(x=>x!==id):MLB.sel.concat(id)}
  else if(b.hasAttribute("data-mlball"))MLB.sel=MLB.sel.length===PACKS.length?[]:PACKS.map(p=>p.id);else if(b.hasAttribute("data-mlbu"))UPD=!UPD;
+ else if(b.hasAttribute("data-cartgo")){cartGo();return}
  else if(b.hasAttribute("data-mlbgo")){if(!MLB.sel.length){box.querySelector(".pw-bks").scrollIntoView({behavior:"smooth",block:"center"});toast(isAr()?"اختر الكتب اللي تبيها أول":"Pick the books you want first");return}payGo({kind:"packs",items:MLB.sel.map(id=>({id,per:MLB.per,upd:UPD}))});return}
  box.innerHTML=mlbHTML()});
 function sMeals(){const ar=isAr(),T=(a,e)=>ar?a:e;
@@ -4728,7 +4744,7 @@ function tiersHTML(){const ar=isAr(),T=(a,e)=>ar?a:e,sar=t("sar"),f=n=>n.toLocal
 /* the summary under the two plans follows the picked plan and period */
 function planSum(w){const c=w.querySelector(".plan.sel"),bl=w.querySelector("[data-bill].on"),btn=w.querySelector(".pk-co [data-startplan]");if(!c||!bl||!btn)return;const ar=isAr(),k=c.dataset.pick,md=bl.dataset.bill;
  w.querySelector(".pk-sum span").textContent=(ar?"باقة ":"")+(k==="plus"?"Plus":(ar?"عادي":"Standard"))+" · "+(md==="y"?(ar?"سنوي":"Yearly"):(ar?"شهري":"Monthly"));
- w.querySelector(".pk-sum b").textContent=TIERP[k][md].toLocaleString("en")+" "+t("sar")+" / "+(md==="y"?(ar?"سنة":"year"):(ar?"شهر":"month"));btn.dataset.tier=k;btn.dataset.startplan=md}
+ w.querySelector(".pk-sum b").textContent=TIERP[k][md].toLocaleString("en")+" "+t("sar")+" / "+(md==="y"?(ar?"سنة":"year"):(ar?"شهر":"month"));btn.dataset.tier=k;btn.dataset.startplan=md;HOME={tier:k,plan:md};cartDraw()}
 /* nav + menu */
 function mjNav(){const ar=isAr(),T=(a,e)=>ar?a:e;const ks=CH().map(x=>x[0]),it=[["try",T("جرّب","Try")],["library",T("المكتبة","Library")],["plan",T("الخطة","Plan")],["pricing",T("الاشتراك","Pricing")]].map(x=>[ks.indexOf(x[0]),x[1]]);
  return`<nav class="tb4-nav" aria-label="${T("الأقسام","Sections")}">${it.map(x=>`<button data-ch="${x[0]}">${x[1]}</button>`).join("")}<a class="ostore" href="https://onehardset.com" target="_blank" rel="noopener">${T("المتجر","Store")} ↗</a></nav>`}
@@ -4781,7 +4797,7 @@ function mjCursor(){
  (function f(){rx+=(x-rx)*.18;ry+=(y-ry)*.18;r.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(f)})();
 }
 
-function site(){return preloader()+topbar()+dots()+mjMenu()+`<main id="main" class="deck">${sHook()}${sAgent()}${sProblem()}${sCoach()}${sPlan()}${sDay()}${sTry()}${sLib()}${sFuel()}${sRecipes()}${matchMedia("(max-width:899px)").matches?sSubs()+sMeals():sMeals()+sSubs()}${sStore()}${sStart()}</main>`}
+function site(){HOME={tier:"plus",plan:"y"};return preloader()+topbar()+dots()+mjMenu()+`<main id="main" class="deck">${sHook()}${sAgent()}${sProblem()}${sCoach()}${sPlan()}${sDay()}${sTry()}${sLib()}${sFuel()}${sRecipes()}${matchMedia("(max-width:899px)").matches?sSubs()+sMeals():sMeals()+sSubs()}${sStore()}${sStart()}</main>`}
 
 /* ---------- interactive bits ---------- */
 let demoReps=[10,10,9];
@@ -6327,7 +6343,7 @@ let PW={tier:"plus",plan:"y"};let PWB={per:2,sel:[]};const PWBK="ohs.pwbooks",PW
 const pwcKey=()=>JSON.stringify([PW.tier,PW.plan,PWB.per,UPD,PWB.sel.slice().sort()]),pwcOn=()=>!!(PWC.code&&!PWC.bad&&PWC.key===pwcKey());
 const pwPlanP=()=>pwcOn()&&PWC.plan?PWC.plan.amount:TIERP[PW.tier][PW.plan];
 const pwbTotal=()=>{if(pwcOn()&&PWC.books&&PWB.sel.length)return PWC.books.amount;const plus=PW.tier==="plus"&&PW.plan==="y",n=PWB.sel.length,all=n===PACKS.length,u=UPD&&n?(all?UPB:n*UPA):0;if(all)return bunPr(PWB.per,plus)+u;return PWB.sel.reduce((t,id)=>t+pkPrice(id,PWB.per,plus),0)+u};
-function pwBill(bad){const T=(a,e)=>isAr()?a:e,plus=PW.tier==="plus"&&PW.plan==="y",n=PWB.sel.length,all=n===PACKS.length,sar=t("sar");
+function pwBill(bad,noCode){const T=(a,e)=>isAr()?a:e,plus=PW.tier==="plus"&&PW.plan==="y",n=PWB.sel.length,all=n===PACKS.length,sar=t("sar");
  const pp=id=>pkPrice(id,PWB.per,plus),sum=PWB.sel.reduce((t,id)=>t+pp(id),0),full=PWB.sel.reduce((t,id)=>t+pkPrice(id,PWB.per,false),0),bun=bunPr(PWB.per,plus);
  const books=all?bun:sum,updA=UPD&&n?(all?UPB:n*UPA):0,p=pwPlanP(),p0=TIERP[PW.tier][PW.plan],now=(n?pwbTotal():0)+(bad?p:0),bOff=n&&pwcOn()&&PWC.books?PWC.books.base-PWC.books.amount:0;
  const row=(l,v,sub,old)=>`<div><span>${l}${sub?`<small>${sub}</small>`:""}</span><b><span class="num">${v}</span> ${sar}${old?` <s class="num">${old}</s>`:""}</b></div>`;
@@ -6337,7 +6353,7 @@ function pwBill(bad){const T=(a,e)=>isAr()?a:e,plus=PW.tier==="plus"&&PW.plan===
   ${n?row(T("كتب الوصفات","Recipe books")+` (${n}) · `+(PWB.per===3?T("مدى الحياة","Lifetime"):T("سنة","1 year")),books,T("تندفع اليوم","Paid today"),books<full?full:0):""}
   ${n&&UPD?row(T("تحديثات المستقبل","Future updates")+` (${UPA} × ${n})`,updA,T("تندفع اليوم","Paid today"),0):""}
   ${bOff?row(T("خصم الكود على الكتب","Code discount on books")+": "+esc(PWC.code),"−"+bOff,"",0):""}
-  ${!bad?`<div class="pw-code"><input id="pw-code" class="ltr" placeholder="${T("كود خصم (اختياري)","Discount code (optional)")}" value="${esc(PWC.code||(S.ob&&S.ob.d&&S.ob.d.code)||"")}" autocomplete="off" autocapitalize="characters"><button class="btn btn-o sm" data-pwcode>${T("تطبيق","Apply")}</button></div>${PWC.bad?`<small class="pw-cbad">${T("الكود غير صالح لهذا الطلب","This code isn't valid for this order")}</small>`:pwcOn()?`<small class="pw-cok">${T("تم تطبيق الكود","Code applied")} ✓</small>`:PWC.code?`<small class="hint">${T("اضغط تطبيق مرة ثانية بعد تغيير الطلب","Press Apply again after changing your order")}</small>`:""}`:""}
+  ${!bad&&!noCode?`<div class="pw-code"><input id="pw-code" class="ltr" placeholder="${T("كود خصم (اختياري)","Discount code (optional)")}" value="${esc(PWC.code||(S.ob&&S.ob.d&&S.ob.d.code)||"")}" autocomplete="off" autocapitalize="characters"><button class="btn btn-o sm" data-pwcode>${T("تطبيق","Apply")}</button></div>${PWC.bad?`<small class="pw-cbad">${T("الكود غير صالح لهذا الطلب","This code isn't valid for this order")}</small>`:pwcOn()?`<small class="pw-cok">${T("تم تطبيق الكود","Code applied")} ✓</small>`:PWC.code?`<small class="hint">${T("اضغط تطبيق مرة ثانية بعد تغيير الطلب","Press Apply again after changing your order")}</small>`:""}`:""}
   <div class="tot"><span>${T("تدفع اليوم","Due today")}</span><b><span class="num">${now}</span> ${sar}</b></div>
   ${bad?"":`<div class="lat"><span>${T("بعد 14 يوم","After 14 days")}</span><b><span class="num">${p}</span> ${sar}</b></div>`}
  </div>`}
@@ -6360,7 +6376,7 @@ try{if(new URLSearchParams(location.search).get("ms")==="1"){window.__subWait=1;
 function pwBack(){const u=S.user||{},c=S.calc||{};window.__pwShow=0;S.ob={step:1,d:{name:u.name||"",email:u.email||"",sex:u.sex||c.sex||"m",age:u.age||c.age||28,h:u.h||c.h||175,w:u.w||c.w||82,bf:u.bf||"",act:c.act||2,exp:u.exp||2,goal:u.goal||c.goal||"recomp",split:u.split||"ul",splitPicked:1,wp:u.wp||0,plan:u.plan||"y",pay:u.pay||"mada",tier:u.tier||"plus",bk:[],bkp:2,xd:0,seen:{},phone:"",code:"",agree:false,__setup:1,__sb:1}};S.view="signup";save();render();scrollTo(0,0)}
 function payWall(){const T=(a,e)=>isAr()?a:e;
  if(!window.__subChecked&&!(S.user&&S.user.sub))return`<div class="pw"><div class="pw-in"><p class="hint">${T("نتحقق من اشتراكك…","Checking your plan…")}</p></div></div>`;
- const st=S.user.sub&&S.user.sub.status;const bad=st==="canceled"||st==="expired";
+ const st=S.user.sub&&S.user.sub.status;const bad=st==="canceled"||st==="expired";cartTake();
  const tiers=[["std",T("عادي","Standard"),T("البرنامج وفيديو لكل تمرين وتسجيل أوزانك وعدّاتك","Program, form videos, and logging your weights and reps")],["plus","Plus",T("كل شي في العادي + الغول يجاوبك ويقرأ صور وجباتك + يعدّل خطتك حسب أدائك + السعرات والماكروز + خصم على الكتب مع السنوي","Everything in Standard + Al-Ghoul that adapts your plan + calories and macros + book discounts on yearly")]];
  const p=pwPlanP();const FT=planFt();
  const pwSt=ob("steps"),pwChrome=bad||S.demo?"":`<div class="pw-chrome"><header class="ob-top"><button class="brand" data-site aria-label="ONEHARDSET"><span class="wm">${LOGOSVG}</span></button><div style="display:flex;gap:6px">${themeBtn()}<button class="ibtn t" data-lang>${isAr()?"EN":"ع"}</button></div></header><div class="ob-steps" aria-label="${T("خطوات التسجيل","Signup steps")}">${pwSt.map((s,i)=>`<div class="${i<pwSt.length-1?"done":"cur"}"><i></i><span>${s}</span></div>`).join("")}</div></div>`;
