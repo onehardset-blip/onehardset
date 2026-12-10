@@ -4586,7 +4586,8 @@ function mjBind(){try{mlInit()}catch(e){console.warn("ml",e)}try{fuelAnim()}catc
  /* videos: play only while their chapter is on screen */
  const vs=[...document.querySelectorAll("video[data-mjv]")];
  if(vs.length){const live=v=>{const c=v.closest(".ch");if(!c)return false;const cs=getComputedStyle(c);if(cs.visibility==="hidden"||+cs.opacity<.5)return false;const r=c.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};
-  G.vv=setInterval(()=>{if(!vs[0].isConnected){clearInterval(G.vv);return}vs.forEach(v=>{const q=v.getBoundingClientRect(),on=live(v)&&q.bottom>0&&q.top<innerHeight;if(on){if(!v.src)v.src=v.dataset.mjv;if(v.paused)v.play().catch(()=>{})}else if(!v.paused)v.pause()})},700)}
+  /* each timer stops itself only: an older one used to cancel its replacement after a re-render, leaving still posters */
+  clearInterval(G.vv);const vv=G.vv=setInterval(()=>{if(!vs[0].isConnected){clearInterval(vv);return}vs.forEach(v=>{const q=v.getBoundingClientRect(),on=live(v)&&q.bottom>0&&q.top<innerHeight;if(on){if(!v.src)v.src=v.dataset.mjv;v.muted=true;if(v.paused)v.play().catch(()=>{})}else if(!v.paused)v.pause()})},700)}
 }
 function mjCursor(){
  if(document.getElementById("mcd")||!matchMedia("(hover:hover) and (pointer:fine)").matches||RM())return;
