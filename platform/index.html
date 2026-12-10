@@ -1854,6 +1854,12 @@ html body .px.px>div>small,html body .px.px>div>b{display:block;width:100%;text-
 /* RPE looks like the weight and reps steppers: a grey box, value in the middle, a plus on the left that opens the list */
 html body .srow.srow select{height:46px;border:0;border-radius:14px;background-color:var(--bg-2);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 2v12M2 8h12' stroke='%238d8888' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:14px 14px;background-position:14px 50%;padding:0 34px;text-align:center;text-align-last:center;font-size:17px;font-weight:600;color:var(--ink)}
 html body .srow.srow select:has(option[value=""]:checked){color:var(--faint);font-weight:400}
+/* progress page: sets per muscle */
+.mg-rows{display:grid;gap:12px}
+.mg-row{display:grid;grid-template-columns:76px minmax(0,1fr) 30px;gap:10px;align-items:center;font-size:13.5px}
+.mg-row i{display:block;height:10px;border-radius:99px;background:var(--bg-3);overflow:hidden}
+.mg-row b{display:block;height:100%;border-radius:99px;background:var(--red)}
+.mg-row em{font-style:normal;font-weight:700;text-align:end}
 /* phones: the try-it text comes first, the phone under it */
 @media(max-width:899px){html body .ch.ch.ch[data-k="try"] .tr4{display:flex!important;flex-direction:column!important}html body .ch.ch.ch[data-k="try"] .tr4>.tr4-t{order:1!important}html body .ch.ch.ch[data-k="try"] .tr4>.tr4-p{order:2!important}}
 .iph-img{position:absolute;top:50px;left:0;width:393px;height:calc(100% - 50px);object-fit:cover;object-position:top;display:block}
@@ -3779,7 +3785,7 @@ function nextPos(){const td=trainingDays();for(const p of td)if(!isDone(p.wi,p.d
 const BASE=[[/Hack Squat|Machine Squat|Belt Squat/,110],[/Leg Press(?! Calf)/,200],[/Squat/,90],[/RDL/,90],[/Smith Machine Press|Barbell Press|Bench/,75],[/Machine Press|Chest Press/,70],[/DB Press|Dumbbell Chest/,30],[/Shoulder Press/,26],[/Row/,70],[/Pulldown|Pull-Around|Pull-In/,60],[/Pull-?Up|Dip|Pushup|Push Up|Leg Raise|Hyperextension|Nordic|Vacuum|Plank|Rollout|Twist|Bicycle/,0],[/Lateral Raise|Y-Raise/,10],[/Curl(?!.*Leg)/,16],[/Leg Curl/,50],[/Leg Extension/,60],[/Calf/,90],[/Adduction|Abduction/,60],[/Triceps|Skull|French|JM|Kickback|Pressdown/,28],[/Crunch/,40],[/Flye|Pec Deck|Crossover/,45],[/Face Pull|Reverse/,25],[/Shrug/,60],[/Lunge|Split Squat|Step/,24],[/Pullover|Prayer/,35]];
 function baseW(id){const n=NE(id);for(const[r,w]of BASE)if(r.test(n))return w;return 30}
 function seed(){
- S.logs={};S.sessions=[];const P=prog();let d=addDays(today(),-22);
+ S.logs={};S.sessions=[];const P=prog();let d=addDays(today(),-21);/* so the third week sits fully inside the last 7 days */
  for(let wi=0;wi<3;wi++){P[wi].days.forEach((day,di)=>{d=addDays(d,1);if(day.r)return;let vol=0;
   day.ex.forEach(a=>{const ex=exObj(a);const id=chosen(ex);const rx=parseReps(ex.reps);if(rx.timed)return;const n=parseInt(ex.sets)||3;
    let w=baseW(id),reps=[];const prev=(S.logs[id]||[]).slice(-1)[0];
@@ -4013,7 +4019,7 @@ function go2(view,tab){S.view=view;if(tab)S.tab=tab;save();render();scrollTo({to
 function demoFill(){if(!(S.sessions||[]).some(s=>s.demo)||!S.cut)return;if(S.demo&&S.user&&!S.user.sub)S.user.tier="plus";S.daily=S.daily||{};S.cut.st=S.cut.st||{};
  const tg=dkTargets(),sg=S.cut.stepGoal||10000;
  for(let i=0;i<14;i++){const d=addDays(today(),-i),off=i%4===3;if(!S.daily[d])S.daily[d]=i?{cal:tg.kcal+(off?390:(i*37)%130-60),pro:tg.pro+(off?-28:(i*7)%12-4),carb:tg.carb+(off?40:(i*11)%24-12),fat:tg.fat+(off?14:(i*5)%10-5),t:""}:{cal:1840,pro:164,carb:170,fat:55,t:""};if(!S.cut.st[d])S.cut.st[d]=i?(i%3===2?6200+(i*397)%2400:sg+(i*311)%2300):4864}}
-function enterDemo(){S.demo=true;if(!S.user){S.user={name:T("فيصل","Faisal"),split:"ul",wp:0,trial:addDays(today(),-3)};seed()}demoFill();S.view="app";S.tab=S.tab&&S.tab!=="site"?S.tab:"today";save();render();scrollTo({top:0})}
+function enterDemo(){S.demo=true;if(!S.user){S.user={name:T("فيصل","Faisal"),split:"ul",wp:0,trial:addDays(today(),-3)};seed()}else if(!S.user.sub&&(S.sessions||[]).length&&S.sessions.every(s=>s.demo)&&S.sessions[S.sessions.length-1].d<addDays(today(),-4))seed();demoFill();S.view="app";S.tab=S.tab&&S.tab!=="site"?S.tab:"today";save();render();scrollTo({top:0})}
 
 
 /* =====================================================================
@@ -5173,7 +5179,7 @@ function vProgress(){const ids=Object.keys(S.logs).map(Number).filter(id=>S.logs
  ${selEx!=null?lineChart(S.logs[selEx]):`<div class="empty">${t("no_hist")}</div>`}
  ${selEx!=null?`<div class="tbl-w" style="margin-top:12px"><table class="tbl num"><thead><tr><th>${t("date")}</th><th>${t("week")}</th><th>${t("best")}</th><th>e1RM</th></tr></thead><tbody>${S.logs[selEx].slice().reverse().map(h=>{const b=h.sets.reduce((a,s)=>e1(s.w,s.r,s.rpe||9)>e1(a.w,a.r,a.rpe||9)?s:a,h.sets[0]);return`<tr><td>${h.d}</td><td>${prog()[h.wi]?prog()[h.wi].w:h.wi+1}</td><td class="ltr">${fmt(b.w)} × ${b.r}</td><td><b>${fmt(e1(b.w,b.r,b.rpe||9),1)}</b></td></tr>`}).join("")}</tbody></table></div>`:""}</div>
  <div class="card"><h3 class="h3" style="margin-bottom:12px">${t("weekvol")}</h3>${barChart(wk)}</div>
- <div class="card"><h3 class="h3">${T("مجموعات آخر 7 أيام لكل عضلة","Sets per muscle, last 7 days")}</h3><p class="hint" style="margin-bottom:14px">${T("الهدف الشائع للتضخيم: 10–20 مجموعة أسبوعيًا لكل عضلة.","Common hypertrophy target: 10–20 weekly sets per muscle.")}</p><div class="mbars">${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([g,v])=>`<div class="mbar"><span>${MGN[g][isAr()?1:0]}</span><i><b style="width:${v/mx*100}%"></b></i><em class="num">${v}</em></div>`).join("")}</div></div>`}
+ <div class="card"><h3 class="h3">${T("مجموعات آخر 7 أيام لكل عضلة","Sets per muscle, last 7 days")}</h3><p class="hint" style="margin-bottom:14px">${T("الهدف الشائع للتضخيم: 10–20 مجموعة أسبوعيًا لكل عضلة.","Common hypertrophy target: 10–20 weekly sets per muscle.")}</p><div class="mg-rows">${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([g,v])=>`<div class="mg-row"><span>${MGN[g][isAr()?1:0]}</span><i><b style="width:${v/mx*100}%"></b></i><em class="num">${v}</em></div>`).join("")}</div></div>`}
 const chartDefs=`<defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" style="stop-color:var(--red);stop-opacity:.22"/><stop offset="1" style="stop-color:var(--red);stop-opacity:0"/></linearGradient></defs>`;
 function lineChart(h){const pts=h.map(x=>Math.max(...x.sets.map(s=>e1(s.w,s.r,s.rpe||9))));const W=innerWidth<600?360:720,H=innerWidth<600?200:240,pad=40;
  const mx=Math.max(...pts)*1.04,mn=Math.min(...pts)*.94;const n=pts.length;const x=i=>pad+(n===1?(W-2*pad)/2:i*(W-2*pad)/(n-1)),y=v=>H-30-(v-mn)/(mx-mn||1)*(H-64);
