@@ -1828,12 +1828,12 @@ html[dir=rtl] .plan.tier .price{justify-content:flex-end}
 .gh-c{top:218px!important;transform-origin:0 100%;transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1)}
 .iph.gh:not(.open) .gh-c{opacity:0;transform:scale(.12);pointer-events:none}
 .iph.gh:not(.open) .iph-img{filter:brightness(.85)}
-.gh-orb{position:absolute;left:18px;bottom:94px;z-index:2;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;pointer-events:auto;transition:opacity .3s}
-.gh-orb .cx-orb{--s:62px;display:block}
+.gh-orb{position:absolute;left:15px;top:702px;width:60px;height:60px;z-index:2;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;pointer-events:auto;transition:opacity .3s}
 .iph.gh.open .gh-orb{opacity:0;pointer-events:none}
 .gh-nt{position:absolute;left:10px;right:10px;top:60px;z-index:4;display:flex;gap:11px;align-items:flex-start;padding:12px 14px;border-radius:22px;background:rgba(48,42,42,.94);color:#f7f5f5;box-shadow:0 18px 40px -14px rgba(0,0,0,.7);opacity:0;transform:translateY(-130%);transition:opacity .4s,transform .55s cubic-bezier(.2,.9,.3,1);pointer-events:none}
 .gh-nt.in{opacity:1;transform:none}
-.gh-nt img{flex:none;width:34px;height:34px;padding:5px;box-sizing:border-box;border-radius:9px;background:#141111;object-fit:contain}
+.gh-nt .gh-ic{flex:none;width:36px;height:36px;border-radius:9px;background:#141111;display:grid;place-items:center}
+.gh-nt .gh-ic s{display:block;width:28px;height:19px;background:url(a/a89c83786d231c9c.webp) top center/28px auto no-repeat}
 .gh-nt b{display:block;font-size:14.5px}.gh-nt p{margin:2px 0 0;font-size:13px;line-height:1.5;opacity:.8}
 .gh-h{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
 .gh-h i{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9a9a,#c9121a 60%,#5c070b);box-shadow:0 0 18px rgba(var(--rgb),.55)}
@@ -4775,7 +4775,7 @@ function iph(screen,touch){const lite=iphLite();return`<div class="iph${touch?" 
 const XP=["Cuffed Behind-The-Back Lateral Raise","Cross-Body Cable Y-Raise","DB Lateral Raise"];
 function ghPhone(){const ar=isAr(),T=(a,e)=>ar?a:e,sc=agentScenes(ar),q=[T("صوّر وجبتي","Photo my meal"),T("مشيت 8000 خطوة","I walked 8000 steps"),T("وش آكل الليلة؟","What do I eat tonight?")];
  return iph("today").replace('class="iph','class="iph gh').replace(/<img[^>]*iph-img[^>]*>/,"").replace('<div class="iph-in">',`<div class="iph-in"><img class="iph-img" loading="lazy" decoding="async" src="${iphShot("today")}" alt="">
- <button type="button" class="gh-orb" aria-label="${T("افتح الغول","Open Al-Ghoul")}"><span class="cx-orb"><i></i><i></i><i></i></span></button>
+ <button type="button" class="gh-orb" aria-label="${T("افتح الغول","Open Al-Ghoul")}"></button>
  <div class="gh-c" dir="${ar?"rtl":"ltr"}"><div class="gh-h"><i></i><div><b>${T("الغول","Al-Ghoul")}</b><small>${T("تجربة، اضغط أو اكتب","Demo: tap or type")}</small></div></div>
  <button type="button" class="gh-try">${T("جرّب بنفسك","Try it yourself")}</button>
  <div class="gh-m" data-lenis-prevent><div class="gh-b a">${T("هلا، أنا الغول. اختر سؤال من تحت أو اكتب لي.","Hi, I am Al-Ghoul. Pick a question below or type.")}</div></div>
@@ -4807,7 +4807,7 @@ function ghInit(){document.querySelectorAll(".iph.gh:not(.xp)").forEach(el=>{if(
  el.__open=()=>el.classList.add("open");
  el.querySelector(".gh-orb").onclick=()=>{el.__open();takeOver()};
  /* the app's reminders drop in above the chat */
- const nts=agentNotifs(ar);let nk=0;const note=()=>{if(!el.isConnected){clearInterval(niv);return}const r=el.getBoundingClientRect();if(r.bottom<innerHeight*.3||r.top>innerHeight*.7)return;const x=nts[nk++%nts.length],d=document.createElement("div");d.className="gh-nt";d.dir=ar?"rtl":"ltr";d.innerHTML=`<img src="${MONO}" alt=""><div><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div>`;el.querySelector(".iph-in").appendChild(d);setTimeout(()=>d.classList.add("in"),40);setTimeout(()=>{d.classList.remove("in");setTimeout(()=>d.remove(),600)},3900)};
+ const nts=agentNotifs(ar);let nk=0;const note=()=>{if(!el.isConnected){clearInterval(niv);return}const r=el.getBoundingClientRect();if(r.bottom<innerHeight*.3||r.top>innerHeight*.7)return;const x=nts[nk++%nts.length],d=document.createElement("div");d.className="gh-nt";d.dir=ar?"rtl":"ltr";d.innerHTML=`<i class="gh-ic"><s></s></i><div><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div>`;el.querySelector(".iph-in").appendChild(d);setTimeout(()=>d.classList.add("in"),40);setTimeout(()=>{d.classList.remove("in");setTimeout(()=>d.remove(),600)},3900)};
  const niv=setInterval(note,5200);setTimeout(note,2200);
  const takeOver=()=>{el.__open();if(!auto)return;auto=false;run++;el.classList.remove("auto");box.innerHTML=hello;box.setAttribute("aria-live","polite");inp.value=""};
  el.querySelector(".gh-try").onclick=takeOver;
