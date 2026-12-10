@@ -1696,6 +1696,7 @@ html.cin #mcd,html.cin #mcr{opacity:1}
 #mcr.h{width:64px;height:64px;margin:-32px 0 0 -32px}
 #mcr.p{width:76px;height:76px;margin:-38px 0 0 -38px;background:var(--red);border-radius:50%;mix-blend-mode:normal}#mcr.p i{opacity:0}#mcr.p b{opacity:1}
 #mcr.t{width:3px;height:28px;margin:-14px 0 0 -1px;background:var(--red)}#mcr.t i{display:none}
+#mcr.s{width:8px;height:8px;margin:-4px 0 0 -4px;transition:none}
 #mcr.d{transform:scale(.8)}
 /* try chapter */
 .try4{background:#191717}
@@ -5101,7 +5102,7 @@ function mjCursor(){
  const d=document.createElement("div");d.id="mcd";const r=document.createElement("div");r.id="mcr";r.innerHTML="<i></i><i></i><i></i><i></i><b></b>";document.body.append(d,r);
  const H=document.documentElement,lb=r.querySelector("b");H.classList.add("hc");
  let x=0,y=0,rx=0,ry=0,seen=0,cls="";
- addEventListener("mousemove",e=>{x=e.clientX;y=e.clientY;if(!seen){seen=1;rx=x;ry=y;H.classList.add("cin")}d.style.transform=`translate(${x}px,${y}px)`;
+ addEventListener("mousemove",e=>{x=e.clientX;y=e.clientY;if(!seen){seen=1;rx=x;ry=y;H.classList.add("cin")}else if(e.target.tagName!=="IFRAME"&&!H.classList.contains("cin"))H.classList.add("cin");d.style.transform=`translate(${x}px,${y}px)`;
   const t=e.target;let c="",l="";const q=s=>t.closest&&t.closest(s);
   if(q("input,textarea"))c="t";
   else if(q(".mjp .scr")){c="p";l="TAP"}
@@ -5109,6 +5110,8 @@ function mjCursor(){
   else if(q("a,button,summary,label,.lt,.plan"))c="h";
   if(c!==cls){r.className=c+(r.classList.contains("d")?" d":"");cls=c}lb.textContent=l});
  document.addEventListener("mouseleave",()=>H.classList.remove("cin"));document.addEventListener("mouseenter",()=>{if(seen)H.classList.add("cin")});
+ /* a framed screen takes the mouse over: hide ours there, and grow back from a dot on the way out */
+ let inside=0;addEventListener("mouseover",e=>{if(e.target.tagName==="IFRAME"){inside=1;H.classList.remove("cin")}else if(inside){inside=0;x=rx=e.clientX;y=ry=e.clientY;d.style.transform=`translate(${x}px,${y}px)`;r.classList.add("s");void r.offsetWidth;H.classList.add("cin");r.classList.remove("s")}});
  addEventListener("mousedown",()=>r.classList.add("d"));addEventListener("mouseup",()=>r.classList.remove("d"));
  (function f(){rx+=(x-rx)*.18;ry+=(y-ry)*.18;r.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(f)})();
 }
