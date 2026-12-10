@@ -4859,27 +4859,35 @@ async function demoHand(el,n,steps=DEMO){const i=n.querySelector("i"),sl=ms=>new
    await move(to+" scale(.74)",160);if(off())break;t.click();await move(to+" scale(1)",200);await sl(1200);
    if(look&&!off()){w.scrollTo({top:430,behavior:"smooth"});await sl(1500);if(off())break;w.scrollTo({top:0,behavior:"smooth"});await sl(700)}k++}catch(e){k++}}
  i.getAnimations().forEach(a=>a.cancel())}
-/* coach phone: read the suggestion, go on, try another option, then open the past weeks.
-   [what to do, selector, which one, how far from the top of the screen to bring it] */
-const NOTE=".pg.on .note",HIST=".pg.on .more2",COACH=[["look",NOTE,0,230],["look",".pg.on .srow",0,260],["tap",'[data-nav="1"]'],["look",NOTE,0,230],["tap",SW,2],["look",NOTE,0,230],["tap",SW,0],["look",NOTE,0,230],["tap",HIST+" summary",0,300],["look",HIST+" tbody tr",0,300],["look",HIST+" tbody tr",1],["look",HIST+" tbody tr",2],["shut",HIST],["tap",'[data-nav="-1"]']];
+/* coach phone: start on an option the coach has never seen, switch to the main exercise so the
+   suggestion appears, then open the past weeks. [what to do, selector, which one, distance from the top] */
+const NOTE=".pg.on .note",HIST=".pg.on .more2",COACH=[["read",NOTE],["tap",SW,0],["read",NOTE],["swipe",HIST+" summary",0,330],["tap",HIST+" .toggle-ico"],["read",HIST+" .fld",0,150],["shut",HIST],["tap",SW,2]];
 async function coachHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r=>setTimeout(r,ms)),off=()=>el.classList.contains("used")||el.__touched;let at="translate(0px,0px) scale(1)",k=0,seen=null;
  const move=async(to,ms)=>{const a=i.animate([{transform:at},{transform:to}],{duration:ms,easing:"cubic-bezier(.5,0,.2,1)",fill:"forwards"});at=to;await a.finished.catch(()=>{})};
- while(el.isConnected&&!off()){await sl(500);
+ while(el.isConnected&&!off()){await sl(400);
   const fr=el.querySelector("iframe"),r=el.getBoundingClientRect();
-  if(!fr||!fr.classList.contains("on")||r.bottom<innerHeight*.35||r.top>innerHeight*.65)continue;
-  if(fr!==seen){seen=fr;k=0;await sl(1200)}
-  if(!await steady(el))continue;
-  try{const w=fr.contentWindow,[act,sel,nth,y]=COACH[k%COACH.length];k++;
+  if(!fr||!fr.classList.contains("on"))continue;
+  try{const w=fr.contentWindow,all=s=>[...w.document.querySelectorAll(s)].filter(x=>x.getClientRects().length);
+   /* before anyone looks: put the first exercise on its second option */
+   if(fr!==seen){const o=all(SW)[2];if(!o)continue;o.click();seen=fr;k=0;await sl(900)}
+   if(r.bottom<innerHeight*.35||r.top>innerHeight*.65||!await steady(el))continue;
+   const[act,sel,nth,y]=COACH[k%COACH.length];k++;
    if(act==="shut"){const d=w.document.querySelector(sel);if(d)d.open=false;continue}
-   const t=[...w.document.querySelectorAll(sel)].filter(x=>x.getClientRects().length)[nth||0];if(!t)continue;
-   if(y!=null){const to=Math.max(0,t.getBoundingClientRect().top+w.scrollY-y);if(Math.abs(to-w.scrollY)>8){w.scrollTo({top:to,behavior:"smooth"});await sl(800)}}
-   let q=t.getBoundingClientRect();if(q.top<0||q.bottom>w.innerHeight-90){t.scrollIntoView({block:"center",behavior:"smooth"});await sl(800);q=t.getBoundingClientRect()}
-   const f=fr.getBoundingClientRect(),s=f.width/fr.offsetWidth,p=n.getBoundingClientRect(),x=act==="look"?q.left+q.width*.18:q.left+q.width/2;
-   const to=`translate(${Math.round(f.left+x*s+3-(p.left+i.offsetLeft+i.offsetWidth/2))}px,${Math.round(f.top+(q.top+q.height/2)*s+8-(p.top+i.offsetTop+i.offsetHeight/2))}px)`;
+   const t=all(sel)[nth||0];if(!t)continue;
+   /* a finger swipe up the screen while the page scrolls down */
+   if(act==="swipe"){const f=fr.getBoundingClientRect(),p=n.getBoundingClientRect(),at2=y2=>`translate(${Math.round(f.left+f.width/2-(p.left+i.offsetLeft+i.offsetWidth/2))}px,${Math.round(f.top+f.height*y2-(p.top+i.offsetTop+i.offsetHeight/2))}px) scale(1)`;
+    await move(at2(.72),700);if(off())break;w.scrollTo({top:Math.max(0,t.getBoundingClientRect().top+w.scrollY-y),behavior:"smooth"});await move(at2(.34),1100);await sl(400);continue}
+   const sw=all(SW)[0],anchor=sel===NOTE||sel===SW?sw:y!=null?t:null;
+   if(anchor){const to=Math.max(0,anchor.getBoundingClientRect().top+w.scrollY-(y!=null?y:190));if(Math.abs(to-w.scrollY)>8){w.scrollTo({top:to,behavior:"smooth"});await sl(800)}}
+   const q=t.getBoundingClientRect(),f=fr.getBoundingClientRect(),s=f.width/fr.offsetWidth,p=n.getBoundingClientRect();
+   /* when reading, the finger waits under the words instead of covering them */
+   const px=q.left+q.width/2,py=act==="read"?Math.min(q.bottom+30,w.innerHeight-110):q.top+q.height/2;
+   const to=`translate(${Math.round(f.left+px*s+3-(p.left+i.offsetLeft+i.offsetWidth/2))}px,${Math.round(f.top+py*s+8-(p.top+i.offsetTop+i.offsetHeight/2))}px)`;
    await move(to+" scale(1)",800);if(off())break;
-   if(act==="tap"){await move(to+" scale(.74)",160);if(off())break;t.click();await move(to+" scale(1)",200);await sl(1300)}
-   else await sl(2100);
-   if(!(k%COACH.length)){await move("translate(0px,0px) scale(1)",800);w.scrollTo({top:0,behavior:"smooth"});await sl(1800)}}catch(e){}}
+   if(act==="tap"){await move(to+" scale(.74)",160);if(off())break;const at0=w.scrollY;t.click();/* choosing an option redraws the page: stay where we were */w.scrollTo(0,at0);await move(to+" scale(1)",200);w.scrollTo(0,at0);await sl(500)}
+   else if(act==="read"){if(sel!==NOTE){t.style.borderRadius="14px";t.style.padding="10px"}const on="0 0 0 2px #fff, 0 0 20px 5px rgba(255,255,255,.5)",no="0 0 0 0 rgba(255,255,255,0)";
+    t.animate([{boxShadow:no,offset:0},{boxShadow:on,offset:.12},{boxShadow:on,offset:.88},{boxShadow:no,offset:1}],{duration:3600});await sl(3600)}
+   else await sl(1800)}catch(e){}}
  i.getAnimations().forEach(a=>a.cancel())}
 /* phones: every live phone gets the tapping hand beside it */
 function tapHints(){if(!matchMedia("(max-width:899px)").matches)return;const T=(a,e)=>isAr()?a:e;
