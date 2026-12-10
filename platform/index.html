@@ -1771,6 +1771,11 @@ html body .ch.ch.ch[data-k="try"] .tr4-st.held button.on::after{display:none}
 html body .ch.ch.ch[data-k="try"] .tr4-d{display:block!important;margin:-6px 0 0!important;min-height:3.2em;font-size:13.5px;line-height:1.6;text-align:center;color:rgba(255,255,255,.72)}
 html body .ch.ch.ch[data-k="try"] .tr4-d.in{animation:tr4in .35s ease both}
 }
+/* the hint is just a yellow finger and yellow words: no circle to cover what is under it */
+html body .ch .iph .tr4-hint i{background:none!important;box-shadow:none!important;color:#ffd21f}
+html body .ch .iph .tr4-hint i::before,html body .ch .iph .tr4-hint i::after{display:none!important}
+html body .ch .iph .tr4-hint i svg{width:32px;height:32px;fill:#ffd21f;stroke:#141111;stroke-width:1.1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.75)) drop-shadow(0 0 7px rgba(255,210,31,.55))}
+html body .ch .iph .tr4-hint b{color:#ffd21f}
 @keyframes tr4bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes tr4in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 html.deckon .tr4{padding-block:96px 40px}
@@ -4856,7 +4861,7 @@ async function demoHand(el,n,steps=DEMO){const i=n.querySelector("i"),sl=ms=>new
    let q=t.getBoundingClientRect();if(q.top<0||q.bottom>w.innerHeight){t.scrollIntoView({block:"center",behavior:"smooth"});await sl(600);q=t.getBoundingClientRect()}
    if(el.__tile)el.__tile(tile);
    const f=fr.getBoundingClientRect(),s=f.width/fr.offsetWidth,p=n.getBoundingClientRect();
-   const to=`translate(${Math.round(f.left+(q.left+q.width/2)*s+3-(p.left+i.offsetLeft+i.offsetWidth/2))}px,${Math.round(f.top+(q.top+q.height/2)*s+8-(p.top+i.offsetTop+i.offsetHeight/2))}px)`;
+   const to=`translate(${Math.round(f.left+(q.left+q.width/2)*s+2-(p.left+i.offsetLeft+i.offsetWidth/2))}px,${Math.round(f.top+(q.top+q.height/2)*s+11-(p.top+i.offsetTop+i.offsetHeight/2))}px)`;
    n.classList.add("drv");await move(to+" scale(1)",800);if(off())break;
    await move(to+" scale(.74)",160);if(off())break;t.click();await move(to+" scale(1)",200);await sl(1200);
    if(look&&!off()){w.scrollTo({top:430,behavior:"smooth"});await sl(1500);if(off())break;w.scrollTo({top:0,behavior:"smooth"});await sl(700)}k++}catch(e){k++}}
@@ -4884,7 +4889,7 @@ async function coachHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r
    const q=t.getBoundingClientRect(),f=fr.getBoundingClientRect(),s=f.width/fr.offsetWidth,p=n.getBoundingClientRect();
    /* when reading, the finger waits under the words instead of covering them */
    const px=q.left+q.width/2,py=act==="read"?Math.min(q.bottom+30,w.innerHeight-110):q.top+q.height/2;
-   const to=`translate(${Math.round(f.left+px*s+3-(p.left+i.offsetLeft+i.offsetWidth/2))}px,${Math.round(f.top+py*s+8-(p.top+i.offsetTop+i.offsetHeight/2))}px)`;
+   const to=`translate(${Math.round(f.left+px*s+2-(p.left+i.offsetLeft+i.offsetWidth/2))}px,${Math.round(f.top+py*s+11-(p.top+i.offsetTop+i.offsetHeight/2))}px)`;
    await move(to+" scale(1)",800);if(off())break;
    if(act==="tap"){if(sel!==SW){await sl(500);t.animate([{boxShadow:"0 0 0 0 rgba(255,255,255,0)",borderRadius:"50%"},{boxShadow:"0 0 0 4px #fff, 0 0 18px 8px rgba(255,255,255,.6)",borderRadius:"50%",offset:.4},{boxShadow:"0 0 0 14px rgba(255,255,255,0)",borderRadius:"50%"}],{duration:900})}await move(to+" scale(.74)",160);if(off())break;const at0=w.scrollY;t.click();/* choosing an option redraws the page: stay where we were */w.scrollTo(0,at0);await move(to+" scale(1)",200);w.scrollTo(0,at0);await sl(500)}
    else if(act==="read"){if(sel!==NOTE){t.style.borderRadius="14px";t.style.padding="10px"}const on="0 0 0 2px #fff, 0 0 20px 5px rgba(255,255,255,.5)",no="0 0 0 0 rgba(255,255,255,0)";
@@ -4906,7 +4911,7 @@ function tapHints(){if(!matchMedia("(max-width:899px)").matches)return;const T=(
     /* the small round button hides under the fingertip, so its glow is drawn a bit wider */
     const g=shut?7:0;Object.assign(s.style,{left:q.left-p.left-g+"px",top:q.top-p.top-g+"px",width:q.width+g*2+"px",height:q.height+g*2+"px"});
     /* the fingertip sits a little up and left of the circle's centre */
-    const to=`translate(${q.left+q.width/2+(shut?0:3)-(p.left+i.offsetLeft+i.offsetWidth/2)}px,${q.top+q.height/2+(shut?0:8)-(p.top+i.offsetTop+i.offsetHeight/2)}px) rotate(-14deg)`,home="translate(0px,0px) rotate(0deg)",o={duration:4000};
+    const to=`translate(${q.left+q.width/2+4-(p.left+i.offsetLeft+i.offsetWidth/2)}px,${q.top+q.height/2+9-(p.top+i.offsetTop+i.offsetHeight/2)}px) rotate(-14deg)`,home="translate(0px,0px) rotate(0deg)",o={duration:4000};
     i.animate([{transform:home+" scale(1)",offset:0},{transform:home+" scale(1)",offset:.18,easing:"cubic-bezier(.5,0,.2,1)"},{transform:to+" scale(1.06)",offset:.44},{transform:to+" scale(.78)",offset:.5},{transform:to+" scale(.78)",offset:.6},{transform:to+" scale(1)",offset:.68,easing:"cubic-bezier(.5,0,.2,1)"},{transform:home+" scale(1)",offset:.9},{transform:home+" scale(1)",offset:1}],o).onfinish=press;
     s.animate([{opacity:0,boxShadow:"0 0 0 0 #fff",offset:0},{opacity:0,boxShadow:"0 0 0 0 #fff",offset:.42},{opacity:1,boxShadow:"0 0 0 3px #fff, 0 0 18px 6px rgba(255,255,255,.55)",offset:.48},{opacity:1,boxShadow:"0 0 0 3px #fff, 0 0 18px 6px rgba(255,255,255,.55)",offset:.6},{opacity:0,boxShadow:"0 0 0 12px rgba(255,255,255,0)",offset:.76},{opacity:0,boxShadow:"0 0 0 0 #fff",offset:1}],o)};
    setTimeout(press,1600)}
