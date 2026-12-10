@@ -1715,17 +1715,30 @@ html.cin #mcd,html.cin #mcr{opacity:1}
 .tr4-ic,.tr4-d,.tr4-hint{display:none}
 /* phones: a tapping hand beside the live phone, so people know they can use it; gone after the first touch */
 @media(max-width:899px){
-html body .ch.ch.ch[data-k="try"] .tr4-p{position:relative;width:100%}
-html body .ch.ch.ch[data-k="try"] .tr4-hint{display:flex!important;flex-direction:column;align-items:center;gap:8px;position:absolute;right:-8px;top:30%;width:78px;pointer-events:none;z-index:6;transition:opacity .4s}
-html body .ch.ch.ch[data-k="try"] .tr4-p.used .tr4-hint{opacity:0}
+html body .ch.ch.ch[data-k="try"] .tr4-p{width:100%}
+html body .ch .iph .tr4-hint{display:flex!important;flex-direction:column;align-items:center;gap:8px;position:absolute;right:-8px;top:30%;width:78px;pointer-events:none;z-index:6;transition:opacity .4s}
+html body .ch .iph.used .tr4-hint{opacity:0}
+/* keep clear of the floating chips and the old PDF beside these two phones */
+html body .ch[data-k="coach"] .iph .tr4-hint{top:57%}
+html body .ch[data-k="problem"] .iph .tr4-hint{top:66%}
+.tr4-hint b{padding:3px 8px;border-radius:10px;background:rgba(12,10,10,.86)}
+/* Al-Ghoul: the hand floats on the Try it yourself button itself and presses it */
+html body .ch .iph.gh .tr4-hint{top:176px;left:calc(50% + 14px)!important;right:auto!important;width:50px}
+html body .ch .iph.gh .tr4-hint b{display:none}
+html body .ch .iph.gh:not(.auto) .tr4-hint{opacity:0}
+html body .ch .iph.gh .tr4-hint i{animation-name:tr4press!important}
+html body .ch .iph.gh .tr4-hint i::before{display:none}
+@keyframes tr4press{0%,8%{transform:translate(18px,22px) scale(1)}26%{transform:translate(0,0) scale(1.06) rotate(-14deg)}32%,40%{transform:translate(0,0) scale(.8) rotate(-14deg)}50%{transform:translate(0,0) scale(1) rotate(-14deg)}75%,100%{transform:translate(18px,22px) scale(1)}}
 /* the hand reaches into the screen, taps, swipes up, comes back */
 .tr4-hint i{position:relative;z-index:1;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--red);color:#fff;box-shadow:0 12px 28px -8px rgba(var(--rgb),.95),0 0 0 6px rgba(var(--rgb),.18);animation:tr4hand 3.6s cubic-bezier(.5,0,.2,1) infinite}
 .tr4-hint i::before{content:"";position:absolute;left:50%;top:60%;width:12px;height:70px;margin-left:-6px;border-radius:12px;background:linear-gradient(rgba(var(--rgb),.9),transparent);z-index:-1;opacity:0;transform-origin:top;animation:tr4trail 3.6s ease-out infinite}
 .tr4-hint i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2.5px solid #fff;opacity:0;animation:tr4ring 3.6s ease-out infinite}
 .tr4-hint i svg{width:27px;height:27px}
+html body .ch .iph .tr4-hint.lft i{animation-name:tr4handL}
 .tr4-hint b{font-size:12px;line-height:1.45;font-weight:700;text-align:center;color:#fff}
 }
 @keyframes tr4hand{0%,8%{transform:translate(0,0) scale(1) rotate(0)}26%{transform:translate(-70px,34px) scale(1.08) rotate(-16deg)}32%,38%{transform:translate(-70px,34px) scale(.82) rotate(-16deg)}44%{transform:translate(-70px,34px) scale(1) rotate(-16deg)}64%{transform:translate(-70px,-46px) scale(.9) rotate(-16deg)}72%{transform:translate(-70px,-52px) scale(1.06) rotate(-16deg)}90%,100%{transform:translate(0,0) scale(1) rotate(0)}}
+@keyframes tr4handL{0%,8%{transform:translate(0,0) scale(1) rotate(0)}26%{transform:translate(70px,34px) scale(1.08) rotate(16deg)}32%,38%{transform:translate(70px,34px) scale(.82) rotate(16deg)}44%{transform:translate(70px,34px) scale(1) rotate(16deg)}64%{transform:translate(70px,-46px) scale(.9) rotate(16deg)}72%{transform:translate(70px,-52px) scale(1.06) rotate(16deg)}90%,100%{transform:translate(0,0) scale(1) rotate(0)}}
 @keyframes tr4trail{0%,45%{opacity:0;transform:scaleY(.1)}58%{opacity:.9;transform:scaleY(1)}72%,100%{opacity:0;transform:scaleY(.2)}}
 @keyframes tr4ring{0%,31%{opacity:0;transform:scale(.7)}33%{opacity:1;transform:scale(.9)}52%,100%{opacity:0;transform:scale(2.3)}}
 /* phones: six tappable tiles, the lit one fills while the tour runs, one line under them says what it does */
@@ -4768,7 +4781,7 @@ function ghInit(){document.querySelectorAll(".iph.gh:not(.xp)").forEach(el=>{if(
 function iphSrc(screen){const t=themePref();return location.pathname+"?frame="+screen+"&lang="+L()+(t==="system"?"":"&theme="+t)}
 function iphFit(el){const s=el.querySelector(".iph-s"),i=el.querySelector(".iph-in");if(!s.clientWidth)return;const k=s.clientWidth/393;el.style.setProperty("--s",k);i.style.height=s.clientHeight/k+"px"}
 /* only phones near the screen run an app; the rest are empty shells */
-function iphMount(el){const fr=document.createElement("iframe");fr.title="ONEHARDSET";if(!el.classList.contains("touch")&&!el.classList.contains("lite"))fr.tabIndex=-1;let up=0;const show=()=>{if(up)return;up=1;fr.classList.add("on");if(el.__want){try{fr.contentWindow.frameGo(el.__want)}catch(e){}}try{fr.contentWindow.addEventListener("pointerdown",()=>{el.__touched=1;el.parentElement.classList.add("used")})}catch(e){}};fr.__ready=()=>setTimeout(show,120);fr.onload=()=>setTimeout(show,500);fr.src=iphSrc(el.dataset.frame);el.querySelector(".iph-in").appendChild(fr)}
+function iphMount(el){const fr=document.createElement("iframe");fr.title="ONEHARDSET";if(!el.classList.contains("touch")&&!el.classList.contains("lite"))fr.tabIndex=-1;let up=0;const show=()=>{if(up)return;up=1;fr.classList.add("on");if(el.__want){try{fr.contentWindow.frameGo(el.__want)}catch(e){}}try{fr.contentWindow.addEventListener("pointerdown",()=>{el.__touched=1;el.classList.add("used")})}catch(e){}};fr.__ready=()=>setTimeout(show,120);fr.onload=()=>setTimeout(show,500);fr.src=iphSrc(el.dataset.frame);el.querySelector(".iph-in").appendChild(fr)}
 /* desktop runs the phones near the screen; phones and tablets run only the one the visitor is looking at */
 function iphScan(){const vh=innerHeight,all=[...document.querySelectorAll(".iph:not(.gh)")].map(el=>{const c=el.closest(".ch"),r=el.getBoundingClientRect(),cs=c&&getComputedStyle(c),shown=r.width>0&&!(cs&&(cs.visibility==="hidden"||+cs.opacity<.05));
   return{el,lite:el.classList.contains("lite"),ahead:shown&&r.top>=vh*.5&&r.top<vh*2.5?r.top:0,near:shown&&r.bottom>-vh*.5&&r.top<vh*1.5,see:shown?Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0))/Math.min(r.height,vh):0}});
@@ -4781,7 +4794,13 @@ function iphScan(){const vh=innerHeight,all=[...document.querySelectorAll(".iph:
    if(o===best){if(!fr)iphMount(el)}else if(fr&&!keep.includes(el))fr.remove();return}
   if(o.near){if(!fr)iphMount(el)}else if(fr&&!el.__touched)fr.remove()})}
 function iphGo(el,screen){if(!el)return;el.__want=screen;if(el.classList.contains("lite"))el.querySelector(".iph-img").src=iphShot(screen);const fr=el.querySelector("iframe");if(fr&&fr.classList.contains("on"))try{fr.contentWindow.frameGo(screen)}catch(e){}}
-function iphInit(){clearInterval(window.__iphiv);ghInit();if(!document.querySelector(".iph:not(.gh)"))return;const go=()=>{clearInterval(window.__iphiv);iphScan();window.__iphiv=setInterval(iphScan,600)};
+/* phones: every live phone gets the tapping hand beside it */
+function tapHints(){if(!matchMedia("(max-width:899px)").matches)return;const T=(a,e)=>isAr()?a:e;
+ document.querySelectorAll(".ch .iph").forEach(el=>{if(el.querySelector(":scope>.tr4-hint"))return;el.insertAdjacentHTML("beforeend",`<span class="tr4-hint" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5V4.8a1.6 1.6 0 0 1 3.2 0V10l5.2 1.1a2 2 0 0 1 1.5 2.3l-.9 5.1a3 3 0 0 1-3 2.500h-3.4a3 3 0 0 1-2.4-1.200l-3.5-4.700a1.6 1.6 0 0 1 2.4-2.100z"/></svg></i><b>${T("تحكّم<br>بالجوال","Tap the<br>phone")}</b></span>`);
+  el.addEventListener("pointerdown",()=>el.classList.add("used"));
+  /* beside the phone on whichever side has more room; the hand always reaches inward */
+  const n=el.lastElementChild,place=()=>{const r=el.getBoundingClientRect();if(!r.width)return;const R=innerWidth-r.right,L=r.left,left=L>R+8;n.classList.toggle("lft",left);const o=-Math.max(0,Math.min(86,(left?L:R)-4))+"px";n.style.left=left?o:"auto";n.style.right=left?"auto":o};place();setTimeout(place,1500)})}
+function iphInit(){clearInterval(window.__iphiv);ghInit();tapHints();if(!document.querySelector(".iph:not(.gh)"))return;const go=()=>{clearInterval(window.__iphiv);iphScan();window.__iphiv=setInterval(iphScan,600)};
  if(iphLite()&&scrollY<innerHeight/2){const first=()=>{if(scrollY<innerHeight/2)return;removeEventListener("scroll",first,true);go();warmUp()};addEventListener("scroll",first,{capture:true,passive:true})}else{go();setTimeout(warmUp,1500)}}
 addEventListener("resize",()=>document.querySelectorAll(".iph").forEach(iphFit));
 /* once the page has settled, fetch the phone pictures and meal photos in the background */
@@ -4838,7 +4857,7 @@ function sTry(){const ar=isAr(),T=(a,e)=>ar?a:e,st=mjSteps(ar);
  <div class="tr4-st" data-a="up">${st.map((s,i)=>`<button class="${i?"":"on"}" data-ts="${i}" data-cur="GO"><span class="num">0${i+1}</span><i class="tr4-ic">${TRI[i]}</i><span><b>${s[0]}</b><small>${s[1]}</small></span></button>`).join("")}</div><p class="tr4-d" data-a="up" aria-live="polite">${st[0][1]}</p>
  <div class="ctas" data-a="up"><button class="pill red lg" data-start>${T("ابدأ 14 يوم مجانًا","Start 14 days free")} ${IC.arr}</button></div>
  <div class="tr4-app" data-a="up"><p><em>${T("قريبًا","Coming soon")}</em> ${T("التطبيق على App Store و Google Play. نزّله على جوالك واستخدمه بسرعة وبساطة.","The app on the App Store and Google Play. Install it on your phone and use it fast and simple.")}</p>${storeBadges()}</div></div>
- <div class="tr4-p" data-a="phone">${iph("today",1)}<span class="tr4-hint" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5V4.8a1.6 1.6 0 0 1 3.2 0V10l5.2 1.1a2 2 0 0 1 1.5 2.3l-.9 5.1a3 3 0 0 1-3 2.500h-3.4a3 3 0 0 1-2.4-1.200l-3.5-4.700a1.6 1.6 0 0 1 2.4-2.100z"/></svg></i><b>${T("تحكّم<br>بالجوال","Tap the<br>phone")}</b></span></div></div></section>`}
+ <div class="tr4-p" data-a="phone">${iph("today",1)}</div></div></section>`}
 /* ---------- Homepage: AI coach showcase ---------- */
 const AG={run:0,t:[]};
 function agentStop(){AG.run++;AG.t.forEach(clearTimeout);AG.t=[];document.querySelectorAll(".ag-cam,.ag-nts").forEach(x=>x.remove())}
