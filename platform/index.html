@@ -4973,7 +4973,7 @@ let ropeN=0;function ropeHint(el,n){const i=n.querySelector("i"),b=n.querySelect
   const rise=ay-by,L=el.closest('[data-k="try"]')?1:0,sag=Math.max(L?95:55,Math.min(180,12+dist*1.05)-Math.max(0,dist-180)*(L?.4:.55)),mix=(a,b)=>a+(b-a)*up;
   const t=[mix(ax,ax+(hx-ax)*.8),Math.min(edge,mix(Math.max(ay+sag,L?by+34:0),ay-rise*.08)),mix(hx+(ax-hx)*(L?.8:.04),hx+(hx-ax)*.05),Math.min(edge,mix(by+(L?30:sag*.85),by+rise*.65))];
   if(!M)M=t.slice();for(let j=0;j<4;j++){M[j]+=(t[j]-M[j])*.09;M[j]=Math.max(t[j]-70,Math.min(t[j]+70,M[j]))}
-  const d="M"+ax+" "+ay+"C"+M[0]+" "+M[1]+" "+M[2]+" "+M[3]+" "+hx+" "+by;cord.forEach(p=>p.setAttribute("d",d));
+  const d="M"+ax+" "+ay+"C"+M[0]+" "+M[1]+" "+M[2]+" "+Math.max(M[3],by+26)+" "+hx+" "+by;cord.forEach(p=>p.setAttribute("d",d));
 
   for(const[a,v] of [["x",X(q.left)],["y",Y(q.top)],["width",q.width/k],["height",q.height/k]])hole.setAttribute(a,v);
   s.style.opacity=getComputedStyle(i).opacity};
