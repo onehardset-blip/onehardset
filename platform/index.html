@@ -1917,6 +1917,8 @@ html body #cx-f#cx-f{box-shadow:0 8px 24px rgba(0,0,0,.28)}
 .cd-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cd-row label{display:grid;gap:5px;font-size:12.5px;color:var(--fg-2)}.cd-row input{width:100%;min-width:0;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);text-align:center;font:inherit}
 .cd-z{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:6px 0}.cd-z button{display:grid;gap:2px;justify-items:center;padding:8px 2px;border-radius:12px;border:1px solid var(--line)}.cd-z small{font-size:10.5px}
 .cd-l{list-style:none;margin:0;padding:0;display:grid}.cd-l li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px dashed var(--line-2)}.cd-l li>div{flex:1;display:grid}.cd-l small{color:var(--fg-2);font-size:12px}.cd-l li>button{width:32px;height:32px;color:var(--fg-2)}
+/* homepage phones: the watch-demo button is for show, the clip opens only in the platform */
+html.framed button.vid{pointer-events:none!important}
 /* phones: a slimmer all-four box with a price the size of the others, and the trial terms in their own box */
 @media(max-width:899px){
 html body .pw-all.pw-all{padding:9px 12px!important;min-height:0!important;margin-top:8px!important}
@@ -6712,7 +6714,7 @@ document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
  /* homepage preview: moving between sections is free; anything that changes data is quietly ignored */
  if(window.__FRAME){const hit=t.closest("button,a,[role=button],input,select,textarea,label,summary");/* the phones that explain a workout stay on that exercise: no back, no next, no jumping */
   const stay=/^(coach|log)$/.test(window.__FRAME)&&hit&&hit.matches("[data-quit],[data-nav],[data-jump]");
-  if(!hit||(!stay&&hit.matches(FRAME_OK)&&!hit.classList.contains("lk"))||(window.__FRAME==="log"&&hit.matches(".srow *,[data-fill],[data-unit],.uex button")))return;
+  if(!hit||(!stay&&!hit.matches("button.vid")&&hit.matches(FRAME_OK)&&!hit.classList.contains("lk"))||(window.__FRAME==="log"&&hit.matches(".srow *,[data-fill],[data-unit],.uex button")))return;
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();return}
  if(!isDemo())return;
  {const g=t.closest("[data-go]");if(g&&R.contains(g)&&(g.closest(".b-act")||g.dataset.go==="0,0")&&typeof startWorkout==="function"){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();startWorkout(0,0);return}}
