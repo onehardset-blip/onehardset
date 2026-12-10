@@ -1835,13 +1835,22 @@ html body .srow.srow select:has(option[value=""]:checked){color:var(--faint);fon
 .mg-row em{font-style:normal;font-weight:700;text-align:end}
 /* compare phone: a shorter video so the set rows show */
 html.fr-log body .xh{aspect-ratio:16/8}
-html.fr-log body .wa-f,html.fr-log body #cx-f,html.fr-log body .pin-r,html.fr-log body .note,html.fr-log body .uex,html.fr-log body .xt+.px+.chip,html.fr-log body .main-in .chip.r{display:none!important}
+html.fr-log body .wa-f,html.fr-log body #cx-f,html.fr-log body .pin-r,html.fr-log body .note,html.fr-log body .xt+.px+.chip,html.fr-log body .main-in .chip.r{display:none!important}
 /* Al-Ghoul demo: plays by itself until "try it yourself" */
 .gh-try{display:none}
 .iph.gh.auto .gh-try{display:block;position:absolute;z-index:3;top:92px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:12px 26px;border:0;border-radius:99px;background:linear-gradient(135deg,#ff3a40,#c9121a);color:#fff;font-family:inherit;font-size:17px;font-weight:700;box-shadow:0 10px 30px rgba(var(--rgb),.5);cursor:pointer;pointer-events:auto}
 .iph.gh.auto .gh-m{margin-top:72px}
 .iph.gh.auto .gh-q{display:none}
 .gh-f button.gh-cam{transform:none;display:grid;place-items:center;background:rgba(255,255,255,.1)}
+/* phones: the PDF sheets stand exactly as tall as the platform phone beside them */
+@media(max-width:899px){
+html body .ch.ch.ch[data-k="problem"] .pv.pv{grid-template-rows:auto auto auto;row-gap:10px!important;align-items:stretch!important}
+html body .ch.ch.ch[data-k="problem"] .pv .pv-c{display:grid!important;grid-template-rows:subgrid;grid-row:1/4;gap:10px;align-self:stretch}
+html body .ch.ch.ch[data-k="problem"] .pv-c .pv-lb{align-self:end}
+html body .ch.ch.ch[data-k="problem"] .pv-c .pv-n{align-self:start;margin:0}
+html body .ch.ch.ch[data-k="problem"] .pv-c.old .pv-pdf{display:flex!important;flex-direction:column;gap:8px;width:100%!important;height:0!important;min-height:100%!important;aspect-ratio:auto!important;margin:0;transform:none}
+html body .ch.ch.ch[data-k="problem"] .pv-c.old .pv-pdf .pv-pg{flex:1 1 0;min-height:0;width:100%!important;height:0!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:left top!important}
+}
 /* phones: the try-it text comes first, the phone under it */
 @media(max-width:899px){html body .ch.ch.ch[data-k="try"] .tr4{display:flex!important;flex-direction:column!important}html body .ch.ch.ch[data-k="try"] .tr4>.tr4-t{order:1!important}html body .ch.ch.ch[data-k="try"] .tr4>.tr4-p{order:2!important}}
 .iph-img{position:absolute;top:50px;left:0;width:393px;height:calc(100% - 50px);object-fit:cover;object-position:top;display:block}
