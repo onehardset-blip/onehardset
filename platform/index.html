@@ -1870,10 +1870,12 @@ html body .ch.ch.ch[data-k="meals"] .ch-in{padding-top:8px!important;margin-top:
 html body .ch.ch.ch[data-k="pricing"] .ch-in{padding-bottom:4px!important}
 }
 html body .plans4 .plan.tier li.pl{font-weight:inherit}
-/* picking books looks like picking a plan: a ring that fills with a red dot */
-html body .pz-ck,html body .pw-ck{width:24px!important;height:24px!important;border-radius:50%!important;border:2px solid rgba(200,195,195,.75)!important;background:rgba(20,18,18,.45)!important}
-html body [aria-pressed="true"] .pz-ck,html body [aria-pressed="true"] .pw-ck{border-color:var(--red)!important;background:radial-gradient(circle,var(--red) 0 5.5px,#fff 6.5px)!important}
+/* picking books looks exactly like picking a plan: same ring, same red frame */
+html body .pz-ck,html body .pw-ck{width:22px!important;height:22px!important;border-radius:50%!important;border:2px solid rgba(128,120,120,.55)!important;background:none!important;box-sizing:border-box!important}
+html body [aria-pressed="true"] .pz-ck,html body [aria-pressed="true"] .pw-ck{border-color:var(--red)!important;background:radial-gradient(circle,var(--red) 0 5px,transparent 6px)!important}
 html body .pz-ck::after,html body .pw-ck::after{content:none!important}
+html body .ml-bd .pw-bkc>button,html body .pzk .pzt{border-width:1px!important;border-radius:20px!important}
+html body .ml-bd .pw-bkc>button[aria-pressed="true"],html body .pzk .pzt[aria-pressed="true"]{border-color:var(--red)!important;box-shadow:0 0 0 1px var(--red)!important}
 /* phones: the try-it text comes first, the phone under it */
 @media(max-width:899px){html body .ch.ch.ch[data-k="try"] .tr4{display:flex!important;flex-direction:column!important}html body .ch.ch.ch[data-k="try"] .tr4>.tr4-t{order:1!important}html body .ch.ch.ch[data-k="try"] .tr4>.tr4-p{order:2!important}}
 .iph-img{position:absolute;top:50px;left:0;width:393px;height:calc(100% - 50px);object-fit:cover;object-position:top;display:block}
