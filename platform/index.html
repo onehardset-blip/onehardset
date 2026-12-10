@@ -1861,6 +1861,19 @@ html body .ch.ch.ch[data-k="problem"] .pv-c.old .pv-pdf .pv-pg:nth-of-type(4){an
 }
 @keyframes pvTb{50%{translate:0 -8px}}
 @media(prefers-reduced-motion:reduce){html body .ch.ch.ch[data-k="problem"] .pv-c.old .pv-pdf .pv-pg{animation:none}}
+/* phones: the coach text is compact, three steps side by side, and the phone right under them */
+@media(max-width:899px){
+html body .ch.ch.ch[data-k="coach"]{min-height:0!important;padding-top:26px!important;padding-bottom:18px!important}
+html body .ch.ch.ch[data-k="coach"] .ch-in{gap:14px!important;padding-top:0!important;padding-bottom:0!important;min-height:0!important}
+html body .ch.ch.ch[data-k="coach"] .c4-t{gap:10px!important}
+html body .ch.ch.ch[data-k="coach"] .c4-t>*{margin-top:0!important;margin-bottom:0!important}
+html body .ch.ch.ch[data-k="coach"] .c4-s{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important;margin-top:4px!important}
+html body .ch.ch.ch[data-k="coach"] .c4-s li{grid-template-columns:1fr;gap:3px;align-content:start;padding:10px 9px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.04)}
+html body .ch.ch.ch[data-k="coach"] .c4-s li>span{padding:0;font-size:11px}
+html body .ch.ch.ch[data-k="coach"] .c4-s b{font-size:14px;line-height:1.4}
+html body .ch.ch.ch[data-k="coach"] .c4-s small{display:block;font-size:11px!important;line-height:1.55!important}
+html body .ch.ch.ch[data-k="coach"] .c4-ph{margin-top:0!important}
+}
 /* phones: the try-it phone is the same size as the coach phone above it */
 @media(max-width:899px){html body .ch.ch[data-k="try"] .tr4-p .iph{height:min(512px,-104px + 80svh)!important}}
 /* plans: pick a card, then one start button, like a checkout */
@@ -4117,7 +4130,7 @@ function sProblem(){const ar=isAr(),T=(a,e)=>ar?a:e;
  ${pvHTML(ar)}</div></div></section>`}
 function sCoach(){const ar=isAr();const S3=ar?[["سجّل","الوزن والعدّات والجهد. عشر ثواني بين المجموعات."],["يحلل","يقارن أداءك بالنطاق ويحسب أقصى وزن متوقع."],["يعطيك الرقم","وزن وعدّات كل مجموعة قبل ما تبدأ."]]:[["Log","Weight, reps and effort. Ten seconds between sets."],["It reads","Checks you against the range and updates your max."],["You get the number","Weight and reps for every set before you start."]];
  return`<section class="ch dk red4" data-k="coach" data-tr="circle"><div class="ag4-pt" aria-hidden="true">${agentDots()}</div><div class="ch-bg side"><img loading="lazy" decoding="async" src="a/f6a441181d12a1bc.webp" alt="" style="object-position:50% 30%"></div><div class="ch-sh coach-sh"></div><div class="ch-in coach4">
- <div class="c4-t"><p class="eyebrow" data-a="up">${T("الحل · ضمن باقة Plus","The fix · included in Plus")}</p><h2 class="big4" data-a="mask">${words(ar?"مدرب !يحفظ<br>!كل !عدّة.":"A coach that !remembers<br>!every !set.")}</h2>
+ <div class="c4-t"><p class="eyebrow" data-a="up">${T("الحل · ضمن باقة Plus","The fix · included in Plus")}</p><h2 class="big4" data-a="mask">${words(ar?(matchMedia("(max-width:899px)").matches?"مدرب !يحفظ !كل !عدّة.":"مدرب !يحفظ<br>!كل !عدّة."):"A coach that !remembers<br>!every !set.")}</h2>
  <p class="lead4 c4-l" data-a="up">${T("يحفظ عدّاتك وأوزانك وشدة تمرينك، ويعطيك الرقم الجاي من تعبيتك خلال الأسابيع. توصل للبروجريسيف أوفرلود بأفضل طريقة.","It remembers your reps, loads and effort, then gives you the next number from what you log over the weeks. You reach progressive overload the best way.")}</p><p class="c4-tag" data-a="up"><span>${T("تتمرن","Train")}</span> <b>${T("أذكى","smarter")}</b>${T("، مو أشد.",", not harder.")}</p>
  <ol class="c4-s">${S3.map((s,i)=>`<li data-a="up"><span class="num">0${i+1}</span><div><b>${s[0]}</b><small>${s[1]}</small></div></li>`).join("")}</ol></div>
  <div class="c4-ph" data-a="phone"><div class="c4-orbit" aria-hidden="true"><i class="r1"></i><i class="r2"></i><i class="r3"></i><span class="n n1"></span><span class="n n2"></span><span class="n n3"></span></div><span class="c4-chip k1 num" dir="ltr">55 kg × 10</span><span class="c4-chip k2 num" dir="ltr">RPE 8</span><span class="c4-chip k3 num" dir="ltr">+2.5 kg</span>${iph("coach")}</div></div></section>`}
