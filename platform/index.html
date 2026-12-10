@@ -4579,7 +4579,7 @@ function mlbHTML(){const T=(a,e)=>isAr()?a:e,plus=mlbPlus()||(!subOk()&&HOME.tie
  <div class="seg pw-seg" role="group">${[[2,T("سنة","1 year")],[3,T("مدى الحياة","Lifetime")]].map(([k,l])=>`<button type="button" data-mlbper="${k}" aria-pressed="${per===k}">${l}</button>`).join("")}</div>
  <button type="button" class="pw-all" data-mlball aria-pressed="${all}"><span class="pw-ck" aria-hidden="true"></span><span><b>${T("الأربعة كلها","All four")}</b><small>${T("خصم إضافي لما تاخذها كلها","Extra discount when you take all")}</small></span><span class="pw-allp"><span><b class="num">${bun}</b> ${sar}</span><span><s class="num">${sum}</s> <em class="chip r">${T("وفّر","Save")} ${Math.round((1-bun/sum)*100)}%</em></span></span></button>
  ${updCard("data-mlbu")}
- ${subOk()?`<button type="button" class="btn btn-r block lg" data-mlbgo>${n?T(`ادفع ${total} ${sar}`,`Pay ${total} ${sar}`):T("اختر الكتب أول","Pick your books first")}</button>`:homeCart()}`}
+ ${subOk()&&!S.user.pv?`<button type="button" class="btn btn-r block lg" data-mlbgo>${n?T(`ادفع ${total} ${sar}`,`Pay ${total} ${sar}`):T("اختر الكتب أول","Pick your books first")}</button>`:homeCart()}`}
 document.addEventListener("click",e=>{const box=e.target.closest&&e.target.closest(".ml-bd");if(!box)return;const b=e.target.closest("button");if(!b)return;
  if(b.dataset.mlbper)MLB.per=+b.dataset.mlbper;else if(b.dataset.mlbk){const id=b.dataset.mlbk;MLB.sel=MLB.sel.includes(id)?MLB.sel.filter(x=>x!==id):MLB.sel.concat(id)}
  else if(b.hasAttribute("data-mlball"))MLB.sel=MLB.sel.length===PACKS.length?[]:PACKS.map(p=>p.id);else if(b.hasAttribute("data-mlbu"))UPD=!UPD;
