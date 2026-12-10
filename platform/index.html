@@ -1758,6 +1758,16 @@ html.framed .main-in,html.framed .main-in>*,html.framed .main-in>*>*,html.framed
 .iph iframe{max-width:393px;min-width:393px}
 /* keep the coach clear of the demo bar */
 body:has(#demo-bar) #cx-f.in-app{bottom:calc(146px + env(safe-area-inset-bottom,0px))!important}
+.ml-bd{display:none}
+@media(max-width:899px){.ml-bd.pw-bk{display:grid;width:100%;gap:10px}}
+.ml-bd .pw-bkc>button{position:relative;display:grid;gap:4px;justify-items:center;padding:8px 8px 12px;border:1.5px solid var(--line);border-radius:18px;background:var(--card);color:inherit;font:inherit;text-align:center;cursor:pointer}
+.ml-bd .pw-bkc>button[aria-pressed=true]{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.ml-bd .pw-bkc img{width:100%;height:auto;aspect-ratio:502/736;object-fit:cover;border-radius:12px;display:block;margin-bottom:4px}
+.ml-bd .pw-bkc b{font-size:13.5px;font-weight:600;line-height:1.4}
+.ml-bd .pw-bkc small{font-size:13px;color:var(--mute)}
+.ml-bd .pw-bkc .pw-ck{position:absolute;bottom:11px;inset-inline-end:10px;width:24px;height:24px;border-radius:7px;border:2px solid #fff;background:rgba(0,0,0,.5);display:grid;place-items:center;z-index:2}
+.ml-bd .pw-bkc>button[aria-pressed=true] .pw-ck{background:var(--red);border-color:var(--red)}
+.ml-bd .pw-bkc>button[aria-pressed=true] .pw-ck::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
 .weeks .wk.lk{opacity:.42}
 .weeks .wk.lk:after{content:"🔒";display:block;font-size:10px;line-height:1.2}
 /* in the homepage phones the workout ends at its last button: no tab-bar room, staff dot or floating coach under it */
@@ -4262,11 +4272,28 @@ function rcOpen(k){const f=rcFind(k);if(!f)return;const[id,i,r]=f,ar=isAr(),T=(a
  <div class="rcm-a"><button class="btn btn-ink" data-pk="${id}">${T("اشترِ الباقة · من ","Buy pack · from ")}${pkPrice(id,2,false)+pkAdd(id)} ${t("sar")}${T(" / سنة"," / yr")}</button><button class="btn btn-o" data-pksamp="${id}">${T("عينة من الكتاب","Book sample")}</button></div></div></div>`,"rcm-sheet");mlHydrate()}
 document.addEventListener("click",e=>{const x=e.target.closest&&e.target.closest("[data-rcr]");if(x){e.preventDefault();rcOpen(x.dataset.rcr)}});
 document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".rc-c");if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--mx",((e.clientX-r.left)/r.width-.5).toFixed(3));c.style.setProperty("--my",((e.clientY-r.top)/r.height-.5).toFixed(3))});
+/* bundle picker under the book covers on phones: the same boxes as the payment page */
+const MLB={per:2,sel:[]};
+const mlbPlus=()=>{const s=S.user&&S.user.sub;return!!(s&&s.access&&s.tier==="plus"&&s.plan==="y")};
+function mlbHTML(){const T=(a,e)=>isAr()?a:e,plus=mlbPlus(),n=MLB.sel.length,all=n===PACKS.length,sar=t("sar"),per=MLB.per;
+ const pp=id=>pkPrice(id,per,plus),sum=PACKS.reduce((t,p)=>t+pkPrice(p.id,per,false),0),bun=bunPr(per,plus),total=(all?bun:MLB.sel.reduce((t,id)=>t+pp(id),0))+(UPD&&n?(all?UPB:n*UPA):0);
+ return`<p class="eyebrow">${T("اجمعها ووفّر","Bundle and save")}</p><p class="hint">${T("اختر كتاب أو أكثر وادفع مرة وحدة. الأربعة كلها بخصم.","Pick one or more books and pay once. All four come at a discount.")}</p>
+ <div class="seg pw-seg" role="group">${[[2,T("سنة","1 year")],[3,T("مدى الحياة","Lifetime")]].map(([k,l])=>`<button type="button" data-mlbper="${k}" aria-pressed="${per===k}">${l}</button>`).join("")}</div>
+ <div class="pw-bks">${PACKS.map(p=>`<div class="pw-bkc"><button type="button" data-mlbk="${p.id}" aria-pressed="${MLB.sel.includes(p.id)}"><span class="pw-ck" aria-hidden="true"></span><img src="${PCOV[p.id]}" alt="" loading="lazy"><b>${esc(pkNm(p))}</b><small><span class="num">${pp(p.id)}</span> ${sar}</small></button></div>`).join("")}</div>
+ <button type="button" class="pw-all" data-mlball aria-pressed="${all}"><span class="pw-ck" aria-hidden="true"></span><span><b>${T("الأربعة كلها","All four")}</b><small>${T("خصم إضافي لما تاخذها كلها","Extra discount when you take all")}</small></span><span class="pw-allp"><span><b class="num">${bun}</b> ${sar}</span><span><s class="num">${sum}</s> <em class="chip r">${T("وفّر","Save")} ${Math.round((1-bun/sum)*100)}%</em></span></span></button>
+ <button class="pw-upd" data-mlbu role="switch" aria-checked="${UPD}"><span class="pw-uh"><span class="pw-sw"><i></i></span><span class="pw-ut"><b>${T("تحديثات المستقبل","Future updates")}</b><small>${T("كل وصفة نضيفها بعدين توصلك","Every recipe we add later reaches you")}</small></span><em class="num">+${UPA} ${sar}</em></span><span class="pw-ups" aria-hidden="true"><span class="pw-upt"><span>${T("اليوم","Today")}</span><span>${T("بعد شهر","+1 month")}</span><span>${T("بعد 3 أشهر","+3 months")}</span></span><span class="pw-upg">${["pro_9","pro_14","fun_10"].map(k=>`<span class="uc"><img src="${RIM[k]}" alt=""></span>`).join("")}${["smo_9_0","fun_20","sau_7"].map((k,n)=>`<span class="uc un" style="--d:${n*.7}s"><img src="${RIM[k]}" alt=""><b>${T("جديد","NEW")}</b><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span>`).join("")}</span><span class="pw-upm">${UPD?T("وصلتك وصفات جديدة هذا الشهر","New recipes reached you this month"):T("مقفل: ما وصلك أي شي من الجديد","Locked: none of the new recipes reached you")}</span></span></button>
+ <button type="button" class="btn btn-r block lg" data-mlbgo>${n?T(`ادفع ${total} ${sar}`,`Pay ${total} ${sar}`):T("اختر الكتب أول","Pick your books first")}</button>`}
+document.addEventListener("click",e=>{const box=e.target.closest&&e.target.closest(".ml-bd");if(!box)return;const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.mlbper)MLB.per=+b.dataset.mlbper;else if(b.dataset.mlbk){const id=b.dataset.mlbk;MLB.sel=MLB.sel.includes(id)?MLB.sel.filter(x=>x!==id):MLB.sel.concat(id)}
+ else if(b.hasAttribute("data-mlball"))MLB.sel=MLB.sel.length===PACKS.length?[]:PACKS.map(p=>p.id);else if(b.hasAttribute("data-mlbu"))UPD=!UPD;
+ else if(b.hasAttribute("data-mlbgo")){if(!MLB.sel.length){box.querySelector(".pw-bks").scrollIntoView({behavior:"smooth",block:"center"});toast(isAr()?"اختر الكتب اللي تبيها أول":"Pick the books you want first");return}payGo({kind:"packs",items:MLB.sel.map(id=>({id,per:MLB.per,upd:UPD}))});return}
+ box.innerHTML=mlbHTML()});
 function sMeals(){const ar=isAr(),T=(a,e)=>ar?a:e;
  return`<section class="ch" data-k="meals" data-tr="up"><div class="tr-glow"></div><div class="ch-in ml"><div class="ml-h"><p class="eyebrow" data-a="up">${T("وصفات التغذية","Nutrition recipes")}</p><h2 class="big4" data-a="mask">${words(ar?"جرّب !عينة !من !كل !كتاب.":"Try !a !sample !from !every !book.")}</h2>
  <p class="lead4 m" data-a="up">${T("اختر الباقة، غيّر الحصص وأضف الوصفة لسعرات يومك. السعر يظهر تحت كل غلاف.","Pick a pack, change servings and add the recipe to your day. The price shows under every cover.")}</p>
  <div class="ml-tabs" data-a="up" role="tablist">${PACKS.map(p=>`<button role="tab" data-mlp="${p.id}" aria-selected="${p.id==="pro"}"><span class="mlt-im"><picture><source media="(max-width:700px)" srcset="${PCOV[p.id]}"><img src="${PCOVL[p.id]}" alt="${esc(pkNm(p))}" loading="lazy"></picture></span><span class="mlt-b"><span class="mlt-t"><b>${esc(pkNm(p))}</b><small>${p.n} ${T("وصفة","recipes")}</small></span><span class="mlt-p"><small>${T("من","From")}</small><b class="num">${pkPrice(p.id,2,false)+pkAdd(p.id)}</b><small>${t("sar")} / ${T("سنة","yr")}</small></span></span></button>`).join("")}</div>
  <div class="ml-cta" data-a="up"><button class="btn btn-ink" data-pk="pro" data-mlbuy>${mlBuyTxt("pro")}</button><button class="btn btn-o" data-mlopen>${T("شوف الوصفة كاملة","Open full recipe")}</button></div>
+ <div class="ml-bd pw-bk" data-a="up">${mlbHTML()}</div>
  <ul class="ml-v" data-a="up"><li>${T("ماكروز كاملة","Full macros")}</li><li>${T("كم تحرق منها","Burn-off estimate")}</li><li>${T("تنبيهات الحساسية","Allergen flags")}</li><li>${T("زر إضافة لسعرات اليوم","Add to today's calories")}</li></ul></div>
  <div class="ml-ph" data-a="mock">${iph("book:pro",1)}</div></div>
  <div class="ml-mq" aria-hidden="true"><div class="ml-tr">${[0,1].map(()=>MLQ.map(k=>`<img data-rk="${k}" src="${RIM[k]||""}" loading="lazy" decoding="async" alt="">`).join("")).join("")}</div></div></section>`}
