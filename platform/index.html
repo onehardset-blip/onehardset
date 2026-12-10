@@ -6651,7 +6651,9 @@ document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
  if(t.closest("[data-demo-x]")){document.getElementById("demo-sheet")?.remove();return}
  if(t.id==="demo-sheet"){t.remove();return}
  /* homepage preview: moving between sections is free; anything that changes data is quietly ignored */
- if(window.__FRAME){const hit=t.closest("button,a,[role=button],input,select,textarea,label,summary");if(!hit||(hit.matches(FRAME_OK)&&!hit.classList.contains("lk"))||(window.__FRAME==="log"&&hit.matches(".srow *,[data-fill],[data-unit],.uex button")))return;
+ if(window.__FRAME){const hit=t.closest("button,a,[role=button],input,select,textarea,label,summary");/* the phones that explain a workout stay on that exercise: no back, no next, no jumping */
+  const stay=/^(coach|log)$/.test(window.__FRAME)&&hit&&hit.matches("[data-quit],[data-nav],[data-jump]");
+  if(!hit||(!stay&&hit.matches(FRAME_OK)&&!hit.classList.contains("lk"))||(window.__FRAME==="log"&&hit.matches(".srow *,[data-fill],[data-unit],.uex button")))return;
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();return}
  if(!isDemo())return;
  {const g=t.closest("[data-go]");if(g&&R.contains(g)&&(g.closest(".b-act")||g.dataset.go==="0,0")&&typeof startWorkout==="function"){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();startWorkout(0,0);return}}
