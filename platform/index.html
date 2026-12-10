@@ -4064,9 +4064,9 @@ function bkImg(r){const k=r[8];return k&&RIM[k]?RIM[k]:null}
 function bkMac(r,T){return`<div class="bk-m"><div><b class="num">${r[2]}</b><small>${T("بروتين","Protein")}</small></div><div><b class="num">${r[3]}</b><small>${T("كارب","Carbs")}</small></div><div><b class="num">${r[4]}</b><small>${T("دهون","Fat")}</small></div></div>`}
 function pkBook(id,idx,pre){const ar=isAr(),T=(a,e)=>ar?a:e,p=PACKS.find(x=>x.id===id),L=RCP[id],own=!!pkOwn(id)&&!pre,fi=pkSamp(id);
  closeModal();if(!BK){BK=document.createElement("div");BK.className="bk";BK.setAttribute("role","dialog");BK.setAttribute("aria-modal","true");BK.setAttribute("data-lenis-prevent","");document.body.appendChild(BK);document.body.style.overflow="hidden";try{LENIS&&LENIS.stop()}catch(e){}
-  BK.addEventListener("click",e=>{const c=e.target.closest("[data-bkr]");if(c){const i=+c.dataset.bkr;if(!own&&i!==fi){pkBook(id,null,pre);return}pkBook(id,i,pre);return}
+  BK.addEventListener("click",e=>{const c=e.target.closest("[data-bkr]");if(c){const i=+c.dataset.bkr;if(!own&&i!==fi){if(window.__FRAME&&parent!==window&&parent.pkModal){bkClose();parent.pkModal(id);return}pkBook(id,null,pre);return}pkBook(id,i,pre);return}
    if(e.target.closest("[data-bkx]")){bkClose();return}if(e.target.closest("[data-bkb]")){pkBook(id,null,pre);return}
-   const g=e.target.closest("[data-bkbuy]");if(g){bkClose();pkModal(id,2);return}
+   const g=e.target.closest("[data-bkbuy]");if(g){if(window.__FRAME&&parent!==window&&parent.pkModal){bkClose();parent.pkModal(id);return}bkClose();pkModal(id,2);return}
    const qb=e.target.closest("[data-bkq]");if(qb){BKQ=Math.max(.5,Math.min(8,BKQ+(qb.dataset.bkq==="+"?.5:-.5)));BK._added=false;bkApply(BK,BK._id,BK._idx);return}
    const ad=e.target.closest("[data-bkadd]");if(ad){const r=RCP[BK._id][BK._idx],V=bkVals(BK._id,BK._idx),d=dkGet();d.cal=Math.round((+d.cal||0)+V[1]);d.pro=Math.round((+d.pro||0)+V[2]);d.carb=Math.round((+d.carb||0)+V[3]);d.fat=Math.round((+d.fat||0)+V[4]);save();try{render()}catch(_){}BK._added=true;bkApply(BK,BK._id,BK._idx);toast(isAr()?`تمت الإضافة: ${Math.round(V[1])} سعرة · اليوم ${d.cal.toLocaleString("en")} سعرة`:`Added ${Math.round(V[1])} kcal · today ${d.cal.toLocaleString("en")} kcal`);return}
       const st=e.target.closest("[data-bkst]");if(st){const inp=st.parentNode.querySelector("input"),s=+inp.dataset.st||5;inp.value=Math.max(0,Math.round((+inp.value||0)+s*(+st.dataset.bkst)));inp.dispatchEvent(new Event("input",{bubbles:true}));return}
@@ -4432,7 +4432,7 @@ function frameChat(){const tok=FR.run,sl=ms=>new Promise(r=>FR.t.push(setTimeout
   for(let i=0;i<sc.length;i++){const s=sc[i];if(tok!==FR.run)return;CX.msgs.push(s.u==="photo"?{r:"u",t:"",img:"img/agent-kabsa.jpg"}:{r:"u",t:s.u});CX.busy=true;cxView();await sl(1500);if(tok!==FR.run)return;CX.busy=false;
    const a=acts[i]?{...acts[i]}:null;CX.msgs.push({r:"a",t:s.a,a:a?[a]:[]});cxView();await sl(1700);if(a){a.done=true;cxView()}await sl(1500)}
   await sl(3000)}})()}
-function frameBoot(){S.lang=window.__FLANG;enterDemo();S.demo=false;Object.assign(S.user,{tier:"plus",plan:"y",sex:"m",age:29,h:178,w:92,goal:"cut"});syncWeight();if(S.calc)delete S.calc.syncMsg;S.packs={pro:{exp:0,upd:true}};render();frameGo(window.__FRAME)}
+function frameBoot(){S.lang=window.__FLANG;enterDemo();S.demo=false;Object.assign(S.user,{tier:"plus",plan:"y",sex:"m",age:29,h:178,w:92,goal:"cut"});syncWeight();if(S.calc)delete S.calc.syncMsg;S.packs={};render();frameGo(window.__FRAME)}
 function mjPool(){
  const keys=Object.keys(VIDEOS);const idOf=n=>DATA.N.findIndex(x=>x[0]===n);
  const eqOf=n=>/Barbell|^BB |Smith|EZ/.test(n)?"bar":/^DB |Dumbbell|^1-Arm DB/.test(n)?"db":/Cable|Pulldown|Pressdown|Pull-Around|Row/.test(n)?"cable":/Machine|Hack|Leg Press|Leg Ext|Leg Curl|Pec|Hip|Calf/.test(n)?"mach":"bw";
