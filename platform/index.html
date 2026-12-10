@@ -1836,7 +1836,7 @@ html body .srow.srow select:has(option[value=""]:checked){color:var(--faint);fon
 /* compare phone: a shorter video so the set rows show */
 html.fr-log body .wa-f,html.fr-log body #cx-f{display:none!important}
 /* body scrolls inside the frame, so the sticky next-exercise bar is pinned by hand */
-html.fr-log body .pl-nav{position:fixed!important;left:16px;right:16px;bottom:14px;margin:0!important;z-index:30}
+html.fr-coach body .pl-nav,html.fr-log body .pl-nav{position:fixed!important;left:16px;right:16px;bottom:14px;margin:0!important;z-index:30}
 /* Al-Ghoul demo: plays by itself until "try it yourself" */
 .gh-try{display:none}
 .iph.gh.auto .gh-try{display:block;position:absolute;z-index:3;top:92px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:12px 26px;border:0;border-radius:99px;background:linear-gradient(135deg,#ff3a40,#c9121a);color:#fff;font-family:inherit;font-size:17px;font-weight:700;box-shadow:0 10px 30px rgba(var(--rgb),.5);cursor:pointer;pointer-events:auto}
@@ -4756,7 +4756,7 @@ const FR={run:0,t:[]};
 function frameStop(){FR.run++;FR.t.forEach(clearTimeout);FR.t=[]}
 function frameGo(screen){const p=screen.split(":"),k=p[0];frameStop();closeModal();bkClose();stopTimer();if(CX.open)cxToggle(false);
  if(k==="log"){S.view="app";S.tab="today";startWorkout(0,0);window.__pg=1;render();document.documentElement.classList.add("fr-log");setTimeout(()=>scrollTo(0,0),500);return}
- if(k==="ex"||k==="coach"){S.view="app";S.tab="today";startWorkout(0,0);{const e=S.active.ex[0],r=recommend(e.id,exObj(prog()[0].days[0].ex[0]));e.sets.slice(0,2).forEach((s,j)=>{const g=r.sets[j];if(g&&g.w>0){s.w=String(g.w);s.r=String(parseInt(g.r)||10);s.rpe=j?"9":"8";s.done=true}})}window.__pg=1;render();
+ if(k==="ex"||k==="coach"){S.view="app";S.tab="today";if(k==="coach")coachStory();startWorkout(0,0);{const e=S.active.ex[0],r=recommend(e.id,exObj(prog()[0].days[0].ex[0]));e.sets.slice(0,2).forEach((s,j)=>{const g=r.sets[j];if(g&&g.w>0){s.w=String(g.w);s.r=String(parseInt(g.r)||10);s.rpe=j?"9":"8";s.done=true}})}window.__pg=1;render();
   if(k==="coach")document.documentElement.classList.add("fr-coach");
  if(k==="coach")setTimeout(()=>{const e=document.querySelector(".srow");if(e)scrollTo({top:Math.max(0,e.getBoundingClientRect().top+scrollY-260),behavior:"smooth"})},700);else scrollTo(0,0);return}
  S.active=null;S.woHidden=false;S.view="app";S.tab={lib:"lib",nut:"nut",book:"nut",progress:"progress"}[k]||"today";render();scrollTo(0,0);
@@ -4769,6 +4769,13 @@ function frameChat(){const tok=FR.run,sl=ms=>new Promise(r=>FR.t.push(setTimeout
   for(let i=0;i<sc.length;i++){const s=sc[i];if(tok!==FR.run)return;CX.msgs.push(s.u==="photo"?{r:"u",t:"",img:"img/agent-kabsa.jpg"}:{r:"u",t:s.u});CX.busy=true;cxView();await sl(1500);if(tok!==FR.run)return;CX.busy=false;
    const a=acts[i]?{...acts[i]}:null;CX.msgs.push({r:"a",t:s.a,a:a?[a]:[]});cxView();await sl(1700);if(a){a.done=true;cxView()}await sl(1500)}
   await sl(3000)}})()}
+/* the coach phone tells a different story on each of today's exercises: up, down, one more rep */
+function coachStory(){const d=addDays(today(),-7);let n=0;
+ prog()[0].days[0].ex.forEach(a=>{const ex=exObj(a),id=chosen(ex),rx=parseReps(ex.reps),h=S.logs[id];if(!h||!h.length||rx.timed||rx.list)return;
+  const w=Math.max(0,...h[h.length-1].sets.map(s=>s.w||0));if(!w)return;
+  let kind=["up","down","reps"][n++%3];if(kind==="down"&&rnd(w*.93,stepFor(id))>=w)kind="reps";
+  const sets=parseInt(ex.sets)||3,rpeL=parseRPE(ex.rpe2),rpeE=parseRPE(ex.rpe1),r=kind==="up"?rx.hi:kind==="down"?Math.max(1,rx.lo-3):rx.lo;
+  S.logs[id]=[{d,wi:0,rx:{lo:rx.lo,hi:rx.hi,rpe:rpeL},sets:Array.from({length:sets},(_,i)=>({w,r,rpe:kind==="down"?10:i<sets-1?rpeE:rpeL}))}]})}
 function frameBoot(){S.lang=window.__FLANG;enterDemo();S.demo=false;Object.assign(S.user,{tier:"plus",plan:"y",sex:"m",age:29,h:178,w:92,goal:"cut"});syncWeight();if(S.calc)delete S.calc.syncMsg;S.packs={};render();frameGo(window.__FRAME);try{window.frameElement&&window.frameElement.__ready&&window.frameElement.__ready()}catch(e){}}
 function mjPool(){
  const keys=Object.keys(VIDEOS);const idOf=n=>DATA.N.findIndex(x=>x[0]===n);
@@ -6726,7 +6733,9 @@ document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
  if(t.id==="demo-sheet"){t.remove();return}
  /* homepage preview: moving between sections is free; anything that changes data is quietly ignored */
  if(window.__FRAME){const hit=t.closest("button,a,[role=button],input,select,textarea,label,summary");/* the phones that explain a workout stay on that exercise: no back, no next, no jumping */
-  const stay=/^(coach|log)$/.test(window.__FRAME)&&hit&&hit.matches("[data-quit],[data-nav],[data-jump]");
+  const stay=/^(coach|log)$/.test(window.__FRAME)&&hit&&hit.matches(window.__FRAME==="log"?"[data-quit],[data-nav],[data-jump]":"[data-quit],[data-jump]");
+  /* after Next or Back in the coach phone, bring the new suggestion into view */
+  if(window.__FRAME==="coach"&&hit&&hit.matches("[data-nav]"))setTimeout(()=>{const n=document.querySelector(".pg.on .note");if(n)scrollTo({top:Math.max(0,n.getBoundingClientRect().top+scrollY-230),behavior:"smooth"})},650);
   if(!hit||(!stay&&!hit.matches("button.vid")&&hit.matches(FRAME_OK)&&!hit.classList.contains("lk"))||(window.__FRAME==="log"&&hit.matches(".srow *,[data-fill],[data-unit],.uex button")))return;
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();return}
  if(!isDemo())return;
