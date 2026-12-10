@@ -1776,8 +1776,8 @@ html body .ch.ch.ch[data-k="try"] .tr4-d.in{animation:tr4in .35s ease both}
 html body .ch .iph .tr4-hint i{background:none!important;box-shadow:none!important;color:#f0a43a}
 html body .ch .iph .tr4-hint i::before,html body .ch .iph .tr4-hint i::after{display:none!important}
 html body .ch .iph .tr4-hint i svg{width:32px;height:32px;filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 5px rgba(0,0,0,.9))}
-html body .ch .iph .tr4-hint b{color:#f0a43a;margin-top:-6px;position:relative;z-index:1;border:1px solid rgba(240,164,58,.5);border-radius:10px;padding:2px 6px;line-height:1.5;white-space:nowrap;font-size:9.5px!important}/* a hollow amber tag the hand is tied to */
-html body .ch .iph .tr4-hint:not(.lft) b{right:4px}/* stay clear of the screen edge */
+html body .ch .iph .tr4-hint b{color:#f0a43a;margin-top:-6px;position:relative;z-index:1;border:1px solid rgba(240,164,58,.5);border-radius:10px;padding:2px 5px;line-height:1.45;white-space:nowrap;font-size:9px!important}/* a hollow amber tag the hand is tied to */
+html body .ch .iph .tr4-hint:not(.lft) b{right:11px}/* stay clear of the screen edge */
 .tr4-rope{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;z-index:0;pointer-events:none}
 @keyframes tr4bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes tr4in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
@@ -4978,12 +4978,12 @@ let ropeN=0;function ropeHint(el,n){const i=n.querySelector("i"),b=n.querySelect
   s.style.opacity=getComputedStyle(i).opacity};
  if(window.IntersectionObserver)new IntersectionObserver(es=>{cancelAnimationFrame(raf);if(es[es.length-1].isIntersecting)draw()}).observe(el);else draw()}
 function tapHints(){if(!matchMedia("(max-width:899px)").matches)return;const T=(a,e)=>isAr()?a:e;
- document.querySelectorAll(".ch .iph").forEach(el=>{if(el.querySelector(":scope>.tr4-hint"))return;el.insertAdjacentHTML("beforeend",`<span class="tr4-hint" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5V4.8a1.6 1.6 0 0 1 3.2 0V10l5.2 1.1a2 2 0 0 1 1.5 2.3l-.9 5.1a3 3 0 0 1-3 2.500h-3.4a3 3 0 0 1-2.4-1.200l-3.5-4.700a1.6 1.6 0 0 1 2.4-2.100z"/></svg></i><b>${T("تفرّج الشرح<br>بعدين تحكّم بنفسك","Watch first,<br>then take over")}</b></span>`);
+ document.querySelectorAll(".ch .iph").forEach(el=>{if(el.querySelector(":scope>.tr4-hint"))return;el.insertAdjacentHTML("beforeend",`<span class="tr4-hint" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5V4.8a1.6 1.6 0 0 1 3.2 0V10l5.2 1.1a2 2 0 0 1 1.5 2.3l-.9 5.1a3 3 0 0 1-3 2.500h-3.4a3 3 0 0 1-2.4-1.200l-3.5-4.700a1.6 1.6 0 0 1 2.4-2.100z"/></svg></i><b>${T("تفرّج الشرح أول<br>بعدين تحكّم بنفسك","Watch it first,<br>then take over")}</b></span>`);
   el.addEventListener("pointerdown",()=>el.classList.add("used"));
   /* beside the phone on whichever side has more room; the hand always reaches inward */
   const n=el.lastElementChild;ropeHint(el,n);
   if(el.classList.contains("gh")||el.closest('[data-k="try"],[data-k="problem"],[data-k="coach"]'))n.classList.add("drv");
-  if(el.classList.contains("gh")){n.insertAdjacentHTML("beforeend","<s></s>");n.querySelector("b").innerHTML=T("تفرّج الشرح<br>بعدين تحكّم بنفسك","Watch first,<br>then take over");
+  if(el.classList.contains("gh")){n.insertAdjacentHTML("beforeend","<s></s>");n.querySelector("b").innerHTML=T("تفرّج الشرح أول<br>بعدين تحكّم بنفسك","Watch it first,<br>then take over");
    const i=n.querySelector("i"),s=n.querySelector("s");let wait=0,anims=[];const later=ms=>{clearTimeout(wait);wait=setTimeout(press,ms)},press=()=>{if(!el.isConnected)return;const v=el.getBoundingClientRect();
     if(v.bottom<innerHeight*.3||v.top>innerHeight*.75){later(150);return}const shut=!el.classList.contains("open"),b=el.querySelector(shut?".gh-orb":".gh-try"),q=b&&b.getBoundingClientRect(),p=n.getBoundingClientRect();
     if(!q||!q.width||!p.width||!el.classList.contains("auto")){later(150);return}
@@ -4998,8 +4998,8 @@ function tapHints(){if(!matchMedia("(max-width:899px)").matches)return;const T=(
    if(window.IntersectionObserver)new IntersectionObserver(es=>{if(es[es.length-1].isIntersecting&&!anims.some(a=>a.playState==="running"))later(0)},{threshold:.3}).observe(el);
    later(100)}
   if(el.closest('[data-k="try"]'))demoHand(el,n);
-  if(el.closest('[data-k="coach"]')){n.querySelector("b").innerHTML=T("تفرّج الشرح<br>بعدين تحكّم بنفسك","Watch first,<br>then take over");coachHand(el,n)}
-  if(el.closest('[data-k="problem"]')){n.querySelector("b").innerHTML=T("تفرّج الشرح<br>بعدين تحكّم بنفسك","Watch first,<br>then take over");logHand(el,n)}
+  if(el.closest('[data-k="coach"]')){n.querySelector("b").innerHTML=T("تفرّج الشرح أول<br>بعدين تحكّم بنفسك","Watch it first,<br>then take over");coachHand(el,n)}
+  if(el.closest('[data-k="problem"]')){n.querySelector("b").innerHTML=T("تفرّج الشرح أول<br>بعدين تحكّم بنفسك","Watch it first,<br>then take over");logHand(el,n)}
   const place=()=>{const r=el.getBoundingClientRect();if(!r.width)return;
    const c=el.closest('[data-k="problem"]');if(c){const a=c.querySelector(".pv-c.old .pv-n"),b=c.querySelector(".pv-c.new .pv-n");if(a&&b){const p=a.getBoundingClientRect(),q=b.getBoundingClientRect(),k=r.width/el.offsetWidth;n.style.left=((p.right+q.left)/2-r.left)/k-n.offsetWidth/2+"px";n.style.right="auto";n.style.top=(p.top-r.top)/k-52+"px"}return}const R=innerWidth-r.right,L=r.left,left=L>R+8;n.classList.toggle("lft",left);const o=-Math.max(0,Math.min(86,(left?L:R)-4))+"px";n.style.left=left?o:"auto";n.style.right=left?"auto":o};place();setTimeout(place,1500);setTimeout(place,3000)})}
 function iphInit(){clearInterval(window.__iphiv);ghInit();tapHints();if(!document.querySelector(".iph:not(.gh)"))return;const go=()=>{clearInterval(window.__iphiv);iphScan();window.__iphiv=setInterval(iphScan,600)};
