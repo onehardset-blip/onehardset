@@ -1787,6 +1787,19 @@ html[dir=rtl] .plan.tier .price{justify-content:flex-end}
 html.framed .lc.lk video{filter:blur(9px) brightness(.45)}html.framed .lc.lk b,html.framed .lc.lk small{filter:blur(6px);user-select:none}.lib-more{text-align:center;margin:18px 0 4px;font-size:13px;color:var(--pm)}
 /* phones: the book picker below already shows the four books, so the cover grid is not repeated */
 @media(max-width:899px){html body .ch[data-k="meals"] .ml-tabs,html body .ch[data-k="meals"] .ml-cta,html body .ch[data-k="meals"] .ml-h .lead4{display:none!important}}
+/* phones: floating meals on the left, the recipe phone beside them */
+.rc-pair{display:flex;direction:ltr;align-items:center;gap:10px;width:100%;margin-top:6px}
+html body .rc-pair .rc-c{flex:1 1 0;min-width:0;display:grid!important;grid-template-columns:1fr 1fr;gap:9px 7px;aspect-ratio:auto!important;margin:0!important;height:auto!important;align-content:center}
+html body .rc-pair .rc-i{position:relative;left:auto!important;top:auto!important;width:auto!important;aspect-ratio:1/1;transform:rotate(var(--r))!important;border-radius:13px}
+html body .rc-pair .rc-i:nth-child(9){grid-column:1/-1;aspect-ratio:2/1}
+html body .rc-pair .rc-i img{border-radius:13px}
+html body .rc-pair .rc-kc{left:4px;bottom:4px;right:auto;top:auto;padding:2px 6px;font-size:9px;opacity:1;transform:none}
+html body .rc-pair .rc-kc b{font-size:10.5px!important}
+html body .rc-pair .rc-xi{display:none}
+html body .rc-pair .rc-hint{grid-column:1/-1;position:static;transform:none;margin:2px 0 0;font-size:11px;text-align:center}
+.rc-pair .rc-ph{flex:0 0 56%;display:flex;justify-content:center}
+html body .rc-pair .rc-ph .iph{width:100%;max-width:230px;height:auto}
+@media(max-width:899px){html body .ch[data-k="meals"] .ml-v{display:none!important}}
 .iph-img{position:absolute;top:50px;left:0;width:393px;height:calc(100% - 50px);object-fit:cover;object-position:top;display:block}
 .iph.lite iframe{pointer-events:auto}
 html.framed,html.framed body{overflow-x:hidden;overscroll-behavior:auto}
@@ -4311,7 +4324,7 @@ function sRecipes(){const ar=isAr(),T=(a,e)=>ar?a:e,ks=["pro_12","fun_14","pro_4
  <p class="lead4 m" data-a="up">${T("١٠٥ وصفة بسعراتها وبروتينها، مكوّناتها بالجرام، وطريقة تحضير خطوة بخطوة. اضغط على أي صورة وشوف مكوناتها وسعراتها.","105 recipes with calories and protein, ingredients in grams and step-by-step method. Tap any photo to see its ingredients and calories.")}</p>
  <div class="rc-st" data-a="up"><div><b class="num">105</b><small>${T("وصفة","recipes")}</small></div><div><b class="num">4</b><small>${T("باقات","packs")}</small></div><div><b class="num">100%</b><small>${T("بالجرام","in grams")}</small></div></div>
  <div class="rc-v" data-a="up"><span>${T("ماكروز كاملة","Full macros")}</span><span>${T("كم تحرق منها","Burn-off estimate")}</span><span>${T("تنبيهات الحساسية","Allergen flags")}</span><span>${T("زر إضافة لسعرات اليوم","Add to today's calories")}</span></div></div>
- <div class="rc-c" data-a="up">${ks.map((k,i)=>{const f=rcFind(k),P=RCPOS[i];return`<button class="rc-i" data-rcr="${k}" style="left:${P[0]}%;top:${P[1]}%;width:${P[2]}%;--k:${P[3]};--r:${P[4]}deg;--d:${(i*.7).toFixed(1)}s" aria-label="${f?esc(f[2][0]):""}"><img data-rk="${k}" src="${RIM[k]||""}" loading="lazy" decoding="async" alt=""><span class="rc-kc"><b class="num">${f?f[2][1]:""}</b> kcal</span></button>`}).join("")}<p class="rc-hint">${T("اضغط على أي صورة","Tap any photo")}</p></div></div><div class="rc-x">${rcExtra()}</div></section>`}
+ ${matchMedia("(max-width:899px)").matches?'<div class="rc-pair">':""}<div class="rc-c" data-a="up">${ks.map((k,i)=>{const f=rcFind(k),P=RCPOS[i];return`<button class="rc-i" data-rcr="${k}" style="left:${P[0]}%;top:${P[1]}%;width:${P[2]}%;--k:${P[3]};--r:${P[4]}deg;--d:${(i*.7).toFixed(1)}s" aria-label="${f?esc(f[2][0]):""}"><img data-rk="${k}" src="${RIM[k]||""}" loading="lazy" decoding="async" alt=""><span class="rc-kc"><b class="num">${f?f[2][1]:""}</b> kcal</span></button>`}).join("")}<p class="rc-hint">${T("اضغط على أي صورة","Tap any photo")}</p></div>${matchMedia("(max-width:899px)").matches?'<div class="rc-ph" data-a="up">'+iph("book:pro",1)+'</div></div>':""}</div><div class="rc-x">${rcExtra()}</div></section>`}
 function rcOpen(k){const f=rcFind(k);if(!f)return;const[id,i,r]=f,ar=isAr(),T=(a,e)=>ar?a:e,p=PACKS.find(x=>x.id===id),nf=x=>Math.round(x).toLocaleString("en");
  modal(`<div class="rcm"><div class="rcm-im"><img loading="lazy" decoding="async" src="${RIM[k]||PCOV[id]}" alt=""></div><div class="rcm-b"><p class="eyebrow">${esc(pkNm(p))} · ${T("وصفة","Recipe")}</p><h3 class="h3" style="margin:4px 0 10px">${esc(r[0])}</h3>
  <div class="rcm-m"><div><b class="num">${nf(r[1])}</b><small>kcal</small></div><div><b class="num">${bkNum(r[2])}</b><small>${T("بروتين","Protein")}</small></div><div><b class="num">${bkNum(r[3])}</b><small>${T("كارب","Carbs")}</small></div><div><b class="num">${bkNum(r[4])}</b><small>${T("دهون","Fat")}</small></div></div>
@@ -4356,7 +4369,7 @@ function sMeals(){const ar=isAr(),T=(a,e)=>ar?a:e;
  <div class="ml-cta" data-a="up"><button class="btn btn-ink" data-pk="pro" data-mlbuy>${mlBuyTxt("pro")}</button><button class="btn btn-o" data-mlopen>${T("شوف الوصفة كاملة","Open full recipe")}</button></div>
  <div class="ml-bd pw-bk" data-a="up">${mlbHTML()}</div>
  <ul class="ml-v" data-a="up"><li>${T("ماكروز كاملة","Full macros")}</li><li>${T("كم تحرق منها","Burn-off estimate")}</li><li>${T("تنبيهات الحساسية","Allergen flags")}</li><li>${T("زر إضافة لسعرات اليوم","Add to today's calories")}</li></ul></div>
- <div class="ml-ph" data-a="mock">${iph("book:pro",1)}</div></div>
+ ${matchMedia("(max-width:899px)").matches?"":`<div class="ml-ph" data-a="mock">${iph("book:pro",1)}</div>`}</div>
  <div class="ml-mq" aria-hidden="true"><div class="ml-tr">${[0,1].map(()=>MLQ.map(k=>`<img data-rk="${k}" src="${RIM[k]||""}" loading="lazy" decoding="async" alt="">`).join("")).join("")}</div></div></section>`}
 function mlRender(){const ar=isAr(),T=(a,e)=>ar?a:e,id=ML.id,i=pkSamp(id),r=RCP[id][i],q=ML.q;
  document.querySelectorAll(".ml-in").forEach(el=>{const nf=x=>Math.round(x).toLocaleString("en"),tg=dkTargets(),base=1640,k=r[1]*q,cur=base+ML.add,al=ALG.filter(a=>bkAlg(r[6]).includes(a[0]));
