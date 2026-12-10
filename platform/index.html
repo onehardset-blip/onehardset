@@ -1869,7 +1869,7 @@ html body .ch.ch.ch[data-k="meals"]{min-height:0!important;padding-top:0!importa
 html body .ch.ch.ch[data-k="meals"] .ch-in{padding-top:8px!important;margin-top:0!important}
 html body .ch.ch.ch[data-k="pricing"] .ch-in{padding-bottom:4px!important}
 }
-html body .ch.ch[data-k="pricing"] .plans4.pz-pl{align-items:start!important}
+html body .plans4 .plan.tier li.pl{font-weight:inherit}
 /* phones: the try-it text comes first, the phone under it */
 @media(max-width:899px){html body .ch.ch.ch[data-k="try"] .tr4{display:flex!important;flex-direction:column!important}html body .ch.ch.ch[data-k="try"] .tr4>.tr4-t{order:1!important}html body .ch.ch.ch[data-k="try"] .tr4>.tr4-p{order:2!important}}
 .iph-img{position:absolute;top:50px;left:0;width:393px;height:calc(100% - 50px);object-fit:cover;object-position:top;display:block}
@@ -4719,7 +4719,7 @@ function tiersHTML(){const ar=isAr(),T=(a,e)=>ar?a:e,sar=t("sar"),f=n=>n.toLocal
  const card=(k,name,tag,badge)=>`<div class="plan tier ${k==="plus"?"best sel":""}" data-pick="${k}" data-a="up"><button type="button" class="pk-r" aria-pressed="${k==="plus"}" aria-label="${T("اختر","Choose")} ${name}"></button><div class="ph"><b>${name}</b>${badge?`<span class="chip rs">${badge}</span>`:`<span class="chip gl">${T("الأساسية","Essential")}</span>`}</div>
  <p class="tg-l">${tag}</p><div class="price"><b class="num" data-m="${TIERP[k].m}" data-y="${f(TIERP[k].y)}">${f(TIERP[k].y)}</b><small data-m="${perM}" data-y="${perY}">${perY}</small><s class="num" data-m="" data-y="${f(TIERP[k].m*12)}">${f(TIERP[k].m*12)}</s></div>
  <div class="ppm sv" data-m="${T("بدون التزام · تلغي بأي وقت","No commitment · cancel any time")}" data-y="${yl(k)}">${yl(k)}</div>
- <ul>${base.map(x=>`<li>${IC.tick}<span>${x}</span></li>`).join("")}${k==="plus"?pl.map(x=>`<li class="pl">${IC.tick}<span>${x}</span></li>`).join(""):""}</ul></div>`;
+ <ul>${base.map(x=>`<li>${IC.tick}<span>${x}</span></li>`).join("")}${pl.map(x=>k==="plus"?`<li class="pl">${IC.tick}<span>${x}</span></li>`:`<li class="no"><i>✕</i><span>${x}</span></li>`).join("")}</ul></div>`;
  return`<div class="bill4" data-a="up"><div><button data-bill="m">${T("شهري","Monthly")}</button><button data-bill="y" class="on">${T("سنوي","Yearly")} <em>-33%</em></button></div></div><div class="tsw"><button data-tsw="std">${T("عادي","Standard")}</button><button data-tsw="plus" class="on">Plus</button></div>${card("std",T("عادي","Standard"),T("كل اللي تحتاجه عشان تتدرب صح","All you need to train right"))}${card("plus","Plus",T("التدريب + الغول + التغذية","Training + Al-Ghoul + nutrition"),T("الأكثر اختيارًا","Most chosen"))}<div class="pk-co" data-a="up"><div class="pk-sum" aria-live="polite"><span>${T("باقة Plus · سنوي","Plus · Yearly")}</span><b>${f(TIERP.plus.y)} ${sar} / ${T("سنة","year")}</b></div><button class="pill red block" data-startplan="y" data-tier="plus">${T("ابدأ 14 يوم مجانًا","Start 14 days free")}</button><small>${T("اليوم ما تدفع شي","Nothing to pay today")}</small></div>`}
 /* the summary under the two plans follows the picked plan and period */
 function planSum(w){const c=w.querySelector(".plan.sel"),bl=w.querySelector("[data-bill].on"),btn=w.querySelector(".pk-co [data-startplan]");if(!c||!bl||!btn)return;const ar=isAr(),k=c.dataset.pick,md=bl.dataset.bill;
