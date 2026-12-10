@@ -1776,8 +1776,9 @@ html body .ch.ch.ch[data-k="try"] .tr4-d.in{animation:tr4in .35s ease both}
 html body .ch .iph .tr4-hint i{background:none!important;box-shadow:none!important;color:#f0a43a}
 html body .ch .iph .tr4-hint i::before,html body .ch .iph .tr4-hint i::after{display:none!important}
 html body .ch .iph .tr4-hint i svg{width:32px;height:32px;filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 5px rgba(0,0,0,.9))}
-html body .ch .iph .tr4-hint b{color:#f0a43a;margin-top:-6px;position:relative;z-index:1;border:1px solid rgba(240,164,58,.5);border-radius:10px;padding:2px 5px;line-height:1.45;white-space:nowrap;font-size:9px!important}/* a hollow amber tag the hand is tied to */
+html body .ch .iph .tr4-hint b{color:#f0a43a;margin-top:-6px;position:relative;z-index:1;border:1.5px solid #f0a43a;border-radius:10px;padding:2px 5px;line-height:1.45;white-space:nowrap;font-size:9px!important}/* a hollow amber tag the hand is tied to */
 html body .ch .iph .tr4-hint:not(.lft) b{right:11px}/* stay clear of the screen edge */
+html body .ch .iph .tr4-hint i svg{stroke-width:1.125}
 .tr4-rope{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;z-index:0;pointer-events:none}
 @keyframes tr4bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes tr4in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
@@ -4960,7 +4961,7 @@ async function logHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r=>
 /* phones: every live phone gets the tapping hand beside it */
 /* a rope from the bottom of the tag to the hand; it hangs and swings behind the hand as it moves */
 let ropeN=0;function ropeHint(el,n){const i=n.querySelector("i"),b=n.querySelector("b"),id="rope"+(++ropeN),NS="http://www.w3.org/2000/svg",s=document.createElementNS(NS,"svg");s.setAttribute("class","tr4-rope");s.setAttribute("aria-hidden","true");
- s.innerHTML='<mask id="'+id+'" maskUnits="userSpaceOnUse" x="-400" y="-300" width="900" height="800"><rect x="-400" y="-300" width="900" height="800" fill="#fff"/><rect rx="10" fill="#000"/></mask><g mask="url(#'+id+')" fill="none" stroke-linecap="round"><path stroke="rgba(0,0,0,.45)" stroke-width="2.6"/><path stroke="#f0a43a" stroke-opacity=".85" stroke-width="1.2"/></g>';
+ s.innerHTML='<mask id="'+id+'" maskUnits="userSpaceOnUse" x="-400" y="-300" width="900" height="800"><rect x="-400" y="-300" width="900" height="800" fill="#fff"/><rect rx="10" fill="#000"/></mask><g mask="url(#'+id+')" fill="none" stroke-linecap="round"><path stroke="rgba(0,0,0,.45)" stroke-width="2.6"/><path stroke="#f0a43a" stroke-width="1.5"/></g>';
  n.appendChild(s);const hole=s.querySelector("mask rect+rect"),cord=s.querySelectorAll("g path");const N=26;let P=null,len=0,raf=0;
  const draw=()=>{if(!el.isConnected)return;raf=requestAnimationFrame(draw);const o=n.getBoundingClientRect(),q=b.getBoundingClientRect(),r=i.firstElementChild.getBoundingClientRect();if(!o.width||!n.offsetWidth)return;const k=o.width/n.offsetWidth,X=v=>(v-o.left)/k,Y=v=>(v-o.top)/k;
   const hx=X(r.left+r.width*13.3/24),by=Y(r.top+r.height*20.8/24),ax=X(q.left+q.width/2),up=Math.max(0,Math.min(1,(Y(q.top)+10-by)/20)),ay=Y(q.bottom)-2-(q.height/k-4)*up,floor=Y(q.bottom)+1+(Math.max(0,by-Y(q.bottom))+75)*(1-up),dist=Math.hypot(hx-ax,by-ay),want=dist+Math.max(1,Math.min(28,dist*.3-8));
