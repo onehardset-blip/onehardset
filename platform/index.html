@@ -1824,6 +1824,17 @@ html[dir=rtl] .plan.tier .price{justify-content:flex-end}
 .iph iframe.on{opacity:1}
 .iph.gh .iph-img{filter:brightness(.5)}
 .gh-c{position:absolute;left:10px;right:10px;bottom:14px;top:118px;display:flex;flex-direction:column;border-radius:30px;overflow:hidden;background:rgba(24,18,18,.96);border:1px solid rgba(255,255,255,.12);color:#f7f5f5;font-size:16px;box-shadow:0 -20px 60px rgba(0,0,0,.5)}
+/* closed: the platform and the agent button; open: a chat sheet with room above it for notifications */
+.gh-c{top:218px!important;transform-origin:0 100%;transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1)}
+.iph.gh:not(.open) .gh-c{opacity:0;transform:scale(.12);pointer-events:none}
+.iph.gh:not(.open) .iph-img{filter:brightness(.85)}
+.gh-orb{position:absolute;left:18px;bottom:94px;z-index:2;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;pointer-events:auto;transition:opacity .3s}
+.gh-orb .cx-orb{--s:62px;display:block}
+.iph.gh.open .gh-orb{opacity:0;pointer-events:none}
+.gh-nt{position:absolute;left:10px;right:10px;top:60px;z-index:4;display:flex;gap:11px;align-items:flex-start;padding:12px 14px;border-radius:22px;background:rgba(48,42,42,.94);color:#f7f5f5;box-shadow:0 18px 40px -14px rgba(0,0,0,.7);opacity:0;transform:translateY(-130%);transition:opacity .4s,transform .55s cubic-bezier(.2,.9,.3,1);pointer-events:none}
+.gh-nt.in{opacity:1;transform:none}
+.gh-nt img{flex:none;width:34px;height:34px;padding:5px;box-sizing:border-box;border-radius:9px;background:#141111;object-fit:contain}
+.gh-nt b{display:block;font-size:14.5px}.gh-nt p{margin:2px 0 0;font-size:13px;line-height:1.5;opacity:.8}
 .gh-h{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
 .gh-h i{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9a9a,#c9121a 60%,#5c070b);box-shadow:0 0 18px rgba(var(--rgb),.55)}
 .gh-h b{display:block;font-size:18px}.gh-h small{display:block;font-size:13px;opacity:.6}
@@ -3128,6 +3139,8 @@ html[dir=ltr] #cx-f:not(.in-app){bottom:calc(84px + env(safe-area-inset-bottom,0
 .ag4-d.d1{top:8%;inset-inline-start:-14%}.ag4-d.d2{bottom:14%;inset-inline-end:-16%;animation-delay:-2.5s;width:5px;height:5px}.ag4-d.d3{top:42%;inset-inline-end:-26%;animation-delay:-4.5s}
 @keyframes agf{0%,100%{transform:translate(0,0);opacity:.4}50%{transform:translate(14px,-26px);opacity:1}}
 .ag4-pl{margin:0;font-size:13px;font-weight:700;padding:7px 18px;border-radius:99px;border:1px solid rgba(var(--rgb),.5);color:#fff;background:rgba(var(--rgb),.18)}
+/* keeps the room the trial button used to take */
+.ag4-n{margin-bottom:64px}
 .ag4-n{display:flex;align-items:center;gap:14px;width:min(100%,820px);padding:12px 18px;border-radius:18px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(120deg,rgba(var(--rgb),.16),rgba(255,255,255,.03) 55%);text-align:start}
 .ag4-n .bl{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--rgb),.2);color:var(--red)}
 .ag4-n div{flex:1}.ag4-n b{font-size:15px}.ag4-n p{margin:2px 0 0;font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.72)}
@@ -4762,6 +4775,7 @@ function iph(screen,touch){const lite=iphLite();return`<div class="iph${touch?" 
 const XP=["Cuffed Behind-The-Back Lateral Raise","Cross-Body Cable Y-Raise","DB Lateral Raise"];
 function ghPhone(){const ar=isAr(),T=(a,e)=>ar?a:e,sc=agentScenes(ar),q=[T("صوّر وجبتي","Photo my meal"),T("مشيت 8000 خطوة","I walked 8000 steps"),T("وش آكل الليلة؟","What do I eat tonight?")];
  return iph("today").replace('class="iph','class="iph gh').replace(/<img[^>]*iph-img[^>]*>/,"").replace('<div class="iph-in">',`<div class="iph-in"><img class="iph-img" loading="lazy" decoding="async" src="${iphShot("today")}" alt="">
+ <button type="button" class="gh-orb" aria-label="${T("افتح الغول","Open Al-Ghoul")}"><span class="cx-orb"><i></i><i></i><i></i></span></button>
  <div class="gh-c" dir="${ar?"rtl":"ltr"}"><div class="gh-h"><i></i><div><b>${T("الغول","Al-Ghoul")}</b><small>${T("تجربة، اضغط أو اكتب","Demo: tap or type")}</small></div></div>
  <button type="button" class="gh-try">${T("جرّب بنفسك","Try it yourself")}</button>
  <div class="gh-m" data-lenis-prevent><div class="gh-b a">${T("هلا، أنا الغول. اختر سؤال من تحت أو اكتب لي.","Hi, I am Al-Ghoul. Pick a question below or type.")}</div></div>
@@ -4779,7 +4793,10 @@ function ghInit(){document.querySelectorAll(".iph.gh:not(.xp)").forEach(el=>{if(
  /* until the visitor takes over, the phone plays a conversation by itself */
  const hello=box.innerHTML;let auto=true,run=0;el.classList.add("auto");
  const play=async my=>{const sl=ms=>new Promise(r=>setTimeout(r,ms)),ok=()=>my===run&&auto&&el.isConnected;
-  while(ok()){box.innerHTML=hello;inp.value="";await sl(1200);
+  while(ok()){box.innerHTML=hello;inp.value="";el.classList.remove("open");
+   /* wait for the hand to press the agent button (or open by itself where there is no hand) */
+   for(let t=0,max=matchMedia("(max-width:899px)").matches?9000:2400;ok()&&!el.classList.contains("open");t+=200){if(t>=max)el.__open();await sl(200)}
+   await sl(900);
    for(let i=0;i<sc.length&&ok();i++){const s=sc[i],photo=s.u==="photo";
     if(!photo){for(let k=1;k<=s.u.length&&ok();k++){inp.value=s.u.slice(0,k);await sl(55)}await sl(350)}
     if(!ok())return;inp.value="";add("u",photo?'<img src="img/agent-kabsa.jpg" alt="" width="170" height="128">':esc(s.u));
@@ -4787,7 +4804,12 @@ function ghInit(){document.querySelectorAll(".iph.gh:not(.xp)").forEach(el=>{if(
     const d=add("a",`${esc(s.a).split(String.fromCharCode(10)).join("<br>")}<button type="button" class="gh-ok" data-done="${esc(s.chip[1])}">${esc(s.chip[0])}</button>`);
     await sl(1900);if(!ok())return;d.querySelector(".gh-ok").click();await sl(1600)}
    await sl(2500)}};
- const takeOver=()=>{if(!auto)return;auto=false;run++;el.classList.remove("auto");box.innerHTML=hello;box.setAttribute("aria-live","polite");inp.value=""};
+ el.__open=()=>el.classList.add("open");
+ el.querySelector(".gh-orb").onclick=()=>{el.__open();takeOver()};
+ /* the app's reminders drop in above the chat */
+ const nts=agentNotifs(ar);let nk=0;const note=()=>{if(!el.isConnected){clearInterval(niv);return}const r=el.getBoundingClientRect();if(r.bottom<innerHeight*.3||r.top>innerHeight*.7)return;const x=nts[nk++%nts.length],d=document.createElement("div");d.className="gh-nt";d.dir=ar?"rtl":"ltr";d.innerHTML=`<img src="${MONO}" alt=""><div><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div>`;el.querySelector(".iph-in").appendChild(d);setTimeout(()=>d.classList.add("in"),40);setTimeout(()=>{d.classList.remove("in");setTimeout(()=>d.remove(),600)},3900)};
+ const niv=setInterval(note,5200);setTimeout(note,2200);
+ const takeOver=()=>{el.__open();if(!auto)return;auto=false;run++;el.classList.remove("auto");box.innerHTML=hello;box.setAttribute("aria-live","polite");inp.value=""};
  el.querySelector(".gh-try").onclick=takeOver;
  /* the camera sends the sample meal photo */
  el.querySelector(".gh-cam").onclick=()=>{takeOver();say(0)};inp.addEventListener("focus",takeOver);
@@ -4845,8 +4867,9 @@ function tapHints(){if(!matchMedia("(max-width:899px)").matches)return;const T=(
   if(el.classList.contains("gh")||el.closest('[data-k="try"],[data-k="problem"]'))n.classList.add("drv");
   if(el.classList.contains("gh")){n.insertAdjacentHTML("beforeend","<s></s>");n.querySelector("b").innerHTML=T("اضغط وتحكّم<br>بنفسك","Tap and<br>take over");
    const i=n.querySelector("i"),s=n.querySelector("s"),press=async()=>{if(!el.isConnected)return;const v=el.getBoundingClientRect();
-    if(v.bottom<innerHeight*.3||v.top>innerHeight*.7||!await steady(el)){setTimeout(press,500);return}const b=el.querySelector(".gh-try"),q=b&&b.getBoundingClientRect(),p=n.getBoundingClientRect();
+    if(v.bottom<innerHeight*.3||v.top>innerHeight*.7||!await steady(el)){setTimeout(press,500);return}const shut=!el.classList.contains("open"),b=el.querySelector(shut?".gh-orb":".gh-try"),q=b&&b.getBoundingClientRect(),p=n.getBoundingClientRect();
     if(!q||!q.width||!p.width||!el.classList.contains("auto")){setTimeout(press,500);return}
+    if(shut)setTimeout(()=>{if(el.classList.contains("auto")&&el.__open)el.__open()},2100);
     Object.assign(s.style,{left:q.left-p.left+"px",top:q.top-p.top+"px",width:q.width+"px",height:q.height+"px"});
     /* the fingertip sits a little up and left of the circle's centre */
     const to=`translate(${Math.round(q.left+q.width/2+3-(p.left+i.offsetLeft+i.offsetWidth/2))}px,${Math.round(q.top+q.height/2+8-(p.top+i.offsetTop+i.offsetHeight/2))}px) rotate(-14deg)`,home="translate(0px,0px) rotate(0deg)",o={duration:4000};
