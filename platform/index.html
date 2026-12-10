@@ -1930,6 +1930,9 @@ html.fr-coach body .pl-nav,html.fr-log body .pl-nav{position:fixed!important;lef
 .iph.gh.auto .gh-try{display:block;position:absolute;z-index:3;top:92px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:12px 26px;border:0;border-radius:99px;background:linear-gradient(135deg,#ff3a40,#c9121a);color:#fff;font-family:inherit;font-size:17px;font-weight:700;box-shadow:0 10px 30px rgba(var(--rgb),.5);cursor:pointer;pointer-events:auto}
 .iph.gh.auto .gh-m{margin-top:72px}
 .iph.gh.auto .gh-q{display:none}
+html body .ch .iph.gh iframe,.iph.gh iframe{pointer-events:none!important}
+/* while it plays by itself a finger over the chat scrolls the page, not the chat */
+html body .ch .iph.gh.auto .gh-m{overflow:hidden!important;touch-action:pan-y}
 .gh .gh-cam:disabled,.gh [data-gh]:disabled{opacity:.35;cursor:default;pointer-events:none}
 .gh-f button.gh-cam{transform:none;display:grid;place-items:center;background:rgba(255,255,255,.1)}
 /* phones: the PDF sheets stand exactly as tall as the platform phone beside them */
@@ -4956,28 +4959,30 @@ async function logHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r=>
 /* phones: every live phone gets the tapping hand beside it */
 /* a rope from the bottom of the tag to the hand; it hangs and swings behind the hand as it moves */
 let ropeN=0;function ropeHint(el,n){const i=n.querySelector("i"),b=n.querySelector("b"),id="rope"+(++ropeN),NS="http://www.w3.org/2000/svg",s=document.createElementNS(NS,"svg");s.setAttribute("class","tr4-rope");s.setAttribute("aria-hidden","true");
- s.innerHTML='<mask id="'+id+'" maskUnits="userSpaceOnUse" x="-400" y="-300" width="900" height="800"><rect x="-400" y="-300" width="900" height="800" fill="#fff"/><rect rx="14" fill="#000"/></mask><g mask="url(#'+id+')" fill="none" stroke-linecap="round"><path stroke="rgba(0,0,0,.45)" stroke-width="2.6"/><path stroke="#f0a43a" stroke-opacity=".85" stroke-width="1.2"/></g><ellipse rx="5.5" ry="2" fill="none" stroke="#f0a43a" stroke-width="1.2"/>';
- n.appendChild(s);const hole=s.querySelector("mask rect+rect"),cord=s.querySelectorAll("g path"),cuff=s.querySelector("ellipse");let sx=0,vx=0,px=null,ux=0,uy=-1,raf=0;
- const draw=()=>{if(!el.isConnected)return;raf=requestAnimationFrame(draw);const o=n.getBoundingClientRect(),q=b.getBoundingClientRect(),r=i.getBoundingClientRect();if(!o.width||!n.offsetWidth)return;const k=o.width/n.offsetWidth,X=v=>(v-o.left)/k,Y=v=>(v-o.top)/k;
-  const hx=X(r.left+r.width/2)+2,hy=Y(r.top+r.height/2)+11,by=hy+2,ax=X(q.left+q.width/2),ay=Y(q.top+q.height/2),len=Math.min(44,10+Math.hypot(hx-ax,by-ay)*.22);
-  /* the thread starts at the middle of the tag and the mask hides what is inside, so it leaves from
-     whichever edge faces the hand and slides round the edge without ever jumping */
-  const dx=hx-ax,dy=Math.min(hy-ay,Math.abs(hx-ax)*.2-8),m=Math.hypot(dx,dy)||1;ux+=(dx/m-ux)*.12;uy+=(dy/m-uy)*.12;
-  const reach=(q.height/k)/2+len+Math.abs(ux)*(q.width-q.height)/k/2;
-  /* the slack swings behind the hand, then settles */
-  if(px===null)px=hx;vx=(vx+(px-hx)*.3-sx*.06)*.88;sx=Math.max(-30,Math.min(30,sx+vx));px=hx;
-  const d="M"+ax+" "+ay+"C"+(ax+ux*reach)+" "+(ay+uy*reach)+" "+(hx+sx)+" "+(by+len)+" "+hx+" "+by;cord.forEach(p=>p.setAttribute("d",d));
-  cuff.setAttribute("cx",hx);cuff.setAttribute("cy",hy);
+ s.innerHTML='<mask id="'+id+'" maskUnits="userSpaceOnUse" x="-400" y="-300" width="900" height="800"><rect x="-400" y="-300" width="900" height="800" fill="#fff"/><rect rx="14" fill="#000"/></mask><g mask="url(#'+id+')" fill="none" stroke-linecap="round"><path stroke="rgba(0,0,0,.45)" stroke-width="2.6"/><path stroke="#f0a43a" stroke-opacity=".85" stroke-width="1.2"/></g>';
+ n.appendChild(s);const hole=s.querySelector("mask rect+rect"),cord=s.querySelectorAll("g path");const N=26;let P=null,len=0,raf=0;
+ const draw=()=>{if(!el.isConnected)return;raf=requestAnimationFrame(draw);const o=n.getBoundingClientRect(),q=b.getBoundingClientRect(),r=i.firstElementChild.getBoundingClientRect();if(!o.width||!n.offsetWidth)return;const k=o.width/n.offsetWidth,X=v=>(v-o.left)/k,Y=v=>(v-o.top)/k;
+  const hx=X(r.left+r.width*13.3/24),by=Y(r.top+r.height*20.8/24),ax=X(q.left+q.width/2),up=Math.max(0,Math.min(1,(Y(q.top)+10-by)/20)),ay=Y(q.bottom)-2-(q.height/k-4)*up,floor=Y(q.bottom)+1+(Math.max(0,by-Y(q.bottom))+75)*(1-up),dist=Math.hypot(hx-ax,by-ay),want=dist+Math.max(1,Math.min(65,dist*.6-12,90-Math.max(0,ay-by)*.4));
+  /* a real rope: a chain of points under gravity, tied to the tag and the hand. It hangs, trails when pulled and
+     settles by itself. Its length follows the reach slowly, so it pays out and reels in */
+  if(P&&Math.hypot(hx-P[N-1].x,by-P[N-1].y)>70)P=null;
+  if(!P){len=want;P=Array.from({length:N},(_,j)=>{const t=j/(N-1),x=ax+(hx-ax)*t,y=Math.min(floor,ay+(by-ay)*t+Math.sin(t*Math.PI)*30);return{x,y,px:x,py:y}})}
+  len+=(want-len)*(want>len?.3:.18);
+  for(let j=1;j<N-1;j++){const p=P[j],vx=Math.max(-4,Math.min(4,(p.x-p.px)*.8)),vy=Math.max(-4,Math.min(4,(p.y-p.py)*.8));p.px=p.x;p.py=p.y;p.x+=vx;p.y=Math.min(floor,p.y+vy+.55)}
+  const seg=len/(N-1),A=P[0],B=P[N-1];A.x=ax;A.y=ay;B.x=hx;B.y=by;
+  for(let it=0;it<30;it++)for(let j=0;j<N-1;j++){const p=P[j],o=P[j+1],dx=o.x-p.x,dy=o.y-p.y,m=Math.hypot(dx,dy)||1,k=(m-seg)/m,wp=j?(j+1<N-1?.5:1):0,wo=j+1<N-1?(j?.5:1):0;p.x+=dx*k*wp;p.y+=dy*k*wp;o.x-=dx*k*wo;o.y-=dy*k*wo;if(wp&&p.y>floor)p.y=floor;if(wo&&o.y>floor)o.y=floor}
+  let d="M"+A.x+" "+A.y;for(let j=1;j<N-1;j++)d+="Q"+P[j].x.toFixed(1)+" "+P[j].y.toFixed(1)+" "+((P[j].x+P[j+1].x)/2).toFixed(1)+" "+((P[j].y+P[j+1].y)/2).toFixed(1);d+="L"+B.x+" "+B.y;cord.forEach(p=>p.setAttribute("d",d));
+
   for(const[a,v] of [["x",X(q.left)],["y",Y(q.top)],["width",q.width/k],["height",q.height/k]])hole.setAttribute(a,v);
   s.style.opacity=getComputedStyle(i).opacity};
  if(window.IntersectionObserver)new IntersectionObserver(es=>{cancelAnimationFrame(raf);if(es[es.length-1].isIntersecting)draw()}).observe(el);else draw()}
 function tapHints(){if(!matchMedia("(max-width:899px)").matches)return;const T=(a,e)=>isAr()?a:e;
- document.querySelectorAll(".ch .iph").forEach(el=>{if(el.querySelector(":scope>.tr4-hint"))return;el.insertAdjacentHTML("beforeend",`<span class="tr4-hint" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5V4.8a1.6 1.6 0 0 1 3.2 0V10l5.2 1.1a2 2 0 0 1 1.5 2.3l-.9 5.1a3 3 0 0 1-3 2.500h-3.4a3 3 0 0 1-2.4-1.200l-3.5-4.700a1.6 1.6 0 0 1 2.4-2.100z"/></svg></i><b>${T("تفرّج، بعدين<br>تحكّم بنفسك","Watch, then<br>take over")}</b></span>`);
+ document.querySelectorAll(".ch .iph").forEach(el=>{if(el.querySelector(":scope>.tr4-hint"))return;el.insertAdjacentHTML("beforeend",`<span class="tr4-hint" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5V4.8a1.6 1.6 0 0 1 3.2 0V10l5.2 1.1a2 2 0 0 1 1.5 2.3l-.9 5.1a3 3 0 0 1-3 2.500h-3.4a3 3 0 0 1-2.4-1.200l-3.5-4.700a1.6 1.6 0 0 1 2.4-2.100z"/></svg></i><b>${T("تفرّج الشرح<br>بعدين<br>تحكّم بنفسك","Watch first,<br>then<br>take over")}</b></span>`);
   el.addEventListener("pointerdown",()=>el.classList.add("used"));
   /* beside the phone on whichever side has more room; the hand always reaches inward */
   const n=el.lastElementChild;ropeHint(el,n);
   if(el.classList.contains("gh")||el.closest('[data-k="try"],[data-k="problem"],[data-k="coach"]'))n.classList.add("drv");
-  if(el.classList.contains("gh")){n.insertAdjacentHTML("beforeend","<s></s>");n.querySelector("b").innerHTML=T("تفرّج، بعدين<br>تحكّم بنفسك","Watch, then<br>take over");
+  if(el.classList.contains("gh")){n.insertAdjacentHTML("beforeend","<s></s>");n.querySelector("b").innerHTML=T("تفرّج الشرح<br>بعدين<br>تحكّم بنفسك","Watch first,<br>then<br>take over");
    const i=n.querySelector("i"),s=n.querySelector("s");let wait=0,anims=[];const later=ms=>{clearTimeout(wait);wait=setTimeout(press,ms)},press=()=>{if(!el.isConnected)return;const v=el.getBoundingClientRect();
     if(v.bottom<innerHeight*.3||v.top>innerHeight*.75){later(150);return}const shut=!el.classList.contains("open"),b=el.querySelector(shut?".gh-orb":".gh-try"),q=b&&b.getBoundingClientRect(),p=n.getBoundingClientRect();
     if(!q||!q.width||!p.width||!el.classList.contains("auto")){later(150);return}
@@ -4992,8 +4997,8 @@ function tapHints(){if(!matchMedia("(max-width:899px)").matches)return;const T=(
    if(window.IntersectionObserver)new IntersectionObserver(es=>{if(es[es.length-1].isIntersecting&&!anims.some(a=>a.playState==="running"))later(0)},{threshold:.3}).observe(el);
    later(100)}
   if(el.closest('[data-k="try"]'))demoHand(el,n);
-  if(el.closest('[data-k="coach"]')){n.querySelector("b").innerHTML=T("تفرّج، بعدين<br>تحكّم بنفسك","Watch, then<br>take over");coachHand(el,n)}
-  if(el.closest('[data-k="problem"]')){n.querySelector("b").innerHTML=T("تفرّج، بعدين<br>تحكّم بنفسك","Watch, then<br>take over");logHand(el,n)}
+  if(el.closest('[data-k="coach"]')){n.querySelector("b").innerHTML=T("تفرّج الشرح<br>بعدين<br>تحكّم بنفسك","Watch first,<br>then<br>take over");coachHand(el,n)}
+  if(el.closest('[data-k="problem"]')){n.querySelector("b").innerHTML=T("تفرّج الشرح<br>بعدين<br>تحكّم بنفسك","Watch first,<br>then<br>take over");logHand(el,n)}
   const place=()=>{const r=el.getBoundingClientRect();if(!r.width)return;
    const c=el.closest('[data-k="problem"]');if(c){const a=c.querySelector(".pv-c.old .pv-n"),b=c.querySelector(".pv-c.new .pv-n");if(a&&b){const p=a.getBoundingClientRect(),q=b.getBoundingClientRect(),k=r.width/el.offsetWidth;n.style.left=((p.right+q.left)/2-r.left)/k-n.offsetWidth/2+"px";n.style.right="auto";n.style.top=(p.top-r.top)/k-6+"px"}return}const R=innerWidth-r.right,L=r.left,left=L>R+8;n.classList.toggle("lft",left);const o=-Math.max(0,Math.min(86,(left?L:R)-4))+"px";n.style.left=left?o:"auto";n.style.right=left?"auto":o};place();setTimeout(place,1500);setTimeout(place,3000)})}
 function iphInit(){clearInterval(window.__iphiv);ghInit();tapHints();if(!document.querySelector(".iph:not(.gh)"))return;const go=()=>{clearInterval(window.__iphiv);iphScan();window.__iphiv=setInterval(iphScan,600)};
