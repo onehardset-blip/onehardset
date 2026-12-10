@@ -1750,6 +1750,43 @@ html[dir=rtl] .plan.tier .price{justify-content:flex-end}
 .iph-sb i{position:absolute;left:50%;top:11px;width:122px;height:34px;margin-left:-61px;background:#000;border-radius:20px}
 .iph iframe{position:absolute;top:50px;left:0;width:393px;height:calc(100% - 50px);border:0;opacity:0;transition:opacity .4s;pointer-events:none}
 .iph iframe.on{opacity:1}
+.iph.gh .iph-img{filter:brightness(.5)}
+.gh-c{position:absolute;left:10px;right:10px;bottom:14px;top:118px;display:flex;flex-direction:column;border-radius:30px;overflow:hidden;background:rgba(24,18,18,.96);border:1px solid rgba(255,255,255,.12);color:#f7f5f5;font-size:16px;box-shadow:0 -20px 60px rgba(0,0,0,.5)}
+.gh-h{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.gh-h i{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9a9a,#c9121a 60%,#5c070b);box-shadow:0 0 18px rgba(var(--rgb),.55)}
+.gh-h b{display:block;font-size:18px}.gh-h small{display:block;font-size:13px;opacity:.6}
+.gh-m{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:14px;scrollbar-width:none}
+.gh-m>:first-child{margin-top:auto}
+.gh-b{flex:none;max-width:86%;padding:11px 14px;border-radius:18px;line-height:1.6;animation:cxMsg .35s both}
+.gh-b.u{align-self:flex-end;background:linear-gradient(135deg,#ff3a40,#c9121a);color:#fff}
+.gh-b.u img{display:block;border-radius:12px}
+.gh-b.a{align-self:flex-start;background:rgba(255,255,255,.09)}
+.gh-b.tp{display:flex;gap:5px}.gh-b.tp i{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.5;animation:ghd .9s infinite}.gh-b.tp i:nth-child(2){animation-delay:.15s}.gh-b.tp i:nth-child(3){animation-delay:.3s}
+@keyframes ghd{50%{opacity:1;transform:translateY(-4px)}}
+.gh-ok,.gh-go{display:block;margin-top:10px;padding:9px 16px;border:0;border-radius:99px;background:linear-gradient(135deg,#ff3a40,#c9121a);color:#fff;font:700 14px inherit;font-family:inherit;cursor:pointer}
+.gh-ok:disabled{background:rgba(52,210,123,.16);color:#34d27b;cursor:default}
+.gh-q{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 10px}
+.gh-q button{padding:10px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:inherit;font:500 14px inherit;font-family:inherit;cursor:pointer}
+.gh-f{display:flex;gap:8px;margin:0 12px 12px;padding:6px;border-radius:99px;background:rgba(255,255,255,.09)}
+.gh-f input{flex:1;min-width:0;border:0;background:none;outline:0;color:inherit;font:16px inherit;font-family:inherit;padding:0 12px}
+.gh-f button{flex:none;width:42px;height:42px;border:0;border-radius:50%;background:#c9121a;color:#fff;cursor:pointer}
+[dir=rtl] .gh-f button{transform:scaleX(-1)}
+.xp-c{position:absolute;top:50px;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:12px;padding:6px 16px 14px;background:var(--bg);color:var(--ink);font-size:16px;overflow:hidden}
+.xp-h{display:flex;justify-content:space-between;align-items:center}.xp-h b{display:block;font-size:18px}.xp-h small{display:block;font-size:13px;opacity:.55}.xp-h>span{font-size:22px;font-weight:300}
+.xp-s{display:flex;gap:5px}.xp-s i{flex:1;height:5px;border-radius:9px;background:rgba(128,120,120,.3)}.xp-s i:nth-child(7){background:var(--red)}
+.xp-v{position:relative;flex:1;min-height:200px;border-radius:24px;overflow:hidden;background:#2a2626}
+.xp-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.xp-v span{position:absolute;top:14px;left:14px;padding:6px 14px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;font-size:13px}
+.xp-t h4{margin:0;font-size:24px;font-weight:300;line-height:1.4}.xp-t small{display:block;font-size:13px;opacity:.55;direction:ltr;text-align:end}
+.xp-g{display:grid;grid-template-columns:1fr 1fr;border:1px solid rgba(128,120,120,.28);border-radius:18px;overflow:hidden}
+.xp-g>div{padding:10px 16px;border:1px solid rgba(128,120,120,.14)}.xp-g small{display:block;font-size:12px;opacity:.55}.xp-g b{font-size:18px;font-weight:500}
+.xp-chip{align-self:flex-start;padding:7px 15px;border-radius:99px;background:rgba(var(--rgb),.2);color:var(--red);font-size:13px;font-weight:700}
+.xp-o{display:flex;gap:8px}.xp-o button{flex:1;padding:12px 6px;border-radius:99px;border:1px solid rgba(128,120,120,.4);background:none;color:inherit;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.xp-o button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.xp-pin{padding:13px;border:0;border-radius:99px;background:#c9121a;color:#fff;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+html.framed .lc.lk video{filter:blur(9px) brightness(.45)}html.framed .lc.lk b,html.framed .lc.lk small{filter:blur(6px);user-select:none}.lib-more{text-align:center;margin:18px 0 4px;font-size:13px;color:var(--pm)}
+/* phones: the book picker below already shows the four books, so the cover grid is not repeated */
+@media(max-width:899px){html body .ch[data-k="meals"] .ml-tabs,html body .ch[data-k="meals"] .ml-cta,html body .ch[data-k="meals"] .ml-h .lead4{display:none!important}}
 .iph-img{position:absolute;top:50px;left:0;width:393px;height:calc(100% - 50px);object-fit:cover;object-position:top;display:block}
 .iph.lite iframe{pointer-events:auto}
 html.framed,html.framed body{overflow-x:hidden;overscroll-behavior:auto}
@@ -3960,7 +3997,7 @@ function pvHTML(ar){const T=(a,e)=>ar?a:e;
  <div class="pv-pdf" aria-hidden="true"><img loading="lazy" decoding="async" src="a/78252e87ca0c10bc.webp" alt=""><svg class="pv-xx" viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="28" class="xc"/><path d="M20 20L44 44" class="xa"/><path d="M44 20L20 44" class="xb"/></svg></div>
  <ul class="pv-n x"><li>${IC.x}${T("نفس الأرقام لكل الناس","Same numbers for everyone")}</li><li>${IC.x}${T("ما يتذكر ولا يتغير","Remembers nothing")}</li><li>${IC.x}${T("تخمّن متى تزيد","You guess when to add")}</li></ul></figure>
  <figure class="pv-c new"><div class="pv-lb"><b>${T("المنصة","The platform")}</b><small>ONEHARDSET</small></div>
- <div class="pv-fl">${iph("ex")}<svg class="pv-vv" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><path d="M19 33l9 9 17-19"/></svg></div>
+ <div class="pv-fl">${xpPhone()}<svg class="pv-vv" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><path d="M19 33l9 9 17-19"/></svg></div>
  <ul class="pv-n ok"><li>${IC.tick}${T("ابدأ التمرين","Start the workout")}</li><li>${IC.tick}${T("سجّل وزنك وعدّاتك","Log your weight and reps")}</li><li>${IC.tick}${T("حدد شدة المجموعة","Rate the effort")}</li><li>${IC.tick}${T("وزنك الجاي يتحدد لك","Your next load is set")}</li></ul>
  </figure></div>`}
 function sProblem(){const ar=isAr(),T=(a,e)=>ar?a:e;
@@ -4313,7 +4350,7 @@ document.addEventListener("click",e=>{const box=e.target.closest&&e.target.close
  else if(b.hasAttribute("data-mlbgo")){if(!MLB.sel.length){box.querySelector(".pw-bks").scrollIntoView({behavior:"smooth",block:"center"});toast(isAr()?"اختر الكتب اللي تبيها أول":"Pick the books you want first");return}payGo({kind:"packs",items:MLB.sel.map(id=>({id,per:MLB.per,upd:UPD}))});return}
  box.innerHTML=mlbHTML()});
 function sMeals(){const ar=isAr(),T=(a,e)=>ar?a:e;
- return`<section class="ch" data-k="meals" data-tr="up"><div class="tr-glow"></div><div class="ch-in ml"><div class="ml-h"><p class="eyebrow" data-a="up">${T("وصفات التغذية","Nutrition recipes")}</p><h2 class="big4" data-a="mask">${words(ar?"جرّب !عينة !من !كل !كتاب.":"Try !a !sample !from !every !book.")}</h2>
+ return`<section class="ch" data-k="meals" data-tr="up"><div class="tr-glow"></div><div class="ch-in ml"><div class="ml-h"><p class="eyebrow" data-a="up">${T("وصفات التغذية","Nutrition recipes")}</p><h2 class="big4" data-a="mask">${words(matchMedia("(max-width:899px)").matches?(ar?"اختر !كتبك.":"Pick !your !books."):(ar?"جرّب !عينة !من !كل !كتاب.":"Try !a !sample !from !every !book."))}</h2>
  <p class="lead4 m" data-a="up">${T("اختر الباقة، غيّر الحصص وأضف الوصفة لسعرات يومك. السعر يظهر تحت كل غلاف.","Pick a pack, change servings and add the recipe to your day. The price shows under every cover.")}</p>
  <div class="ml-tabs" data-a="up" role="tablist">${PACKS.map(p=>`<button role="tab" data-mlp="${p.id}" aria-selected="${p.id==="pro"}"><span class="mlt-im"><picture><source media="(max-width:700px)" srcset="${PCOV[p.id]}"><img src="${PCOVL[p.id]}" alt="${esc(pkNm(p))}" loading="lazy"></picture></span><span class="mlt-b"><span class="mlt-t"><b>${esc(pkNm(p))}</b><small>${p.n} ${T("وصفة","recipes")}</small></span><span class="mlt-p"><small>${T("من","From")}</small><b class="num">${pkPrice(p.id,2,false)+pkAdd(p.id)}</b><small>${t("sar")} / ${T("سنة","yr")}</small></span></span></button>`).join("")}</div>
  <div class="ml-cta" data-a="up"><button class="btn btn-ink" data-pk="pro" data-mlbuy>${mlBuyTxt("pro")}</button><button class="btn btn-o" data-mlopen>${T("شوف الوصفة كاملة","Open full recipe")}</button></div>
@@ -4425,12 +4462,51 @@ function preloader(){let seen=false;try{seen=sessionStorage.getItem("ohs.pre")==
 const iphLite=()=>matchMedia("(max-width:899px),(pointer:coarse)").matches;
 function iphShot(screen){const t=themePref(),th=t==="light"||t==="dark"?t:matchMedia("(prefers-color-scheme:light)").matches?"light":"dark";return"img/app/"+screen.replace(":","-")+"-"+L()+"-"+th+".webp"}
 function iph(screen,touch){const lite=iphLite();return`<div class="iph${touch?" touch":""}${lite?" lite":""}" data-frame="${screen}"><div class="iph-s"><div class="iph-in"><div class="iph-sb"><span>9:41</span><i></i><svg width="66" height="14" viewBox="0 0 66 14" fill="currentColor"><path d="M0 10h3v4H0zM5 7h3v7H5zM10 4h3v10h-3zM15 1h3v13h-3z"/><path d="M32 3c3 0 5 1 7 3l-1.5 1.5C36 6 34 5 32 5s-4 1-5.500 2.500L25 6c2-2 4-3 7-3zm0 5c1.5 0 2.500 .5 3.500 1.500L32 13l-3.500-3.500C29.500 8.500 30.500 8 32 8z"/><rect x="43" y="2" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="45" y="4" width="16" height="6" rx="1.500"/><path d="M64 5h1.500v4H64z" opacity=".5"/></svg></div>${lite?`<img class="iph-img" src="${iphShot(screen)}" alt="" loading="lazy" decoding="async">`:""}</div></div></div>`}
+/* the Ghoul section phone: a still picture of the platform with a small live chat on top, so no app copy boots */
+/* the comparison phone: one exercise screen on its own, so it loads at once and has nowhere else to go */
+const XP=["Cuffed Behind-The-Back Lateral Raise","Cross-Body Cable Y-Raise","DB Lateral Raise"];
+function xpPhone(){const ar=isAr(),T=(a,e)=>ar?a:e,i=DATA.N.findIndex(x=>x[0]===XP[0]),u=VIDEOS[XP[0]],tech=DATA.T[1]?DATA.T[1][ar?1:0]:"";
+ const px=(k,v)=>`<div><small>${k}</small><b class="num" dir="auto">${v}</b></div>`;
+ return iph("ex").replace('class="iph','class="iph gh xp').replace(/<img[^>]*iph-img[^>]*>/,"").replace('<div class="iph-in">',`<div class="iph-in"><div class="xp-c" dir="${ar?"rtl":"ltr"}">
+ <div class="xp-h"><div><b>${T("علوي 1","Upper 1")}</b><small>${T("الأسبوع 1 · المرحلة 1 · البناء","Week 1 · Phase 1 · Build")}</small></div><span class="num" dir="ltr">0:53</span></div>
+ <div class="xp-s">${"<i></i>".repeat(8)}</div>
+ <div class="xp-v"><video muted loop playsinline preload="none" disablepictureinpicture data-mjv="${VPV(u)}" data-poster="${VTH(u)}"></video><span class="num" dir="ltr">1 / 7</span></div>
+ <div class="xp-t"><h4>${esc(ar&&i>=0?DATA.N[i][1]:XP[0])}</h4>${ar?`<small>${XP[0]}</small>`:""}</div>
+ <div class="xp-g">${px(T("مجموعات العمل","Working sets"),"3 × 10-12")}${px("RPE","10")}${px(T("راحة","Rest"),T("1–2 دقيقة","1–2 min"))}${px(T("إحماء","Warm-up"),"1–2")}</div>
+ ${tech?`<span class="xp-chip">${esc(tech)}</span>`:""}
+ <div class="xp-o">${[T("الأساسي","Main"),T("الخيار الأول","Option 1"),T("الخيار الثاني","Option 2")].map((x,k)=>`<button type="button" data-xp="${k}" aria-pressed="${k===0}">${x}</button>`).join("")}</div>
+ <button type="button" class="xp-pin">${T("ثبّت هذا التمرين لي","Pin this exercise for me")}</button></div>`)}
+function xpInit(){document.querySelectorAll(".iph.xp").forEach(el=>{if(el.__gh)return;el.__gh=1;iphFit(el);if(window.ResizeObserver)new ResizeObserver(()=>iphFit(el)).observe(el);
+ const ar=isAr(),T=(a,e)=>ar?a:e,v=el.querySelector("video"),pin=el.querySelector(".xp-pin"),opts=[...el.querySelectorAll("[data-xp]")];let cur=0,pinned=0;
+ const paint=()=>{pin.textContent=pinned===cur&&pin.__on?T("مثبّت لك ✓","Pinned ✓"):T("ثبّت هذا التمرين لي","Pin this exercise for me")};
+ opts.forEach(b=>b.onclick=()=>{cur=+b.dataset.xp;opts.forEach(o=>o.setAttribute("aria-pressed",o===b));
+  const n=XP[cur],i=DATA.N.findIndex(x=>x[0]===n),u=VIDEOS[n];el.querySelector(".xp-t h4").textContent=ar&&i>=0?DATA.N[i][1]:n;const s=el.querySelector(".xp-t small");if(s)s.textContent=n;
+  delete v.dataset.poster;v.poster=VTH(u);v.dataset.mjv=VPV(u);v.src=VPV(u);v.muted=true;v.play().catch(()=>{});paint()});
+ pin.onclick=()=>{pin.__on=true;pinned=cur;paint()}})}
+function ghPhone(){const ar=isAr(),T=(a,e)=>ar?a:e,sc=agentScenes(ar),q=[T("صوّر وجبتي","Photo my meal"),T("مشيت 8000 خطوة","I walked 8000 steps"),T("وش آكل الليلة؟","What do I eat tonight?")];
+ return iph("today").replace('class="iph','class="iph gh').replace(/<img[^>]*iph-img[^>]*>/,"").replace('<div class="iph-in">',`<div class="iph-in"><img class="iph-img" loading="lazy" decoding="async" src="${iphShot("today")}" alt="">
+ <div class="gh-c" dir="${ar?"rtl":"ltr"}"><div class="gh-h"><i></i><div><b>${T("الغول","Al-Ghoul")}</b><small>${T("تجربة، اضغط أو اكتب","Demo: tap or type")}</small></div></div>
+ <div class="gh-m" data-lenis-prevent aria-live="polite"><div class="gh-b a">${T("هلا، أنا الغول. اختر سؤال من تحت أو اكتب لي.","Hi, I am Al-Ghoul. Pick a question below or type.")}</div></div>
+ <div class="gh-q">${q.map((x,i)=>`<button type="button" data-gh="${i}">${x}</button>`).join("")}</div>
+ <form class="gh-f"><input type="text" maxlength="120" enterkeyhint="send" aria-label="${T("اكتب رسالتك","Type your message")}" placeholder="${T("اكتب رسالتك...","Type a message...")}"><button aria-label="${T("إرسال","Send")}">➤</button></form></div>`)}
+function ghInit(){document.querySelectorAll(".iph.gh:not(.xp)").forEach(el=>{if(el.__gh)return;el.__gh=1;iphFit(el);if(window.ResizeObserver)new ResizeObserver(()=>iphFit(el)).observe(el);
+ const ar=isAr(),T=(a,e)=>ar?a:e,sc=agentScenes(ar),box=el.querySelector(".gh-m"),form=el.querySelector(".gh-f"),inp=form.querySelector("input");let busy=false,n=0;
+ const add=(cls,html)=>{const d=document.createElement("div");d.className="gh-b "+cls;d.innerHTML=html;box.appendChild(d);box.scrollTop=box.scrollHeight;return d};
+ const cta=()=>`${T("هذي تجربة قصيرة. الغول الكامل يعرف أرقامك ويرد على أي سؤال داخل المنصة.","This is a short demo. The full Al-Ghoul knows your numbers and answers anything inside the platform.")}<button type="button" class="gh-go" data-start>${T("ابدأ 14 يوم مجانًا","Start 14 days free")}</button>`;
+ const say=(i,text)=>{if(busy)return;busy=true;n++;const s=sc[i];add("u",i===0&&!text?'<img src="img/agent-kabsa.jpg" alt="" width="170" height="128">':esc(text||s.u));
+  const tp=add("a tp","<i></i><i></i><i></i>");setTimeout(()=>{tp.remove();
+   if(!s||n>5)add("a",cta());else add("a",`${esc(s.a).split(String.fromCharCode(10)).join("<br>")}<button type="button" class="gh-ok" data-done="${esc(s.chip[1])}">${esc(s.chip[0])}</button>`);
+   box.scrollTop=box.scrollHeight;busy=false},900)};
+ el.querySelectorAll("[data-gh]").forEach(b=>b.onclick=()=>{const i=+b.dataset.gh;say(i)});
+ box.addEventListener("click",e=>{const b=e.target.closest(".gh-ok");if(b&&!b.disabled){b.disabled=true;b.textContent="✓ "+b.dataset.done}});
+ form.onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!v||busy)return;inp.value="";
+  say(/خطو|مشي|step|walk/i.test(v)?1:/آكل|اكل|عشا|غدا|فطور|وصف|بروتين|eat|dinner|protein|recipe/i.test(v)?2:/كبس|مندي|برجر|برغر|وجب|صور|meal|photo|kabsa|burger/i.test(v)?0:-1,v)}})}
 function iphSrc(screen){const t=themePref();return location.pathname+"?frame="+screen+"&lang="+L()+(t==="system"?"":"&theme="+t)}
 function iphFit(el){const s=el.querySelector(".iph-s"),i=el.querySelector(".iph-in");if(!s.clientWidth)return;const k=s.clientWidth/393;el.style.setProperty("--s",k);i.style.height=s.clientHeight/k+"px"}
 /* only phones near the screen run an app; the rest are empty shells */
 function iphMount(el){const fr=document.createElement("iframe");fr.title="ONEHARDSET";if(!el.classList.contains("touch")&&!el.classList.contains("lite"))fr.tabIndex=-1;fr.onload=()=>setTimeout(()=>{fr.classList.add("on");if(el.__want){try{fr.contentWindow.frameGo(el.__want)}catch(e){}}try{fr.contentWindow.addEventListener("pointerdown",()=>el.__touched=1)}catch(e){}},500);fr.src=iphSrc(el.dataset.frame);el.querySelector(".iph-in").appendChild(fr)}
 /* desktop runs the phones near the screen; phones and tablets run only the one the visitor is looking at */
-function iphScan(){const vh=innerHeight,all=[...document.querySelectorAll(".iph")].map(el=>{const c=el.closest(".ch"),r=el.getBoundingClientRect(),cs=c&&getComputedStyle(c),shown=r.width>0&&!(cs&&(cs.visibility==="hidden"||+cs.opacity<.05));
+function iphScan(){const vh=innerHeight,all=[...document.querySelectorAll(".iph:not(.gh)")].map(el=>{const c=el.closest(".ch"),r=el.getBoundingClientRect(),cs=c&&getComputedStyle(c),shown=r.width>0&&!(cs&&(cs.visibility==="hidden"||+cs.opacity<.05));
   return{el,lite:el.classList.contains("lite"),near:shown&&r.bottom>-vh*.5&&r.top<vh*1.5,see:shown?Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0))/Math.min(r.height,vh):0}});
  let best=null;all.forEach(o=>{if(o.lite&&o.see>.2&&(!best||o.see>best.see))best=o});
  if(best){best.el.__used=Date.now()}
@@ -4440,7 +4516,7 @@ function iphScan(){const vh=innerHeight,all=[...document.querySelectorAll(".iph"
    if(o===best){if(!fr)iphMount(el)}else if(fr&&!keep.includes(el))fr.remove();return}
   if(o.near){if(!fr)iphMount(el)}else if(fr&&!el.__touched)fr.remove()})}
 function iphGo(el,screen){if(!el)return;el.__want=screen;if(el.classList.contains("lite"))el.querySelector(".iph-img").src=iphShot(screen);const fr=el.querySelector("iframe");if(fr&&fr.classList.contains("on"))try{fr.contentWindow.frameGo(screen)}catch(e){}}
-function iphInit(){clearInterval(window.__iphiv);if(!document.querySelector(".iph"))return;const go=()=>{clearInterval(window.__iphiv);iphScan();window.__iphiv=setInterval(iphScan,600)};
+function iphInit(){clearInterval(window.__iphiv);ghInit();xpInit();if(!document.querySelector(".iph:not(.gh)"))return;const go=()=>{clearInterval(window.__iphiv);iphScan();window.__iphiv=setInterval(iphScan,600)};
  if(iphLite()&&scrollY<innerHeight/2){const first=()=>{if(scrollY<innerHeight/2)return;removeEventListener("scroll",first,true);go();warmUp()};addEventListener("scroll",first,{capture:true,passive:true})}else{go();setTimeout(warmUp,1500)}}
 addEventListener("resize",()=>document.querySelectorAll(".iph").forEach(iphFit));
 /* once the page has settled, fetch the phone pictures and meal photos in the background */
@@ -4520,7 +4596,7 @@ function sAgent(){const ar=isAr(),T=(a,e)=>ar?a:e;
  <h2 class="big4" data-a="mask">${words(ar?"الغول !يتولى !كل شيء.":"Al-Ghoul !handles !everything.")}</h2>
  <p class="lead4" data-a="up">${T("في باقة Plus يكون معك مدرب بالذكاء الاصطناعي: يعرف يومك، يحسب سعراتك من صورة، ويعدّل أرقامك بكلمة.","With Plus you get Al-Ghoul, an AI coach that knows your day, counts calories from a photo, and updates your numbers with one sentence.")}</p></div>
  <div class="ag4-g"><div class="ag4-c">${K.slice(0,2).map((k,i)=>card(k,i)).join("")}</div>
- <div class="ag4-p" data-a="up">${iph("chat")}</div>
+ <div class="ag4-p" data-a="up">${ghPhone()}</div>
  <div class="ag4-c">${K.slice(2).map((k,i)=>card(k,i+2)).join("")}</div></div>
 
  <div class="ag4-n" data-a="up"><span class="bl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><div><b>${T("تنبيهات ذكية بالتطبيق","Smart app notifications")}</b><p>${T("تذكير بتمرينك كل يوم حسب عادتك، وتنبيه لو كنت خامل ولا مشيت، وتذكير بوزنك على الريق أول ما تصحى.","A reminder for your workout at your usual time, a nudge when you have been idle, and a fasted weigh-in reminder when you wake up.")}</p></div><em>${T("في العادي و Plus","In Standard and Plus")}</em></div>
@@ -4976,10 +5052,14 @@ function vProg(){const P=prog();const p=nextPos();if(selWk==null||!P[selWk]||((S
 /* ---------- library ---------- */
 let libQ="",libG="all";
 function libItems(){if(window.__lib)return window.__lib;const seen=new Set(),out=[];for(const k in VIDEOS){const id=idOf(k);if(id<0||seen.has(VIDEOS[k]))continue;seen.add(VIDEOS[k]);out.push({id,en:k,u:VIDEOS[k],g:mgOf(id)})}return window.__lib=out}
-const LIBFREE=6,FRAME_TAPS=12;
+const LIBFREE=6,FRAME_OK="[data-tab],[data-wk],[data-dkd],[data-go],[data-nav],[data-swap],[data-vid],[data-jump],[data-mclose],.cx-x,summary";
 function libGrid(){const q=libQ.trim().toLowerCase();const items=libItems().filter(x=>(libG==="all"||x.g===libG)&&(!q||x.en.toLowerCase().includes(q)||DATA.N[x.id][1].includes(libQ.trim())));
  if(!items.length)return`<div class="empty">${T("ما لقينا حركة بهالاسم.","No movement matches that.")}</div>`;
- return`<div class="lgrid">${items.map(x=>{const lk=(S.demo||!!window.__FRAME)&&!libItems().slice(0,LIBFREE).some(y=>y.id===x.id);return`<button class="lc${lk?" lk":""}" data-vid="${x.id}"><span class="th"><video muted playsinline preload="none" poster="${VTH(x.u)}" ${lk?"":`data-lz="${VPV(x.u)}#t=0.6" data-ap="0"`} disablepictureinpicture></video><span class="g">${MGN[x.g][isAr()?1:0]}</span><span class="pi">${lk?"🔒":IC.play}</span></span><span><b>${esc(N(x.id))}</b>${isAr()?`<small>${esc(x.en)}</small>`:""}</span></button>`}).join("")}</div>`}
+ const free=new Set(libItems().slice(0,LIBFREE).map(y=>y.id));
+ /* homepage preview: only a taste of the library, the rest stays out of sight */
+ const list=window.__FRAME?items.filter(x=>free.has(x.id)).concat(items.filter(x=>!free.has(x.id)).slice(0,6)):items;
+ const more=window.__FRAME?`<p class="lib-more">🔒 ${T("باقي المكتبة داخل المنصة","The rest of the library is inside the platform")}</p>`:"";
+ return`<div class="lgrid">${list.map(x=>{const lk=(S.demo||!!window.__FRAME)&&!free.has(x.id);return`<button class="lc${lk?" lk":""}" data-vid="${x.id}"><span class="th"><video muted playsinline preload="none" poster="${VTH(x.u)}" ${lk?"":`data-lz="${VPV(x.u)}#t=0.6" data-ap="0"`} disablepictureinpicture></video><span class="g">${MGN[x.g][isAr()?1:0]}</span><span class="pi">${lk?"🔒":IC.play}</span></span><span><b>${esc(N(x.id))}</b>${isAr()?`<small>${esc(x.en)}</small>`:""}</span></button>`}).join("")}</div>${more}`}
 function vLib(){const gs=["all","chest","back","shoulders","arms","legs","core"];const n=libItems().length;
  return`${pgH(T(`${n} حركة · فيديو الكوتش`,`${n} movements · coach video`),T("مكتبة الحركات","Movement library"))}
  <div class="lib-tools"><label class="srch"><span class="sr">${T("ابحث","Search")}</span>${IC.search}<input class="inp" id="libq" type="search" value="${esc(libQ)}" placeholder="${T("ابحث عن حركة… (عربي أو English)","Search a movement… (Arabic or English)")}" autocomplete="off"></label>
@@ -5191,7 +5271,7 @@ function bindApp(){
  R.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{if(S.active)S.woHidden=true;stopTimer();S.tab=b.dataset.tab;save();render();scrollTo({top:0})});
  R.querySelectorAll("[data-plans]").forEach(b=>b.onclick=()=>{if(S.user&&!subOk()){window.__pwShow=1;render();scrollTo(0,0)}else plansModal()});
  R.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const[wi,di]=b.dataset.go.split(",").map(Number);startWorkout(wi,di)});
- R.querySelectorAll("[data-wk]").forEach(b=>b.onclick=()=>{if(window.__FRAME&&b.classList.contains("lk")){demoSheet();return}selWk=+b.dataset.wk;render()});
+ R.querySelectorAll("[data-wk]").forEach(b=>b.onclick=()=>{if(window.__FRAME&&b.classList.contains("lk"))return;selWk=+b.dataset.wk;render()});
  R.querySelectorAll("[data-site]").forEach(b=>b.onclick=()=>{stopTimer();go2("site")});
  R.querySelectorAll("[data-resume]").forEach(b=>b.onclick=()=>{S.woHidden=false;save();render();scrollTo({top:0})});
  R.querySelectorAll("[data-discard]").forEach(b=>b.onclick=()=>{S.active=null;S.woHidden=false;stopTimer();save();render();toast(T("تم إلغاء التمرين","Workout discarded"))});
@@ -6379,14 +6459,14 @@ document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
  if(t.closest("[data-demo-go]")){e.preventDefault();e.stopPropagation();document.getElementById("demo-sheet")?.remove();if(window.__FRAME&&parent!==window){try{parent.stopDeck&&parent.stopDeck();parent.curtain(parent.onboard)}catch(x){}return}S.demo=false;try{curtain(onboard)}catch(x){onboard()}return}
  if(t.closest("[data-demo-x]")){document.getElementById("demo-sheet")?.remove();return}
  if(t.id==="demo-sheet"){t.remove();return}
- if(window.__FRAME){const hit=t.closest("button,a,[role=button],input,select,textarea,label,summary");if(!hit)return;let n=0;
-  if(e.isTrusted)try{n=parent.__frameTaps=(parent.__frameTaps||0)+1}catch(x){n=window.__frameTaps=(window.__frameTaps||0)+1}
-  if(n>FRAME_TAPS||hit.classList.contains("lk")){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();demoSheet()}return}
+ /* homepage preview: moving between sections is free; anything that changes data is quietly ignored */
+ if(window.__FRAME){const hit=t.closest("button,a,[role=button],input,select,textarea,label,summary");if(!hit||(hit.matches(FRAME_OK)&&!hit.classList.contains("lk")))return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();return}
  if(!isDemo())return;
  {const g=t.closest("[data-go]");if(g&&R.contains(g)&&(g.closest(".b-act")||g.dataset.go==="0,0")&&typeof startWorkout==="function"){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();startWorkout(0,0);return}}
  const hit=t.closest("button,a,[role=button],input,select,textarea,label,summary");if(!hit||hit.closest(DEMO_OK)||!R.contains(hit))return;
  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();demoSheet()},true);
-document.addEventListener("focusin",e=>{const t=e.target;if(isDemo()&&t&&t.matches&&t.matches("input,textarea,select")&&R.contains(t)&&!t.closest(".pl")){t.blur();demoSheet()}},true);
+document.addEventListener("focusin",e=>{const t=e.target;if(window.__FRAME&&t&&t.matches&&t.matches("input,textarea,select")){t.blur();return}if(isDemo()&&t&&t.matches&&t.matches("input,textarea,select")&&R.contains(t)&&!t.closest(".pl")){t.blur();demoSheet()}},true);
 {const __r2=render;render=function(){__r2.apply(this,arguments);try{pvPages();demoUI()}catch(e){}}}
 try{pvPages();demoUI()}catch(e){}
 try{if(/demo/i.test(location.hash+location.search)&&S.view!=="app")enterDemo()}catch(e){}
