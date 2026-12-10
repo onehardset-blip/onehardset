@@ -1720,10 +1720,10 @@ html body .ch .iph .tr4-hint{display:flex!important;flex-direction:column;align-
 html body .ch .iph.used .tr4-hint{opacity:0}
 /* keep clear of the floating chips and the old PDF beside these two phones */
 html body .ch[data-k="coach"] .iph .tr4-hint{top:57%}
-html body .ch[data-k="problem"] .iph{margin-bottom:60px}
-html body .ch[data-k="problem"] .iph .tr4-hint{top:calc(100% + 6px);left:4px!important;right:auto!important;width:max-content;flex-direction:row!important;direction:ltr}
+html body .ch[data-k="problem"] .iph .tr4-hint{top:calc(100% - 88px);left:auto!important;right:calc(100% + 18px)!important}
 @media(max-width:899px){/* old PDFs sit beside the phone, top to bottom; the cross mirrors the tick on the first one */
-html body .ch.ch.ch[data-k="problem"] .pv-c.old .pv-pdf{position:relative;justify-content:space-between;align-self:start;min-height:calc(100% - 60px)!important}
+html body .ch.ch.ch[data-k="problem"] .pv-c.old .pv-pdf{position:relative;justify-content:flex-start;gap:0}
+html body .ch.ch.ch[data-k="problem"] .pv-c.old .pv-pdf .pv-pg~.pv-pg{margin-top:-23%!important}
 html body .ch.ch.ch[data-k="problem"] .pv-c.old .pv-pdf .pv-xx{left:-7px!important;top:10px!important;right:auto!important;margin:0!important;width:52px!important;height:52px!important}}
 .tr4-hint b{text-shadow:0 1px 3px #000,0 0 8px #000}
 /* Al-Ghoul: the hand waits beside the phone with a line, then goes and presses Try it yourself */
@@ -4811,6 +4811,7 @@ function iphGo(el,screen){if(!el)return;el.__want=screen;if(el.classList.contain
 const TB=".tabbar [data-tab]",SW=".pg.on [data-swap]",DEMO=[[0,TB,1,"today",1],[2,TB,2,0,1],[4,TB,3,0,1],[3,TB,4,0,1],[0,TB,0],[0,"[data-go]",0],[1,'[data-nav="1"]',0],[1,SW,1],[1,SW,2],[1,SW,0],[1,'[data-nav="1"]',0]];
 /* under the comparison phone: choose option 2, then add weight as if logging a set */
 const LOGDEMO=[[0,SW,2],[0,".pg.on .srow [data-step^=\"w|1\"]",0],[0,".pg.on .srow [data-step^=\"w|1\"]",0],[0,".pg.on .srow [data-step^=\"w|1\"]",0],[0,SW,0]];
+const steady=async el=>{const a=el.getBoundingClientRect();await new Promise(r=>setTimeout(r,600));const b=el.getBoundingClientRect();return b.width>0&&Math.abs(a.top-b.top)<1&&Math.abs(a.left-b.left)<1&&Math.abs(a.width-b.width)<1};
 async function demoHand(el,n,steps=DEMO){const i=n.querySelector("i"),sl=ms=>new Promise(r=>setTimeout(r,ms)),off=()=>el.classList.contains("used")||el.__picked;let at="translate(0px,0px) scale(1)",k=0;
  const move=async(to,ms)=>{const a=i.animate([{transform:at},{transform:to}],{duration:ms,easing:"cubic-bezier(.5,0,.2,1)",fill:"forwards"});at=to;await a.finished.catch(()=>{})};
  while(el.isConnected&&!off()){await sl(900);
@@ -4818,6 +4819,7 @@ async function demoHand(el,n,steps=DEMO){const i=n.querySelector("i"),sl=ms=>new
   if(!fr||!fr.classList.contains("on")||r.bottom<innerHeight*.35||r.top>innerHeight*.65)continue;
   if(steps===LOGDEMO&&k&&!(k%steps.length)&&n.classList.contains("drv")){await move("translate(0px,0px) scale(1)",800);await sl(1600);if(off())break}
   const[tile,sel,nth,go,look]=steps[k%steps.length];
+  if(!await steady(el))continue;
   try{const w=fr.contentWindow;if(go){w.document.documentElement.classList.remove("fr-log");w.frameGo(go);await sl(1100)}
    if(steps===LOGDEMO){const a=w.document.querySelector(".pg.on .swaps");if(a){const y=Math.max(0,a.getBoundingClientRect().top+w.scrollY-230);if(Math.abs(y-w.scrollY)>8){w.scrollTo({top:y,behavior:"smooth"});await sl(650)}}}
    const t=[...w.document.querySelectorAll(sel)].filter(x=>x.getClientRects().length)[nth||0];if(!t){k++;continue}
@@ -4828,22 +4830,24 @@ async function demoHand(el,n,steps=DEMO){const i=n.querySelector("i"),sl=ms=>new
    n.classList.add("drv");await move(to+" scale(1)",800);if(off())break;
    await move(to+" scale(.74)",160);if(off())break;t.click();await move(to+" scale(1)",200);await sl(1200);
    if(look&&!off()){w.scrollTo({top:430,behavior:"smooth"});await sl(1500);if(off())break;w.scrollTo({top:0,behavior:"smooth"});await sl(700)}k++}catch(e){k++}}
- i.getAnimations().forEach(a=>a.cancel());n.classList.remove("drv")}
+ i.getAnimations().forEach(a=>a.cancel())}
 /* phones: every live phone gets the tapping hand beside it */
 function tapHints(){if(!matchMedia("(max-width:899px)").matches)return;const T=(a,e)=>isAr()?a:e;
  document.querySelectorAll(".ch .iph").forEach(el=>{if(el.querySelector(":scope>.tr4-hint"))return;el.insertAdjacentHTML("beforeend",`<span class="tr4-hint" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5V4.8a1.6 1.6 0 0 1 3.2 0V10l5.2 1.1a2 2 0 0 1 1.5 2.3l-.9 5.1a3 3 0 0 1-3 2.500h-3.4a3 3 0 0 1-2.4-1.200l-3.5-4.700a1.6 1.6 0 0 1 2.4-2.100z"/></svg></i><b>${T("تحكّم<br>بالجوال","Tap the<br>phone")}</b></span>`);
   el.addEventListener("pointerdown",()=>el.classList.add("used"));
   /* beside the phone on whichever side has more room; the hand always reaches inward */
   const n=el.lastElementChild;
+  if(el.classList.contains("gh")||el.closest('[data-k="try"],[data-k="problem"]'))n.classList.add("drv");
   if(el.classList.contains("gh")){n.insertAdjacentHTML("beforeend","<s></s>");n.querySelector("b").innerHTML=T("اضغط وتحكّم<br>بنفسك","Tap and<br>take over");
-   const i=n.querySelector("i"),s=n.querySelector("s"),press=()=>{if(!el.isConnected)return;const b=el.querySelector(".gh-try"),q=b&&b.getBoundingClientRect(),p=n.getBoundingClientRect();
+   const i=n.querySelector("i"),s=n.querySelector("s"),press=async()=>{if(!el.isConnected)return;const v=el.getBoundingClientRect();
+    if(v.bottom<innerHeight*.3||v.top>innerHeight*.7||!await steady(el)){setTimeout(press,500);return}const b=el.querySelector(".gh-try"),q=b&&b.getBoundingClientRect(),p=n.getBoundingClientRect();
     if(!q||!q.width||!p.width||!el.classList.contains("auto")){setTimeout(press,500);return}
     Object.assign(s.style,{left:q.left-p.left+"px",top:q.top-p.top+"px",width:q.width+"px",height:q.height+"px"});
     /* the fingertip sits a little up and left of the circle's centre */
     const to=`translate(${Math.round(q.left+q.width/2+3-(p.left+i.offsetLeft+i.offsetWidth/2))}px,${Math.round(q.top+q.height/2+8-(p.top+i.offsetTop+i.offsetHeight/2))}px) rotate(-14deg)`,home="translate(0px,0px) rotate(0deg)",o={duration:4000};
     i.animate([{transform:home+" scale(1)",offset:0},{transform:home+" scale(1)",offset:.18,easing:"cubic-bezier(.5,0,.2,1)"},{transform:to+" scale(1.06)",offset:.44},{transform:to+" scale(.78)",offset:.5},{transform:to+" scale(.78)",offset:.6},{transform:to+" scale(1)",offset:.68,easing:"cubic-bezier(.5,0,.2,1)"},{transform:home+" scale(1)",offset:.9},{transform:home+" scale(1)",offset:1}],o).onfinish=press;
     s.animate([{opacity:0,boxShadow:"0 0 0 0 #fff",offset:0},{opacity:0,boxShadow:"0 0 0 0 #fff",offset:.42},{opacity:1,boxShadow:"0 0 0 3px #fff, 0 0 18px 6px rgba(255,255,255,.55)",offset:.48},{opacity:1,boxShadow:"0 0 0 3px #fff, 0 0 18px 6px rgba(255,255,255,.55)",offset:.6},{opacity:0,boxShadow:"0 0 0 12px rgba(255,255,255,0)",offset:.76},{opacity:0,boxShadow:"0 0 0 0 #fff",offset:1}],o)};
-   setTimeout(press,800)}
+   setTimeout(press,1600)}
   if(el.closest('[data-k="try"]'))demoHand(el,n);
   if(el.closest('[data-k="problem"]')){n.querySelector("b").innerHTML=T("اضغط وتحكّم<br>بنفسك","Tap and<br>take over");demoHand(el,n,LOGDEMO)}
   const place=()=>{const r=el.getBoundingClientRect();if(!r.width)return;const R=innerWidth-r.right,L=r.left,left=L>R+8;n.classList.toggle("lft",left);const o=-Math.max(0,Math.min(86,(left?L:R)-4))+"px";n.style.left=left?o:"auto";n.style.right=left?"auto":o};place();setTimeout(place,1500)})}
