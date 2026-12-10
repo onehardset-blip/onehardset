@@ -3181,7 +3181,8 @@ html,body{overflow-x:hidden;overflow-x:clip}
  .ch[data-k="hook"] .hook-tag .hk-r b{font-size:19px}
  /* coach: smaller phone, tighter steps */
  .ch[data-k="coach"] .c4-s{gap:10px!important}
- .ch[data-k="coach"] .c4-ph{zoom:.8}
+ /* smaller coach phone by size, never by zoom: Safari zooms the app inside the iframe too and leaves a white strip */
+ .ch[data-k="coach"] .c4-ph .iph{height:min(512px,calc((100svh - 130px)*.8))}
  /* plan: shorter week bars, compact split box, four stats in one row */
  .wk10{height:78px!important;gap:4px!important}
  .wk10 i{border-radius:8px!important}
