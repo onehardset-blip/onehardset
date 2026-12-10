@@ -1890,6 +1890,33 @@ html body .ch.ch.ch[data-k="recipes"] .rc-pair .rc-ph .iph{max-width:280px!impor
 }
 .pz-tr b{font-weight:600}
 .home-cart .pw-code+small{display:block;margin:-4px 0 8px}
+/* the discount code is a quiet last row of the order summary, not a box of its own */
+html body .home-cart .pw-bill .pw-code{border-top:1px dashed var(--line-2);padding-top:8px;margin:0}
+html body .home-cart .pw-bill .pw-code input{border:0!important;background:transparent!important;box-shadow:none!important}
+html body .home-cart .pw-bill .pw-code .btn{top:calc(50% + 4px)}
+html body .home-cart .pw-bill .pw-code+small{margin:0}
+/* phones: monthly / yearly looks like the one-year / lifetime switch under the books */
+@media(max-width:899px){
+html body .bill4.bill4{display:block!important;width:100%!important}
+html body .bill4.bill4>div{display:grid!important;grid-template-columns:1fr 1fr;gap:4px!important;width:100%!important;max-width:none!important;padding:4px!important;border:0!important;border-radius:14px!important;background:var(--bg-2)!important}
+html body .bill4.bill4 button{width:100%!important;min-height:42px!important;justify-content:center;text-align:center;border-radius:10px!important;font-size:14px!important;font-weight:500!important;background:transparent!important;color:var(--fg-2)!important}
+html body .bill4.bill4 button.on{background:var(--red)!important;color:#fff!important;font-weight:600!important}
+html body .bill4.bill4 button.on em{color:#fff!important}
+}
+/* phones: Al-Ghoul is exactly the WhatsApp button's size, on the same line, with no ring or halo making it look bigger */
+@media(max-width:700px){
+html body #cx-f#cx-f{width:44px;height:44px}
+html:not(.framed) body #cx-f:not(.in-app){left:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+html body #cx-f#cx-f::before,html body #cx-f#cx-f::after{display:none}
+html body #cx-f#cx-f .cx-orb{--s:44px;animation:none}
+html body #cx-f#cx-f{box-shadow:0 8px 24px rgba(0,0,0,.28)}
+}
+.cd{display:grid;gap:14px}.cd .card-h{margin:0}
+.cd-k{display:flex;flex-wrap:wrap;gap:6px}.cd-k button{min-height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);font-size:13.5px}
+.cd-k button[aria-pressed="true"],.cd-z button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.cd-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cd-row label{display:grid;gap:5px;font-size:12.5px;color:var(--fg-2)}.cd-row input{width:100%;min-width:0;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);text-align:center;font:inherit}
+.cd-z{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:6px 0}.cd-z button{display:grid;gap:2px;justify-items:center;padding:8px 2px;border-radius:12px;border:1px solid var(--line)}.cd-z small{font-size:10.5px}
+.cd-l{list-style:none;margin:0;padding:0;display:grid}.cd-l li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px dashed var(--line-2)}.cd-l li>div{flex:1;display:grid}.cd-l small{color:var(--fg-2);font-size:12px}.cd-l li>button{width:32px;height:32px;color:var(--fg-2)}
 /* phones: a slimmer all-four box with a price the size of the others, and the trial terms in their own box */
 @media(max-width:899px){
 html body .pw-all.pw-all{padding:9px 12px!important;min-height:0!important;margin-top:8px!important}
@@ -2905,7 +2932,7 @@ html.deckon .pzk .pzt img,.pzk .pzt img{aspect-ratio:502/736!important;object-fi
 @keyframes cxB{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-50%,-34%) scale(1.15)}}
 @keyframes cxC{0%,100%{transform:translate(0,0)}33%{transform:translate(-30%,40%)}66%{transform:translate(38%,-26%)}}
 #cx-f{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:62;width:44px;height:44px;padding:0;border:0;background:none;display:none;align-items:center;justify-content:center;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.5,.5,1);-webkit-tap-highlight-color:transparent}
-#cx-f .cx-orb{--s:44px}
+#cx-f .cx-orb{--s:44px;clip-path:circle(50%);box-shadow:inset -4px -6px 13px rgba(70,0,4,.55),inset 3px 3px 9px rgba(255,255,255,.45)}#cx-f{border-radius:50%;box-shadow:0 0 22px 3px rgba(220,47,54,.33)}
 #cx-f::before{content:"";position:absolute;inset:2px;border-radius:50%;background:rgba(220,47,54,0.303);animation:cxRing 2.8s ease-out infinite;pointer-events:none}
 #cx-f::after{content:"";position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,rgba(220,47,54,0.193),transparent 68%);pointer-events:none;animation:cxGlow 3.4s ease-in-out infinite}
 @keyframes cxRing{0%{transform:scale(1);opacity:.55}100%{transform:scale(2);opacity:0}}
@@ -4109,7 +4136,7 @@ function setLang(l){S.lang=l;save();render()}
 function go2(view,tab){S.view=view;if(tab)S.tab=tab;save();render();scrollTo({top:0})}
 function demoFill(){if(!(S.sessions||[]).some(s=>s.demo)||!S.cut)return;if(S.demo&&S.user&&!S.user.sub)S.user.tier="plus";S.daily=S.daily||{};S.cut.st=S.cut.st||{};
  const tg=dkTargets(),sg=S.cut.stepGoal||10000;
- for(let i=0;i<14;i++){const d=addDays(today(),-i),off=i%4===3;if(!S.daily[d])S.daily[d]=i?{cal:tg.kcal+(off?390:(i*37)%130-60),pro:tg.pro+(off?-28:(i*7)%12-4),carb:tg.carb+(off?40:(i*11)%24-12),fat:tg.fat+(off?14:(i*5)%10-5),t:""}:{cal:1840,pro:164,carb:170,fat:55,t:""};if(!S.cut.st[d])S.cut.st[d]=i?(i%3===2?6200+(i*397)%2400:sg+(i*311)%2300):4864}}
+ for(let i=0;i<21;i++){const d=addDays(today(),-i),off=i%4===3;/* all three sample weeks */if(i===0&&!S.cardio)S.cardio=[[1,"tread",30,2,128],[2,"stair",20,3,146],[4,"ellip",35,2,126],[6,"bike",25,3,141]].map((r,n)=>({d:addDays(today(),-r[0]),id:n+1,k:r[1],m:r[2],z:r[3],hr:r[4]}));if(!S.daily[d])S.daily[d]=i?{cal:tg.kcal+(off?390:(i*37)%130-60),pro:tg.pro+(off?-28:(i*7)%12-4),carb:tg.carb+(off?40:(i*11)%24-12),fat:tg.fat+(off?14:(i*5)%10-5),t:""}:{cal:1840,pro:164,carb:170,fat:55,t:""};if(!S.cut.st[d])S.cut.st[d]=i?(i%3===2?6200+(i*397)%2400:sg+(i*311)%2300):4864}}
 function enterDemo(){S.demo=true;if(!S.user){S.user={name:T("فيصل","Faisal"),split:"ul",wp:0,trial:addDays(today(),-3)};seed()}else if(!S.user.sub&&(S.sessions||[]).length&&S.sessions.every(s=>s.demo)&&S.sessions[S.sessions.length-1].d<addDays(today(),-4))seed();demoFill();S.view="app";S.tab=S.tab&&S.tab!=="site"?S.tab:"today";save();render();scrollTo({top:0})}
 
 
@@ -4519,7 +4546,8 @@ let HOME={tier:"plus",plan:"y"};const CARTK="ohs.cart";
 function homeCart(){const T=(a,e)=>isAr()?a:e,n=MLB.sel.length,keep=[PW,PWB];
  PW=HOME;PWB={per:MLB.per,sel:MLB.sel.slice()};const bill=pwBill(false,true);[PW,PWB]=keep;
  const p=TIERP[HOME.tier][HOME.plan],solo=(n===PACKS.length?bunPr(MLB.per,false):MLB.sel.reduce((a,id)=>a+pkPrice(id,MLB.per,false),0))+(UPD&&n?(n===PACKS.length?UPB:n*UPA):0);
- return`<div class="home-cart">${bill}<div class="pw-code"><input id="hc-code" class="ltr" placeholder="${T("كود خصم (اختياري)","Discount code (optional)")}" value="${esc(HCODE)}" autocomplete="off" autocapitalize="characters"><button type="button" class="btn btn-o sm" data-hccode>${T("إضافة","Add")}</button></div>${HCODE?`<small class="${PWC.code===HCODE&&PWC.bad?"pw-cbad":"pw-cok"}">${PWC.code===HCODE&&PWC.bad?T("الكود غير صالح لهذا الطلب","This code isn't valid for this order"):PWC.code===HCODE&&PWC.key?T("تم تطبيق الكود ✓","Code applied ✓"):T("انحفظ الكود، ويتطبّق في صفحة الدفع ✓","Code saved. It applies on the payment page ✓")}</small>`:""}<button type="button" class="btn btn-r block lg" data-cartgo>${n?T("ابدأ التجربة وادفع الكتب","Start the trial and pay for the books"):T("ابدأ تجربتي المجانية","Start my free trial")}</button>
+ const code=`<div class="pw-code"><input id="hc-code" class="ltr" placeholder="${T("كود خصم (اختياري)","Discount code (optional)")}" value="${esc(HCODE)}" autocomplete="off" autocapitalize="characters"><button type="button" class="btn btn-o sm" data-hccode>${T("إضافة","Add")}</button></div>${HCODE?`<small class="${PWC.code===HCODE&&PWC.bad?"pw-cbad":"pw-cok"}">${PWC.code===HCODE&&PWC.bad?T("الكود غير صالح لهذا الطلب","This code isn't valid for this order"):PWC.code===HCODE&&PWC.key?T("تم تطبيق الكود ✓","Code applied ✓"):T("انحفظ الكود، ويتطبّق في صفحة الدفع ✓","Code saved. It applies on the payment page ✓")}</small>`:""}`;
+ return`<div class="home-cart">${bill.trim().replace(/<\/div>$/,()=>code+"</div>")}<button type="button" class="btn btn-r block lg" data-cartgo>${n?T("ابدأ التجربة وادفع الكتب","Start the trial and pay for the books"):T("ابدأ تجربتي المجانية","Start my free trial")}</button>
  <p class="hint">${T(`بعد 14 يوم ينسحب ${p} ريال، ويجيك تنبيه قبلها بيوم إذا حاب تلغي.`,`After 14 days you're charged ${p} SAR. We'll remind you the day before, in case you want to cancel.`)}</p>
  ${n?`<button type="button" class="btn btn-o block" data-mlbgo>${T(`الكتب بس بدون اشتراك · ${solo} ${t("sar")}`,`Just the books, no plan · ${solo} ${t("sar")}`)}</button>`:""}</div>`}
 let HCODE="";
@@ -4807,7 +4835,7 @@ function sEndVids(){let P;try{P=mjPool()}catch(e){return""}
  return`<div class="ch-bg mjv end-vid">${pick.map((o,i)=>`<video class="${i?"":"on"}" muted loop playsinline preload="none" data-mjv="${VPV(o.u)}" data-poster="${VTH(o.u)}"></video>`).join("")}</div>`}
 /* pricing tiers */
 /* the same list everywhere a plan is described: [plusOnly, text] */
-function planFt(){const T=(a,e)=>isAr()?a:e;return [[0,T("برنامج تمرين كامل حسب هدفك وأيامك","A full program for your goal and days")],[0,T("فيديو مدرب يشرح كل تمرين","Coach video for every exercise")],[0,T("مكتبة التمارين كاملة","The full exercise library")],[0,T("تسجيل أوزانك وعدّاتك ومؤقت الراحة","Log weights and reps, with a rest timer")],[0,T("متابعة تقدمك وحصصك المنجزة","Track your progress and sessions")],[0,T("سجل InBody: العضل والدهون","InBody log: muscle and fat")],[0,T("عربي وإنجليزي بضغطة","Arabic and English in one tap")],[1,T("الغول يحدد وزنك وعدّاتك لكل حصة حسب أدائك","Al-Ghoul sets your weight and reps each session from your performance")],[1,T("اسأل الغول: يجاوبك على أرقامك، ويقرأ صور وجباتك ويسجلها بضغطة","Ask Al-Ghoul: it answers questions from your own numbers, reads meal photos and logs them in one tap")],[1,T("حاسبة السعرات والماكروز حسب هدفك","Calorie and macro calculator for your goal")],[1,T("متتبع الميني كت 16 أسبوع مع متوسط أسبوعي","16-week Mini Cut tracker with weekly averages")],[1,T("مع السنوي: خصم 25% على أي كتاب و50% على الأربعة","On yearly: 25% off any book, 50% off all four")]];}
+function planFt(){const T=(a,e)=>isAr()?a:e;return [[0,T("برنامج تمرين كامل حسب هدفك وأيامك","A full program for your goal and days")],[0,T("فيديو مدرب يشرح كل تمرين","Coach video for every exercise")],[0,T("مكتبة التمارين كاملة","The full exercise library")],[0,T("تسجيل أوزانك وعدّاتك ومؤقت الراحة","Log weights and reps, with a rest timer")],[0,T("متابعة تقدمك وحصصك المنجزة","Track your progress and sessions")],[0,T("سجل InBody: العضل والدهون","InBody log: muscle and fat")],[0,T("عربي وإنجليزي بضغطة","Arabic and English in one tap")],[1,T("الغول يحدد وزنك وعدّاتك لكل حصة حسب أدائك","Al-Ghoul sets your weight and reps each session from your performance")],[1,T("اسأل الغول: يجاوبك على أرقامك، ويقرأ صور وجباتك ويسجلها بضغطة","Ask Al-Ghoul: it answers questions from your own numbers, reads meal photos and logs them in one tap")],[1,T("حاسبة السعرات والماكروز حسب هدفك","Calorie and macro calculator for your goal")],[1,T("سجّل جلسات الكارديو الأسبوعية وتابعها: المدة وفئة النبض","Log and track your weekly cardio: duration and heart-rate zone")],[1,T("متتبع الميني كت 16 أسبوع مع متوسط أسبوعي","16-week Mini Cut tracker with weekly averages")],[1,T("مع السنوي: خصم 25% على أي كتاب و50% على الأربعة","On yearly: 25% off any book, 50% off all four")]];}
 function tiersHTML(){const ar=isAr(),T=(a,e)=>ar?a:e,sar=t("sar"),f=n=>n.toLocaleString("en");
  const FT=planFt(),base=FT.filter(x=>!x[0]).map(x=>x[1]),pl=FT.filter(x=>x[0]).map(x=>x[1]);
  const sv=k=>Math.round((1-TIERP[k].y/(12*TIERP[k].m))*100);
@@ -5175,6 +5203,7 @@ function vToday(){syncWeight();const p=nextPos();const W=prog()[p.wi],D=W.days[p
   <div class="upl">${up.map((q,i)=>{const DD=prog()[q.wi].days[q.di];return`<button class="up" data-go="${q.wi},${q.di}"><i class="up-g">${(()=>{const e=DD.ex.map(exObj).find(e=>vidRaw(chosen(e)));return e?`<video poster="${VTH(vidRaw(chosen(e)))}" muted playsinline preload="none"></video>`:""})()}<em>${esc(DD.n[0].replace(/\s*#?\d+$/,"").slice(0,4).toUpperCase())}</em></i><span class="up-t"><b>${esc(DD.n[ar?1:0])}</b><small class="num">${t("week")} ${prog()[q.wi].w} · ${DD.ex.length} ${t("exs")}</small></span><span class="up-k">${i===0?T("التالي","Next"):IC.go}</span></button>`}).join("")}</div></article>
  </section>
  <div id="dk">${dkCard()}</div>
+ <div id="cardio">${cardioCard()}</div>
  ${last?`<div class="card"><div class="card-h"><h3 class="h3">${t("last_s")}</h3><span class="chip num">${last.d}</span></div><div class="kv"><span>${t("t_prog")}</span><b>${esc(prog()[last.wi]?prog()[last.wi].days[last.di].n[ar?1:0]:"")} · ${t("week")} ${prog()[last.wi]?prog()[last.wi].w:""}</b></div><div class="kv"><span>${t("vol")}</span><b class="num">${nf(last.vol)} kg</b></div>${last.dur?`<div class="kv"><span>${T("المدة","Duration")}</span><b class="num">${last.dur} ${T("دقيقة","min")}</b></div>`:""}</div>`:""}`}
 /* app motion: views slide in, rings draw, bars grow, numbers count */
 function appMotion(ws,changed){
@@ -5220,6 +5249,32 @@ function dkCard(){const d=dkGet(),tg=dkTargets(),tr=dkTrained(d),cal=+d.cal||0,p
   <div class="fld"><span class="lbl">${ck("dk_goals_h")}</span><ul class="chk">${chk(tr==="yes",ck("ck_w"))}${chk(calOk,ck("ck_c"))}${chk(proOk,ck("ck_p"))}${chk(stOk,ck("ck_s"))}</ul></div>
   <div class="fld"><label for="dk-note">${T("ملاحظات","Notes")}</label><textarea id="dk-note" data-dknote rows="3" placeholder="${ck("ck_note")}">${esc(d.note||"")}</textarea></div>
   <div class="fld"><span class="lbl" style="display:flex;justify-content:space-between"><span>${ck("dk_week_h")}</span><span class="num">${tr7}/7 ${ck("dk_trained7")}</span></span><div class="dk-wk">${days.map(x=>x.html).join("")}</div><div class="lgd"><span><i style="background:var(--red)"></i>${ck("ck_y")}</span><span><i style="background:var(--ink)"></i>${ck("ck_cal")}</span><span><i style="background:var(--ok);border-radius:2px"></i>${ck("st_steps")}</span></div></div></div></div></section>`}
+/* ---------- cardio log (Plus) ---------- */
+const CDK=[["tread","مشاية","Treadmill"],["ellip","أوبتيكال","Elliptical"],["stair","درج","Stair climber"],["bike","دراجة","Bike"],["row","تجديف","Rower"],["walk","مشي برا","Outdoor walk"],["other","غيرها","Other"]];
+const CDZ=[["خفيف جدًا","Very light"],["خفيف","Light"],["متوسط","Moderate"],["قوي","Hard"],["أقصى","Max"]];
+const CDF={k:"tread",m:30,z:2,hr:""};
+const cdMax=()=>220-(+(S.calc&&S.calc.age)||+(S.user&&S.user.age)||30);
+const cdZone=hr=>Math.min(5,Math.max(1,Math.floor((hr/cdMax()*100-50)/10)+1));
+function cardioCard(){const T=(a,e)=>isAr()?a:e,head=`<div class="card-h"><div><p class="eyebrow">Plus</p><h3 class="h3" style="font-size:22px;font-weight:300;margin-top:4px">${T("جلسات الكارديو","Cardio sessions")}</h3></div>`;
+ if(!smartOK())return`<section class="card cd">${head}</div><p class="hint">${T("سجّل جلسات الكارديو وتابعها أسبوع بأسبوع: الجهاز والمدة وفئة النبض. متاحة في باقة Plus.","Log your cardio and follow it week by week: machine, duration and heart-rate zone. Part of Plus.")}</p><button class="btn btn-r block" data-plans>${T("رقّي إلى Plus","Upgrade to Plus")}</button></section>`;
+ const all=S.cardio||[],from=addDays(today(),-6),wk=all.filter(x=>x.d>=from&&x.d<=today()),mins=wk.reduce((a,x)=>a+x.m,0),mx=cdMax(),name=k=>{const r=CDK.find(c=>c[0]===k)||CDK[6];return T(r[1],r[2])};
+ const rng=z=>`${Math.round(mx*(.4+z*.1))}–${Math.round(mx*(.5+z*.1))}`;
+ const list=all.slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:b.id-a.id).slice(0,5);
+ return`<section class="card cd" aria-label="${T("جلسات الكارديو","Cardio sessions")}">${head}<div class="dk-score"><b class="num">${mins}</b><span>${T(`دقيقة · ${wk.length} جلسات هذا الأسبوع`,`min · ${wk.length} sessions this week`)}</span></div></div>
+ <div class="cd-k" role="group" aria-label="${T("نوع الكارديو","Cardio type")}">${CDK.map(c=>`<button type="button" data-cdk="${c[0]}" aria-pressed="${CDF.k===c[0]}">${T(c[1],c[2])}</button>`).join("")}</div>
+ <div class="cd-row"><label><span>${T("المدة (دقيقة)","Minutes")}</span><input class="num" inputmode="numeric" data-cdm value="${CDF.m}"></label><label><span>${T("متوسط النبض (اختياري)","Average heart rate (optional)")}</span><input class="num" inputmode="numeric" data-cdhr value="${CDF.hr}" placeholder="—"></label></div>
+ <div><span class="lbl">${T("فئة النبض","Heart-rate zone")}</span><div class="cd-z" role="group">${CDZ.map((z,i)=>`<button type="button" data-cdz="${i+1}" aria-pressed="${CDF.z===i+1}"><b class="num">${i+1}</b><small>${T(z[0],z[1])}</small></button>`).join("")}</div><p class="hint">${T(`فئة ${CDF.z}: تقريبًا من <span class="num">${Math.round(mx*(.4+CDF.z*.1))}</span> إلى <span class="num">${Math.round(mx*(.5+CDF.z*.1))}</span> نبضة بالدقيقة، محسوبة من عمرك.`,`Zone ${CDF.z}: about ${rng(CDF.z)} bpm, estimated from your age.`)}</p></div>
+ <button type="button" class="btn btn-r block" data-cdadd>${T("سجّل الجلسة","Log session")}${dkD()!==today()?` · <span class="num">${dkD()}</span>`:""}</button>
+ ${list.length?`<ul class="cd-l">${list.map(x=>`<li><div><b>${name(x.k)}</b><small><span class="num">${x.d.slice(8)}/${x.d.slice(5,7)}</span> · ${T("فئة","Zone")} ${x.z}${x.hr?` · <span class="num">${x.hr}</span> ${T("نبضة","bpm")}`:""}</small></div><span><b class="num">${x.m}</b> ${T("د","min")}</span><button type="button" data-cddel="${x.id}" aria-label="${T("حذف الجلسة","Delete session")}">✕</button></li>`).join("")}</ul>`:`<p class="hint">${T("ما سجلت أي جلسة للحين.","No sessions logged yet.")}</p>`}</section>`}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cdk],[data-cdz],[data-cdadd],[data-cddel]");if(!b||!b.closest(".cd")||window.__FRAME||!smartOK())return;
+ if(b.dataset.cdk)CDF.k=b.dataset.cdk;
+ else if(b.dataset.cdz)CDF.z=+b.dataset.cdz;
+ else if(b.dataset.cddel){S.cardio=(S.cardio||[]).filter(x=>String(x.id)!==b.dataset.cddel);save()}
+ else{const m=Math.min(600,Math.round(+CDF.m)||0);if(m<1){toast(isAr()?"اكتب مدة الجلسة بالدقايق":"Enter the duration in minutes");return}
+  (S.cardio=S.cardio||[]).push({d:dkD(),id:Date.now(),k:CDF.k,m,z:CDF.z,hr:+CDF.hr||0});CDF.hr="";save();toast(isAr()?"تسجلت الجلسة ✓":"Session logged ✓")}
+ render()});
+document.addEventListener("input",e=>{const i=e.target;if(!i.matches)return;if(i.matches("[data-cdm]"))CDF.m=i.value;else if(i.matches("[data-cdhr]"))CDF.hr=i.value});
+document.addEventListener("change",e=>{const i=e.target;if(!i.matches||!i.matches("[data-cdhr]"))return;const hr=+i.value;if(hr>=60&&hr<=230){CDF.z=cdZone(hr);render()}});
 function bindDaily(ws){
  ws.querySelectorAll("[data-dkd]").forEach(b=>b.onclick=()=>{const n=+b.dataset.dkd;dkDay=n===0?null:addDays(today(),-n);render()});
  const di=ws.querySelector("#dk-date");if(di)di.onchange=()=>{const v=di.value;if(!v||v>today()||v<addDays(today(),-90))return;dkDay=v===today()?null:v;render()};
@@ -6328,7 +6383,7 @@ function cxToggle(v){CX.open=v==null?!CX.open:v;cxBuild();const p=document.getEl
 function cxLock(p){p.querySelectorAll("input,textarea,button:not([data-cxx])").forEach(x=>x.disabled=true);const i=p.querySelector("#cx-in");if(i)i.placeholder=isAr()?"الكتابة متاحة في التجربة المجانية":"Typing opens with the free trial"}
 function pvEnter(t){t=t==="std"?"std":(t==="plus"?"plus":(S.pvt||"plus"));if(!(SB.on&&SB.user&&sbStaffRole(SB.role))){toast("للموظفين فقط");return}
  if(!S.user||!S.user.pv){S.demo=false;S.user={pv:1,name:"Plus (تجربة)",split:"ul",wp:0,tier:t,plan:"y",sex:"m",age:30,h:180,w:85,goal:"recomp",exp:2,trial:addDays(today(),-3),sub:{status:"active",tier:t,access:true}};S.calc={sex:"m",age:30,h:180,w:85,act:2,goal:"recomp"};seed();S.daily={[today()]:{cal:1640,pro:128,t:""}}}
- try{S.packs=S.packs||{};PACKS.forEach(p=>{S.packs[p.id]={exp:0,upd:true}})}catch(e){}S.user.tier=t;if(S.user.sub){S.user.sub.tier=t;S.user.sub.access=true}S.pvt=t;S.demo=false;S.pv=1;S.view="app";S.tab="today";save();render();scrollTo({top:0})}
+ try{S.packs=S.packs||{};PACKS.forEach(p=>{S.packs[p.id]={exp:0,upd:true}})}catch(e){}S.user.tier=t;if(S.user.sub){S.user.sub.tier=t;S.user.sub.access=true}demoFill();S.pvt=t;S.demo=false;S.pv=1;S.view="app";S.tab="today";save();render();scrollTo({top:0})}
 function pvSync(){let b=document.getElementById("pv-b");const staff=SB.on&&SB.user&&sbStaffRole(SB.role),on=staff&&((CUR_VIEW==="app"&&S.pv)||CUR_VIEW==="site");if(!on){if(b)b.remove();return}
  if(!b){b=document.createElement("div");b.id="pv-b";b.addEventListener("click",e=>{const x=e.target.closest("[data-pvgo]");if(!x)return;const g=x.dataset.pvgo;if(g==="app"){pvEnter(S.pvt);return}S.view=g;save();render();scrollTo(0,0)});document.body.appendChild(b)}
  b.className=CUR_VIEW==="app"?"in-app":"";const k=CUR_VIEW==="app"?"site":"app",l=CUR_VIEW==="app"?"الصفحة الرئيسية":"منصة التدريب";b.innerHTML=`<button type="button" data-pvgo="admin">← الإدارة</button><button type="button" data-pvgo="${k}">${l}</button>`}
