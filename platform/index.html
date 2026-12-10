@@ -1712,6 +1712,26 @@ html.cin #mcd,html.cin #mcr{opacity:1}
 .tr4-st button.on small{max-height:60px;opacity:1;margin-top:3px}
 .tr4-st button:hover{border-color:rgba(255,255,255,.5)}
 .tr4-p{display:grid;place-items:center}
+.tr4-ic,.tr4-d{display:none}
+/* phones: six tappable tiles, the lit one fills while the tour runs, one line under them says what it does */
+@media(max-width:899px){
+html body .ch.ch.ch[data-k="try"] .tr4-st{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;width:100%}
+html body .ch.ch.ch[data-k="try"] .tr4-st button{position:relative;overflow:hidden;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:7px!important;min-height:86px;padding:12px 4px!important;text-align:center!important;background:rgba(255,255,255,.05);border-radius:18px;transition:transform .15s,background .3s,border-color .3s,box-shadow .3s}
+html body .ch.ch.ch[data-k="try"] .tr4-st button:active{transform:scale(.95)}
+html body .ch.ch.ch[data-k="try"] .tr4-st .num,html body .ch.ch.ch[data-k="try"] .tr4-st small{display:none!important}
+html body .ch.ch.ch[data-k="try"] .tr4-st b{font-size:12.5px!important;line-height:1.35}
+html body .ch.ch.ch[data-k="try"] .tr4-ic{display:block;width:24px;height:24px;color:var(--red);transition:color .3s,transform .3s}
+html body .ch.ch.ch[data-k="try"] .tr4-ic svg{display:block;width:100%;height:100%}
+html body .ch.ch.ch[data-k="try"] .tr4-st button.on{background:var(--red);border-color:var(--red);box-shadow:0 10px 26px -10px rgba(var(--rgb),.85)}
+html body .ch.ch.ch[data-k="try"] .tr4-st button.on .tr4-ic{color:#fff;transform:scale(1.14)}
+html body .ch.ch.ch[data-k="try"] .tr4-st button.on::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:3px;border-radius:3px;background:#fff;transform-origin:right;animation:tr4bar 6s linear both}
+html[dir="ltr"] body .ch.ch.ch[data-k="try"] .tr4-st button.on::after{transform-origin:left}
+html body .ch.ch.ch[data-k="try"] .tr4-st.held button.on::after{display:none}
+html body .ch.ch.ch[data-k="try"] .tr4-d{display:block!important;margin:-6px 0 0!important;min-height:3.2em;font-size:13.5px;line-height:1.6;text-align:center;color:rgba(255,255,255,.72)}
+html body .ch.ch.ch[data-k="try"] .tr4-d.in{animation:tr4in .35s ease both}
+}
+@keyframes tr4bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes tr4in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 html.deckon .tr4{padding-block:96px 40px}
 @media(max-height:780px){.tr4 .lead4{display:none}.tr4-st small{display:none}}
 @media(max-width:900px){.tr4 .mjp{aspect-ratio:9/18.6;width:min(78vw,300px);border-radius:38px;padding:8px}.tr4 .mjp .scr{border-radius:30px;font-size:11.5px}.tr4{grid-template-columns:1fr}.tr4-p{order:-1}.tr4-st{grid-template-columns:1fr 1fr}.tr4 .lead4{display:none}}
@@ -1836,7 +1856,7 @@ html body .srow.srow select:has(option[value=""]:checked){color:var(--faint);fon
 /* compare phone: a shorter video so the set rows show */
 html.fr-log body .wa-f,html.fr-log body #cx-f{display:none!important}
 /* body scrolls inside the frame, so the sticky next-exercise bar is pinned by hand */
-html.fr-log body .pl-nav{position:fixed!important;left:16px;right:16px;bottom:14px;margin:0!important;z-index:30}
+html.fr-coach body .pl-nav,html.fr-log body .pl-nav{position:fixed!important;left:16px;right:16px;bottom:14px;margin:0!important;z-index:30}
 /* Al-Ghoul demo: plays by itself until "try it yourself" */
 .gh-try{display:none}
 .iph.gh.auto .gh-try{display:block;position:absolute;z-index:3;top:92px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:12px 26px;border:0;border-radius:99px;background:linear-gradient(135deg,#ff3a40,#c9121a);color:#fff;font-family:inherit;font-size:17px;font-weight:700;box-shadow:0 10px 30px rgba(var(--rgb),.5);cursor:pointer;pointer-events:auto}
@@ -1917,6 +1937,8 @@ html body #cx-f#cx-f{box-shadow:0 8px 24px rgba(0,0,0,.28)}
 .cd-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cd-row label{display:grid;gap:5px;font-size:12.5px;color:var(--fg-2)}.cd-row input{width:100%;min-width:0;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);text-align:center;font:inherit}
 .cd-z{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:6px 0}.cd-z button{display:grid;gap:2px;justify-items:center;padding:8px 2px;border-radius:12px;border:1px solid var(--line)}.cd-z small{font-size:10.5px}
 .cd-l{list-style:none;margin:0;padding:0;display:grid}.cd-l li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px dashed var(--line-2)}.cd-l li>div{flex:1;display:grid}.cd-l small{color:var(--fg-2);font-size:12px}.cd-l li>button{width:32px;height:32px;color:var(--fg-2)}
+/* homepage phones: the watch-demo button is for show, the clip opens only in the platform */
+html.framed button.vid{pointer-events:none!important}
 /* phones: a slimmer all-four box with a price the size of the others, and the trial terms in their own box */
 @media(max-width:899px){
 html body .pw-all.pw-all{padding:9px 12px!important;min-height:0!important;margin-top:8px!important}
@@ -1980,6 +2002,8 @@ html body .ch[data-k="pricing"] .ml-bd{border:0!important;margin-top:0!important
 html body .ch[data-k="pricing"] .ml-bd::before{content:none!important}
 /* phones: the try-it text comes first, the phone under it */
 @media(max-width:899px){html body .ch.ch.ch[data-k="try"] .tr4{display:flex!important;flex-direction:column!important}html body .ch.ch.ch[data-k="try"] .tr4>.tr4-t{order:1!important}html body .ch.ch.ch[data-k="try"] .tr4>.tr4-p{order:2!important}}
+/* phones: one block — steps, then the phone right under them, the coming-soon stores last; no trial button */
+@media(max-width:899px){html body .ch.ch.ch[data-k="try"] .tr4{row-gap:16px!important}html body .ch.ch.ch[data-k="try"] .tr4>.tr4-t{display:contents!important}html body .ch.ch.ch[data-k="try"] .tr4-t>*{order:1!important}html body .ch.ch.ch[data-k="try"] .tr4-t>.ctas{display:none!important}html body .ch.ch.ch[data-k="try"] .tr4-t>.tr4-app{order:3!important;margin:0!important;width:100%}}
 .iph-img{position:absolute;top:50px;left:0;width:393px;height:calc(100% - 50px);object-fit:cover;object-position:top;display:block}
 .iph.lite iframe{pointer-events:auto}
 html.framed,html.framed body{overflow-x:hidden;overscroll-behavior:auto}
@@ -4318,9 +4342,9 @@ function bkImg(r){const k=r[8];return k&&RIM[k]?RIM[k]:null}
 function bkMac(r,T){return`<div class="bk-m"><div><b class="num">${r[2]}</b><small>${T("بروتين","Protein")}</small></div><div><b class="num">${r[3]}</b><small>${T("كارب","Carbs")}</small></div><div><b class="num">${r[4]}</b><small>${T("دهون","Fat")}</small></div></div>`}
 function pkBook(id,idx,pre){const ar=isAr(),T=(a,e)=>ar?a:e,p=PACKS.find(x=>x.id===id),L=RCP[id],own=!!pkOwn(id)&&!pre,fi=pkSamp(id);
  closeModal();if(!BK){BK=document.createElement("div");BK.className="bk";BK.setAttribute("role","dialog");BK.setAttribute("aria-modal","true");BK.setAttribute("data-lenis-prevent","");document.body.appendChild(BK);document.body.style.overflow="hidden";try{LENIS&&LENIS.stop()}catch(e){}
-  BK.addEventListener("click",e=>{const c=e.target.closest("[data-bkr]");if(c){const i=+c.dataset.bkr;if(!own&&i!==fi){if(window.__FRAME&&parent!==window&&parent.pkModal){bkClose();parent.pkModal(id);return}pkBook(id,null,pre);return}pkBook(id,i,pre);return}
+  BK.addEventListener("click",e=>{const c=e.target.closest("[data-bkr]");if(c){const i=+c.dataset.bkr;if(!own&&i!==fi){if(window.__FRAME&&parent!==window){const sec=parent.document.querySelector('.ch[data-k="pricing"]');if(sec){parent.scrollTo({top:sec.getBoundingClientRect().top+parent.scrollY-70,behavior:"smooth"});return}}pkBook(id,null,pre);return}pkBook(id,i,pre);return}
    if(e.target.closest("[data-bkx]")){bkClose();return}if(e.target.closest("[data-bkb]")){pkBook(id,null,pre);return}
-   const g=e.target.closest("[data-bkbuy]");if(g){if(window.__FRAME&&parent!==window&&parent.pkModal){bkClose();parent.pkModal(id);return}bkClose();pkModal(id,2);return}
+   const g=e.target.closest("[data-bkbuy]");if(g){if(window.__FRAME&&parent!==window){const sec=parent.document.querySelector('.ch[data-k="pricing"]');if(sec){parent.scrollTo({top:sec.getBoundingClientRect().top+parent.scrollY-70,behavior:"smooth"});return}}bkClose();pkModal(id,2);return}
    const qb=e.target.closest("[data-bkq]");if(qb){BKQ=Math.max(.5,Math.min(8,BKQ+(qb.dataset.bkq==="+"?.5:-.5)));BK._added=false;bkApply(BK,BK._id,BK._idx);return}
    const ad=e.target.closest("[data-bkadd]");if(ad){const r=RCP[BK._id][BK._idx],V=bkVals(BK._id,BK._idx),d=dkGet();d.cal=Math.round((+d.cal||0)+V[1]);d.pro=Math.round((+d.pro||0)+V[2]);d.carb=Math.round((+d.carb||0)+V[3]);d.fat=Math.round((+d.fat||0)+V[4]);save();try{render()}catch(_){}BK._added=true;bkApply(BK,BK._id,BK._idx);toast(isAr()?`تمت الإضافة: ${Math.round(V[1])} سعرة · اليوم ${d.cal.toLocaleString("en")} سعرة`:`Added ${Math.round(V[1])} kcal · today ${d.cal.toLocaleString("en")} kcal`);return}
       const st=e.target.closest("[data-bkst]");if(st){const inp=st.parentNode.querySelector("input"),s=+inp.dataset.st||5;inp.value=Math.max(0,Math.round((+inp.value||0)+s*(+st.dataset.bkst)));inp.dispatchEvent(new Event("input",{bubbles:true}));return}
@@ -4332,7 +4356,7 @@ function pkBook(id,idx,pre){const ar=isAr(),T=(a,e)=>ar?a:e,p=PACKS.find(x=>x.id
   BK.addEventListener("input",e=>{if(e.target.matches("[data-ba]")){BK._added=false;bkApply(BK,BK._id,BK._idx)}})}
  BK.scrollTop=0;
  const top=`<div class="bk-top"><b>${esc(pkNm(p))}</b><button class="ibtn" data-bkx aria-label="${T("إغلاق","Close")}">${IC.x}</button></div>`;
- const buy=own?"":`<div class="bk-buy"><div><b>${T("افتح كل الـ","Unlock all ")}${L.length}${T(" وصفة"," recipes")}</b><small>${T("صور وماكروز ومكونات وطريقة تحضير لكل وصفة","Photos, macros, ingredients and method for every recipe")}</small></div><button class="btn" data-bkbuy>${T("اشترك بالباقة","Get this pack")}</button></div>`;
+ const buy=own?"":`<div class="bk-buy"><div><b>${T("افتح كل الـ","Unlock all ")}${L.length}${T(" وصفة"," recipes")}</b><small>${T("صور وماكروز ومكونات وطريقة تحضير لكل وصفة","Photos, macros, ingredients and method for every recipe")}</small></div><button class="btn" data-bkbuy>${T("اشترِ الكتاب","Buy the book")}</button></div>`;
  const sv=r=>id==="sau"?T(`الحصة ${r[5]} جرام`,`${r[5]} g per serving`):T(`تكفي ${r[5]} ${r[5]>2?"حصص":"حصة"}`,`Serves ${r[5]}`);
  if(idx==null){
   BK.innerHTML=`<div class="bk-in">${top}<div class="bk-hero"><img loading="lazy" decoding="async" src="${PCOV[id]}" alt=""><div><p class="eyebrow">${own?(()=>{const o=pkOwn(id);return o.life?T("مفتوحة مدى الحياة","Unlocked for life"):T("مفتوحة حتى ","Unlocked until ")+o.exp})():T("عينة مجانية: وصفة كاملة مفتوحة لك","Free preview: open the first recipe")}</p><h2>${esc(pkNm(p))}</h2><p>${esc(pkDe(p))}</p><div class="bk-vals"><span>${L.length} ${T("وصفة كاملة","full recipes")}</span><span>${T("ماكروز على كل وصفة","Macros on every recipe")}</span><span>${T("صورة لكل وجبة","A photo for every dish")}</span>${id==="sau"?"":`<span>${T("خطوات تحضير مرتبة","Step-by-step method")}</span>`}</div></div></div>
@@ -4524,6 +4548,19 @@ function rcOpen(k){const f=rcFind(k);if(!f)return;const[id,i,r]=f,ar=isAr(),T=(a
  <p style="margin:10px 0;font-size:12.5px;opacity:.7">${T("تحرقها بحوالي","Burn it with about")} <b class="num">${nf(r[1]/.045)}</b> ${T("خطوة","steps")} · <b class="num">${nf(r[1]/4.5)}</b> ${T("دقيقة مشي","min walking")}</p>
  <p class="rcm-t">${T("المكونات","Ingredients")}</p><ul class="rcm-il">${r[6].slice(0,6).map(x=>`<li>${esc(x)}</li>`).join("")}${r[6].length>6?`<li class="more">+${r[6].length-6} ${T("مكونات وخطوات التحضير داخل الكتاب","more + method inside the book")}</li>`:""}</ul>
  <div class="rcm-a"><button class="btn btn-ink" data-pk="${id}">${T("اشترِ الباقة · من ","Buy pack · from ")}${pkPrice(id,2,false)+pkAdd(id)} ${t("sar")}${T(" / سنة"," / yr")}</button><button class="btn btn-o" data-pksamp="${id}">${T("عينة من الكتاب","Book sample")}</button></div></div></div>`,"rcm-sheet");mlHydrate()}
+/* phones: the recipe row drifts slowly like a ticker; a finger on it takes over, then it carries on */
+(()=>{let last=0,pos=0,hold=0,row=null;
+ const touch=e=>{if(row&&row.contains(e.target))hold=performance.now()+2500};
+ ["touchstart","touchmove","touchend","pointerdown","wheel"].forEach(n=>document.addEventListener(n,touch,{passive:true}));
+ function tick(now){requestAnimationFrame(tick);const dt=Math.min(64,now-last);last=now;
+  if(innerWidth>899||document.hidden||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const r=document.querySelector('.ch[data-k="recipes"] .rc-pair .rc-c');if(!r||!r.querySelector(".rc-i"))return;
+  if(r!==row||!r.querySelector(".rc-dup")){row=r;if(!r.querySelector(".rc-dup"))[...r.querySelectorAll(".rc-i")].forEach(i=>{const c=i.cloneNode(true);c.classList.add("rc-dup");c.setAttribute("aria-hidden","true");c.tabIndex=-1;r.appendChild(c)});r.style.setProperty("scroll-snap-type","none","important");pos=r.scrollLeft}
+  const span=r.querySelector(".rc-dup").offsetLeft-r.querySelector(".rc-i").offsetLeft;if(span<=0)return;
+  if(now<hold){pos=r.scrollLeft;return}
+  const b=r.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)return;
+  pos=(pos+dt*.03)%span;r.scrollLeft=pos}
+ requestAnimationFrame(tick)})();
 document.addEventListener("click",e=>{const x=e.target.closest&&e.target.closest("[data-rcr]");if(x){e.preventDefault();rcOpen(x.dataset.rcr)}});
 document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".rc-c");if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--mx",((e.clientX-r.left)/r.width-.5).toFixed(3));c.style.setProperty("--my",((e.clientY-r.top)/r.height-.5).toFixed(3))});
 function updCard(attr){const T=(a,e)=>isAr()?a:e,sar=t("sar");return`<button class="pw-upd" ${attr} role="switch" aria-checked="${UPD}"><span class="pw-uh"><span class="pw-sw"><i></i></span><span class="pw-ut"><b>${T("تحديثات المستقبل","Future updates")}</b><small>${T("كل وصفة نضيفها بعدين توصلك","Every recipe we add later reaches you")}</small></span><em class="num">+${UPA} ${sar}</em></span><span class="pw-ups" aria-hidden="true"><span class="pw-upt"><span>${T("اليوم","Today")}</span><span>${T("بعد شهر","+1 month")}</span><span>${T("بعد 3 أشهر","+3 months")}</span></span><span class="pw-upg">${["pro_9","pro_14","fun_10"].map(k=>`<span class="uc"><img loading="lazy" decoding="async" src="${RIM[k]}" alt=""></span>`).join("")}${["smo_9_0","fun_20","sau_7"].map((k,n)=>`<span class="uc un" style="--d:${n*.7}s"><img loading="lazy" decoding="async" src="${RIM[k]}" alt=""><b>${T("جديد","NEW")}</b><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span>`).join("")}</span><span class="pw-upm">${UPD?T("وصلتك وصفات جديدة هذا الشهر","New recipes reached you this month"):T("مقفل: ما وصلك أي شي من الجديد","Locked: none of the new recipes reached you")}</span></span></button>`}
@@ -4564,7 +4601,7 @@ function mlbHTML(){const T=(a,e)=>isAr()?a:e,plus=mlbPlus()||(!subOk()&&HOME.tie
  <div class="seg pw-seg" role="group">${[[2,T("سنة","1 year")],[3,T("مدى الحياة","Lifetime")]].map(([k,l])=>`<button type="button" data-mlbper="${k}" aria-pressed="${per===k}">${l}</button>`).join("")}</div>
  <button type="button" class="pw-all" data-mlball aria-pressed="${all}"><span class="pw-ck" aria-hidden="true"></span><span><b>${T("الأربعة كلها","All four")}</b><small>${T("خصم إضافي لما تاخذها كلها","Extra discount when you take all")}</small></span><span class="pw-allp"><span><b class="num">${bun}</b> ${sar}</span><span><s class="num">${sum}</s> <em class="chip r">${T("وفّر","Save")} ${Math.round((1-bun/sum)*100)}%</em></span></span></button>
  ${updCard("data-mlbu")}
- ${subOk()?`<button type="button" class="btn btn-r block lg" data-mlbgo>${n?T(`ادفع ${total} ${sar}`,`Pay ${total} ${sar}`):T("اختر الكتب أول","Pick your books first")}</button>`:homeCart()}`}
+ ${subOk()&&!S.user.pv?`<button type="button" class="btn btn-r block lg" data-mlbgo>${n?T(`ادفع ${total} ${sar}`,`Pay ${total} ${sar}`):T("اختر الكتب أول","Pick your books first")}</button>`:homeCart()}`}
 document.addEventListener("click",e=>{const box=e.target.closest&&e.target.closest(".ml-bd");if(!box)return;const b=e.target.closest("button");if(!b)return;
  if(b.dataset.mlbper)MLB.per=+b.dataset.mlbper;else if(b.dataset.mlbk){const id=b.dataset.mlbk;MLB.sel=MLB.sel.includes(id)?MLB.sel.filter(x=>x!==id):MLB.sel.concat(id)}
  else if(b.hasAttribute("data-mlball"))MLB.sel=MLB.sel.length===PACKS.length?[]:PACKS.map(p=>p.id);else if(b.hasAttribute("data-mlbu"))UPD=!UPD;
@@ -4741,7 +4778,7 @@ const FR={run:0,t:[]};
 function frameStop(){FR.run++;FR.t.forEach(clearTimeout);FR.t=[]}
 function frameGo(screen){const p=screen.split(":"),k=p[0];frameStop();closeModal();bkClose();stopTimer();if(CX.open)cxToggle(false);
  if(k==="log"){S.view="app";S.tab="today";startWorkout(0,0);window.__pg=1;render();document.documentElement.classList.add("fr-log");setTimeout(()=>scrollTo(0,0),500);return}
- if(k==="ex"||k==="coach"){S.view="app";S.tab="today";startWorkout(0,0);{const e=S.active.ex[0],r=recommend(e.id,exObj(prog()[0].days[0].ex[0]));e.sets.slice(0,2).forEach((s,j)=>{const g=r.sets[j];if(g&&g.w>0){s.w=String(g.w);s.r=String(parseInt(g.r)||10);s.rpe=j?"9":"8";s.done=true}})}window.__pg=1;render();
+ if(k==="ex"||k==="coach"){S.view="app";S.tab="today";if(k==="coach")coachStory();startWorkout(0,0);{const e=S.active.ex[0],r=recommend(e.id,exObj(prog()[0].days[0].ex[0]));e.sets.slice(0,2).forEach((s,j)=>{const g=r.sets[j];if(g&&g.w>0){s.w=String(g.w);s.r=String(parseInt(g.r)||10);s.rpe=j?"9":"8";s.done=true}})}window.__pg=1;render();
   if(k==="coach")document.documentElement.classList.add("fr-coach");
  if(k==="coach")setTimeout(()=>{const e=document.querySelector(".srow");if(e)scrollTo({top:Math.max(0,e.getBoundingClientRect().top+scrollY-260),behavior:"smooth"})},700);else scrollTo(0,0);return}
  S.active=null;S.woHidden=false;S.view="app";S.tab={lib:"lib",nut:"nut",book:"nut",progress:"progress"}[k]||"today";render();scrollTo(0,0);
@@ -4754,6 +4791,13 @@ function frameChat(){const tok=FR.run,sl=ms=>new Promise(r=>FR.t.push(setTimeout
   for(let i=0;i<sc.length;i++){const s=sc[i];if(tok!==FR.run)return;CX.msgs.push(s.u==="photo"?{r:"u",t:"",img:"img/agent-kabsa.jpg"}:{r:"u",t:s.u});CX.busy=true;cxView();await sl(1500);if(tok!==FR.run)return;CX.busy=false;
    const a=acts[i]?{...acts[i]}:null;CX.msgs.push({r:"a",t:s.a,a:a?[a]:[]});cxView();await sl(1700);if(a){a.done=true;cxView()}await sl(1500)}
   await sl(3000)}})()}
+/* the coach phone tells a different story on each of today's exercises: up, down, one more rep */
+function coachStory(){const d=addDays(today(),-7);let n=0;
+ prog()[0].days[0].ex.forEach(a=>{const ex=exObj(a),id=chosen(ex),rx=parseReps(ex.reps),h=S.logs[id];if(!h||!h.length||rx.timed||rx.list)return;
+  const w=Math.max(0,...h[h.length-1].sets.map(s=>s.w||0));if(!w)return;
+  let kind=["up","down","reps"][n++%3];if(kind==="down"&&rnd(w*.93,stepFor(id))>=w)kind="reps";
+  const sets=parseInt(ex.sets)||3,rpeL=parseRPE(ex.rpe2),rpeE=parseRPE(ex.rpe1),r=kind==="up"?rx.hi:kind==="down"?Math.max(1,rx.lo-3):rx.lo;
+  S.logs[id]=[{d,wi:0,rx:{lo:rx.lo,hi:rx.hi,rpe:rpeL},sets:Array.from({length:sets},(_,i)=>({w,r,rpe:kind==="down"?10:i<sets-1?rpeE:rpeL}))}]})}
 function frameBoot(){S.lang=window.__FLANG;enterDemo();S.demo=false;Object.assign(S.user,{tier:"plus",plan:"y",sex:"m",age:29,h:178,w:92,goal:"cut"});syncWeight();if(S.calc)delete S.calc.syncMsg;S.packs={};render();frameGo(window.__FRAME);try{window.frameElement&&window.frameElement.__ready&&window.frameElement.__ready()}catch(e){}}
 function mjPool(){
  const keys=Object.keys(VIDEOS);const idOf=n=>DATA.N.findIndex(x=>x[0]===n);
@@ -4770,11 +4814,13 @@ function mjSteps(ar){const T=(a,e)=>ar?a:e;return[
  [T("تغذية على هدفك","Nutrition for your goal"),T("سعراتك وماكروزك، وتتبّع وزنك أسبوعًا بأسبوع.","Calories, macros and your weekly weigh-in."),"nut"],
  [T("تقدّمك","Your progress"),T("كل جلسة محفوظة، وتشوف وزنك وحجم تمرينك يطلع.","Every session saved; watch loads and volume climb."),"progress"],
  [T("اسأل الغول","Ask Al-Ghoul"),T("صوّر وجبتك أو اسأله عن تمرينك. ضمن باقة Plus.","Snap a meal or ask about training. Included in Plus."),"chat"]]}
+/* icons for the six tiles on phones */
+const TRI=["<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12.5 3 3 5-6\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"m10 9 5 3-5 3z\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 7c-5-3-8 1-7 6s4 8 7 6c3 2 6-1 7-6s-2-9-7-6zM12 7c0-2 1-4 3-4\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20V4M4 20h16M7 15l4-4 3 3 5-6\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 12a8 8 0 0 1-11.5 7.2L4 20l1-4A8 8 0 1 1 20 12z\"/><path d=\"M9 12h.01M12 12h.01M15 12h.01\"/></svg>"];
 function sTry(){const ar=isAr(),T=(a,e)=>ar?a:e,st=mjSteps(ar);
  return`<section class="ch dk try4" data-k="try" data-tr="circle"><div class="tr-glow"></div><div class="ch-in tr4"><div class="tr4-t"><p class="eyebrow" data-a="up"><span class="dot"></span>${T("جرّب بنفسك · بدون بطاقة","Try it yourself · no card")}</p>
  <h2 class="big4" data-a="mask">${words(ar?"جرّب !المنصة !بنفسك.":"Try the !platform !yourself.")}</h2>
  <p class="lead4" data-a="up">${T("اللي قدامك المنصة نفسها وشغّالة. اضغط، ابدأ تمرين، بدّل تمرين، اكتب وزنك وعدّاتك. بدون تسجيل وبدون بطاقة.","This is the real platform, live. Tap, start a workout, swap an exercise, type your weight and reps. No sign-up, no card.")}</p>
- <div class="tr4-st" data-a="up">${st.map((s,i)=>`<button class="${i?"":"on"}" data-ts="${i}" data-cur="GO"><span class="num">0${i+1}</span><span><b>${s[0]}</b><small>${s[1]}</small></span></button>`).join("")}</div>
+ <div class="tr4-st" data-a="up">${st.map((s,i)=>`<button class="${i?"":"on"}" data-ts="${i}" data-cur="GO"><span class="num">0${i+1}</span><i class="tr4-ic">${TRI[i]}</i><span><b>${s[0]}</b><small>${s[1]}</small></span></button>`).join("")}</div><p class="tr4-d" data-a="up" aria-live="polite">${st[0][1]}</p>
  <div class="ctas" data-a="up"><button class="pill red lg" data-start>${T("ابدأ 14 يوم مجانًا","Start 14 days free")} ${IC.arr}</button></div>
  <div class="tr4-app" data-a="up"><p><em>${T("قريبًا","Coming soon")}</em> ${T("التطبيق على App Store و Google Play. نزّله على جوالك واستخدمه بسرعة وبساطة.","The app on the App Store and Google Play. Install it on your phone and use it fast and simple.")}</p>${storeBadges()}</div></div>
  <div class="tr4-p" data-a="phone">${iph("today",1)}</div></div></section>`}
@@ -4872,9 +4918,10 @@ function mjBind(){try{mlInit()}catch(e){console.warn("ml",e)}try{fuelAnim()}catc
   mjCursor()}
  const root=document.querySelector(".try4 .iph");
  if(root){const st=mjSteps(isAr()),btn=[...document.querySelectorAll("[data-ts]")];let cur=0,picked=false;
-  const run=i=>{cur=i;btn.forEach((b,k)=>b.classList.toggle("on",k===i));iphGo(root,st[i][2])};
-  btn.forEach((b,i)=>b.onclick=()=>{picked=true;run(i)});
-  const sec=root.closest(".ch");G.iv=setInterval(()=>{if(picked||root.__touched||!sec.isConnected)return;const r=sec.getBoundingClientRect(),cs=getComputedStyle(sec);if(cs.visibility==="hidden"||+cs.opacity<.9||r.bottom<0||r.top>innerHeight)return;run((cur+1)%st.length)},6000)}
+  const grid=document.querySelector(".tr4-st"),desc=document.querySelector(".tr4-d");
+  const run=i=>{cur=i;btn.forEach((b,k)=>b.classList.toggle("on",k===i));if(desc){desc.textContent=st[i][1];desc.classList.remove("in");void desc.offsetWidth;desc.classList.add("in")}iphGo(root,st[i][2])};
+  btn.forEach((b,i)=>b.onclick=()=>{picked=true;if(grid)grid.classList.add("held");run(i);if(innerWidth<900&&grid)scrollTo({top:grid.getBoundingClientRect().top+scrollY-74,behavior:"smooth"})});
+  const sec=root.closest(".ch");G.iv=setInterval(()=>{if(root.__touched&&grid)grid.classList.add("held");if(picked||root.__touched||!sec.isConnected)return;const r=sec.getBoundingClientRect(),cs=getComputedStyle(sec);if(cs.visibility==="hidden"||+cs.opacity<.9||r.bottom<0||r.top>innerHeight)return;run((cur+1)%st.length)},6000)}
  iphInit();
  const ev=[...document.querySelectorAll(".end-vid video")];
  if(ev.length>1){let k=0;const iv=setInterval(()=>{if(!ev[0].isConnected){clearInterval(iv);return}const c=ev[0].closest(".ch"),r=c.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||getComputedStyle(c).visibility==="hidden")return;ev[k].classList.remove("on");k=(k+1)%ev.length;ev[k].classList.add("on");try{ev[k].currentTime=0}catch(e){}},3600)}
@@ -5299,7 +5346,7 @@ function vProg(){const P=prog();const p=nextPos();if(selWk==null||!P[selWk]||((S
 /* ---------- library ---------- */
 let libQ="",libG="all";
 function libItems(){if(window.__lib)return window.__lib;const seen=new Set(),out=[];for(const k in VIDEOS){const id=idOf(k);if(id<0||seen.has(VIDEOS[k]))continue;seen.add(VIDEOS[k]);out.push({id,en:k,u:VIDEOS[k],g:mgOf(id)})}return window.__lib=out}
-const LIBFREE=6,FRAME_OK="[data-quit],[data-dkq],[data-tab],[data-wk],[data-dkd],[data-go],[data-nav],[data-swap],[data-vid],[data-jump],[data-mclose],#cx-f,.cx-x,[data-cxx],[data-bkpg],[data-bkst],[data-bkreset],[data-bkone],[data-ba],summary";
+const LIBFREE=6,FRAME_OK="[data-quit],[data-dkq],[data-tab],[data-wk],[data-dkd],[data-go],[data-nav],[data-swap],[data-vid],[data-jump],[data-mclose],#cx-f,.cx-x,[data-cxx],[data-bkpg],[data-bkst],[data-bkreset],[data-bkone],[data-ba],[data-bkbuy],summary";
 function libGrid(){const q=libQ.trim().toLowerCase();const items=libItems().filter(x=>(libG==="all"||x.g===libG)&&(!q||x.en.toLowerCase().includes(q)||DATA.N[x.id][1].includes(libQ.trim())));
  if(!items.length)return`<div class="empty">${T("ما لقينا حركة بهالاسم.","No movement matches that.")}</div>`;
  const free=new Set(libItems().slice(0,LIBFREE).map(y=>y.id));
@@ -6711,8 +6758,10 @@ document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
  if(t.id==="demo-sheet"){t.remove();return}
  /* homepage preview: moving between sections is free; anything that changes data is quietly ignored */
  if(window.__FRAME){const hit=t.closest("button,a,[role=button],input,select,textarea,label,summary");/* the phones that explain a workout stay on that exercise: no back, no next, no jumping */
-  const stay=/^(coach|log)$/.test(window.__FRAME)&&hit&&hit.matches("[data-quit],[data-nav],[data-jump]");
-  if(!hit||(!stay&&hit.matches(FRAME_OK)&&!hit.classList.contains("lk"))||(window.__FRAME==="log"&&hit.matches(".srow *,[data-fill],[data-unit],.uex button")))return;
+  const stay=/^(coach|log)$/.test(window.__FRAME)&&hit&&hit.matches(window.__FRAME==="log"?"[data-quit],[data-nav],[data-jump]":"[data-quit],[data-jump]");
+  /* after Next or Back in the coach phone, bring the new suggestion into view */
+  if(window.__FRAME==="coach"&&hit&&hit.matches("[data-nav]"))setTimeout(()=>{const n=document.querySelector(".pg.on .note");if(n)scrollTo({top:Math.max(0,n.getBoundingClientRect().top+scrollY-230),behavior:"smooth"})},650);
+  if(!hit||(!stay&&!hit.matches("button.vid")&&hit.matches(FRAME_OK)&&!hit.classList.contains("lk"))||(window.__FRAME==="log"&&hit.matches(".srow *,[data-fill],[data-unit],.uex button")))return;
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();return}
  if(!isDemo())return;
  {const g=t.closest("[data-go]");if(g&&R.contains(g)&&(g.closest(".b-act")||g.dataset.go==="0,0")&&typeof startWorkout==="function"){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();startWorkout(0,0);return}}
