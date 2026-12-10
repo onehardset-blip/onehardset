@@ -1750,6 +1750,27 @@ html[dir=rtl] .plan.tier .price{justify-content:flex-end}
 .iph-sb i{position:absolute;left:50%;top:11px;width:122px;height:34px;margin-left:-61px;background:#000;border-radius:20px}
 .iph iframe{position:absolute;top:50px;left:0;width:393px;height:calc(100% - 50px);border:0;opacity:0;transition:opacity .4s;pointer-events:none}
 .iph iframe.on{opacity:1}
+.iph.gh .iph-img{filter:brightness(.5)}
+.gh-c{position:absolute;left:10px;right:10px;bottom:14px;top:118px;display:flex;flex-direction:column;border-radius:30px;overflow:hidden;background:rgba(24,18,18,.96);border:1px solid rgba(255,255,255,.12);color:#f7f5f5;font-size:16px;box-shadow:0 -20px 60px rgba(0,0,0,.5)}
+.gh-h{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.gh-h i{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9a9a,#c9121a 60%,#5c070b);box-shadow:0 0 18px rgba(var(--rgb),.55)}
+.gh-h b{display:block;font-size:18px}.gh-h small{display:block;font-size:13px;opacity:.6}
+.gh-m{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:14px;scrollbar-width:none}
+.gh-m>:first-child{margin-top:auto}
+.gh-b{flex:none;max-width:86%;padding:11px 14px;border-radius:18px;line-height:1.6;animation:cxMsg .35s both}
+.gh-b.u{align-self:flex-end;background:linear-gradient(135deg,#ff3a40,#c9121a);color:#fff}
+.gh-b.u img{display:block;border-radius:12px}
+.gh-b.a{align-self:flex-start;background:rgba(255,255,255,.09)}
+.gh-b.tp{display:flex;gap:5px}.gh-b.tp i{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.5;animation:ghd .9s infinite}.gh-b.tp i:nth-child(2){animation-delay:.15s}.gh-b.tp i:nth-child(3){animation-delay:.3s}
+@keyframes ghd{50%{opacity:1;transform:translateY(-4px)}}
+.gh-ok,.gh-go{display:block;margin-top:10px;padding:9px 16px;border:0;border-radius:99px;background:linear-gradient(135deg,#ff3a40,#c9121a);color:#fff;font:700 14px inherit;font-family:inherit;cursor:pointer}
+.gh-ok:disabled{background:rgba(52,210,123,.16);color:#34d27b;cursor:default}
+.gh-q{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 10px}
+.gh-q button{padding:10px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:inherit;font:500 14px inherit;font-family:inherit;cursor:pointer}
+.gh-f{display:flex;gap:8px;margin:0 12px 12px;padding:6px;border-radius:99px;background:rgba(255,255,255,.09)}
+.gh-f input{flex:1;min-width:0;border:0;background:none;outline:0;color:inherit;font:16px inherit;font-family:inherit;padding:0 12px}
+.gh-f button{flex:none;width:42px;height:42px;border:0;border-radius:50%;background:#c9121a;color:#fff;cursor:pointer}
+[dir=rtl] .gh-f button{transform:scaleX(-1)}
 .iph-img{position:absolute;top:50px;left:0;width:393px;height:calc(100% - 50px);object-fit:cover;object-position:top;display:block}
 .iph.lite iframe{pointer-events:auto}
 html.framed,html.framed body{overflow-x:hidden;overscroll-behavior:auto}
@@ -4425,12 +4446,31 @@ function preloader(){let seen=false;try{seen=sessionStorage.getItem("ohs.pre")==
 const iphLite=()=>matchMedia("(max-width:899px),(pointer:coarse)").matches;
 function iphShot(screen){const t=themePref(),th=t==="light"||t==="dark"?t:matchMedia("(prefers-color-scheme:light)").matches?"light":"dark";return"img/app/"+screen.replace(":","-")+"-"+L()+"-"+th+".webp"}
 function iph(screen,touch){const lite=iphLite();return`<div class="iph${touch?" touch":""}${lite?" lite":""}" data-frame="${screen}"><div class="iph-s"><div class="iph-in"><div class="iph-sb"><span>9:41</span><i></i><svg width="66" height="14" viewBox="0 0 66 14" fill="currentColor"><path d="M0 10h3v4H0zM5 7h3v7H5zM10 4h3v10h-3zM15 1h3v13h-3z"/><path d="M32 3c3 0 5 1 7 3l-1.5 1.5C36 6 34 5 32 5s-4 1-5.500 2.500L25 6c2-2 4-3 7-3zm0 5c1.5 0 2.500 .5 3.500 1.500L32 13l-3.500-3.500C29.500 8.500 30.500 8 32 8z"/><rect x="43" y="2" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="45" y="4" width="16" height="6" rx="1.500"/><path d="M64 5h1.500v4H64z" opacity=".5"/></svg></div>${lite?`<img class="iph-img" src="${iphShot(screen)}" alt="" loading="lazy" decoding="async">`:""}</div></div></div>`}
+/* the Ghoul section phone: a still picture of the platform with a small live chat on top, so no app copy boots */
+function ghPhone(){const ar=isAr(),T=(a,e)=>ar?a:e,sc=agentScenes(ar),q=[T("صوّر وجبتي","Photo my meal"),T("مشيت 8000 خطوة","I walked 8000 steps"),T("وش آكل الليلة؟","What do I eat tonight?")];
+ return iph("today").replace('class="iph','class="iph gh').replace(/<img[^>]*iph-img[^>]*>/,"").replace('<div class="iph-in">',`<div class="iph-in"><img class="iph-img" loading="lazy" decoding="async" src="${iphShot("today")}" alt="">
+ <div class="gh-c" dir="${ar?"rtl":"ltr"}"><div class="gh-h"><i></i><div><b>${T("الغول","Al-Ghoul")}</b><small>${T("تجربة، اضغط أو اكتب","Demo: tap or type")}</small></div></div>
+ <div class="gh-m" data-lenis-prevent aria-live="polite"><div class="gh-b a">${T("هلا، أنا الغول. اختر سؤال من تحت أو اكتب لي.","Hi, I am Al-Ghoul. Pick a question below or type.")}</div></div>
+ <div class="gh-q">${q.map((x,i)=>`<button type="button" data-gh="${i}">${x}</button>`).join("")}</div>
+ <form class="gh-f"><input type="text" maxlength="120" enterkeyhint="send" aria-label="${T("اكتب رسالتك","Type your message")}" placeholder="${T("اكتب رسالتك...","Type a message...")}"><button aria-label="${T("إرسال","Send")}">➤</button></form></div>`)}
+function ghInit(){document.querySelectorAll(".iph.gh").forEach(el=>{if(el.__gh)return;el.__gh=1;iphFit(el);if(window.ResizeObserver)new ResizeObserver(()=>iphFit(el)).observe(el);
+ const ar=isAr(),T=(a,e)=>ar?a:e,sc=agentScenes(ar),box=el.querySelector(".gh-m"),form=el.querySelector(".gh-f"),inp=form.querySelector("input");let busy=false,n=0;
+ const add=(cls,html)=>{const d=document.createElement("div");d.className="gh-b "+cls;d.innerHTML=html;box.appendChild(d);box.scrollTop=box.scrollHeight;return d};
+ const cta=()=>`${T("هذي تجربة قصيرة. الغول الكامل يعرف أرقامك ويرد على أي سؤال داخل المنصة.","This is a short demo. The full Al-Ghoul knows your numbers and answers anything inside the platform.")}<button type="button" class="gh-go" data-start>${T("ابدأ 14 يوم مجانًا","Start 14 days free")}</button>`;
+ const say=(i,text)=>{if(busy)return;busy=true;n++;const s=sc[i];add("u",i===0&&!text?'<img src="img/agent-kabsa.jpg" alt="" width="170" height="128">':esc(text||s.u));
+  const tp=add("a tp","<i></i><i></i><i></i>");setTimeout(()=>{tp.remove();
+   if(!s||n>5)add("a",cta());else add("a",`${esc(s.a).split(String.fromCharCode(10)).join("<br>")}<button type="button" class="gh-ok" data-done="${esc(s.chip[1])}">${esc(s.chip[0])}</button>`);
+   box.scrollTop=box.scrollHeight;busy=false},900)};
+ el.querySelectorAll("[data-gh]").forEach(b=>b.onclick=()=>{const i=+b.dataset.gh;say(i)});
+ box.addEventListener("click",e=>{const b=e.target.closest(".gh-ok");if(b&&!b.disabled){b.disabled=true;b.textContent="✓ "+b.dataset.done}});
+ form.onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!v||busy)return;inp.value="";
+  say(/خطو|مشي|step|walk/i.test(v)?1:/آكل|اكل|عشا|غدا|فطور|وصف|بروتين|eat|dinner|protein|recipe/i.test(v)?2:/كبس|مندي|برجر|برغر|وجب|صور|meal|photo|kabsa|burger/i.test(v)?0:-1,v)}})}
 function iphSrc(screen){const t=themePref();return location.pathname+"?frame="+screen+"&lang="+L()+(t==="system"?"":"&theme="+t)}
 function iphFit(el){const s=el.querySelector(".iph-s"),i=el.querySelector(".iph-in");if(!s.clientWidth)return;const k=s.clientWidth/393;el.style.setProperty("--s",k);i.style.height=s.clientHeight/k+"px"}
 /* only phones near the screen run an app; the rest are empty shells */
 function iphMount(el){const fr=document.createElement("iframe");fr.title="ONEHARDSET";if(!el.classList.contains("touch")&&!el.classList.contains("lite"))fr.tabIndex=-1;fr.onload=()=>setTimeout(()=>{fr.classList.add("on");if(el.__want){try{fr.contentWindow.frameGo(el.__want)}catch(e){}}try{fr.contentWindow.addEventListener("pointerdown",()=>el.__touched=1)}catch(e){}},500);fr.src=iphSrc(el.dataset.frame);el.querySelector(".iph-in").appendChild(fr)}
 /* desktop runs the phones near the screen; phones and tablets run only the one the visitor is looking at */
-function iphScan(){const vh=innerHeight,all=[...document.querySelectorAll(".iph")].map(el=>{const c=el.closest(".ch"),r=el.getBoundingClientRect(),cs=c&&getComputedStyle(c),shown=r.width>0&&!(cs&&(cs.visibility==="hidden"||+cs.opacity<.05));
+function iphScan(){const vh=innerHeight,all=[...document.querySelectorAll(".iph:not(.gh)")].map(el=>{const c=el.closest(".ch"),r=el.getBoundingClientRect(),cs=c&&getComputedStyle(c),shown=r.width>0&&!(cs&&(cs.visibility==="hidden"||+cs.opacity<.05));
   return{el,lite:el.classList.contains("lite"),near:shown&&r.bottom>-vh*.5&&r.top<vh*1.5,see:shown?Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0))/Math.min(r.height,vh):0}});
  let best=null;all.forEach(o=>{if(o.lite&&o.see>.2&&(!best||o.see>best.see))best=o});
  if(best){best.el.__used=Date.now()}
@@ -4440,7 +4480,7 @@ function iphScan(){const vh=innerHeight,all=[...document.querySelectorAll(".iph"
    if(o===best){if(!fr)iphMount(el)}else if(fr&&!keep.includes(el))fr.remove();return}
   if(o.near){if(!fr)iphMount(el)}else if(fr&&!el.__touched)fr.remove()})}
 function iphGo(el,screen){if(!el)return;el.__want=screen;if(el.classList.contains("lite"))el.querySelector(".iph-img").src=iphShot(screen);const fr=el.querySelector("iframe");if(fr&&fr.classList.contains("on"))try{fr.contentWindow.frameGo(screen)}catch(e){}}
-function iphInit(){clearInterval(window.__iphiv);if(!document.querySelector(".iph"))return;const go=()=>{clearInterval(window.__iphiv);iphScan();window.__iphiv=setInterval(iphScan,600)};
+function iphInit(){clearInterval(window.__iphiv);ghInit();if(!document.querySelector(".iph:not(.gh)"))return;const go=()=>{clearInterval(window.__iphiv);iphScan();window.__iphiv=setInterval(iphScan,600)};
  if(iphLite()&&scrollY<innerHeight/2){const first=()=>{if(scrollY<innerHeight/2)return;removeEventListener("scroll",first,true);go();warmUp()};addEventListener("scroll",first,{capture:true,passive:true})}else{go();setTimeout(warmUp,1500)}}
 addEventListener("resize",()=>document.querySelectorAll(".iph").forEach(iphFit));
 /* once the page has settled, fetch the phone pictures and meal photos in the background */
@@ -4520,7 +4560,7 @@ function sAgent(){const ar=isAr(),T=(a,e)=>ar?a:e;
  <h2 class="big4" data-a="mask">${words(ar?"الغول !يتولى !كل شيء.":"Al-Ghoul !handles !everything.")}</h2>
  <p class="lead4" data-a="up">${T("في باقة Plus يكون معك مدرب بالذكاء الاصطناعي: يعرف يومك، يحسب سعراتك من صورة، ويعدّل أرقامك بكلمة.","With Plus you get Al-Ghoul, an AI coach that knows your day, counts calories from a photo, and updates your numbers with one sentence.")}</p></div>
  <div class="ag4-g"><div class="ag4-c">${K.slice(0,2).map((k,i)=>card(k,i)).join("")}</div>
- <div class="ag4-p" data-a="up">${iph("chat")}</div>
+ <div class="ag4-p" data-a="up">${ghPhone()}</div>
  <div class="ag4-c">${K.slice(2).map((k,i)=>card(k,i+2)).join("")}</div></div>
 
  <div class="ag4-n" data-a="up"><span class="bl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><div><b>${T("تنبيهات ذكية بالتطبيق","Smart app notifications")}</b><p>${T("تذكير بتمرينك كل يوم حسب عادتك، وتنبيه لو كنت خامل ولا مشيت، وتذكير بوزنك على الريق أول ما تصحى.","A reminder for your workout at your usual time, a nudge when you have been idle, and a fasted weigh-in reminder when you wake up.")}</p></div><em>${T("في العادي و Plus","In Standard and Plus")}</em></div>
