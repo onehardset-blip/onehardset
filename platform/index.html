@@ -4952,8 +4952,7 @@ function tapHints(){if(!matchMedia("(max-width:899px)").matches)return;const T=(
     if(v.bottom<innerHeight*.3||v.top>innerHeight*.75){later(150);return}const shut=!el.classList.contains("open"),b=el.querySelector(shut?".gh-orb":".gh-try"),q=b&&b.getBoundingClientRect(),p=n.getBoundingClientRect();
     if(!q||!q.width||!p.width||!el.classList.contains("auto")){later(150);return}
     if(shut)setTimeout(()=>{if(el.classList.contains("auto")&&!el.classList.contains("open")&&el.__open)el.__open()},1300);
-    /* the small round button hides under the fingertip, so its glow is drawn a bit wider */
-    const g=shut?7:0;Object.assign(s.style,{left:q.left-p.left-g+"px",top:q.top-p.top-g+"px",width:q.width+g*2+"px",height:q.height+g*2+"px"});
+        const o2=shut&&b.querySelector(".cx-orb"),rq=o2?o2.getBoundingClientRect():q;Object.assign(s.style,{left:rq.left-p.left+"px",top:rq.top-p.top+"px",width:rq.width+"px",height:rq.height+"px"});
     /* the fingertip sits a little up and left of the circle's centre */
     const to=`translate(${q.left+q.width/2+4-(p.left+i.offsetLeft+i.offsetWidth/2)}px,${q.top+q.height/2+9-(p.top+i.offsetTop+i.offsetHeight/2)}px) rotate(-14deg)`,home="translate(0px,0px) rotate(0deg)",o={duration:4000};
     const go=i.animate([{transform:home+" scale(1)",offset:0,easing:"cubic-bezier(.4,0,.2,1)"},{transform:to+" scale(1.06)",offset:.24},{transform:to+" scale(.78)",offset:.3},{transform:to+" scale(.78)",offset:.4},{transform:to+" scale(1)",offset:.48,easing:"cubic-bezier(.5,0,.2,1)"},{transform:home+" scale(1)",offset:.72},{transform:home+" scale(1)",offset:1}],o);go.onfinish=press;
