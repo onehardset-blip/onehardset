@@ -4868,7 +4868,7 @@ async function demoHand(el,n,steps=DEMO){const i=n.querySelector("i"),sl=ms=>new
  i.getAnimations().forEach(a=>a.cancel())}
 /* coach phone: start on an option the coach has never seen, switch to the main exercise so the
    suggestion appears, then open the past weeks. [what to do, selector, which one, distance from the top] */
-const NOTE=".pg.on .note",HIST=".pg.on .more2",NAME=".pg.on .xt",COACH=[["read",NOTE],["tap",SW,0],["read",NAME,0,330],["read",NOTE],["swipe",HIST+" summary",0,300],["tap",HIST+" .toggle-ico"],["read",HIST+" .fld",0,150],["shut",HIST],["tap",SW,2],["read",NAME,0,330]];
+const NOTE=".pg.on .note",HIST=".pg.on .more2",NAME=".pg.on .xt",COACH=[["read",NOTE],["tap",SW,0],["read",NAME,0,330],["read",NOTE],["swipe",HIST+" summary",0,300],["tap",HIST+" .toggle-ico"],["read",HIST+" .fld",0,150],["shut",HIST],["tap",SW,2],["read",NAME,0,330],["read",NOTE],["tap",SW,1],["read",NAME,0,330]];
 async function coachHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r=>setTimeout(r,ms)),off=()=>el.classList.contains("used")||el.__touched;let at="translate(0px,0px) scale(1)",k=0,seen=null;
  const move=async(to,ms)=>{const a=i.animate([{transform:at},{transform:to}],{duration:ms,easing:"cubic-bezier(.5,0,.2,1)",fill:"forwards"});at=to;await a.finished.catch(()=>{})};
  while(el.isConnected&&!off()){await sl([NOTE,NAME,HIST+" .toggle-ico",HIST+" .fld"].includes(COACH[k%COACH.length][1])?30:400);
@@ -4876,7 +4876,7 @@ async function coachHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r
   if(!fr||!fr.classList.contains("on"))continue;
   try{const w=fr.contentWindow,all=s=>[...w.document.querySelectorAll(s)].filter(x=>x.getClientRects().length);
    /* before anyone looks: put the first exercise on its second option */
-   if(fr!==seen){const o=all(SW)[2];if(!o)continue;o.click();seen=fr;k=0;await sl(900)}
+   if(fr!==seen){const o=all(SW)[1];if(!o)continue;o.click();seen=fr;k=0;await sl(900)}
    if(r.bottom<innerHeight*.35||r.top>innerHeight*.65||(![NOTE,NAME,HIST+" .toggle-ico",HIST+" .fld"].includes(COACH[k%COACH.length][1])&&!await steady(el)))continue;
    const fast=[NOTE,NAME,HIST+" .fld"].includes(COACH[k%COACH.length][1]);
    const[act,sel,nth,y]=COACH[k%COACH.length];k++;
@@ -4958,7 +4958,10 @@ function coachStory(){const d=addDays(today(),-7);let n=0;
   let kind=["up","down","reps"][n++%3];if(kind==="down"&&rnd(w*.93,stepFor(id))>=w)kind="reps";
   const sets=parseInt(ex.sets)||3,rpeL=parseRPE(ex.rpe2),rpeE=parseRPE(ex.rpe1),r=kind==="up"?rx.hi:kind==="down"?Math.max(1,rx.lo-3):rx.lo;
   const st=stepFor(id),w1=Math.max(st,rnd(w-st,st)),week=(wi,ago,ww,rr,hard)=>({d:addDays(today(),-ago),wi,rx:{lo:rx.lo,hi:rx.hi,rpe:rpeL},sets:Array.from({length:sets},(_,i)=>({w:ww,r:rr,rpe:hard?10:i<sets-1?rpeE:rpeL}))});
-  S.logs[id]=[{...week(0,21,w1,Math.max(1,rx.hi-1)),plan:{w:w1,r:rx.lo}},week(1,14,w1,rx.hi),{...week(2,7,w,r,kind==="down"),d}]})}
+  S.logs[id]=[{...week(0,21,w1,Math.max(1,rx.hi-1)),plan:{w:w1,r:rx.lo}},week(1,14,w1,rx.hi),{...week(2,7,w,r,kind==="down"),d}]});
+ {const ex=exObj(prog()[0].days[0].ex[0]),subs=wpOptions(ex.id)||[ex.id,ex.s1,ex.s2].filter(x=>x>=0),rx=parseReps(ex.reps),sets=parseInt(ex.sets)||3;if(subs.length>2){delete S.logs[subs[1]];
+  const id=subs[2],st=stepFor(id),heavy=x=>rnd(x*.93,st)<x?x:heavy(x+st),w=heavy(Math.max(st*3,baseW(id)||0)),low=Math.max(1,rx.lo-3),wk=(wi,ago,ww,rr,rpe)=>({d:addDays(today(),-ago),wi,rx:{lo:rx.lo,hi:rx.hi,rpe:parseRPE(ex.rpe2)},sets:Array.from({length:sets},()=>({w:ww,r:rr,rpe}))});
+  S.logs[id]=[{...wk(0,21,rnd(w-st,st),rx.lo,9),plan:{w:rnd(w-st,st),r:rx.lo}},wk(1,14,rnd(w-st,st),rx.hi,9),wk(2,7,w,low,10)]}}}
 function frameBoot(){S.lang=window.__FLANG;enterDemo();S.demo=false;Object.assign(S.user,{tier:"plus",plan:"y",sex:"m",age:29,h:178,w:92,goal:"cut"});syncWeight();if(S.calc)delete S.calc.syncMsg;S.packs={};render();frameGo(window.__FRAME);try{window.frameElement&&window.frameElement.__ready&&window.frameElement.__ready()}catch(e){}}
 function mjPool(){
  const keys=Object.keys(VIDEOS);const idOf=n=>DATA.N.findIndex(x=>x[0]===n);
