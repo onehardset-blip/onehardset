@@ -5172,7 +5172,7 @@ function bindApp(){
   <p class="hint" style="margin-bottom:16px">${T("يبقى: حسابك واشتراكك وكتبك، وطولك ووزنك الحالي وهدفك ونظامك.","Kept: your account, plan and books, plus your height, current weight, goal and split.")}</p>
   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-r" data-rsok>${T("إيه، ابدأ من جديد","Yes, start over")}</button><button class="btn btn-o" data-rsno>${T("لا، خلّها","No, keep it")}</button></div>`);
   const box=m;const no=box.querySelector("[data-rsno]");if(no)no.onclick=()=>closeModal();
-  box.querySelector("[data-rsok]").onclick=()=>{const c=S.cut||{},wNow=+(S.user&&S.user.w)||+c.base||0;
+  box.querySelector("[data-rsok]").onclick=()=>{S.epoch=Date.now();const c=S.cut||{},wNow=+(S.user&&S.user.w)||+c.base||0;
   S.logs={};S.sessions=[];S.swaps={};S.demo=false;S.active=null;S.woHidden=false;S.daily={};S.cut={start:today(),base:wNow||c.base,bf:c.bf||20,pro:c.pro||1.8,carb:c.carb||2,fat:c.fat||.5,w:wNow?{[today()]:wNow}:{},g:{}};S.ib=[];if(S.cut.st)delete S.cut.st;closeModal();S.tab="today";save();render();scrollTo(0,0);toast(t("reset_done"))};};
 }
 function bindWorkout(ws){const pr=ws.querySelector(".protected");["copy","cut","contextmenu","dragstart"].forEach(ev=>pr.addEventListener(ev,e=>e.preventDefault()));
@@ -6185,6 +6185,56 @@ async function payAfterLogin(){const T=(a,e)=>isAr()?a:e;if(!SB.user||sbStaffRol
  await entSync();
  let pend=null;try{pend=JSON.parse(sessionStorage.getItem(PAYK)||"null");sessionStorage.removeItem(PAYK)}catch(e){}
  if(pend)setTimeout(()=>payGo(pend),600)}
+/* ---------- cloud sync: never overwrite what this device has not seen ----------
+   S.syn = {uid, base: cloud updated_at last seen, h: hash of the data at that moment}.
+   changed = this device edited since; moved = the cloud row changed since. Both = merge. */
+const SYLOCAL=["view","tab","ob","syn","demo","woHidden"];
+const syPick=o=>{const r={};Object.keys(o||{}).forEach(k=>{if(!SYLOCAL.includes(k)&&o[k]!==undefined)r[k]=o[k]});return r};
+const syStr=v=>v===null||typeof v!=="object"?JSON.stringify(v===undefined?null:v):Array.isArray(v)?"["+v.map(syStr).join(",")+"]":"{"+Object.keys(v).filter(k=>v[k]!==undefined).sort().map(k=>JSON.stringify(k)+":"+syStr(v[k])).join(",")+"}";
+const syHash=o=>{const s=syStr(syPick(o));let n=5381;for(let i=0;i<s.length;i++)n=(n*33^s.charCodeAt(i))>>>0;return n+":"+s.length};
+const syObj=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
+/* a wins on single values; lists (sessions, logs, food, InBody) keep everything from both sides */
+function syMerge(a,b,key){
+ if(a===undefined)return b;if(b===undefined)return a;
+ if(key==="active")return a;
+ if(Array.isArray(a)&&Array.isArray(b)){const id=x=>syObj(x)&&x.d?[x.d,x.wi,x.di,x.id,x.t].join("|"):syStr(x);
+  const have={};a.forEach(x=>{const k=id(x);have[k]=(have[k]||0)+1});const out=a.slice();let added=0;
+  b.forEach(x=>{const k=id(x);if(have[k]>0)have[k]--;else{out.push(x);added++}});
+  if(added&&out.every(x=>syObj(x)&&x.d))out.sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0);return out}
+ if(syObj(a)&&syObj(b)){const r={};new Set([...Object.keys(b),...Object.keys(a)]).forEach(k=>r[k]=syMerge(a[k],b[k],k));return r}
+ return a}
+function syApply(data){const d=syPick(data);Object.keys(S).forEach(k=>{if(!SYLOCAL.includes(k)&&!(k in d))delete S[k]});Object.assign(S,JSON.parse(JSON.stringify(d)))}
+const syStore=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const syDirty=()=>!!(SB.user&&S.user&&S.syn&&S.syn.uid===SB.user.id&&S.syn.h!==syHash(S));
+function sbFlush(){const run=async()=>{try{return await syRun()}catch(e){console.warn(e);return{ok:false}}};return SB.q=(SB.q||Promise.resolve()).then(run,run)}
+async function syRun(){
+ if(!SB.on||!SB.user||sbStaffRole(SB.role))return{ok:false};
+ const uid=SB.user.id;
+ const r=await SB.cl.from("user_state").select("data,updated_at").eq("user_id",uid).maybeSingle();
+ if(r.error)return syRetry();
+ if(!SB.user||SB.user.id!==uid)return{ok:false};
+ SB.pulled=uid;
+ const row=r.data&&r.data.data&&r.data.data.user?r.data:null,syn=S.syn&&S.syn.uid===uid?S.syn:null;
+ const mine=!!(S.user&&!S.demo),changed=mine&&(!syn||syn.h!==syHash(S)),moved=!!row&&(!syn||syn.base!==row.updated_at);
+ let adopted=false,push=changed&&(!!syn||!row);
+ if(row&&moved){const before=syHash(S);
+  if(!mine||!changed)syApply(row.data);
+  else{const l=syPick(S),c=syPick(row.data),le=l.epoch||0,ce=c.epoch||0;
+   /* a "start over" on either side wins outright, otherwise merge */
+   syApply(le!==ce?(le>ce?l:c):syn?syMerge(l,c):syMerge(c,l));
+   push=syHash(S)!==syHash(row.data)}
+  S.demo=false;adopted=syHash(S)!==before;S.syn={uid,base:row.updated_at,h:syHash(row.data)};syStore()}
+ if(push&&S.user){const d=JSON.parse(JSON.stringify(syPick(S)));d.view="app";const h=syHash(d);
+  const w=await SB.cl.from("user_state").upsert({user_id:uid,data:d,updated_at:new Date().toISOString()}).select("updated_at").single();
+  if(w.error)return syRetry();
+  S.syn={uid,base:w.data.updated_at,h};syStore();
+  try{await SB.cl.from("profiles").update({name:d.user.name}).eq("id",uid)}catch(e){}}
+ return{ok:true,adopted,found:!!row}}
+function syRetry(){clearTimeout(SB.t3);SB.t3=setTimeout(sbFlush,15000);return{ok:false}}
+async function syWake(){if(!SB.on||!SB.user||SB.pulling||!S.user)return;const r=await sbFlush();
+ if(r.ok&&r.adopted&&S.view==="app"&&!document.querySelector(".scrim")&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||""))try{render()}catch(e){}}
+addEventListener("online",syWake);
+document.addEventListener("visibilitychange",syWake);
 function sbWipe(){/* drop every trace of a demo or a previous account on this device */const k={lang:S.lang,view:S.view,tab:S.tab,ob:S.ob};Object.keys(S).forEach(x=>delete S[x]);Object.assign(S,{lang:"ar",view:"site",user:null,logs:{},sessions:[],active:null,swaps:{},cut:null,calc:null,ib:null,daily:{}},k);S.demo=false}
 async function sbOnSession(ses,ev){
  if(!SB.on)return;
@@ -6209,17 +6259,20 @@ async function sbOnSession(ses,ev){
   return}
  // customer: pull cloud state
  try{
-  const r=await SB.cl.from("user_state").select("data,updated_at").eq("user_id",ses.user.id).maybeSingle();SB.pulled=ses.user.id;
   SB.pulling=true;
-  if(r.data&&r.data.data&&r.data.data.user){const c=r.data.data;const keep={view:S.view};Object.assign(S,c);S.demo=false;S.ob=null;if(S.view==="admin"||S.view==="signup")S.view="site";save();SB.pulling=false;
+  const em=(ses.user.email||"").toLowerCase();
+  /* a demo or another account on this device is dropped before anything can be merged */
+  if(S.demo||(S.syn&&S.syn.uid!==ses.user.id)||(S.user&&(S.user.email||"").toLowerCase()!==em))sbWipe();
+  const r=await sbFlush();SB.pulling=false;
+  if(r.found||(!r.ok&&S.user&&S.syn)){S.demo=false;S.ob=null;if(S.view==="admin"||S.view==="signup")S.view="site";
    if(!/#.*(demo)/i.test(location.hash)){S.view="app";S.tab=S.tab||"today"}save();render();scrollTo(0,0)}
-  else{
-   {const em=(ses.user.email||"").toLowerCase();if(!S.user||S.demo||(S.user.email||"").toLowerCase()!==em)sbWipe()}
+  else if(r.ok){
    if(!S.user){S.user={name:(pr&&pr.name)||(ses.user.email||"").split("@")[0],email:ses.user.email,split:"ul",trial:addDays(today(),0)};}
-   S.user.email=S.user.email||ses.user.email;SB.pulling=false;save();
+   S.user.email=S.user.email||ses.user.email;
    if(S.view!=="signup"){S.view=S.ob?"signup":"app";if(!S.ob){S.tab="today"}}save();render();scrollTo(0,0)}
+  else toast(T("تعذّر الاتصال. بنزامن بياناتك أول ما يرجع النت.","Couldn't connect. Your data will sync when you're back online."))
  }catch(e){SB.pulling=false;console.warn(e)}payAfterLogin()}
-function sbPush(){if(!SB.on||!SB.user||sbStaffRole(SB.role)||SB.pulling||!S.user)return;clearTimeout(SB.t1);SB.t1=setTimeout(async()=>{try{const d=JSON.parse(JSON.stringify(S));delete d.ob;d.view="app";await SB.cl.from("user_state").upsert({user_id:SB.user.id,data:d,updated_at:new Date().toISOString()});await SB.cl.from("profiles").update({name:S.user.name}).eq("id",SB.user.id)}catch(e){console.warn(e)}},1800)}
+function sbPush(){if(!SB.on||!SB.user||sbStaffRole(SB.role)||SB.pulling||!S.user)return;clearTimeout(SB.t1);SB.t1=setTimeout(syWake,1800)}
 function sbPushPublic(){if(!SB.on||!SB.user||!["owner","manager","marketing"].includes(SB.role))return;clearTimeout(SB.t2);SB.t2=setTimeout(async()=>{try{const o={};SBPUB.forEach(k=>{if(ADM.cfg[k]!==undefined)o[k]=ADM.cfg[k]});await SB.cl.from("site_settings").upsert({key:"public",data:o,updated_at:new Date().toISOString()})}catch(e){console.warn(e)}},1500)}
 async function sbGoogle(adm){if(!SB.on){toast(T("الدخول بقوقل يشتغل على الموقع المنشور فقط","Google sign-in works on the live site only"));return}try{sessionStorage.setItem("ohs.sbgo",adm?"adm":"app")}catch(e){}const{error}=await SB.cl.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:"select_account"}}});if(error)toast(sbMsg(error))}
 async function sbLogin(em,pw){const{error}=await SB.cl.auth.signInWithPassword({email:em,password:pw});if(error){toast(sbMsg(error));return false}return true}
@@ -6241,9 +6294,9 @@ function sbStaffSignup(){const m=modal(`<p class="eyebrow">ONEHARDSET</p><h2>ت�
 async function sbTeamLoad(){if(!SB.on||SB.role!=="owner")return;try{const[a,b]=await Promise.all([SB.cl.from("staff_invites").select("email,role,created_at").order("created_at",{ascending:false}),SB.cl.from("profiles").select("id,email,name,role").in("role",["owner","manager","support","marketing"])]);SB.team={inv:a.data||[],staff:b.data||[]};render()}catch(e){console.warn(e)}}
 async function sbInvSend(em,role){try{const r=await SB.cl.functions.invoke("invite-staff",{body:{email:em,role}});if(!r.error&&r.data&&r.data.ok)return{ok:1,mode:r.data.mode};let m="";try{const j=await r.error.context.json();m=j.error||""}catch(x){m=(r.error&&r.error.message)||""}return{ok:0,err:m||(r.data&&r.data.error)||"unknown"}}catch(x){return{ok:0,err:String(x&&x.message||x)}}}
 async function sbInvite(em,role){const{error}=await SB.cl.from("staff_invites").upsert({email:em,role});if(error){toast(sbMsg(error));return false}return true}
-async function sbLogout(){const wasPv=!!(S.pv||(S.user&&S.user.pv));try{if(SB.on)await SB.cl.auth.signOut()}catch(e){}if(wasPv||(SB.user&&!sbStaffRole(SB.role))){sbWipe();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}SB.user=null;SB.role=null;SB.pulled=0}
+async function sbLogout(){const wasPv=!!(S.pv||(S.user&&S.user.pv));if(!wasPv&&SB.on&&SB.user&&!sbStaffRole(SB.role)){clearTimeout(SB.t1);const r=await sbFlush();/* do not wipe edits that never reached the cloud; a second tap within 30s signs out anyway */if(!r.ok&&syDirty()&&!(Date.now()-(SB.lo||0)<30000)){SB.lo=Date.now();toast(T("آخر تغييراتك ما انحفظت. تأكد من النت، أو اضغط خروج مرة ثانية.","Your latest changes aren't saved. Check your connection, or tap sign out again."));return false}}try{if(SB.on)await SB.cl.auth.signOut()}catch(e){}if(wasPv||(SB.user&&!sbStaffRole(SB.role))){sbWipe();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}SB.user=null;SB.role=null;SB.pulled=0}
 function sbGBtn(adm){return (SB.on||/^https?:$/.test(location.protocol))?`<button type="button" class="btn btn-o block" data-sbg="${adm?1:0}" style="display:flex;gap:10px;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.9 2.4 30.4 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 7l7.2 5.6c4.3-4 6.8-9.9 6.8-17.1z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.2-5.6c-2 1.4-4.7 2.2-8.7 2.2-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>${adm?T("دخول الإدارة بحساب Google","Staff sign-in with Google"):T("المتابعة بحساب Google","Continue with Google")}</button>`:""}
-document.addEventListener("click",async e=>{if(e.target.closest("[data-sblo]")){await sbLogout();try{localStorage.removeItem(KEY)}catch(x){}location.href=location.pathname;return}if(e.target.closest("[data-sbfp]")){closeModal();sbForgot();return}if(e.target.closest("[data-sbsu]")){closeModal();sbStaffSignup();return}
+document.addEventListener("click",async e=>{if(e.target.closest("[data-sblo]")){if(await sbLogout()===false)return;try{localStorage.removeItem(KEY)}catch(x){}location.href=location.pathname;return}if(e.target.closest("[data-sbfp]")){closeModal();sbForgot();return}if(e.target.closest("[data-sbsu]")){closeModal();sbStaffSignup();return}
  const sd=e.target.closest("[data-sbstaffdel]");if(sd){if(SB.role!=="owner")return;const em=String(sd.dataset.em||"").toLowerCase();await SB.cl.from("staff_invites").delete().eq("email",em);await SB.cl.from("profiles").update({role:"customer"}).eq("id",sd.dataset.sbstaffdel);ADM.staff=ADM.staff.filter(x=>x.email!==em);admSave();await sbTeamLoad();return}
  const rv=e.target.closest("[data-sbivre]");if(rv){if(SB.role!=="owner")return;rv.disabled=true;const em=String(rv.dataset.sbivre||"").toLowerCase(),rs=await sbInvSend(em,rv.dataset.role);ADMUI.inv={email:em,cloud:1,sent:!!rs.ok,err:rs.ok?"":rs.err,link:location.origin+"/"};toast(rs.ok?"أُرسلت الدعوة مرة ثانية":"تعذّر الإرسال: "+rs.err);render();return}
  const sv=e.target.closest("[data-sbivdel]");if(sv){if(SB.role!=="owner")return;await SB.cl.from("staff_invites").delete().eq("email",String(sv.dataset.sbivdel).toLowerCase());await sbTeamLoad();return}
