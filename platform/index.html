@@ -1878,15 +1878,10 @@ html body .ml-bd .pw-bkc>button,html body .pzk .pzt{border-width:1px!important;b
 html body .ml-bd .pw-bkc>button[aria-pressed="true"],html body .pzk .pzt[aria-pressed="true"]{border-color:var(--red)!important;box-shadow:0 0 0 1px var(--red)!important}
 .home-cart{display:grid;gap:10px;margin-top:6px}.home-cart .hint{text-align:center;margin:0}
 @media(max-width:899px){html body .ch.ch[data-k="pricing"] .pk-co{display:none!important}}
-/* phones: plans and books read as one step, the books start right under the cards */
-@media(max-width:899px){
-html body .ch.ch[data-k="pricing"]{padding-bottom:0!important;min-height:0!important;margin-bottom:0!important}
-html body .ch.ch[data-k="pricing"] .ch-in{padding-bottom:0!important;margin-bottom:0!important}
-html body .ch.ch[data-k="meals"]{padding-top:14px!important;margin-top:0!important;border-top:0!important;border-radius:0!important;box-shadow:none!important}
-html body .ch.ch[data-k="meals"] .ch-in{padding-top:0!important;margin-top:0!important}
-html body .ch[data-k="meals"] .ml-h>.eyebrow,html body .ch[data-k="meals"] .ml-h>h2,html body .ch[data-k="meals"] .ml-bd>.eyebrow,html body .ch[data-k="meals"] .ml-bd>.hint{display:none!important}
-html body .ch[data-k="meals"] .ml-bd{margin-top:0!important;padding-top:0!important;border-top:0!important}
-}
+/* phones: the books sit inside the plans section */
+html body .ch[data-k="pricing"] .ml-bd>.eyebrow,html body .ch[data-k="pricing"] .ml-bd>.hint{display:none!important}
+html body .ch[data-k="pricing"] .ml-bd{border:0!important;margin-top:0!important;padding-top:14px!important}
+html body .ch[data-k="pricing"] .ml-bd::before{content:none!important}
 /* phones: the try-it text comes first, the phone under it */
 @media(max-width:899px){html body .ch.ch.ch[data-k="try"] .tr4{display:flex!important;flex-direction:column!important}html body .ch.ch.ch[data-k="try"] .tr4>.tr4-t{order:1!important}html body .ch.ch.ch[data-k="try"] .tr4>.tr4-p{order:2!important}}
 .iph-img{position:absolute;top:50px;left:0;width:393px;height:calc(100% - 50px);object-fit:cover;object-position:top;display:block}
@@ -4064,7 +4059,7 @@ function curtain(fn){if(!HAS_GSAP()){fn();return}const c=document.createElement(
 /* ---------- chapters ---------- */
 const CH=()=>chOrder([["hook",T("البداية","Start")],["agent",T("الغول","Al-Ghoul")],["problem",T("المشكلة","The problem")],["coach",T("الحل","The fix")],["plan",T("الخطة","The plan")],["day",T("يومك","Your day")],["try",T("جرّب","Try it")],["library",T("المكتبة","Library")],["fuel",T("التغذية","Fuel")],["recipes",T("الوصفات","Recipes")],["meals",T("جرّب وصفة","Try a recipe")],["pricing",T("الاشتراكات","Plans")],["store",T("المتجر","Store")],["start",T("ابدأ","Begin")]]);
 /* phones: plans come before the books, so both can be bought in one run down the page */
-function chOrder(L){if(!matchMedia("(max-width:899px)").matches)return L;const take=k=>L.splice(L.findIndex(x=>x[0]===k),1)[0],p=take("pricing"),i=L.findIndex(x=>x[0]==="meals");L[i]=["meals",T("الكتب","Books")];L.splice(i,0,p);return L}
+function chOrder(L){if(!matchMedia("(max-width:899px)").matches)return L;const take=k=>L.splice(L.findIndex(x=>x[0]===k),1)[0],p=take("pricing"),i=L.findIndex(x=>x[0]==="meals");L.splice(i,1,p);return L}
 let DECK={i:0,busy:false,on:false,obs:null};
 const deckMode=()=>HAS_GSAP()&&!!window.Observer&&matchMedia("(min-width: 900px) and (min-height: 620px)").matches&&!matchMedia("(pointer: coarse) and (hover: none) and (max-width: 1100px)").matches;
 
@@ -4481,7 +4476,6 @@ function sMeals(){const ar=isAr(),T=(a,e)=>ar?a:e;
  <p class="lead4 m" data-a="up">${T("اختر الباقة، غيّر الحصص وأضف الوصفة لسعرات يومك. السعر يظهر تحت كل غلاف.","Pick a pack, change servings and add the recipe to your day. The price shows under every cover.")}</p>
  <div class="ml-tabs" data-a="up" role="tablist">${PACKS.map(p=>`<button role="tab" data-mlp="${p.id}" aria-selected="${p.id==="pro"}"><span class="mlt-im"><picture><source media="(max-width:700px)" srcset="${PCOV[p.id]}"><img src="${PCOVL[p.id]}" alt="${esc(pkNm(p))}" loading="lazy"></picture></span><span class="mlt-b"><span class="mlt-t"><b>${esc(pkNm(p))}</b><small>${p.n} ${T("وصفة","recipes")}</small></span><span class="mlt-p"><small>${T("من","From")}</small><b class="num">${pkPrice(p.id,2,false)+pkAdd(p.id)}</b><small>${t("sar")} / ${T("سنة","yr")}</small></span></span></button>`).join("")}</div>
  <div class="ml-cta" data-a="up"><button class="btn btn-ink" data-pk="pro" data-mlbuy>${mlBuyTxt("pro")}</button><button class="btn btn-o" data-mlopen>${T("شوف الوصفة كاملة","Open full recipe")}</button></div>
- <div class="ml-bd pw-bk" data-a="up">${mlbHTML()}</div>
  <ul class="ml-v" data-a="up"><li>${T("ماكروز كاملة","Full macros")}</li><li>${T("كم تحرق منها","Burn-off estimate")}</li><li>${T("تنبيهات الحساسية","Allergen flags")}</li><li>${T("زر إضافة لسعرات اليوم","Add to today's calories")}</li></ul></div>
  ${matchMedia("(max-width:899px)").matches?"":`<div class="ml-ph" data-a="mock">${iph("book:pro",1)}</div>`}</div>
  <div class="ml-mq" aria-hidden="true"><div class="ml-tr">${[0,1].map(()=>MLQ.map(k=>`<img data-rk="${k}" src="${RIM[k]||""}" loading="lazy" decoding="async" alt="">`).join("")).join("")}</div></div></section>`}
@@ -4534,6 +4528,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 function sPricing(){const ar=isAr(),T=(a,e)=>ar?a:e,i0=2,list=pkList(i0);
  return`<section class="ch" data-k="pricing" data-tr="up"><div class="ch-in pz"><div class="pz-h"><div><p class="eyebrow" data-a="up">${t("price_eye")}</p><h2 class="big4" data-a="mask">${words(matchMedia("(max-width:899px)").matches?(ar?"ابدأ بـ !14 !يوم !مجانًا !واختر !كتبك.":"Start with !14 !free !days !and !pick !your !books."):(ar?"ابدأ بـ !14 !يوم !مجانًا.":"Start with !14 !free !days."))}</h2></div><div class="pz-s"><p class="pz-l" data-a="up">${T("ما تدفع شي اليوم. تلغي قبل اليوم 15 وما ينخصم منك شي.","Nothing to pay today. Cancel before day 15 and you're never charged.")}</p></div></div>
  <div class="plans4 pz-pl">${tiersHTML()}</div>
+ ${matchMedia("(max-width:899px)").matches?`<div class="ml-bd pw-bk" data-a="up">${mlbHTML()}</div>`:""}
  </div></section>`}
 function sPacks(){const ar=isAr(),T=(a,e)=>ar?a:e,i0=2,list=pkList(i0);
  return`<section class="ch" data-k="packs" data-tr="up"><div class="ch-in pz pzk"><div class="pz-h"><div><p class="eyebrow" data-a="up">${T("باقات الوصفات","Recipe packs")}</p><h2 class="big4" data-a="mask">${words(ar?"105 وصفة. !اختر !اللي !يناسبك.":"105 recipes. !Pick !what !fits you.")}</h2></div><div class="pz-s"><p class="pz-l" data-a="up">${T("اختيارية وتُباع منفصلة عن الاشتراك. مشتركو Plus السنوي: خصم 25% على أي كتاب و50% على الأربعة.","Optional and sold separately from the subscription. Yearly Plus: 25% off any book, 50% off all four.")}</p></div></div>
@@ -4806,7 +4801,7 @@ function mjCursor(){
  (function f(){rx+=(x-rx)*.18;ry+=(y-ry)*.18;r.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(f)})();
 }
 
-function site(){HOME={tier:"plus",plan:"y"};return preloader()+topbar()+dots()+mjMenu()+`<main id="main" class="deck">${sHook()}${sAgent()}${sProblem()}${sCoach()}${sPlan()}${sDay()}${sTry()}${sLib()}${sFuel()}${sRecipes()}${matchMedia("(max-width:899px)").matches?sSubs()+sMeals():sMeals()+sSubs()}${sStore()}${sStart()}</main>`}
+function site(){HOME={tier:"plus",plan:"y"};return preloader()+topbar()+dots()+mjMenu()+`<main id="main" class="deck">${sHook()}${sAgent()}${sProblem()}${sCoach()}${sPlan()}${sDay()}${sTry()}${sLib()}${sFuel()}${sRecipes()}${matchMedia("(max-width:899px)").matches?sSubs():sMeals()+sSubs()}${sStore()}${sStart()}</main>`}
 
 /* ---------- interactive bits ---------- */
 let demoReps=[10,10,9];
