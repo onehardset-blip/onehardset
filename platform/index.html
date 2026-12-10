@@ -1782,34 +1782,7 @@ html[dir=rtl] .plan.tier .price{justify-content:flex-end}
 .gh-f input{flex:1;min-width:0;border:0;background:none;outline:0;color:inherit;font:16px inherit;font-family:inherit;padding:0 12px}
 .gh-f button{flex:none;width:42px;height:42px;border:0;border-radius:50%;background:#c9121a;color:#fff;cursor:pointer}
 [dir=rtl] .gh-f button{transform:scaleX(-1)}
-.xp-c{position:absolute;top:50px;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:12px;padding:6px 16px 14px;background:var(--bg);color:var(--ink);font-size:16px;overflow:hidden}
-.xp-h{display:flex;justify-content:space-between;align-items:center}.xp-h b{display:block;font-size:18px}.xp-h small{display:block;font-size:13px;opacity:.55}.xp-h>span{font-size:22px;font-weight:300}
-.xp-s{display:flex;gap:5px}.xp-s i{flex:1;height:5px;border-radius:9px;background:rgba(128,120,120,.3)}.xp-s i:nth-child(7){background:var(--red)}
-.xp-v{position:relative;flex:1;min-height:150px;border-radius:24px;overflow:hidden;background:#2a2626}
-.xp-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.xp-v span{position:absolute;top:14px;left:14px;padding:6px 14px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;font-size:13px}
-.xp-t h4{margin:0;font-size:24px;font-weight:300;line-height:1.4}.xp-t small{display:block;font-size:13px;opacity:.55;direction:ltr;text-align:end}
-.xp-g{display:grid;grid-template-columns:1.2fr .7fr 1.2fr .8fr;text-align:center;flex:none;border:1px solid rgba(128,120,120,.28);border-radius:18px;overflow:hidden}
-.xp-g>div{padding:8px 4px;border:1px solid rgba(128,120,120,.14)}.xp-g small{display:block;font-size:12px;opacity:.55}.xp-g b{font-size:15px;font-weight:500}
-.xp-chip{align-self:flex-start;padding:7px 15px;border-radius:99px;background:rgba(var(--rgb),.2);color:var(--red);font-size:13px;font-weight:700}
-.xp-o{display:flex;gap:8px}.xp-o button{flex:1;padding:12px 6px;border-radius:99px;border:1px solid rgba(128,120,120,.4);background:none;color:inherit;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
-.xp-o button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-@media(max-width:899px){html body .ch.ch.ch[data-k="problem"] .pv.pv.pv{grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr)!important;gap:8px!important}}
 .ch[data-k="problem"] .pv-c.old .pv-lb{flex-wrap:wrap;justify-content:center;gap:2px 8px}
-.xp-h>span.rest{color:var(--red);font-weight:600}
-.xp-sets{display:flex;flex-direction:column;gap:6px;flex:none}
-.xp-sh,.xp-r{display:grid;grid-template-columns:18px 1fr 1fr 58px 40px;gap:5px;align-items:center;text-align:center}
-.xp-sh{font-size:12px;opacity:.55}
-.xp-r>span{font-size:14px;opacity:.6}
-.xp-st{display:flex;align-items:center;height:42px;border-radius:13px;border:1px solid rgba(128,120,120,.35);overflow:hidden}
-.xp-st button{flex:none;width:34px;height:100%;border:0;background:rgba(128,120,120,.16);color:inherit;font-size:20px;cursor:pointer;padding:0}
-.xp-st input{flex:1;min-width:0;width:100%;border:0;background:none;color:inherit;text-align:center;font:600 17px inherit;font-family:inherit;padding:0}
-.xp-r select{-webkit-appearance:none;appearance:none;text-align-last:center;padding:0!important;width:100%;min-width:0;height:42px;border-radius:13px;border:1px solid rgba(128,120,120,.35);background:var(--bg);color:inherit;font-size:16px;text-align:center;padding:0}
-.xp-ck{height:40px;border-radius:13px;border:1px solid rgba(128,120,120,.45);background:none;color:transparent;font-size:19px;cursor:pointer;padding:0}
-.xp-ck[aria-pressed="true"]{background:#1f9d55;border-color:#1f9d55;color:#fff}
-.xp-r.done .xp-st{border-color:#1f9d55}
-.xp-fill{border:1px dashed rgba(var(--rgb),.7);background:none;color:var(--red);border-radius:12px;padding:8px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
-.xp-pin{padding:13px;border:0;border-radius:99px;background:#c9121a;color:#fff;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
 html.framed .lc.lk video{filter:blur(9px) brightness(.45)}html.framed .lc.lk b,html.framed .lc.lk small{filter:blur(6px);user-select:none}.lib-more{text-align:center;margin:18px 0 4px;font-size:13px;color:var(--pm)}
 /* phones: the book picker below already shows the four books, so the cover grid is not repeated */
 @media(max-width:899px){html body .ch[data-k="meals"] .ml-tabs,html body .ch[data-k="meals"] .ml-cta,html body .ch[data-k="meals"] .ml-h .lead4{display:none!important}}
@@ -1848,6 +1821,26 @@ html body .ring-r .qadd button{flex:none;height:38px;min-height:0;min-width:0;pa
 .ring-t .dk-q::after{content:"";position:absolute;inset:-9px}
 .ring-t .dk-q[aria-expanded="true"]{background:var(--red);border-color:var(--red);color:#fff}
 html body .ring-r .ring-t .dk-n:not(.on){display:none}
+/* exercise numbers (sets, RPE, rest, warm-up): label and value share the centre of their box */
+html body .px.px>div{text-align:center;align-items:center;justify-items:center}
+html body .px.px>div>small,html body .px.px>div>b{display:block;width:100%;text-align:center}
+/* RPE looks like the weight and reps steppers: a grey box, value in the middle, a plus on the left that opens the list */
+html body .srow.srow select{height:46px;border:0;border-radius:14px;background-color:var(--bg-2);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 2v12M2 8h12' stroke='%238d8888' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:14px 14px;background-position:14px 50%;padding:0 34px;text-align:center;text-align-last:center;font-size:17px;font-weight:600;color:var(--ink)}
+html body .srow.srow select:has(option[value=""]:checked){color:var(--faint);font-weight:400}
+/* progress page: sets per muscle */
+.mg-rows{display:grid;gap:12px}
+.mg-row{display:grid;grid-template-columns:76px minmax(0,1fr) 30px;gap:10px;align-items:center;font-size:13.5px}
+.mg-row i{display:block;height:10px;border-radius:99px;background:var(--bg-3);overflow:hidden}
+.mg-row b{display:block;height:100%;border-radius:99px;background:var(--red)}
+.mg-row em{font-style:normal;font-weight:700;text-align:end}
+/* compare phone: a shorter video so the set rows show */
+html.fr-log body .xh{aspect-ratio:16/8}
+html.fr-log body .wa-f,html.fr-log body #cx-f,html.fr-log body .pin-r,html.fr-log body .note,html.fr-log body .uex,html.fr-log body .xt+.px+.chip,html.fr-log body .main-in .chip.r{display:none!important}
+/* Al-Ghoul demo: plays by itself until "try it yourself" */
+.gh-try{display:none}
+.iph.gh.auto .gh-try{display:block;position:absolute;z-index:3;top:92px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:12px 26px;border:0;border-radius:99px;background:linear-gradient(135deg,#ff3a40,#c9121a);color:#fff;font-family:inherit;font-size:17px;font-weight:700;box-shadow:0 10px 30px rgba(var(--rgb),.5);cursor:pointer;pointer-events:auto}
+.iph.gh.auto .gh-m{margin-top:72px}
+.iph.gh.auto .gh-q{display:none}
 /* phones: the try-it text comes first, the phone under it */
 @media(max-width:899px){html body .ch.ch.ch[data-k="try"] .tr4{display:flex!important;flex-direction:column!important}html body .ch.ch.ch[data-k="try"] .tr4>.tr4-t{order:1!important}html body .ch.ch.ch[data-k="try"] .tr4>.tr4-p{order:2!important}}
 .iph-img{position:absolute;top:50px;left:0;width:393px;height:calc(100% - 50px);object-fit:cover;object-position:top;display:block}
@@ -3773,7 +3766,7 @@ function nextPos(){const td=trainingDays();for(const p of td)if(!isDone(p.wi,p.d
 const BASE=[[/Hack Squat|Machine Squat|Belt Squat/,110],[/Leg Press(?! Calf)/,200],[/Squat/,90],[/RDL/,90],[/Smith Machine Press|Barbell Press|Bench/,75],[/Machine Press|Chest Press/,70],[/DB Press|Dumbbell Chest/,30],[/Shoulder Press/,26],[/Row/,70],[/Pulldown|Pull-Around|Pull-In/,60],[/Pull-?Up|Dip|Pushup|Push Up|Leg Raise|Hyperextension|Nordic|Vacuum|Plank|Rollout|Twist|Bicycle/,0],[/Lateral Raise|Y-Raise/,10],[/Curl(?!.*Leg)/,16],[/Leg Curl/,50],[/Leg Extension/,60],[/Calf/,90],[/Adduction|Abduction/,60],[/Triceps|Skull|French|JM|Kickback|Pressdown/,28],[/Crunch/,40],[/Flye|Pec Deck|Crossover/,45],[/Face Pull|Reverse/,25],[/Shrug/,60],[/Lunge|Split Squat|Step/,24],[/Pullover|Prayer/,35]];
 function baseW(id){const n=NE(id);for(const[r,w]of BASE)if(r.test(n))return w;return 30}
 function seed(){
- S.logs={};S.sessions=[];const P=prog();let d=addDays(today(),-22);
+ S.logs={};S.sessions=[];const P=prog();let d=addDays(today(),-21);/* so the third week sits fully inside the last 7 days */
  for(let wi=0;wi<3;wi++){P[wi].days.forEach((day,di)=>{d=addDays(d,1);if(day.r)return;let vol=0;
   day.ex.forEach(a=>{const ex=exObj(a);const id=chosen(ex);const rx=parseReps(ex.reps);if(rx.timed)return;const n=parseInt(ex.sets)||3;
    let w=baseW(id),reps=[];const prev=(S.logs[id]||[]).slice(-1)[0];
@@ -4007,7 +4000,7 @@ function go2(view,tab){S.view=view;if(tab)S.tab=tab;save();render();scrollTo({to
 function demoFill(){if(!(S.sessions||[]).some(s=>s.demo)||!S.cut)return;if(S.demo&&S.user&&!S.user.sub)S.user.tier="plus";S.daily=S.daily||{};S.cut.st=S.cut.st||{};
  const tg=dkTargets(),sg=S.cut.stepGoal||10000;
  for(let i=0;i<14;i++){const d=addDays(today(),-i),off=i%4===3;if(!S.daily[d])S.daily[d]=i?{cal:tg.kcal+(off?390:(i*37)%130-60),pro:tg.pro+(off?-28:(i*7)%12-4),carb:tg.carb+(off?40:(i*11)%24-12),fat:tg.fat+(off?14:(i*5)%10-5),t:""}:{cal:1840,pro:164,carb:170,fat:55,t:""};if(!S.cut.st[d])S.cut.st[d]=i?(i%3===2?6200+(i*397)%2400:sg+(i*311)%2300):4864}}
-function enterDemo(){S.demo=true;if(!S.user){S.user={name:T("فيصل","Faisal"),split:"ul",wp:0,trial:addDays(today(),-3)};seed()}demoFill();S.view="app";S.tab=S.tab&&S.tab!=="site"?S.tab:"today";save();render();scrollTo({top:0})}
+function enterDemo(){S.demo=true;if(!S.user){S.user={name:T("فيصل","Faisal"),split:"ul",wp:0,trial:addDays(today(),-3)};seed()}else if(!S.user.sub&&(S.sessions||[]).length&&S.sessions.every(s=>s.demo)&&S.sessions[S.sessions.length-1].d<addDays(today(),-4))seed();demoFill();S.view="app";S.tab=S.tab&&S.tab!=="site"?S.tab:"today";save();render();scrollTo({top:0})}
 
 
 /* =====================================================================
@@ -4062,7 +4055,7 @@ function pvHTML(ar){const T=(a,e)=>ar?a:e;
  <div class="pv-pdf" aria-hidden="true"><img loading="lazy" decoding="async" src="a/78252e87ca0c10bc.webp" alt=""><svg class="pv-xx" viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="28" class="xc"/><path d="M20 20L44 44" class="xa"/><path d="M44 20L20 44" class="xb"/></svg></div>
  <ul class="pv-n x"><li>${IC.x}${T("نفس الأرقام لكل الناس","Same numbers for everyone")}</li><li>${IC.x}${T("ما يتذكر ولا يتغير","Remembers nothing")}</li><li>${IC.x}${T("تخمّن متى تزيد","You guess when to add")}</li></ul></figure>
  <figure class="pv-c new"><div class="pv-lb"><b>${T("المنصة","The platform")}</b><small>ONEHARDSET</small></div>
- <div class="pv-fl">${xpPhone()}<svg class="pv-vv" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><path d="M19 33l9 9 17-19"/></svg></div>
+ <div class="pv-fl">${iph("log",1)}<svg class="pv-vv" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><path d="M19 33l9 9 17-19"/></svg></div>
  <ul class="pv-n ok"><li>${IC.tick}${T("ابدأ التمرين","Start the workout")}</li><li>${IC.tick}${T("سجّل وزنك وعدّاتك","Log your weight and reps")}</li><li>${IC.tick}${T("حدد شدة المجموعة","Rate the effort")}</li><li>${IC.tick}${T("وزنك الجاي يتحدد لك","Your next load is set")}</li></ul>
  </figure></div>`}
 function sProblem(){const ar=isAr(),T=(a,e)=>ar?a:e;
@@ -4541,38 +4534,11 @@ function iph(screen,touch){const lite=iphLite();return`<div class="iph${touch?" 
 /* the Ghoul section phone: a still picture of the platform with a small live chat on top, so no app copy boots */
 /* the comparison phone: one exercise screen on its own, so it loads at once and has nowhere else to go */
 const XP=["Cuffed Behind-The-Back Lateral Raise","Cross-Body Cable Y-Raise","DB Lateral Raise"];
-function xpPhone(){const ar=isAr(),T=(a,e)=>ar?a:e,i=DATA.N.findIndex(x=>x[0]===XP[0]),u=VIDEOS[XP[0]],tech=DATA.T[1]?DATA.T[1][ar?1:0]:"";
- const px=(k,v)=>`<div><small>${k}</small><b class="num" dir="auto">${v}</b></div>`;
- return iph("ex").replace('class="iph','class="iph gh xp').replace(/<img[^>]*iph-img[^>]*>/,"").replace('<div class="iph-in">',`<div class="iph-in"><div class="xp-c" dir="${ar?"rtl":"ltr"}">
- <div class="xp-h"><div><b>${T("علوي 1","Upper 1")}</b><small>${T("الأسبوع 1 · المرحلة 1 · البناء","Week 1 · Phase 1 · Build")}</small></div><span class="num" dir="ltr">0:53</span></div>
- <div class="xp-s">${"<i></i>".repeat(8)}</div>
- <div class="xp-v"><video muted loop playsinline preload="none" disablepictureinpicture data-mjv="${VPV(u)}" data-poster="${VTH(u)}"></video><span class="num" dir="ltr">1 / 7</span></div>
- <div class="xp-t"><h4>${esc(ar&&i>=0?DATA.N[i][1]:XP[0])}</h4>${ar?`<small>${XP[0]}</small>`:""}</div>
- <div class="xp-g">${px(T("مجموعات العمل","Working sets"),"3 × 10-12")}${px("RPE","10")}${px(T("راحة","Rest"),T("1–2 دقيقة","1–2 min"))}${px(T("إحماء","Warm-up"),"1–2")}</div>
- <div class="xp-o">${[T("الأساسي","Main"),T("الخيار الأول","Option 1"),T("الخيار الثاني","Option 2")].map((x,k)=>`<button type="button" data-xp="${k}" aria-pressed="${k===0}">${x}</button>`).join("")}</div>
- <div class="xp-sets"><div class="xp-sh"><span>#</span><span>${T("كجم","kg")}</span><span>${t("reps")}</span><span>RPE</span><span>✓</span></div>
- ${[1,2,3].map(k=>`<div class="xp-r"><span class="num">${k}</span>${["w","r"].map(f=>`<div class="xp-st" dir="ltr"><button type="button" data-xs="${f}|-1" aria-label="-">−</button><input class="num" data-xf="${f}" inputmode="${f==="w"?"decimal":"numeric"}" placeholder="${f==="w"?10:12}" aria-label="${f==="w"?T("الوزن","Weight"):t("reps")} ${k}"><button type="button" data-xs="${f}|1" aria-label="+">+</button></div>`).join("")}<select class="num" aria-label="RPE ${k}"><option value="">RPE</option>${[7,8,9,10].map(x=>`<option>${x}</option>`).join("")}</select><button type="button" class="xp-ck" aria-pressed="false" aria-label="${t("done")} ${k}">✓</button></div>`).join("")}
- <button type="button" class="xp-fill">${T("الهدف: 10 كجم × 12 · اضغط للتعبئة","Target: 10 kg × 12 · tap to fill")}</button></div>
- <button type="button" class="xp-pin">${T("ثبّت هذا التمرين لي","Pin this exercise for me")}</button></div>`)}
-function xpInit(){document.querySelectorAll(".iph.xp").forEach(el=>{if(el.__gh)return;el.__gh=1;iphFit(el);if(window.ResizeObserver)new ResizeObserver(()=>iphFit(el)).observe(el);
- const ar=isAr(),T=(a,e)=>ar?a:e,v=el.querySelector("video"),pin=el.querySelector(".xp-pin"),opts=[...el.querySelectorAll("[data-xp]")];let cur=0,pinned=0;
- const paint=()=>{pin.textContent=pinned===cur&&pin.__on?T("مثبّت لك ✓","Pinned ✓"):T("ثبّت هذا التمرين لي","Pin this exercise for me")};
- opts.forEach(b=>b.onclick=()=>{cur=+b.dataset.xp;opts.forEach(o=>o.setAttribute("aria-pressed",o===b));
-  const n=XP[cur],i=DATA.N.findIndex(x=>x[0]===n),u=VIDEOS[n];el.querySelector(".xp-t h4").textContent=ar&&i>=0?DATA.N[i][1]:n;const s=el.querySelector(".xp-t small");if(s)s.textContent=n;
-  delete v.dataset.poster;v.poster=VTH(u);v.dataset.mjv=VPV(u);v.src=VPV(u);v.muted=true;v.play().catch(()=>{});paint()});
- pin.onclick=()=>{pin.__on=true;pinned=cur;paint()};
- /* logging a set: steppers, tap-to-fill, tick starts the rest clock */
- const rows=[...el.querySelectorAll(".xp-r")],clock=el.querySelector(".xp-h>span");let iv=0;
- const rest=()=>{clearInterval(iv);let left=90;const show=()=>{clock.textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0")};clock.classList.add("rest");show();iv=setInterval(()=>{left--;show();if(left<=0){clearInterval(iv);clock.classList.remove("rest")}},1000)};
- const fill=r=>{const w=r.querySelector('[data-xf="w"]'),n=r.querySelector('[data-xf="r"]');if(!w.value)w.value=10;if(!n.value)n.value=12};
- rows.forEach(r=>{r.querySelectorAll("[data-xs]").forEach(b=>b.onclick=()=>{const[f,d]=b.dataset.xs.split("|"),i=r.querySelector(`[data-xf="${f}"]`),step=f==="w"?2.5:1;i.value=i.value===""?+i.placeholder:Math.min(f==="w"?700:100,Math.max(0,(parseFloat(i.value)||0)+d*step))});
-  const ck=r.querySelector(".xp-ck");ck.onclick=()=>{const on=ck.getAttribute("aria-pressed")!=="true";ck.setAttribute("aria-pressed",on);r.classList.toggle("done",on);if(on){fill(r);rest()}}});
- el.querySelector(".xp-fill").onclick=()=>{const r=rows.find(x=>!x.querySelector('[data-xf="w"]').value||!x.querySelector('[data-xf="r"]').value);if(r)fill(r)};
- opts.forEach(b=>b.addEventListener("click",()=>{rows.forEach(r=>{r.classList.remove("done");r.querySelector(".xp-ck").setAttribute("aria-pressed","false");r.querySelectorAll("input,select").forEach(i=>i.value="")})}))})}
 function ghPhone(){const ar=isAr(),T=(a,e)=>ar?a:e,sc=agentScenes(ar),q=[T("صوّر وجبتي","Photo my meal"),T("مشيت 8000 خطوة","I walked 8000 steps"),T("وش آكل الليلة؟","What do I eat tonight?")];
  return iph("today").replace('class="iph','class="iph gh').replace(/<img[^>]*iph-img[^>]*>/,"").replace('<div class="iph-in">',`<div class="iph-in"><img class="iph-img" loading="lazy" decoding="async" src="${iphShot("today")}" alt="">
  <div class="gh-c" dir="${ar?"rtl":"ltr"}"><div class="gh-h"><i></i><div><b>${T("الغول","Al-Ghoul")}</b><small>${T("تجربة، اضغط أو اكتب","Demo: tap or type")}</small></div></div>
- <div class="gh-m" data-lenis-prevent aria-live="polite"><div class="gh-b a">${T("هلا، أنا الغول. اختر سؤال من تحت أو اكتب لي.","Hi, I am Al-Ghoul. Pick a question below or type.")}</div></div>
+ <button type="button" class="gh-try">${T("جرّب بنفسك","Try it yourself")}</button>
+ <div class="gh-m" data-lenis-prevent><div class="gh-b a">${T("هلا، أنا الغول. اختر سؤال من تحت أو اكتب لي.","Hi, I am Al-Ghoul. Pick a question below or type.")}</div></div>
  <div class="gh-q">${q.map((x,i)=>`<button type="button" data-gh="${i}">${x}</button>`).join("")}</div>
  <form class="gh-f"><input type="text" maxlength="120" enterkeyhint="send" aria-label="${T("اكتب رسالتك","Type your message")}" placeholder="${T("اكتب رسالتك...","Type a message...")}"><button aria-label="${T("إرسال","Send")}">➤</button></form></div>`)}
 function ghInit(){document.querySelectorAll(".iph.gh:not(.xp)").forEach(el=>{if(el.__gh)return;el.__gh=1;iphFit(el);if(window.ResizeObserver)new ResizeObserver(()=>iphFit(el)).observe(el);
@@ -4584,6 +4550,20 @@ function ghInit(){document.querySelectorAll(".iph.gh:not(.xp)").forEach(el=>{if(
    if(!s||n>5)add("a",cta());else add("a",`${esc(s.a).split(String.fromCharCode(10)).join("<br>")}<button type="button" class="gh-ok" data-done="${esc(s.chip[1])}">${esc(s.chip[0])}</button>`);
    box.scrollTop=box.scrollHeight;busy=false},900)};
  el.querySelectorAll("[data-gh]").forEach(b=>b.onclick=()=>{const i=+b.dataset.gh;say(i)});
+ /* until the visitor takes over, the phone plays a conversation by itself */
+ const hello=box.innerHTML;let auto=true,run=0;el.classList.add("auto");
+ const play=async my=>{const sl=ms=>new Promise(r=>setTimeout(r,ms)),ok=()=>my===run&&auto&&el.isConnected;
+  while(ok()){box.innerHTML=hello;inp.value="";await sl(1200);
+   for(let i=0;i<sc.length&&ok();i++){const s=sc[i],photo=s.u==="photo";
+    if(!photo){for(let k=1;k<=s.u.length&&ok();k++){inp.value=s.u.slice(0,k);await sl(55)}await sl(350)}
+    if(!ok())return;inp.value="";add("u",photo?'<img src="img/agent-kabsa.jpg" alt="" width="170" height="128">':esc(s.u));
+    const tp=add("a tp","<i></i><i></i><i></i>");await sl(1300);if(!ok())return;tp.remove();
+    const d=add("a",`${esc(s.a).split(String.fromCharCode(10)).join("<br>")}<button type="button" class="gh-ok" data-done="${esc(s.chip[1])}">${esc(s.chip[0])}</button>`);
+    await sl(1900);if(!ok())return;d.querySelector(".gh-ok").click();await sl(1600)}
+   await sl(2500)}};
+ const takeOver=()=>{if(!auto)return;auto=false;run++;el.classList.remove("auto");box.innerHTML=hello;box.setAttribute("aria-live","polite");inp.value=""};
+ el.querySelector(".gh-try").onclick=takeOver;inp.addEventListener("focus",takeOver);
+ if(window.IntersectionObserver)new IntersectionObserver(es=>{const on=es[es.length-1].isIntersecting;if(!auto)return;run++;if(on)play(run)},{threshold:.35}).observe(el);else play(run);
  box.addEventListener("click",e=>{const b=e.target.closest(".gh-ok");if(b&&!b.disabled){b.disabled=true;b.textContent="✓ "+b.dataset.done}});
  form.onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!v||busy)return;inp.value="";
   say(/خطو|مشي|step|walk/i.test(v)?1:/آكل|اكل|عشا|غدا|فطور|وصف|بروتين|eat|dinner|protein|recipe/i.test(v)?2:/كبس|مندي|برجر|برغر|وجب|صور|meal|photo|kabsa|burger/i.test(v)?0:-1,v)}})}
@@ -4603,7 +4583,7 @@ function iphScan(){const vh=innerHeight,all=[...document.querySelectorAll(".iph:
    if(o===best){if(!fr)iphMount(el)}else if(fr&&!keep.includes(el))fr.remove();return}
   if(o.near){if(!fr)iphMount(el)}else if(fr&&!el.__touched)fr.remove()})}
 function iphGo(el,screen){if(!el)return;el.__want=screen;if(el.classList.contains("lite"))el.querySelector(".iph-img").src=iphShot(screen);const fr=el.querySelector("iframe");if(fr&&fr.classList.contains("on"))try{fr.contentWindow.frameGo(screen)}catch(e){}}
-function iphInit(){clearInterval(window.__iphiv);ghInit();xpInit();if(!document.querySelector(".iph:not(.gh)"))return;const go=()=>{clearInterval(window.__iphiv);iphScan();window.__iphiv=setInterval(iphScan,600)};
+function iphInit(){clearInterval(window.__iphiv);ghInit();if(!document.querySelector(".iph:not(.gh)"))return;const go=()=>{clearInterval(window.__iphiv);iphScan();window.__iphiv=setInterval(iphScan,600)};
  if(iphLite()&&scrollY<innerHeight/2){const first=()=>{if(scrollY<innerHeight/2)return;removeEventListener("scroll",first,true);go();warmUp()};addEventListener("scroll",first,{capture:true,passive:true})}else{go();setTimeout(warmUp,1500)}}
 addEventListener("resize",()=>document.querySelectorAll(".iph").forEach(iphFit));
 /* once the page has settled, fetch the phone pictures and meal photos in the background */
@@ -4614,6 +4594,7 @@ function warmUp(){if(window.__FRAME||window.__warm||(navigator.connection&&navig
 const FR={run:0,t:[]};
 function frameStop(){FR.run++;FR.t.forEach(clearTimeout);FR.t=[]}
 function frameGo(screen){const p=screen.split(":"),k=p[0];frameStop();closeModal();bkClose();stopTimer();if(CX.open)cxToggle(false);
+ if(k==="log"){S.view="app";S.tab="today";startWorkout(0,0);window.__pg=1;render();document.documentElement.classList.add("fr-log");setTimeout(()=>{const e=[...document.querySelectorAll(".xh")].find(x=>x.offsetHeight);if(e)scrollTo(0,Math.max(0,e.getBoundingClientRect().top+scrollY-8))},500);return}
  if(k==="ex"||k==="coach"){S.view="app";S.tab="today";startWorkout(0,0);{const e=S.active.ex[0],r=recommend(e.id,exObj(prog()[0].days[0].ex[0]));e.sets.slice(0,2).forEach((s,j)=>{const g=r.sets[j];if(g&&g.w>0){s.w=String(g.w);s.r=String(parseInt(g.r)||10);s.rpe=j?"9":"8";s.done=true}})}window.__pg=1;render();
   if(k==="coach")setTimeout(()=>{const e=document.querySelector(".srow");if(e)scrollTo({top:Math.max(0,e.getBoundingClientRect().top+scrollY-260),behavior:"smooth"})},700);else scrollTo(0,0);return}
  S.active=null;S.woHidden=false;S.view="app";S.tab={lib:"lib",nut:"nut",book:"nut",progress:"progress"}[k]||"today";render();scrollTo(0,0);
@@ -5167,7 +5148,7 @@ function vProgress(){const ids=Object.keys(S.logs).map(Number).filter(id=>S.logs
  ${selEx!=null?lineChart(S.logs[selEx]):`<div class="empty">${t("no_hist")}</div>`}
  ${selEx!=null?`<div class="tbl-w" style="margin-top:12px"><table class="tbl num"><thead><tr><th>${t("date")}</th><th>${t("week")}</th><th>${t("best")}</th><th>e1RM</th></tr></thead><tbody>${S.logs[selEx].slice().reverse().map(h=>{const b=h.sets.reduce((a,s)=>e1(s.w,s.r,s.rpe||9)>e1(a.w,a.r,a.rpe||9)?s:a,h.sets[0]);return`<tr><td>${h.d}</td><td>${prog()[h.wi]?prog()[h.wi].w:h.wi+1}</td><td class="ltr">${fmt(b.w)} × ${b.r}</td><td><b>${fmt(e1(b.w,b.r,b.rpe||9),1)}</b></td></tr>`}).join("")}</tbody></table></div>`:""}</div>
  <div class="card"><h3 class="h3" style="margin-bottom:12px">${t("weekvol")}</h3>${barChart(wk)}</div>
- <div class="card"><h3 class="h3">${T("مجموعات آخر 7 أيام لكل عضلة","Sets per muscle, last 7 days")}</h3><p class="hint" style="margin-bottom:14px">${T("الهدف الشائع للتضخيم: 10–20 مجموعة أسبوعيًا لكل عضلة.","Common hypertrophy target: 10–20 weekly sets per muscle.")}</p><div class="mbars">${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([g,v])=>`<div class="mbar"><span>${MGN[g][isAr()?1:0]}</span><i><b style="width:${v/mx*100}%"></b></i><em class="num">${v}</em></div>`).join("")}</div></div>`}
+ <div class="card"><h3 class="h3">${T("مجموعات آخر 7 أيام لكل عضلة","Sets per muscle, last 7 days")}</h3><p class="hint" style="margin-bottom:14px">${T("الهدف الشائع للتضخيم: 10–20 مجموعة أسبوعيًا لكل عضلة.","Common hypertrophy target: 10–20 weekly sets per muscle.")}</p><div class="mg-rows">${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([g,v])=>`<div class="mg-row"><span>${MGN[g][isAr()?1:0]}</span><i><b style="width:${v/mx*100}%"></b></i><em class="num">${v}</em></div>`).join("")}</div></div>`}
 const chartDefs=`<defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" style="stop-color:var(--red);stop-opacity:.22"/><stop offset="1" style="stop-color:var(--red);stop-opacity:0"/></linearGradient></defs>`;
 function lineChart(h){const pts=h.map(x=>Math.max(...x.sets.map(s=>e1(s.w,s.r,s.rpe||9))));const W=innerWidth<600?360:720,H=innerWidth<600?200:240,pad=40;
  const mx=Math.max(...pts)*1.04,mn=Math.min(...pts)*.94;const n=pts.length;const x=i=>pad+(n===1?(W-2*pad)/2:i*(W-2*pad)/(n-1)),y=v=>H-30-(v-mn)/(mx-mn||1)*(H-64);
@@ -5308,7 +5289,7 @@ function exCard(ex,i,n){const A=S.active;const st=A.ex[i];const id=st.id;const r
   return`<div class="srow ${s.done?"done":""}" data-s="${i}|${k}"><span class="sn num">${k+1}</span>
   <div class="stp" dir="ltr"><button data-step="w|-1|${stp}" aria-label="−${stp} ${uL}" tabindex="-1">−</button><input id="w-${i}-${k}" inputmode="decimal" class="num" value="${s.w}" placeholder="${tw!=null?tw:uL}" data-f="w" aria-label="${t("set")} ${k+1} · ${uL}"><button data-step="w|1|${stp}" aria-label="+${stp} ${uL}" tabindex="-1">+</button></div>
   <div class="stp" dir="ltr"><button data-step="r|-1|1" aria-label="−1 ${t("reps")}" tabindex="-1">−</button><input id="r-${i}-${k}" inputmode="numeric" class="num" value="${s.r}" placeholder="${typeof tg.r==="number"?tg.r:""}" data-f="r" aria-label="${t("set")} ${k+1} · ${t("reps")}"><button data-step="r|1|1" aria-label="+1 ${t("reps")}" tabindex="-1">+</button></div>
-  <select id="p-${i}-${k}" data-f="rpe" class="num" aria-label="${t("set")} ${k+1} · RPE"><option value="">RPE</option>${[6,7,7.5,8,8.5,9,9.5,10].map(v=>`<option value="${v}" ${String(s.rpe)===String(v)?"selected":""}>${v}${v===10?" · "+ck("rpe_f"):""}</option>`).join("")}</select>
+  <select id="p-${i}-${k}" data-f="rpe" class="num" aria-label="${t("set")} ${k+1} · RPE"><option value="">RPE</option>${[6,7,7.5,8,8.5,9,9.5,10].map(v=>`<option value="${v}" ${String(s.rpe)===String(v)?"selected":""}>RPE ${v}${v===10?" · "+ck("rpe_f"):""}</option>`).join("")}</select>
   <button class="ck" data-ck="${i}|${k}" aria-pressed="${s.done}" aria-label="${t("set")} ${k+1} · ${t("done")}">${IC.check}</button>
   ${smartOK()?`<button class="fill" data-fill="${i}|${k}">${t("target")}: <b class="num">${tgs}</b> · ${T("اضغط للتعبئة","tap to fill")}</button>`:""}</div>`}).join("")}</div>
  <details class="more2"><summary>${T("السجل وشرح RPE","History & RPE guide")}<span class="toggle-ico">+</span></summary><div>${histBox(id,ex)}<div class="fld"><span class="lbl">${ck("rpe_t")}</span><div class="rpe-l"><span>${ck("rpe10")}</span><span>${ck("rpe9")}</span><span>${ck("rpe8")}</span><span>${ck("rpe7")}</span></div></div></div></details>`}
@@ -6548,13 +6529,13 @@ document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
  if(t.closest("[data-demo-x]")){document.getElementById("demo-sheet")?.remove();return}
  if(t.id==="demo-sheet"){t.remove();return}
  /* homepage preview: moving between sections is free; anything that changes data is quietly ignored */
- if(window.__FRAME){const hit=t.closest("button,a,[role=button],input,select,textarea,label,summary");if(!hit||(hit.matches(FRAME_OK)&&!hit.classList.contains("lk")))return;
+ if(window.__FRAME){const hit=t.closest("button,a,[role=button],input,select,textarea,label,summary");if(!hit||(hit.matches(FRAME_OK)&&!hit.classList.contains("lk"))||(window.__FRAME==="log"&&hit.matches(".srow *,[data-fill],[data-unit],.uex button")))return;
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();return}
  if(!isDemo())return;
  {const g=t.closest("[data-go]");if(g&&R.contains(g)&&(g.closest(".b-act")||g.dataset.go==="0,0")&&typeof startWorkout==="function"){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();startWorkout(0,0);return}}
  const hit=t.closest("button,a,[role=button],input,select,textarea,label,summary");if(!hit||hit.closest(DEMO_OK)||!R.contains(hit))return;
  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();demoSheet()},true);
-document.addEventListener("focusin",e=>{const t=e.target;if(window.__FRAME&&t&&t.matches&&t.matches("input,textarea,select")){t.blur();return}if(isDemo()&&t&&t.matches&&t.matches("input,textarea,select")&&R.contains(t)&&!t.closest(".pl")){t.blur();demoSheet()}},true);
+document.addEventListener("focusin",e=>{const t=e.target;if(window.__FRAME&&t&&t.matches&&t.matches("input,textarea,select")&&!(window.__FRAME==="log"&&t.closest(".srow"))){t.blur();return}if(isDemo()&&t&&t.matches&&t.matches("input,textarea,select")&&R.contains(t)&&!t.closest(".pl")){t.blur();demoSheet()}},true);
 {const __r2=render;render=function(){__r2.apply(this,arguments);try{pvPages();demoUI()}catch(e){}}}
 try{pvPages();demoUI()}catch(e){}
 try{if(/demo/i.test(location.hash+location.search)&&S.view!=="app")enterDemo()}catch(e){}
