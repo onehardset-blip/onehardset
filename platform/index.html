@@ -1720,7 +1720,11 @@ html body .ch .iph .tr4-hint{display:flex!important;flex-direction:column;align-
 html body .ch .iph.used .tr4-hint{opacity:0}
 /* keep clear of the floating chips and the old PDF beside these two phones */
 html body .ch[data-k="coach"] .iph .tr4-hint{top:57%}
-html body .ch[data-k="problem"] .iph .tr4-hint{top:calc(100% - 88px);left:auto!important;right:calc(100% + 18px)!important}
+@media(max-width:899px){/* the two lists hug the edges; the hand sits between them */
+html body .ch.ch.ch[data-k="problem"] .pv-c .pv-n{width:max-content!important;max-width:100%}
+html body .ch.ch.ch[data-k="problem"] .pv-c.old .pv-n{justify-self:left}
+html body .ch.ch.ch[data-k="problem"] .pv-c.new .pv-n{justify-self:right}
+html body .ch.ch.ch[data-k="problem"] .pv .pv-n li{font-size:11.5px;gap:6px}}
 @media(max-width:899px){/* old PDFs sit beside the phone, top to bottom; the cross mirrors the tick on the first one */
 html body .ch.ch.ch[data-k="problem"] .pv-c.old .pv-pdf{position:relative;justify-content:flex-start;gap:0}
 html body .ch.ch.ch[data-k="problem"] .pv-c.old .pv-pdf .pv-pg~.pv-pg{margin-top:-23%!important}
@@ -4850,7 +4854,8 @@ function tapHints(){if(!matchMedia("(max-width:899px)").matches)return;const T=(
    setTimeout(press,1600)}
   if(el.closest('[data-k="try"]'))demoHand(el,n);
   if(el.closest('[data-k="problem"]')){n.querySelector("b").innerHTML=T("اضغط وتحكّم<br>بنفسك","Tap and<br>take over");demoHand(el,n,LOGDEMO)}
-  const place=()=>{const r=el.getBoundingClientRect();if(!r.width)return;const R=innerWidth-r.right,L=r.left,left=L>R+8;n.classList.toggle("lft",left);const o=-Math.max(0,Math.min(86,(left?L:R)-4))+"px";n.style.left=left?o:"auto";n.style.right=left?"auto":o};place();setTimeout(place,1500)})}
+  const place=()=>{const r=el.getBoundingClientRect();if(!r.width)return;
+   const c=el.closest('[data-k="problem"]');if(c){const a=c.querySelector(".pv-c.old .pv-n"),b=c.querySelector(".pv-c.new .pv-n");if(a&&b){const p=a.getBoundingClientRect(),q=b.getBoundingClientRect(),k=r.width/el.offsetWidth;n.style.left=((p.right+q.left)/2-r.left)/k-n.offsetWidth/2+"px";n.style.right="auto";n.style.top=(p.top-r.top)/k-6+"px"}return}const R=innerWidth-r.right,L=r.left,left=L>R+8;n.classList.toggle("lft",left);const o=-Math.max(0,Math.min(86,(left?L:R)-4))+"px";n.style.left=left?o:"auto";n.style.right=left?"auto":o};place();setTimeout(place,1500);setTimeout(place,3000)})}
 function iphInit(){clearInterval(window.__iphiv);ghInit();tapHints();if(!document.querySelector(".iph:not(.gh)"))return;const go=()=>{clearInterval(window.__iphiv);iphScan();window.__iphiv=setInterval(iphScan,600)};
  if(iphLite()&&scrollY<innerHeight/2){const first=()=>{if(scrollY<innerHeight/2)return;removeEventListener("scroll",first,true);go();warmUp()};addEventListener("scroll",first,{capture:true,passive:true})}else{go();setTimeout(warmUp,1500)}}
 addEventListener("resize",()=>document.querySelectorAll(".iph").forEach(iphFit));
