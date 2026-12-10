@@ -1834,8 +1834,9 @@ html body .srow.srow select:has(option[value=""]:checked){color:var(--faint);fon
 .mg-row b{display:block;height:100%;border-radius:99px;background:var(--red)}
 .mg-row em{font-style:normal;font-weight:700;text-align:end}
 /* compare phone: a shorter video so the set rows show */
-html.fr-log body .xh{aspect-ratio:16/8}
-html.fr-log body .wa-f,html.fr-log body #cx-f,html.fr-log body .pin-r,html.fr-log body .note,html.fr-log body .xt+.px+.chip,html.fr-log body .main-in .chip.r{display:none!important}
+html.fr-log body .wa-f,html.fr-log body #cx-f{display:none!important}
+/* body scrolls inside the frame, so the sticky next-exercise bar is pinned by hand */
+html.fr-log body .pl-nav{position:fixed!important;left:16px;right:16px;bottom:14px;margin:0!important;z-index:30}
 /* Al-Ghoul demo: plays by itself until "try it yourself" */
 .gh-try{display:none}
 .iph.gh.auto .gh-try{display:block;position:absolute;z-index:3;top:92px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:12px 26px;border:0;border-radius:99px;background:linear-gradient(135deg,#ff3a40,#c9121a);color:#fff;font-family:inherit;font-size:17px;font-weight:700;box-shadow:0 10px 30px rgba(var(--rgb),.5);cursor:pointer;pointer-events:auto}
@@ -4640,7 +4641,7 @@ function warmUp(){if(window.__FRAME||window.__warm||(navigator.connection&&navig
 const FR={run:0,t:[]};
 function frameStop(){FR.run++;FR.t.forEach(clearTimeout);FR.t=[]}
 function frameGo(screen){const p=screen.split(":"),k=p[0];frameStop();closeModal();bkClose();stopTimer();if(CX.open)cxToggle(false);
- if(k==="log"){S.view="app";S.tab="today";startWorkout(0,0);window.__pg=1;render();document.documentElement.classList.add("fr-log");setTimeout(()=>{const e=[...document.querySelectorAll(".xh")].find(x=>x.offsetHeight);if(e)scrollTo(0,Math.max(0,e.getBoundingClientRect().top+scrollY-8))},500);return}
+ if(k==="log"){S.view="app";S.tab="today";startWorkout(0,0);window.__pg=1;render();document.documentElement.classList.add("fr-log");setTimeout(()=>scrollTo(0,0),500);return}
  if(k==="ex"||k==="coach"){S.view="app";S.tab="today";startWorkout(0,0);{const e=S.active.ex[0],r=recommend(e.id,exObj(prog()[0].days[0].ex[0]));e.sets.slice(0,2).forEach((s,j)=>{const g=r.sets[j];if(g&&g.w>0){s.w=String(g.w);s.r=String(parseInt(g.r)||10);s.rpe=j?"9":"8";s.done=true}})}window.__pg=1;render();
   if(k==="coach")setTimeout(()=>{const e=document.querySelector(".srow");if(e)scrollTo({top:Math.max(0,e.getBoundingClientRect().top+scrollY-260),behavior:"smooth"})},700);else scrollTo(0,0);return}
  S.active=null;S.woHidden=false;S.view="app";S.tab={lib:"lib",nut:"nut",book:"nut",progress:"progress"}[k]||"today";render();scrollTo(0,0);
