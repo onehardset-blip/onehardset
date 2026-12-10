@@ -1752,6 +1752,8 @@ html[dir=rtl] .plan.tier .price{justify-content:flex-end}
 html.framed,html.framed body{overflow-x:hidden;overscroll-behavior:auto}
 html.framed .main-in,html.framed .main-in>*,html.framed .main-in>*>*,html.framed .pl>*,html.framed .pl-body>*{animation:none!important}
 .iph iframe{max-width:393px;min-width:393px}
+.weeks .wk.lk{opacity:.42}
+.weeks .wk.lk:after{content:"🔒";display:block;font-size:10px;line-height:1.2}
 /* in the homepage phones the workout ends at its last button: no tab-bar room, staff dot or floating coach under it */
 html.framed .adev{display:none!important}
 html.framed .app.wo .main-in{padding-bottom:16px!important}
@@ -3876,7 +3878,10 @@ function render(){
 }
 function setLang(l){S.lang=l;save();render()}
 function go2(view,tab){S.view=view;if(tab)S.tab=tab;save();render();scrollTo({top:0})}
-function enterDemo(){S.demo=true;if(!S.user){S.user={name:T("فيصل","Faisal"),split:"ul",wp:0,trial:addDays(today(),-3)};seed();S.daily={[today()]:{cal:1640,pro:128,t:""}};S.cut.st=S.cut.st||{};S.cut.st[today()]=6400}S.view="app";S.tab=S.tab&&S.tab!=="site"?S.tab:"today";save();render();scrollTo({top:0})}
+function demoFill(){if(!(S.sessions||[]).some(s=>s.demo)||!S.cut)return;S.daily=S.daily||{};S.cut.st=S.cut.st||{};
+ const tg=dkTargets(),sg=S.cut.stepGoal||10000;
+ for(let i=0;i<14;i++){const d=addDays(today(),-i),off=i%4===3;if(!S.daily[d])S.daily[d]=i?{cal:tg.kcal+(off?390:(i*37)%130-60),pro:tg.pro+(off?-28:(i*7)%12-4),carb:tg.carb+(off?40:(i*11)%24-12),fat:tg.fat+(off?14:(i*5)%10-5),t:""}:{cal:1640,pro:128,carb:158,fat:49,t:""};if(!S.cut.st[d])S.cut.st[d]=i?(i%3===2?6200+(i*397)%2400:sg+(i*311)%2300):6400}}
+function enterDemo(){S.demo=true;if(!S.user){S.user={name:T("فيصل","Faisal"),split:"ul",wp:0,trial:addDays(today(),-3)};seed()}demoFill();S.view="app";S.tab=S.tab&&S.tab!=="site"?S.tab:"today";save();render();scrollTo({top:0})}
 
 
 /* =====================================================================
@@ -4382,7 +4387,7 @@ addEventListener("resize",()=>document.querySelectorAll(".iph").forEach(iphFit))
 const FR={run:0,t:[]};
 function frameStop(){FR.run++;FR.t.forEach(clearTimeout);FR.t=[]}
 function frameGo(screen){const p=screen.split(":"),k=p[0];frameStop();closeModal();bkClose();stopTimer();if(CX.open)cxToggle(false);
- if(k==="ex"||k==="coach"){S.view="app";S.tab="today";startWorkout(0,0);window.__pg=1;render();
+ if(k==="ex"||k==="coach"){S.view="app";S.tab="today";startWorkout(0,0);{const e=S.active.ex[0],r=recommend(e.id,exObj(prog()[0].days[0].ex[0]));e.sets.slice(0,2).forEach((s,j)=>{const g=r.sets[j];if(g&&g.w>0){s.w=String(g.w);s.r=String(parseInt(g.r)||10);s.rpe=j?"9":"8";s.done=true}})}window.__pg=1;render();
   if(k==="coach")setTimeout(()=>{const e=document.querySelector(".srow");if(e)scrollTo({top:Math.max(0,e.getBoundingClientRect().top+scrollY-260),behavior:"smooth"})},700);else scrollTo(0,0);return}
  S.active=null;S.woHidden=false;S.view="app";S.tab={lib:"lib",nut:"nut",book:"nut",progress:"progress"}[k]||"today";render();scrollTo(0,0);
  if(k==="book")pkBook(p[1]||"pro",pkSamp(p[1]||"pro"),true);
@@ -4893,10 +4898,10 @@ function bindDaily(ws){
 
 /* ---------- program ---------- */
 let selWk=null;
-function vProg(){const P=prog();const p=nextPos();if(selWk==null||!P[selWk])selWk=p.wi;const W=P[selWk];const ar=isAr();
+function vProg(){const P=prog();const p=nextPos();if(selWk==null||!P[selWk]||((S.demo||window.__FRAME)&&selWk!==p.wi))selWk=p.wi;const W=P[selWk];const ar=isAr();
  return`${pgH(PROG[S.user.split][L()],t("t_prog"),`<span class="chip">${t(W.b===1?"block1":"block2")}</span>`)}
  ${resumeBar()}
- <div class="weeks" role="group" aria-label="${t("week")}">${P.map((w,i)=>`<button class="wk ${w.dl?"dl":""}" data-wk="${i}" aria-pressed="${i===selWk}"><b class="num">${w.w}</b>${w.dl?t("deload"):t("week")}${i===p.wi?'<i class="cur"></i>':""}</button>`).join("")}</div>
+ <div class="weeks" role="group" aria-label="${t("week")}">${P.map((w,i)=>`<button class="wk ${w.dl?"dl":""}${(S.demo||window.__FRAME)&&i!==p.wi?" lk":""}" data-wk="${i}" aria-pressed="${i===selWk}"><b class="num">${w.w}</b>${w.dl?t("deload"):t("week")}${i===p.wi?'<i class="cur"></i>':""}</button>`).join("")}</div>
  ${W.dl?`<div class="banner">${IC.info}<span>${t("dl_note")}</span></div>`:""}
  <div class="days">${W.days.map((d,di)=>d.r?`<div class="day rest"><span class="idx num">${di+1}</span><div class="t"><b>${esc(d.n[ar?1:0])}</b><span>${T("استشفاء","Recovery")}</span></div><span></span></div>`:
   `<button class="day ${isDone(selWk,di)?"done":""} ${p.wi===selWk&&p.di===di?"cur":""}" data-go="${selWk},${di}"><span class="idx num">${isDone(selWk,di)?"✓":di+1}</span><div class="t"><b>${esc(d.n[ar?1:0])}</b><span class="num">${d.ex.length} ${t("exs")} · ${d.ex.reduce((a,e)=>a+(parseInt(e[3])||0),0)} ${t("sets")}</span></div>${p.wi===selWk&&p.di===di?`<span class="chip rs">${t("next_w")}</span>`:`<span class="go">${IC.go}</span>`}</button>`).join("")}</div>
@@ -5119,7 +5124,7 @@ function bindApp(){
  R.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{if(S.active)S.woHidden=true;stopTimer();S.tab=b.dataset.tab;save();render();scrollTo({top:0})});
  R.querySelectorAll("[data-plans]").forEach(b=>b.onclick=()=>{if(S.user&&!subOk()){window.__pwShow=1;render();scrollTo(0,0)}else plansModal()});
  R.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const[wi,di]=b.dataset.go.split(",").map(Number);startWorkout(wi,di)});
- R.querySelectorAll("[data-wk]").forEach(b=>b.onclick=()=>{selWk=+b.dataset.wk;render()});
+ R.querySelectorAll("[data-wk]").forEach(b=>b.onclick=()=>{if(window.__FRAME&&b.classList.contains("lk")){demoSheet();return}selWk=+b.dataset.wk;render()});
  R.querySelectorAll("[data-site]").forEach(b=>b.onclick=()=>{stopTimer();go2("site")});
  R.querySelectorAll("[data-resume]").forEach(b=>b.onclick=()=>{S.woHidden=false;save();render();scrollTo({top:0})});
  R.querySelectorAll("[data-discard]").forEach(b=>b.onclick=()=>{S.active=null;S.woHidden=false;stopTimer();save();render();toast(T("تم إلغاء التمرين","Workout discarded"))});
@@ -6304,7 +6309,7 @@ function demoSheet(){if(document.getElementById("demo-sheet"))return;const d=doc
  d.innerHTML=`<div class="demo-card"><i class="demo-ic">${IC.bolt}</i><h3>${T("هذي نسخة تجريبية","This is a demo")}</h3><p>${T("فتحنا لك الواجهة عشان تشوف كيف تشتغل المنصة. عشان تتمرن وتسجّل أوزانك وتحفظ تقدّمك، ابدأ 14 يوم مجانًا واختر الخطة اللي تناسبك.","We opened the app so you can see how it works. To train, log your weights and save your progress, start 14 days free and pick the plan that suits you.")}</p><button type="button" class="pill red block" data-demo-go>${T("ابدأ 14 يوم مجانًا","Start 14 days free")}</button><button type="button" class="pill ghost block" data-demo-x>${T("كمّل التصفح","Keep browsing")}</button></div>`;document.body.appendChild(d)}
 const DEMO_OK="[data-tab],[data-site],[data-lang],[data-settheme],[data-demo-go],[data-demo-x],[data-mopen],[data-mclose],#demo-sheet,#demo-bar,.pl";
 document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
- if(t.closest("[data-demo-go]")){e.preventDefault();e.stopPropagation();document.getElementById("demo-sheet")?.remove();S.demo=false;try{curtain(onboard)}catch(x){onboard()}return}
+ if(t.closest("[data-demo-go]")){e.preventDefault();e.stopPropagation();document.getElementById("demo-sheet")?.remove();if(window.__FRAME&&parent!==window){try{parent.stopDeck&&parent.stopDeck();parent.curtain(parent.onboard)}catch(x){}return}S.demo=false;try{curtain(onboard)}catch(x){onboard()}return}
  if(t.closest("[data-demo-x]")){document.getElementById("demo-sheet")?.remove();return}
  if(t.id==="demo-sheet"){t.remove();return}
  if(!isDemo())return;
