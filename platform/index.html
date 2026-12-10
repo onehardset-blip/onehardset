@@ -5135,7 +5135,7 @@ function vProg(){const P=prog();const p=nextPos();if(selWk==null||!P[selWk]||((S
 /* ---------- library ---------- */
 let libQ="",libG="all";
 function libItems(){if(window.__lib)return window.__lib;const seen=new Set(),out=[];for(const k in VIDEOS){const id=idOf(k);if(id<0||seen.has(VIDEOS[k]))continue;seen.add(VIDEOS[k]);out.push({id,en:k,u:VIDEOS[k],g:mgOf(id)})}return window.__lib=out}
-const LIBFREE=6,FRAME_OK="[data-dkq],[data-tab],[data-wk],[data-dkd],[data-go],[data-nav],[data-swap],[data-vid],[data-jump],[data-mclose],.cx-x,summary";
+const LIBFREE=6,FRAME_OK="[data-quit],[data-dkq],[data-tab],[data-wk],[data-dkd],[data-go],[data-nav],[data-swap],[data-vid],[data-jump],[data-mclose],.cx-x,summary";
 function libGrid(){const q=libQ.trim().toLowerCase();const items=libItems().filter(x=>(libG==="all"||x.g===libG)&&(!q||x.en.toLowerCase().includes(q)||DATA.N[x.id][1].includes(libQ.trim())));
  if(!items.length)return`<div class="empty">${T("ما لقينا حركة بهالاسم.","No movement matches that.")}</div>`;
  const free=new Set(libItems().slice(0,LIBFREE).map(y=>y.id));
@@ -6537,7 +6537,7 @@ function demoUI(){const on=isDemo();let bar=document.getElementById("demo-bar");
  bar.innerHTML=`<span>${T("نسخة تجريبية محدودة","Limited demo")}</span><button type="button" data-demo-go>${T("جرّب 14 يوم مجانًا","Try 14 days free")}</button>`}
 function demoSheet(){if(document.getElementById("demo-sheet"))return;const d=document.createElement("div");d.id="demo-sheet";d.className="demo-sheet";d.setAttribute("role","dialog");
  d.innerHTML=`<div class="demo-card"><i class="demo-ic">${IC.bolt}</i><h3>${T("هذي نسخة تجريبية","This is a demo")}</h3><p>${T("فتحنا لك الواجهة عشان تشوف كيف تشتغل المنصة. عشان تتمرن وتسجّل أوزانك وتحفظ تقدّمك، ابدأ 14 يوم مجانًا واختر الخطة اللي تناسبك.","We opened the app so you can see how it works. To train, log your weights and save your progress, start 14 days free and pick the plan that suits you.")}</p><button type="button" class="pill red block" data-demo-go>${T("ابدأ 14 يوم مجانًا","Start 14 days free")}</button><button type="button" class="pill ghost block" data-demo-x>${T("كمّل التصفح","Keep browsing")}</button></div>`;document.body.appendChild(d)}
-const DEMO_OK="[data-tab],[data-site],[data-lang],[data-settheme],[data-demo-go],[data-demo-x],[data-mopen],[data-mclose],#demo-sheet,#demo-bar,.pl";
+const DEMO_OK="[data-quit],[data-tab],[data-site],[data-lang],[data-settheme],[data-demo-go],[data-demo-x],[data-mopen],[data-mclose],#demo-sheet,#demo-bar,.pl";
 document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
  if(t.closest("[data-demo-go]")){e.preventDefault();e.stopPropagation();document.getElementById("demo-sheet")?.remove();if(window.__FRAME&&parent!==window){try{parent.stopDeck&&parent.stopDeck();parent.curtain(parent.onboard)}catch(x){}return}S.demo=false;try{curtain(onboard)}catch(x){onboard()}return}
  if(t.closest("[data-demo-x]")){document.getElementById("demo-sheet")?.remove();return}
