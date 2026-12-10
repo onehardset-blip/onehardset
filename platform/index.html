@@ -1712,6 +1712,26 @@ html.cin #mcd,html.cin #mcr{opacity:1}
 .tr4-st button.on small{max-height:60px;opacity:1;margin-top:3px}
 .tr4-st button:hover{border-color:rgba(255,255,255,.5)}
 .tr4-p{display:grid;place-items:center}
+.tr4-ic,.tr4-d{display:none}
+/* phones: six tappable tiles, the lit one fills while the tour runs, one line under them says what it does */
+@media(max-width:899px){
+html body .ch.ch.ch[data-k="try"] .tr4-st{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;width:100%}
+html body .ch.ch.ch[data-k="try"] .tr4-st button{position:relative;overflow:hidden;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:7px!important;min-height:86px;padding:12px 4px!important;text-align:center!important;background:rgba(255,255,255,.05);border-radius:18px;transition:transform .15s,background .3s,border-color .3s,box-shadow .3s}
+html body .ch.ch.ch[data-k="try"] .tr4-st button:active{transform:scale(.95)}
+html body .ch.ch.ch[data-k="try"] .tr4-st .num,html body .ch.ch.ch[data-k="try"] .tr4-st small{display:none!important}
+html body .ch.ch.ch[data-k="try"] .tr4-st b{font-size:12.5px!important;line-height:1.35}
+html body .ch.ch.ch[data-k="try"] .tr4-ic{display:block;width:24px;height:24px;color:var(--red);transition:color .3s,transform .3s}
+html body .ch.ch.ch[data-k="try"] .tr4-ic svg{display:block;width:100%;height:100%}
+html body .ch.ch.ch[data-k="try"] .tr4-st button.on{background:var(--red);border-color:var(--red);box-shadow:0 10px 26px -10px rgba(var(--rgb),.85)}
+html body .ch.ch.ch[data-k="try"] .tr4-st button.on .tr4-ic{color:#fff;transform:scale(1.14)}
+html body .ch.ch.ch[data-k="try"] .tr4-st button.on::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:3px;border-radius:3px;background:#fff;transform-origin:right;animation:tr4bar 6s linear both}
+html[dir="ltr"] body .ch.ch.ch[data-k="try"] .tr4-st button.on::after{transform-origin:left}
+html body .ch.ch.ch[data-k="try"] .tr4-st.held button.on::after{display:none}
+html body .ch.ch.ch[data-k="try"] .tr4-d{display:block!important;margin:-6px 0 0!important;min-height:3.2em;font-size:13.5px;line-height:1.6;text-align:center;color:rgba(255,255,255,.72)}
+html body .ch.ch.ch[data-k="try"] .tr4-d.in{animation:tr4in .35s ease both}
+}
+@keyframes tr4bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes tr4in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 html.deckon .tr4{padding-block:96px 40px}
 @media(max-height:780px){.tr4 .lead4{display:none}.tr4-st small{display:none}}
 @media(max-width:900px){.tr4 .mjp{aspect-ratio:9/18.6;width:min(78vw,300px);border-radius:38px;padding:8px}.tr4 .mjp .scr{border-radius:30px;font-size:11.5px}.tr4{grid-template-columns:1fr}.tr4-p{order:-1}.tr4-st{grid-template-columns:1fr 1fr}.tr4 .lead4{display:none}}
@@ -4794,11 +4814,13 @@ function mjSteps(ar){const T=(a,e)=>ar?a:e;return[
  [T("تغذية على هدفك","Nutrition for your goal"),T("سعراتك وماكروزك، وتتبّع وزنك أسبوعًا بأسبوع.","Calories, macros and your weekly weigh-in."),"nut"],
  [T("تقدّمك","Your progress"),T("كل جلسة محفوظة، وتشوف وزنك وحجم تمرينك يطلع.","Every session saved; watch loads and volume climb."),"progress"],
  [T("اسأل الغول","Ask Al-Ghoul"),T("صوّر وجبتك أو اسأله عن تمرينك. ضمن باقة Plus.","Snap a meal or ask about training. Included in Plus."),"chat"]]}
+/* icons for the six tiles on phones */
+const TRI=["<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12.5 3 3 5-6\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"m10 9 5 3-5 3z\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 7c-5-3-8 1-7 6s4 8 7 6c3 2 6-1 7-6s-2-9-7-6zM12 7c0-2 1-4 3-4\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20V4M4 20h16M7 15l4-4 3 3 5-6\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 12a8 8 0 0 1-11.5 7.2L4 20l1-4A8 8 0 1 1 20 12z\"/><path d=\"M9 12h.01M12 12h.01M15 12h.01\"/></svg>"];
 function sTry(){const ar=isAr(),T=(a,e)=>ar?a:e,st=mjSteps(ar);
  return`<section class="ch dk try4" data-k="try" data-tr="circle"><div class="tr-glow"></div><div class="ch-in tr4"><div class="tr4-t"><p class="eyebrow" data-a="up"><span class="dot"></span>${T("جرّب بنفسك · بدون بطاقة","Try it yourself · no card")}</p>
  <h2 class="big4" data-a="mask">${words(ar?"جرّب !المنصة !بنفسك.":"Try the !platform !yourself.")}</h2>
  <p class="lead4" data-a="up">${T("اللي قدامك المنصة نفسها وشغّالة. اضغط، ابدأ تمرين، بدّل تمرين، اكتب وزنك وعدّاتك. بدون تسجيل وبدون بطاقة.","This is the real platform, live. Tap, start a workout, swap an exercise, type your weight and reps. No sign-up, no card.")}</p>
- <div class="tr4-st" data-a="up">${st.map((s,i)=>`<button class="${i?"":"on"}" data-ts="${i}" data-cur="GO"><span class="num">0${i+1}</span><span><b>${s[0]}</b><small>${s[1]}</small></span></button>`).join("")}</div>
+ <div class="tr4-st" data-a="up">${st.map((s,i)=>`<button class="${i?"":"on"}" data-ts="${i}" data-cur="GO"><span class="num">0${i+1}</span><i class="tr4-ic">${TRI[i]}</i><span><b>${s[0]}</b><small>${s[1]}</small></span></button>`).join("")}</div><p class="tr4-d" data-a="up" aria-live="polite">${st[0][1]}</p>
  <div class="ctas" data-a="up"><button class="pill red lg" data-start>${T("ابدأ 14 يوم مجانًا","Start 14 days free")} ${IC.arr}</button></div>
  <div class="tr4-app" data-a="up"><p><em>${T("قريبًا","Coming soon")}</em> ${T("التطبيق على App Store و Google Play. نزّله على جوالك واستخدمه بسرعة وبساطة.","The app on the App Store and Google Play. Install it on your phone and use it fast and simple.")}</p>${storeBadges()}</div></div>
  <div class="tr4-p" data-a="phone">${iph("today",1)}</div></div></section>`}
@@ -4896,9 +4918,10 @@ function mjBind(){try{mlInit()}catch(e){console.warn("ml",e)}try{fuelAnim()}catc
   mjCursor()}
  const root=document.querySelector(".try4 .iph");
  if(root){const st=mjSteps(isAr()),btn=[...document.querySelectorAll("[data-ts]")];let cur=0,picked=false;
-  const run=i=>{cur=i;btn.forEach((b,k)=>b.classList.toggle("on",k===i));iphGo(root,st[i][2])};
-  btn.forEach((b,i)=>b.onclick=()=>{picked=true;run(i)});
-  const sec=root.closest(".ch");G.iv=setInterval(()=>{if(picked||root.__touched||!sec.isConnected)return;const r=sec.getBoundingClientRect(),cs=getComputedStyle(sec);if(cs.visibility==="hidden"||+cs.opacity<.9||r.bottom<0||r.top>innerHeight)return;run((cur+1)%st.length)},6000)}
+  const grid=document.querySelector(".tr4-st"),desc=document.querySelector(".tr4-d");
+  const run=i=>{cur=i;btn.forEach((b,k)=>b.classList.toggle("on",k===i));if(desc){desc.textContent=st[i][1];desc.classList.remove("in");void desc.offsetWidth;desc.classList.add("in")}iphGo(root,st[i][2])};
+  btn.forEach((b,i)=>b.onclick=()=>{picked=true;if(grid)grid.classList.add("held");run(i);if(innerWidth<900&&grid)scrollTo({top:grid.getBoundingClientRect().top+scrollY-74,behavior:"smooth"})});
+  const sec=root.closest(".ch");G.iv=setInterval(()=>{if(root.__touched&&grid)grid.classList.add("held");if(picked||root.__touched||!sec.isConnected)return;const r=sec.getBoundingClientRect(),cs=getComputedStyle(sec);if(cs.visibility==="hidden"||+cs.opacity<.9||r.bottom<0||r.top>innerHeight)return;run((cur+1)%st.length)},6000)}
  iphInit();
  const ev=[...document.querySelectorAll(".end-vid video")];
  if(ev.length>1){let k=0;const iv=setInterval(()=>{if(!ev[0].isConnected){clearInterval(iv);return}const c=ev[0].closest(".ch"),r=c.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||getComputedStyle(c).visibility==="hidden")return;ev[k].classList.remove("on");k=(k+1)%ev.length;ev[k].classList.add("on");try{ev[k].currentTime=0}catch(e){}},3600)}
