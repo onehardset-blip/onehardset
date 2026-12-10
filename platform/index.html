@@ -743,6 +743,8 @@ html[lang=ar] .d2{letter-spacing:0;line-height:1.22}
 /* Arabic letters (ي tail and dots, ج/ع bowls) hang far below the baseline: give the reveal mask room so they are never cut */
 html[lang=ar] .w{padding:.1em .08em .38em;margin:-.1em -.08em -.38em}
 .w.a>span{color:var(--red);font-weight:700}
+/* iPhone Safari still clips the dots under ي inside the mask and its own layer, so phones go without */
+@media(max-width:899px){html[lang=ar] .w{overflow:visible}html[lang=ar] .w>span{will-change:auto}}
 
 /* pills */
 .pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap;transition:background .25s,color .25s,border-color .25s,box-shadow .25s;position:relative}
@@ -1742,6 +1744,9 @@ html body .ch[data-k="problem"] .pv-fl{max-width:none;width:100%;padding:0}
 html body .ch[data-k="problem"] .pv-xx{z-index:4;width:76px!important;height:76px!important;left:50%!important;top:50%!important;margin:-38px 0 0 -38px}}
 @media(max-width:899px){html body .ch.ch[data-k="problem"] .pv .pv-n li{white-space:normal!important}}
 .pv-fl .iph,.ml-ph .iph{width:100%;max-width:300px;height:auto}
+.pv-vv circle{transform-origin:32px 32px;animation:xcp 5.2s infinite both}.pv-vv path{stroke-dasharray:40;animation:vvd 5.2s infinite both}
+@keyframes vvd{0%,16%{stroke-dashoffset:40;opacity:1}36%,86%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
+@media(prefers-reduced-motion:reduce){.pv-vv circle,.pv-vv path{animation:none}}
 .pv-fl{position:relative}.pv-vv{position:absolute;z-index:4;top:-14px;right:-10px;width:56px;height:56px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}.pv-vv circle{fill:#1faf5c;stroke:#fff;stroke-width:2.5}.pv-vv path{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
 html.framed{scrollbar-width:none}html.framed *::-webkit-scrollbar{width:0;height:0;display:none}
 @media(max-width:899px){html body .ch .ag4-c .ag4-k{transform:none!important}}
