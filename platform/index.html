@@ -5049,7 +5049,7 @@ function vProg(){const P=prog();const p=nextPos();if(selWk==null||!P[selWk]||((S
 /* ---------- library ---------- */
 let libQ="",libG="all";
 function libItems(){if(window.__lib)return window.__lib;const seen=new Set(),out=[];for(const k in VIDEOS){const id=idOf(k);if(id<0||seen.has(VIDEOS[k]))continue;seen.add(VIDEOS[k]);out.push({id,en:k,u:VIDEOS[k],g:mgOf(id)})}return window.__lib=out}
-const LIBFREE=6,FRAME_TAPS=12;
+const LIBFREE=6,FRAME_OK="[data-tab],[data-wk],[data-dkd],[data-go],[data-nav],[data-swap],[data-vid],[data-jump],[data-mclose],.cx-x,summary";
 function libGrid(){const q=libQ.trim().toLowerCase();const items=libItems().filter(x=>(libG==="all"||x.g===libG)&&(!q||x.en.toLowerCase().includes(q)||DATA.N[x.id][1].includes(libQ.trim())));
  if(!items.length)return`<div class="empty">${T("ما لقينا حركة بهالاسم.","No movement matches that.")}</div>`;
  return`<div class="lgrid">${items.map(x=>{const lk=(S.demo||!!window.__FRAME)&&!libItems().slice(0,LIBFREE).some(y=>y.id===x.id);return`<button class="lc${lk?" lk":""}" data-vid="${x.id}"><span class="th"><video muted playsinline preload="none" poster="${VTH(x.u)}" ${lk?"":`data-lz="${VPV(x.u)}#t=0.6" data-ap="0"`} disablepictureinpicture></video><span class="g">${MGN[x.g][isAr()?1:0]}</span><span class="pi">${lk?"🔒":IC.play}</span></span><span><b>${esc(N(x.id))}</b>${isAr()?`<small>${esc(x.en)}</small>`:""}</span></button>`}).join("")}</div>`}
@@ -5264,7 +5264,7 @@ function bindApp(){
  R.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{if(S.active)S.woHidden=true;stopTimer();S.tab=b.dataset.tab;save();render();scrollTo({top:0})});
  R.querySelectorAll("[data-plans]").forEach(b=>b.onclick=()=>{if(S.user&&!subOk()){window.__pwShow=1;render();scrollTo(0,0)}else plansModal()});
  R.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const[wi,di]=b.dataset.go.split(",").map(Number);startWorkout(wi,di)});
- R.querySelectorAll("[data-wk]").forEach(b=>b.onclick=()=>{if(window.__FRAME&&b.classList.contains("lk")){demoSheet();return}selWk=+b.dataset.wk;render()});
+ R.querySelectorAll("[data-wk]").forEach(b=>b.onclick=()=>{if(window.__FRAME&&b.classList.contains("lk"))return;selWk=+b.dataset.wk;render()});
  R.querySelectorAll("[data-site]").forEach(b=>b.onclick=()=>{stopTimer();go2("site")});
  R.querySelectorAll("[data-resume]").forEach(b=>b.onclick=()=>{S.woHidden=false;save();render();scrollTo({top:0})});
  R.querySelectorAll("[data-discard]").forEach(b=>b.onclick=()=>{S.active=null;S.woHidden=false;stopTimer();save();render();toast(T("تم إلغاء التمرين","Workout discarded"))});
@@ -6452,14 +6452,14 @@ document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
  if(t.closest("[data-demo-go]")){e.preventDefault();e.stopPropagation();document.getElementById("demo-sheet")?.remove();if(window.__FRAME&&parent!==window){try{parent.stopDeck&&parent.stopDeck();parent.curtain(parent.onboard)}catch(x){}return}S.demo=false;try{curtain(onboard)}catch(x){onboard()}return}
  if(t.closest("[data-demo-x]")){document.getElementById("demo-sheet")?.remove();return}
  if(t.id==="demo-sheet"){t.remove();return}
- if(window.__FRAME){const hit=t.closest("button,a,[role=button],input,select,textarea,label,summary");if(!hit)return;let n=0;
-  if(e.isTrusted)try{n=parent.__frameTaps=(parent.__frameTaps||0)+1}catch(x){n=window.__frameTaps=(window.__frameTaps||0)+1}
-  if(n>FRAME_TAPS||hit.classList.contains("lk")){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();demoSheet()}return}
+ /* homepage preview: moving between sections is free; anything that changes data is quietly ignored */
+ if(window.__FRAME){const hit=t.closest("button,a,[role=button],input,select,textarea,label,summary");if(!hit||(hit.matches(FRAME_OK)&&!hit.classList.contains("lk")))return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();return}
  if(!isDemo())return;
  {const g=t.closest("[data-go]");if(g&&R.contains(g)&&(g.closest(".b-act")||g.dataset.go==="0,0")&&typeof startWorkout==="function"){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();startWorkout(0,0);return}}
  const hit=t.closest("button,a,[role=button],input,select,textarea,label,summary");if(!hit||hit.closest(DEMO_OK)||!R.contains(hit))return;
  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();demoSheet()},true);
-document.addEventListener("focusin",e=>{const t=e.target;if(isDemo()&&t&&t.matches&&t.matches("input,textarea,select")&&R.contains(t)&&!t.closest(".pl")){t.blur();demoSheet()}},true);
+document.addEventListener("focusin",e=>{const t=e.target;if(window.__FRAME&&t&&t.matches&&t.matches("input,textarea,select")){t.blur();return}if(isDemo()&&t&&t.matches&&t.matches("input,textarea,select")&&R.contains(t)&&!t.closest(".pl")){t.blur();demoSheet()}},true);
 {const __r2=render;render=function(){__r2.apply(this,arguments);try{pvPages();demoUI()}catch(e){}}}
 try{pvPages();demoUI()}catch(e){}
 try{if(/demo/i.test(location.hash+location.search)&&S.view!=="app")enterDemo()}catch(e){}
