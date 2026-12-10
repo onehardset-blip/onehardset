@@ -1834,6 +1834,7 @@ html[dir=rtl] .plan.tier .price{justify-content:flex-end}
 /* a white frame as each reminder lands, so the eye goes to it */
 .iph.gh .gh-nt.in{animation:ghnt 2.6s ease .25s}
 @keyframes ghnt{0%{box-shadow:0 0 0 0 rgba(255,255,255,0)}14%,38%{box-shadow:0 0 0 1.5px #fff,0 0 12px 3px rgba(255,255,255,.45)}52%{box-shadow:0 0 0 1px rgba(255,255,255,.7),0 0 6px 1px rgba(255,255,255,.25)}66%,80%{box-shadow:0 0 0 1.5px #fff,0 0 12px 3px rgba(255,255,255,.45)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+html::view-transition-old(root),html::view-transition-new(root){animation-duration:.45s}
 .gh-c{top:218px!important;transform-origin:0 100%;transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1)}
 .iph.gh:not(.open) .gh-c{opacity:0;transform:scale(.12);pointer-events:none}
 .iph.gh:not(.open) .iph-img,.iph.gh:not(.open) iframe{filter:brightness(.85)}
@@ -4896,7 +4897,7 @@ async function coachHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r
    const px=q.left+q.width/2,py=act==="read"?Math.min(q.bottom+30,w.innerHeight-110):q.top+q.height/2;
    const to=`translate(${Math.round(f.left+px*s+2-(p.left+i.offsetLeft+i.offsetWidth/2))}px,${Math.round(f.top+py*s+11-(p.top+i.offsetTop+i.offsetHeight/2))}px)`;
    const mv=move(to+" scale(1)",sel===HIST+" .toggle-ico"?120:fast?350:800);if(act!=="read")await mv;if(off())break;
-   if(act==="tap"){tapRing(w,t,450,()=>all(sel)[nth||0]);await move(to+" scale(.74)",160);if(off())break;const at0=w.scrollY;t.click();/* choosing an option redraws the page: stay where we were */w.scrollTo(0,at0);const up=move(to+" scale(1)",200);w.scrollTo(0,at0);await up;if(sel===SW)await sl(100);}
+   if(act==="tap"){tapRing(w,t,450,()=>all(sel)[nth||0]);await move(to+" scale(.74)",160);if(off())break;if(sel===SW){await sl(180);w.document.querySelectorAll("body>i[aria-hidden]").forEach(x=>x.remove());await softSwap(w,t)}else t.click();await move(to+" scale(1)",200);}
    else if(act==="read"){if(sel!==NOTE){t.style.borderRadius="14px";t.style.padding="10px"}const on="0 0 0 1.5px #fff, 0 0 10px 2px rgba(255,255,255,.4)",no="0 0 0 0 rgba(255,255,255,0)";
     const ms=sel===NAME?2200:3600;(sel===NAME?[t,t.previousElementSibling]:[t]).forEach(x=>x&&x.animate([{boxShadow:no,offset:0},{boxShadow:on,offset:.12},{boxShadow:on,offset:.88},{boxShadow:no,offset:1}],{duration:ms}));await sl(ms)}
    else await sl(1800)}catch(e){}}
@@ -4913,6 +4914,11 @@ function tapRing(w,x,ms=420,find){const q=x.getBoundingClientRect(),r=w.document
  stick();const loop=()=>{if(!r.isConnected)return;stick();w.requestAnimationFrame(loop)};w.requestAnimationFrame(loop);
  const sh=(a,b,c,d)=>"0 0 0 "+a+"px rgba(255,255,255,"+b+"), 0 0 "+c+"px "+(c/3)+"px rgba(255,255,255,"+d+")";
  r.animate([{boxShadow:sh(0,0,0,0)},{boxShadow:sh(1.5,1,8,.4),offset:.3},{boxShadow:sh(3,0,8,0)}],{duration:ms,easing:"ease-out",fill:"forwards"}).onfinish=()=>r.remove();return r}
+/* switching exercise redraws the whole screen, which read as a reload: keep the place, skip the
+   page's entrance animation, wait for the new picture and cross-fade into it */
+async function softSwap(w,b){const D=w.document,go=async()=>{const y=w.scrollY;b.click();const pg=D.querySelector(".pg.on");if(pg)pg.style.animation="none";w.scrollTo({top:y,behavior:"instant"});
+  const v=pg&&pg.querySelector("video[poster]");if(v){const im=new w.Image();im.src=v.poster;await Promise.race([im.decode().catch(()=>{}),new Promise(r=>setTimeout(r,700))])}};
+ if(!D.startViewTransition){await go();return}await D.startViewTransition(go).finished.catch(()=>{})}
 /* comparison phone: a whole walk through a workout. Switch between the three options, log every set
    (weight, reps, effort, done), use the rest timer, move to the next exercise, then start again */
 const LOG_TOUR=[["swap",1],["swap",2],["swap",0],...[0,1,2].flatMap(k=>{const r='.pg.on .srow[data-s="0|'+k+'"] ';return[["tap",r+'[data-step^="w|1"]'],["tap",r+'[data-step^="r|1"]'],["rpe",r+"select",["8","8.5","9"][k]],["tap",r+"[data-ck]"],["tap",".timer [data-p15]",900],["tap",".timer [data-skip]"]].map(x=>[x[0],x[1],x[2],k>0])}),["next"],["reset"]];
@@ -4939,9 +4945,10 @@ async function logHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r=>
    if(act==="swap")await scroll(target,520);else if(!sel.startsWith(".timer"))await scroll(target.closest(".srow"),230);
    const to=await press(target);if(!to)break;
    if(act==="rpe"){target.value=arg;target.dispatchEvent(new w.Event("input"))}
-   else{const y=w.scrollY;target.click();if(act==="swap")w.scrollTo(0,y);if(sel.includes&&sel.includes("data-skip")&&ring)ring.remove()}
+   else if(act==="swap"){await sl(240);if(ring)ring.remove();await softSwap(w,target)}
+   else{target.click();if(sel.includes&&sel.includes("data-skip")&&ring)ring.remove()}
    await move(to+" scale(1)",t(160));
-   if(act==="swap"){await sl(260);if(ring)ring.remove();await name()}else await sl(t(typeof arg==="number"?arg:sel.startsWith(".timer")?400:320))}catch(e){}}
+   if(act==="swap"){await sl(100);await name()}else await sl(t(typeof arg==="number"?arg:sel.startsWith(".timer")?400:320))}catch(e){}}
  i.getAnimations().forEach(a=>a.cancel())}
 /* phones: every live phone gets the tapping hand beside it */
 function tapHints(){if(!matchMedia("(max-width:899px)").matches)return;const T=(a,e)=>isAr()?a:e;
