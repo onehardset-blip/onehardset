@@ -1841,6 +1841,7 @@ html.fr-log body .wa-f,html.fr-log body #cx-f,html.fr-log body .pin-r,html.fr-lo
 .iph.gh.auto .gh-try{display:block;position:absolute;z-index:3;top:92px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:12px 26px;border:0;border-radius:99px;background:linear-gradient(135deg,#ff3a40,#c9121a);color:#fff;font-family:inherit;font-size:17px;font-weight:700;box-shadow:0 10px 30px rgba(var(--rgb),.5);cursor:pointer;pointer-events:auto}
 .iph.gh.auto .gh-m{margin-top:72px}
 .iph.gh.auto .gh-q{display:none}
+.gh-f button.gh-cam{transform:none;display:grid;place-items:center;background:rgba(255,255,255,.1)}
 /* phones: the try-it text comes first, the phone under it */
 @media(max-width:899px){html body .ch.ch.ch[data-k="try"] .tr4{display:flex!important;flex-direction:column!important}html body .ch.ch.ch[data-k="try"] .tr4>.tr4-t{order:1!important}html body .ch.ch.ch[data-k="try"] .tr4>.tr4-p{order:2!important}}
 .iph-img{position:absolute;top:50px;left:0;width:393px;height:calc(100% - 50px);object-fit:cover;object-position:top;display:block}
@@ -4540,7 +4541,7 @@ function ghPhone(){const ar=isAr(),T=(a,e)=>ar?a:e,sc=agentScenes(ar),q=[T("صو
  <button type="button" class="gh-try">${T("جرّب بنفسك","Try it yourself")}</button>
  <div class="gh-m" data-lenis-prevent><div class="gh-b a">${T("هلا، أنا الغول. اختر سؤال من تحت أو اكتب لي.","Hi, I am Al-Ghoul. Pick a question below or type.")}</div></div>
  <div class="gh-q">${q.map((x,i)=>`<button type="button" data-gh="${i}">${x}</button>`).join("")}</div>
- <form class="gh-f"><input type="text" maxlength="120" enterkeyhint="send" aria-label="${T("اكتب رسالتك","Type your message")}" placeholder="${T("اكتب رسالتك...","Type a message...")}"><button aria-label="${T("إرسال","Send")}">➤</button></form></div>`)}
+ <form class="gh-f"><button type="button" class="gh-cam" aria-label="${T("صوّر وجبة","Photo of a meal")}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><input type="text" maxlength="120" enterkeyhint="send" aria-label="${T("اكتب رسالتك","Type your message")}" placeholder="${T("اكتب رسالتك...","Type a message...")}"><button aria-label="${T("إرسال","Send")}">➤</button></form></div>`)}
 function ghInit(){document.querySelectorAll(".iph.gh:not(.xp)").forEach(el=>{if(el.__gh)return;el.__gh=1;iphFit(el);if(window.ResizeObserver)new ResizeObserver(()=>iphFit(el)).observe(el);
  const ar=isAr(),T=(a,e)=>ar?a:e,sc=agentScenes(ar),box=el.querySelector(".gh-m"),form=el.querySelector(".gh-f"),inp=form.querySelector("input");let busy=false,n=0;
  const add=(cls,html)=>{const d=document.createElement("div");d.className="gh-b "+cls;d.innerHTML=html;box.appendChild(d);box.scrollTop=box.scrollHeight;return d};
@@ -4562,7 +4563,9 @@ function ghInit(){document.querySelectorAll(".iph.gh:not(.xp)").forEach(el=>{if(
     await sl(1900);if(!ok())return;d.querySelector(".gh-ok").click();await sl(1600)}
    await sl(2500)}};
  const takeOver=()=>{if(!auto)return;auto=false;run++;el.classList.remove("auto");box.innerHTML=hello;box.setAttribute("aria-live","polite");inp.value=""};
- el.querySelector(".gh-try").onclick=takeOver;inp.addEventListener("focus",takeOver);
+ el.querySelector(".gh-try").onclick=takeOver;
+ /* the camera sends the sample meal photo */
+ el.querySelector(".gh-cam").onclick=()=>{takeOver();say(0)};inp.addEventListener("focus",takeOver);
  if(window.IntersectionObserver)new IntersectionObserver(es=>{const on=es[es.length-1].isIntersecting;if(!auto)return;run++;if(on)play(run)},{threshold:.35}).observe(el);else play(run);
  box.addEventListener("click",e=>{const b=e.target.closest(".gh-ok");if(b&&!b.disabled){b.disabled=true;b.textContent="✓ "+b.dataset.done}});
  form.onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!v||busy)return;inp.value="";
