@@ -1853,6 +1853,23 @@ html body .ch.ch.ch[data-k="problem"] .pv-c.old .pv-pdf .pv-pg{flex:1 1 0;min-he
 }
 /* phones: the try-it phone is the same size as the coach phone above it */
 @media(max-width:899px){html body .ch.ch[data-k="try"] .tr4-p .iph{height:min(512px,-104px + 80svh)!important}}
+/* plans: pick a card, then one start button, like a checkout */
+html body .plans4 .plan.tier{position:relative;cursor:pointer;border-color:var(--line)}
+html body .plans4 .plan.tier.sel{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+html body .plans4 .plan.tier .ph{padding-inline-end:32px}
+.pk-r{position:absolute;top:12px;inset-inline-end:12px;width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;padding:0;border-radius:50%;border:2px solid rgba(128,120,120,.55);background:none;cursor:pointer}
+.plan.sel .pk-r{border-color:var(--red);background:radial-gradient(circle,var(--red) 0 5px,transparent 6px)}
+.pk-co{grid-column:1/-1;display:grid;gap:10px;justify-self:center;width:100%;max-width:460px}
+.pk-sum{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-radius:18px;border:1px solid var(--line);font-size:14px}
+.pk-sum b{font-size:18px;white-space:nowrap}
+.pk-co small{text-align:center;font-size:12px;opacity:.65}
+@media(max-width:899px){
+html body .ch.ch.ch[data-k="pricing"]{min-height:0!important;padding-bottom:4px!important}
+html body .ch.ch.ch[data-k="meals"]{min-height:0!important;padding-top:0!important;margin-top:0!important}
+html body .ch.ch.ch[data-k="meals"] .ch-in{padding-top:8px!important;margin-top:0!important}
+html body .ch.ch.ch[data-k="pricing"] .ch-in{padding-bottom:4px!important}
+}
+html body .ch.ch[data-k="pricing"] .plans4.pz-pl{align-items:start!important}
 /* phones: the try-it text comes first, the phone under it */
 @media(max-width:899px){html body .ch.ch.ch[data-k="try"] .tr4{display:flex!important;flex-direction:column!important}html body .ch.ch.ch[data-k="try"] .tr4>.tr4-t{order:1!important}html body .ch.ch.ch[data-k="try"] .tr4>.tr4-p{order:2!important}}
 .iph-img{position:absolute;top:50px;left:0;width:393px;height:calc(100% - 50px);object-fit:cover;object-position:top;display:block}
@@ -4699,14 +4716,17 @@ function tiersHTML(){const ar=isAr(),T=(a,e)=>ar?a:e,sar=t("sar"),f=n=>n.toLocal
  const sv=k=>Math.round((1-TIERP[k].y/(12*TIERP[k].m))*100);
  const yl=k=>T(`يعادل ${Math.round(TIERP[k].y/12)} ${sar} بالشهر · وفّر ${sv(k)}%`,`Works out to ${Math.round(TIERP[k].y/12)} ${sar} a month · save ${sv(k)}%`);
  const perM=`${sar} / ${T("شهر","month")}`,perY=`${sar} / ${T("سنة","year")}`;
- const card=(k,name,tag,badge)=>`<div class="plan tier ${k==="plus"?"best":""}" data-a="up"><div class="ph"><b>${name}</b>${badge?`<span class="chip rs">${badge}</span>`:`<span class="chip gl">${T("الأساسية","Essential")}</span>`}</div>
+ const card=(k,name,tag,badge)=>`<div class="plan tier ${k==="plus"?"best sel":""}" data-pick="${k}" data-a="up"><button type="button" class="pk-r" aria-pressed="${k==="plus"}" aria-label="${T("اختر","Choose")} ${name}"></button><div class="ph"><b>${name}</b>${badge?`<span class="chip rs">${badge}</span>`:`<span class="chip gl">${T("الأساسية","Essential")}</span>`}</div>
  <p class="tg-l">${tag}</p><div class="price"><b class="num" data-m="${TIERP[k].m}" data-y="${f(TIERP[k].y)}">${f(TIERP[k].y)}</b><small data-m="${perM}" data-y="${perY}">${perY}</small><s class="num" data-m="" data-y="${f(TIERP[k].m*12)}">${f(TIERP[k].m*12)}</s></div>
  <div class="ppm sv" data-m="${T("بدون التزام · تلغي بأي وقت","No commitment · cancel any time")}" data-y="${yl(k)}">${yl(k)}</div>
- <ul>${k==="plus"?`<li>${IC.tick}<span>${T("كل ما في العادي","Everything in Standard")}</span></li>${pl.map(x=>`<li class="pl">${IC.tick}<span>${x}</span></li>`).join("")}`:base.map(x=>`<li>${IC.tick}<span>${x}</span></li>`).join("")+pl.map(x=>`<li class="no"><i>✕</i><span>${x}</span></li>`).join("")}</ul>
- <button class="pill ${k==="plus"?"red":"ghost"} block" data-startplan="y" data-tier="${k}">${T("ابدأ 14 يوم مجانًا","Start 14 days free")}</button></div>`;
- return`<div class="bill4" data-a="up"><div><button data-bill="m">${T("شهري","Monthly")}</button><button data-bill="y" class="on">${T("سنوي","Yearly")} <em>-33%</em></button></div></div><div class="tsw"><button data-tsw="std">${T("عادي","Standard")}</button><button data-tsw="plus" class="on">Plus</button></div>${card("std",T("عادي","Standard"),T("كل اللي تحتاجه عشان تتدرب صح","All you need to train right"))}${card("plus","Plus",T("التدريب + الغول + التغذية","Training + Al-Ghoul + nutrition"),T("الأكثر اختيارًا","Most chosen"))}`}
+ <ul>${base.map(x=>`<li>${IC.tick}<span>${x}</span></li>`).join("")}${k==="plus"?pl.map(x=>`<li class="pl">${IC.tick}<span>${x}</span></li>`).join(""):""}</ul></div>`;
+ return`<div class="bill4" data-a="up"><div><button data-bill="m">${T("شهري","Monthly")}</button><button data-bill="y" class="on">${T("سنوي","Yearly")} <em>-33%</em></button></div></div><div class="tsw"><button data-tsw="std">${T("عادي","Standard")}</button><button data-tsw="plus" class="on">Plus</button></div>${card("std",T("عادي","Standard"),T("كل اللي تحتاجه عشان تتدرب صح","All you need to train right"))}${card("plus","Plus",T("التدريب + الغول + التغذية","Training + Al-Ghoul + nutrition"),T("الأكثر اختيارًا","Most chosen"))}<div class="pk-co" data-a="up"><div class="pk-sum" aria-live="polite"><span>${T("باقة Plus · سنوي","Plus · Yearly")}</span><b>${f(TIERP.plus.y)} ${sar} / ${T("سنة","year")}</b></div><button class="pill red block" data-startplan="y" data-tier="plus">${T("ابدأ 14 يوم مجانًا","Start 14 days free")}</button><small>${T("اليوم ما تدفع شي","Nothing to pay today")}</small></div>`}
+/* the summary under the two plans follows the picked plan and period */
+function planSum(w){const c=w.querySelector(".plan.sel"),bl=w.querySelector("[data-bill].on"),btn=w.querySelector(".pk-co [data-startplan]");if(!c||!bl||!btn)return;const ar=isAr(),k=c.dataset.pick,md=bl.dataset.bill;
+ w.querySelector(".pk-sum span").textContent=(ar?"باقة ":"")+(k==="plus"?"Plus":(ar?"عادي":"Standard"))+" · "+(md==="y"?(ar?"سنوي":"Yearly"):(ar?"شهري":"Monthly"));
+ w.querySelector(".pk-sum b").textContent=TIERP[k][md].toLocaleString("en")+" "+t("sar")+" / "+(md==="y"?(ar?"سنة":"year"):(ar?"شهر":"month"));btn.dataset.tier=k;btn.dataset.startplan=md}
 /* nav + menu */
-function mjNav(){const ar=isAr(),T=(a,e)=>ar?a:e;const it=[[7,T("جرّب","Try")],[8,T("المكتبة","Library")],[4,T("الخطة","Plan")],[12,T("الاشتراك","Pricing")],[11,T("النتائج","Results")]];
+function mjNav(){const ar=isAr(),T=(a,e)=>ar?a:e;const ks=CH().map(x=>x[0]),it=[["try",T("جرّب","Try")],["library",T("المكتبة","Library")],["plan",T("الخطة","Plan")],["pricing",T("الاشتراك","Pricing")]].map(x=>[ks.indexOf(x[0]),x[1]]);
  return`<nav class="tb4-nav" aria-label="${T("الأقسام","Sections")}">${it.map(x=>`<button data-ch="${x[0]}">${x[1]}</button>`).join("")}<a class="ostore" href="https://onehardset.com" target="_blank" rel="noopener">${T("المتجر","Store")} ↗</a></nav>`}
 function mjMenu(){const ar=isAr(),T=(a,e)=>ar?a:e;return`<div class="mmenu4" id="mmenu4"><div class="mm-top"><img loading="lazy" decoding="async" class="mono" src="${MONO}" alt="ONEHARDSET" width="40"><button class="x" data-mclose aria-label="${T("إغلاق","Close")}">✕</button></div><p class="mm-k">${T("تصفّح","Explore")}</p><div class="mm-g">${CH().map(([k,l],i)=>k==="start"?"":`<button data-ch="${i}" data-mclose style="--d:${i*30}ms"><span class="num">${String(i+1).padStart(2,"0")}</span><b>${l}</b></button>`).join("")}</div><div class="mm-cta"><button class="mm-st" data-start>${T("جرّب 14 يوم مجانًا","Try 14 days free")}</button><button class="mm-in" data-login>${T("عندك حساب؟ دخول","Have an account? Log in")}</button></div></div>`}
 /* binder */
@@ -4721,7 +4741,8 @@ function mjBind(){try{mlInit()}catch(e){console.warn("ml",e)}try{fuelAnim()}catc
    if(e.target.closest("[data-mclose]")){document.getElementById("mmenu4")?.classList.remove("on");return}
    if(e.target.closest(".mm-cta"))document.getElementById("mmenu4")?.classList.remove("on");
    const tsw=e.target.closest("[data-tsw]");if(tsw){const w=tsw.closest(".plans4");w.classList.toggle("show-plus",tsw.dataset.tsw==="plus");w.querySelectorAll("[data-tsw]").forEach(x=>x.classList.toggle("on",x===tsw));return}
-   const bl=e.target.closest("[data-bill]");if(bl){const md=bl.dataset.bill,w=bl.closest(".plans4");w.querySelectorAll("[data-bill]").forEach(x=>x.classList.toggle("on",x===bl));w.querySelectorAll(".price b,.price s,.price small,.sv").forEach(el=>{const v=el.dataset[md];el.textContent=v;if(el.tagName==="S")el.style.display=v?"":"none"});w.querySelectorAll("[data-startplan]").forEach(x=>x.dataset.startplan=md)}
+   const bl=e.target.closest("[data-bill]");if(bl){const md=bl.dataset.bill,w=bl.closest(".plans4");w.querySelectorAll("[data-bill]").forEach(x=>x.classList.toggle("on",x===bl));w.querySelectorAll(".price b,.price s,.price small,.sv").forEach(el=>{const v=el.dataset[md];el.textContent=v;if(el.tagName==="S")el.style.display=v?"":"none"});planSum(w)}
+   const pc=e.target.closest(".plan[data-pick]");if(pc){const w=pc.closest(".plans4");w.querySelectorAll(".plan[data-pick]").forEach(x=>{x.classList.toggle("sel",x===pc);x.querySelector(".pk-r").setAttribute("aria-pressed",String(x===pc))});planSum(w);return}
   });
   mjCursor()}
  const root=document.querySelector(".try4 .iph");
