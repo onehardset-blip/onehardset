@@ -1852,6 +1852,15 @@ html body .ch.ch.ch[data-k="problem"] .pv-c .pv-n{align-self:start;margin:0}
 html body .ch.ch.ch[data-k="problem"] .pv-c.old .pv-pdf{display:flex!important;flex-direction:column;gap:8px;width:100%!important;height:0!important;min-height:100%!important;aspect-ratio:auto!important;margin:0;transform:none}
 html body .ch.ch.ch[data-k="problem"] .pv-c.old .pv-pdf .pv-pg{flex:1 1 0;min-height:0;width:100%!important;height:0!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:left top!important}
 }
+/* phones: only the tables, no white page around them, tilted and floating (the crop is x 33-560, y 19-324 of the 900x436 page) */
+@media(max-width:899px){
+html body .ch.ch.ch[data-k="problem"] .pv-c.old .pv-pdf{display:flex!important;flex-direction:column;justify-content:space-evenly;direction:ltr;overflow:visible!important;background:none!important;box-shadow:none!important}
+html body .ch.ch.ch[data-k="problem"] .pv-c.old .pv-pdf .pv-pg{flex:none;align-self:flex-start;width:170.8%!important;max-width:none!important;height:auto!important;aspect-ratio:900/436!important;margin:-3.6% 0 -21.3% -6.3%;background:none;border-radius:0;box-shadow:none;clip-path:inset(4.36% 37.8% 25.7% 3.67% round 5px);transform-origin:32.9% 39.3%;rotate:5deg;animation:pvTb 5s ease-in-out infinite}
+html body .ch.ch.ch[data-k="problem"] .pv-c.old .pv-pdf .pv-pg:nth-of-type(3){rotate:-5deg;animation-delay:-1.7s}
+html body .ch.ch.ch[data-k="problem"] .pv-c.old .pv-pdf .pv-pg:nth-of-type(4){animation-delay:-3.3s}
+}
+@keyframes pvTb{50%{translate:0 -8px}}
+@media(prefers-reduced-motion:reduce){html body .ch.ch.ch[data-k="problem"] .pv-c.old .pv-pdf .pv-pg{animation:none}}
 /* phones: the try-it phone is the same size as the coach phone above it */
 @media(max-width:899px){html body .ch.ch[data-k="try"] .tr4-p .iph{height:min(512px,-104px + 80svh)!important}}
 /* plans: pick a card, then one start button, like a checkout */
