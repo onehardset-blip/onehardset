@@ -4903,7 +4903,7 @@ async function coachHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r
  i.getAnimations().forEach(a=>a.cancel())}
 /* comparison phone: a whole walk through a workout. Switch between the three options, log every set
    (weight, reps, effort, done), use the rest timer, move to the next exercise, then start again */
-const LOG_TOUR=[["swap",1],["swap",2],["swap",0],...[0,1,2].flatMap(k=>{const r='.pg.on .srow[data-s="0|'+k+'"] ';return[["tap",r+'[data-step^="w|1"]'],["tap",r+'[data-step^="r|-1"]'],["rpe",r+"select",["8","8.5","9"][k]],["tap",r+"[data-ck]"],["tap",".timer [data-p15]",900],["tap",".timer [data-skip]"]]}),["next"],["reset"]];
+const LOG_TOUR=[["swap",1],["swap",2],["swap",0],...[0,1,2].flatMap(k=>{const r='.pg.on .srow[data-s="0|'+k+'"] ';return[["tap",r+'[data-step^="w|1"]'],["tap",r+'[data-step^="r|1"]'],["rpe",r+"select",["8","8.5","9"][k]],["tap",r+"[data-ck]"],["tap",".timer [data-p15]",900],["tap",".timer [data-skip]"]].map(x=>[x[0],x[1],x[2],k>0])}),["next"],["reset"]];
 async function logHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r=>setTimeout(r,ms)),off=()=>el.classList.contains("used")||el.__touched||el.__picked;let at="translate(0px,0px) scale(1)",k=0,seen=null;
  const move=async(to,ms)=>{const a=i.animate([{transform:at},{transform:to}],{duration:ms,easing:"cubic-bezier(.5,0,.2,1)",fill:"forwards"});at=to;await a.finished.catch(()=>{})};
  const on="0 0 0 3px #fff, 0 0 18px 6px rgba(255,255,255,.55)",no="0 0 0 0 rgba(255,255,255,0)";
@@ -4913,22 +4913,23 @@ async function logHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r=>
   if(!fr||!fr.classList.contains("on")||r.bottom<innerHeight*.35||r.top>innerHeight*.65)continue;
   try{const w=fr.contentWindow,one=s=>[...w.document.querySelectorAll(s)].find(x=>x.getClientRects().length);
    if(fr!==seen){seen=fr;k=LOG_TOUR.length-1}
-   const[act,sel,arg]=LOG_TOUR[k%LOG_TOUR.length];k++;
+   const[act,sel,arg,quick]=LOG_TOUR[k%LOG_TOUR.length],t=ms=>quick?Math.round(ms*.4):ms;k++;
    if(act==="reset"){w.frameGo("log");await sl(1300);continue}
-   const scroll=async(x,y,ms=500)=>{const to=Math.max(0,x.getBoundingClientRect().top+w.scrollY-y);if(Math.abs(to-w.scrollY)>8){w.scrollTo({top:to,behavior:"smooth"});await sl(ms)}};
-   const press=async t=>{const q=t.getBoundingClientRect(),f=fr.getBoundingClientRect(),s=f.width/fr.offsetWidth,p=n.getBoundingClientRect();
+   const scroll=async(x,y,ms=t(500))=>{const to=Math.max(0,x.getBoundingClientRect().top+w.scrollY-y);if(Math.abs(to-w.scrollY)>8){w.scrollTo({top:to,behavior:"smooth"});await sl(ms)}};
+   const press=async b=>{const q=b.getBoundingClientRect(),f=fr.getBoundingClientRect(),s=f.width/fr.offsetWidth,p=n.getBoundingClientRect();
     const to=`translate(${Math.round(f.left+(q.left+q.width/2)*s+2-(p.left+i.offsetLeft+i.offsetWidth/2))}px,${Math.round(f.top+(q.top+q.height/2)*s+11-(p.top+i.offsetTop+i.offsetHeight/2))}px)`;
-    await move(to+" scale(1)",520);if(off())return false;glow(t,700);await move(to+" scale(.74)",140);if(off())return false;return to};
+    await move(to+" scale(1)",t(520));if(off())return false;glow(b,t(700));await move(to+" scale(.74)",t(140));if(off())return false;return to};
    const name=async()=>{const x=one(".pg.on .xt");if(!x)return;await scroll(x,330);x.style.borderRadius="14px";x.style.padding="10px";glow(x,1500);glow(x.previousElementSibling,1500);await sl(1500)};
-   if(act==="next"){const t=one("#plnext");if(!t)continue;const to=await press(t);if(!to)break;w.__tour=1;t.click();w.__tour=0;await move(to+" scale(1)",160);await sl(700);await name();await sl(600);continue}
+   if(act==="next"){const nx=one("#plnext");if(!nx)continue;const to=await press(nx);if(!to)break;w.__tour=1;nx.click();w.__tour=0;await move(to+" scale(1)",160);await sl(700);await name();await sl(600);continue}
    const target=act==="swap"?[...w.document.querySelectorAll(".pg.on [data-swap]")][sel]:one(sel);
    if(!target)continue;
+   if(sel&&String(sel).includes('"r|1"')){const x=target.closest(".srow").querySelector('[data-f="r"]');if(!x.value)x.placeholder="10"}
    if(act==="swap")await scroll(target,520);else if(!sel.startsWith(".timer"))await scroll(target.closest(".srow"),230);
    const to=await press(target);if(!to)break;
    if(act==="rpe"){target.value=arg;target.dispatchEvent(new w.Event("input"))}
    else{const y=w.scrollY;target.click();if(act==="swap")w.scrollTo(0,y)}
-   await move(to+" scale(1)",160);
-   if(act==="swap")await name();else await sl(typeof arg==="number"?arg:sel.startsWith(".timer")?400:320)}catch(e){}}
+   await move(to+" scale(1)",t(160));
+   if(act==="swap")await name();else await sl(t(typeof arg==="number"?arg:sel.startsWith(".timer")?400:320))}catch(e){}}
  i.getAnimations().forEach(a=>a.cancel())}
 /* phones: every live phone gets the tapping hand beside it */
 function tapHints(){if(!matchMedia("(max-width:899px)").matches)return;const T=(a,e)=>isAr()?a:e;
