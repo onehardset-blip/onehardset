@@ -1911,6 +1911,8 @@ html body .srow.srow select:has(option[value=""]:checked){color:var(--faint);fon
 /* compare phone: a shorter video so the set rows show */
 html.fr-log body .wa-f,html.fr-log body #cx-f{display:none!important}
 /* body scrolls inside the frame, so the sticky next-exercise bar is pinned by hand */
+/* room under the history, so its + can be scrolled up clear of the bottom buttons */
+html.fr-coach body .pg .more2{margin-bottom:460px}
 html.fr-coach body .pl-nav,html.fr-log body .pl-nav{position:fixed!important;left:16px;right:16px;bottom:14px;margin:0!important;z-index:30}
 /* Al-Ghoul demo: plays by itself until "try it yourself" */
 .gh-try{display:none}
@@ -4861,7 +4863,7 @@ async function demoHand(el,n,steps=DEMO){const i=n.querySelector("i"),sl=ms=>new
  i.getAnimations().forEach(a=>a.cancel())}
 /* coach phone: start on an option the coach has never seen, switch to the main exercise so the
    suggestion appears, then open the past weeks. [what to do, selector, which one, distance from the top] */
-const NOTE=".pg.on .note",HIST=".pg.on .more2",COACH=[["read",NOTE],["tap",SW,0],["read",NOTE],["swipe",HIST+" summary",0,330],["tap",HIST+" .toggle-ico"],["read",HIST+" .fld",0,150],["shut",HIST],["tap",SW,2]];
+const NOTE=".pg.on .note",HIST=".pg.on .more2",COACH=[["read",NOTE],["tap",SW,0],["read",NOTE],["swipe",HIST+" summary",0,300],["tap",HIST+" .toggle-ico"],["read",HIST+" .fld",0,150],["shut",HIST],["tap",SW,2]];
 async function coachHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r=>setTimeout(r,ms)),off=()=>el.classList.contains("used")||el.__touched;let at="translate(0px,0px) scale(1)",k=0,seen=null;
  const move=async(to,ms)=>{const a=i.animate([{transform:at},{transform:to}],{duration:ms,easing:"cubic-bezier(.5,0,.2,1)",fill:"forwards"});at=to;await a.finished.catch(()=>{})};
  while(el.isConnected&&!off()){await sl(400);
@@ -4876,7 +4878,7 @@ async function coachHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r
    const t=all(sel)[nth||0];if(!t)continue;
    /* a finger swipe up the screen while the page scrolls down */
    if(act==="swipe"){const f=fr.getBoundingClientRect(),p=n.getBoundingClientRect(),at2=y2=>`translate(${Math.round(f.left+f.width/2-(p.left+i.offsetLeft+i.offsetWidth/2))}px,${Math.round(f.top+f.height*y2-(p.top+i.offsetTop+i.offsetHeight/2))}px) scale(1)`;
-    await move(at2(.72),700);if(off())break;w.scrollTo({top:Math.max(0,t.getBoundingClientRect().top+w.scrollY-y),behavior:"smooth"});await move(at2(.34),1100);await sl(400);continue}
+    await move(at2(.72),700);if(off())break;w.scrollTo({top:Math.max(0,t.getBoundingClientRect().top+w.scrollY-y),behavior:"smooth"});await move(at2(.34),1100);await sl(1100);continue}
    const sw=all(SW)[0],anchor=sel===NOTE||sel===SW?sw:y!=null?t:null;
    if(anchor){const to=Math.max(0,anchor.getBoundingClientRect().top+w.scrollY-(y!=null?y:190));if(Math.abs(to-w.scrollY)>8){w.scrollTo({top:to,behavior:"smooth"});await sl(800)}}
    const q=t.getBoundingClientRect(),f=fr.getBoundingClientRect(),s=f.width/fr.offsetWidth,p=n.getBoundingClientRect();
@@ -4884,7 +4886,7 @@ async function coachHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r
    const px=q.left+q.width/2,py=act==="read"?Math.min(q.bottom+30,w.innerHeight-110):q.top+q.height/2;
    const to=`translate(${Math.round(f.left+px*s+3-(p.left+i.offsetLeft+i.offsetWidth/2))}px,${Math.round(f.top+py*s+8-(p.top+i.offsetTop+i.offsetHeight/2))}px)`;
    await move(to+" scale(1)",800);if(off())break;
-   if(act==="tap"){await move(to+" scale(.74)",160);if(off())break;const at0=w.scrollY;t.click();/* choosing an option redraws the page: stay where we were */w.scrollTo(0,at0);await move(to+" scale(1)",200);w.scrollTo(0,at0);await sl(500)}
+   if(act==="tap"){if(sel!==SW){await sl(500);t.animate([{boxShadow:"0 0 0 0 rgba(255,255,255,0)",borderRadius:"50%"},{boxShadow:"0 0 0 4px #fff, 0 0 18px 8px rgba(255,255,255,.6)",borderRadius:"50%",offset:.4},{boxShadow:"0 0 0 14px rgba(255,255,255,0)",borderRadius:"50%"}],{duration:900})}await move(to+" scale(.74)",160);if(off())break;const at0=w.scrollY;t.click();/* choosing an option redraws the page: stay where we were */w.scrollTo(0,at0);await move(to+" scale(1)",200);w.scrollTo(0,at0);await sl(500)}
    else if(act==="read"){if(sel!==NOTE){t.style.borderRadius="14px";t.style.padding="10px"}const on="0 0 0 2px #fff, 0 0 20px 5px rgba(255,255,255,.5)",no="0 0 0 0 rgba(255,255,255,0)";
     t.animate([{boxShadow:no,offset:0},{boxShadow:on,offset:.12},{boxShadow:on,offset:.88},{boxShadow:no,offset:1}],{duration:3600});await sl(3600)}
    else await sl(1800)}catch(e){}}
