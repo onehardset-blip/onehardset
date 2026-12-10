@@ -1721,13 +1721,17 @@ html body .ch .iph.used .tr4-hint{opacity:0}
 /* keep clear of the floating chips and the old PDF beside these two phones */
 html body .ch[data-k="coach"] .iph .tr4-hint{top:57%}
 html body .ch[data-k="problem"] .iph .tr4-hint{top:66%}
-.tr4-hint b{padding:3px 8px;border-radius:10px;background:rgba(12,10,10,.86)}
+.tr4-hint b{text-shadow:0 1px 3px #000,0 0 8px #000}
 /* Al-Ghoul: the hand waits beside the phone with a line, then goes and presses Try it yourself */
 html body .ch .iph.gh .tr4-hint{top:20%}
 html body .ch .iph.gh:not(.auto) .tr4-hint{opacity:0}
 html body .ch .iph.gh .tr4-hint i{animation:tr4go 4s cubic-bezier(.5,0,.2,1) infinite!important}
 html body .ch .iph.gh .tr4-hint i::before{display:none}
-html body .ch .iph.gh .tr4-hint b{white-space:nowrap;font-size:11.5px;padding:4px 5px}
+html body .ch .iph.gh .tr4-hint b{white-space:nowrap;font-size:11.5px}
+/* the button lights up as the finger lands on it */
+html body .ch .iph .tr4-hint s{display:none}
+html body .ch .iph.gh .tr4-hint s{display:block;position:absolute;left:var(--bx,0);top:var(--by,0);width:var(--bw,0);height:var(--bh,0);border-radius:99px;opacity:0;animation:tr4btn 4s ease-out infinite}
+@keyframes tr4btn{0%,40%{opacity:0;box-shadow:0 0 0 0 #fff}46%,60%{opacity:1;box-shadow:0 0 0 3px #fff,0 0 18px 6px rgba(255,255,255,.55)}76%,100%{opacity:0;box-shadow:0 0 0 12px rgba(255,255,255,0)}}
 html body .ch .iph.gh .tr4-hint i::after{animation:tr4ringg 4s ease-out infinite}
 @keyframes tr4go{0%,18%{transform:translate(0,0) scale(1)}44%{transform:translate(var(--dx,-80px),var(--dy,0px)) scale(1.06) rotate(-14deg)}50%,60%{transform:translate(var(--dx,-80px),var(--dy,0px)) scale(.78) rotate(-14deg)}68%{transform:translate(var(--dx,-80px),var(--dy,0px)) scale(1) rotate(-14deg)}90%,100%{transform:translate(0,0) scale(1)}}
 @keyframes tr4ringg{0%,49%{opacity:0;transform:scale(.7)}51%{opacity:1;transform:scale(.9)}72%,100%{opacity:0;transform:scale(2.2)}}
@@ -4801,8 +4805,8 @@ function tapHints(){if(!matchMedia("(max-width:899px)").matches)return;const T=(
  document.querySelectorAll(".ch .iph").forEach(el=>{if(el.querySelector(":scope>.tr4-hint"))return;el.insertAdjacentHTML("beforeend",`<span class="tr4-hint" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5V4.8a1.6 1.6 0 0 1 3.2 0V10l5.2 1.1a2 2 0 0 1 1.5 2.3l-.9 5.1a3 3 0 0 1-3 2.500h-3.4a3 3 0 0 1-2.4-1.200l-3.5-4.700a1.6 1.6 0 0 1 2.4-2.100z"/></svg></i><b>${T("تحكّم<br>بالجوال","Tap the<br>phone")}</b></span>`);
   el.addEventListener("pointerdown",()=>el.classList.add("used"));
   /* beside the phone on whichever side has more room; the hand always reaches inward */
-  const n=el.lastElementChild,aim=()=>{const b=el.querySelector(".gh-try"),i=n.querySelector("i");if(!b)return;const q=b.getBoundingClientRect(),p=n.getBoundingClientRect();if(!q.width||!p.width)return;n.style.setProperty("--dx",Math.round(q.left+q.width*.62-(p.left+i.offsetLeft+i.offsetWidth/2))+"px");n.style.setProperty("--dy",Math.round(q.top+q.height*.8-(p.top+i.offsetTop+i.offsetHeight/2))+"px")};
-  if(el.classList.contains("gh")){n.querySelector("b").innerHTML=T("اضغط وتحكّم<br>بنفسك","Tap and<br>take over");n.addEventListener("animationiteration",aim);n.addEventListener("animationstart",aim)}
+  const n=el.lastElementChild,aim=()=>{const b=el.querySelector(".gh-try"),i=n.querySelector("i");if(!b)return;const q=b.getBoundingClientRect(),p=n.getBoundingClientRect();if(!q.width||!p.width)return;const set=(k,v)=>n.style.setProperty(k,Math.round(v)+"px");/* the fingertip sits a little up and left of the circle's centre */set("--dx",q.left+q.width/2+3-(p.left+i.offsetLeft+i.offsetWidth/2));set("--dy",q.top+q.height/2+8-(p.top+i.offsetTop+i.offsetHeight/2));set("--bx",q.left-p.left);set("--by",q.top-p.top);set("--bw",q.width);set("--bh",q.height)};
+  if(el.classList.contains("gh")){n.insertAdjacentHTML("beforeend","<s></s>");n.querySelector("b").innerHTML=T("اضغط وتحكّم<br>بنفسك","Tap and<br>take over");n.addEventListener("animationiteration",aim);n.addEventListener("animationstart",aim)}
   const place=()=>{const r=el.getBoundingClientRect();if(!r.width)return;const R=innerWidth-r.right,L=r.left,left=L>R+8;n.classList.toggle("lft",left);const o=-Math.max(0,Math.min(86,(left?L:R)-4))+"px";n.style.left=left?o:"auto";n.style.right=left?"auto":o};place();setTimeout(place,1500)})}
 function iphInit(){clearInterval(window.__iphiv);ghInit();tapHints();if(!document.querySelector(".iph:not(.gh)"))return;const go=()=>{clearInterval(window.__iphiv);iphScan();window.__iphiv=setInterval(iphScan,600)};
  if(iphLite()&&scrollY<innerHeight/2){const first=()=>{if(scrollY<innerHeight/2)return;removeEventListener("scroll",first,true);go();warmUp()};addEventListener("scroll",first,{capture:true,passive:true})}else{go();setTimeout(warmUp,1500)}}
