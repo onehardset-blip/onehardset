@@ -1851,6 +1851,9 @@ html body .ring-r .ring-t .dk-n:not(.on){display:none}
 /* exercise numbers (sets, RPE, rest, warm-up): label and value share the centre of their box */
 html body .px.px>div{text-align:center;align-items:center;justify-items:center}
 html body .px.px>div>small,html body .px.px>div>b{display:block;width:100%;text-align:center}
+/* RPE looks like the weight and reps steppers: a grey box, value in the middle, a plus on the left that opens the list */
+html body .srow.srow select{height:46px;border:0;border-radius:14px;background-color:var(--bg-2);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 2v12M2 8h12' stroke='%238d8888' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:14px 14px;background-position:14px 50%;padding:0 34px;text-align:center;text-align-last:center;font-size:17px;font-weight:600;color:var(--ink)}
+html body .srow.srow select:has(option[value=""]:checked){color:var(--faint);font-weight:400}
 /* phones: the try-it text comes first, the phone under it */
 @media(max-width:899px){html body .ch.ch.ch[data-k="try"] .tr4{display:flex!important;flex-direction:column!important}html body .ch.ch.ch[data-k="try"] .tr4>.tr4-t{order:1!important}html body .ch.ch.ch[data-k="try"] .tr4>.tr4-p{order:2!important}}
 .iph-img{position:absolute;top:50px;left:0;width:393px;height:calc(100% - 50px);object-fit:cover;object-position:top;display:block}
@@ -5311,7 +5314,7 @@ function exCard(ex,i,n){const A=S.active;const st=A.ex[i];const id=st.id;const r
   return`<div class="srow ${s.done?"done":""}" data-s="${i}|${k}"><span class="sn num">${k+1}</span>
   <div class="stp" dir="ltr"><button data-step="w|-1|${stp}" aria-label="−${stp} ${uL}" tabindex="-1">−</button><input id="w-${i}-${k}" inputmode="decimal" class="num" value="${s.w}" placeholder="${tw!=null?tw:uL}" data-f="w" aria-label="${t("set")} ${k+1} · ${uL}"><button data-step="w|1|${stp}" aria-label="+${stp} ${uL}" tabindex="-1">+</button></div>
   <div class="stp" dir="ltr"><button data-step="r|-1|1" aria-label="−1 ${t("reps")}" tabindex="-1">−</button><input id="r-${i}-${k}" inputmode="numeric" class="num" value="${s.r}" placeholder="${typeof tg.r==="number"?tg.r:""}" data-f="r" aria-label="${t("set")} ${k+1} · ${t("reps")}"><button data-step="r|1|1" aria-label="+1 ${t("reps")}" tabindex="-1">+</button></div>
-  <select id="p-${i}-${k}" data-f="rpe" class="num" aria-label="${t("set")} ${k+1} · RPE"><option value="">RPE</option>${[6,7,7.5,8,8.5,9,9.5,10].map(v=>`<option value="${v}" ${String(s.rpe)===String(v)?"selected":""}>${v}${v===10?" · "+ck("rpe_f"):""}</option>`).join("")}</select>
+  <select id="p-${i}-${k}" data-f="rpe" class="num" aria-label="${t("set")} ${k+1} · RPE"><option value="">RPE</option>${[6,7,7.5,8,8.5,9,9.5,10].map(v=>`<option value="${v}" ${String(s.rpe)===String(v)?"selected":""}>RPE ${v}${v===10?" · "+ck("rpe_f"):""}</option>`).join("")}</select>
   <button class="ck" data-ck="${i}|${k}" aria-pressed="${s.done}" aria-label="${t("set")} ${k+1} · ${t("done")}">${IC.check}</button>
   ${smartOK()?`<button class="fill" data-fill="${i}|${k}">${t("target")}: <b class="num">${tgs}</b> · ${T("اضغط للتعبئة","tap to fill")}</button>`:""}</div>`}).join("")}</div>
  <details class="more2"><summary>${T("السجل وشرح RPE","History & RPE guide")}<span class="toggle-ico">+</span></summary><div>${histBox(id,ex)}<div class="fld"><span class="lbl">${ck("rpe_t")}</span><div class="rpe-l"><span>${ck("rpe10")}</span><span>${ck("rpe9")}</span><span>${ck("rpe8")}</span><span>${ck("rpe7")}</span></div></div></div></details>`}
