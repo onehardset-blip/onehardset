@@ -3939,7 +3939,7 @@ function topbar(){const ar=isAr();return`<header class="tb4" id="tb4"><div class
 function dots(){return`<nav class="dots" aria-label="${T("الفصول","Chapters")}">${CH().map(([k,l],i)=>`<button data-ch="${i}" class="${i===0?"on":""}" aria-label="${l}"><i></i><span>${l}</span></button>`).join("")}</nav>
  <div class="hint4" id="hint4"><span>${T("مرّر للأسفل","Scroll")}</span><i></i></div>`}
 
-function sHook(){const ar=isAr();return`<section class="ch dk" data-k="hook" data-tr="zoom"><div class="ch-bg hv"><video src="${matchMedia("(max-width:700px)").matches?"vid/hero-mobile.mp4":"vid/bcd53dedb0c9555a56c0b3fabcc4056f.mp4"}" poster="${IMG("hero_poster")}" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="${T("مدرب ONEHARDSET داخل الجيم","ONEHARDSET coach in the gym")}"></video></div><div class="ch-sh hook-sh"></div>
+function sHook(){const ar=isAr();return`<section class="ch dk" data-k="hook" data-tr="zoom"><div class="ch-bg hv"><video src="${matchMedia("(max-width:700px)").matches?"vid/hero-mobile-s.mp4":"vid/bcd53dedb0c9555a56c0b3fabcc4056f.mp4"}" poster="${IMG("hero_poster")}" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="${T("مدرب ONEHARDSET داخل الجيم","ONEHARDSET coach in the gym")}"></video></div><div class="ch-sh hook-sh"></div>
  <div class="ch-in hook"><p class="eyebrow" data-a="up"><span class="dot"></span>ONEHARDSET COACH · ${T("منصة التدريب","Training platform")}</p>
  <h1 class="mega" data-a="mask">${words(ar?"لا تتمرن<br>!بالتخمين.":"Stop training<br>!on guesswork.")}</h1>
  <p class="lead4" data-a="up">${T("الغول يتذكر أوزانك وعدّاتك في كل تمرين، ويقترح وزن جلستك الجاية: يرفعه لو أنجزت كل التكرارات، وينزّله لو تعثّرت، بناءً على أسبوعك اللي فات وتمرينك السابق.","Al-Ghoul remembers your weights and reps for every exercise, and suggests your next session's load: up when you hit every rep, down when you struggled, based on last week and your last workout.")}</p><div class="hk-m" data-a="up"><span>${T("يتذكر أوزانك","Remembers your loads")}</span><span>${T("يقرأ عدّاتك","Reads your reps")}</span><span>${T("يقترح وزن الجلسة الجاية","Sets next session")}</span></div>
@@ -4432,14 +4432,21 @@ function iphMount(el){const fr=document.createElement("iframe");fr.title="ONEHAR
 /* desktop runs the phones near the screen; phones and tablets run only the one the visitor is looking at */
 function iphScan(){const vh=innerHeight,all=[...document.querySelectorAll(".iph")].map(el=>{const c=el.closest(".ch"),r=el.getBoundingClientRect(),cs=c&&getComputedStyle(c),shown=r.width>0&&!(cs&&(cs.visibility==="hidden"||+cs.opacity<.05));
   return{el,lite:el.classList.contains("lite"),near:shown&&r.bottom>-vh*.5&&r.top<vh*1.5,see:shown?Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0))/Math.min(r.height,vh):0}});
- let best=null;all.forEach(o=>{if(o.lite&&o.see>.45&&(!best||o.see>best.see))best=o});
+ let best=null;all.forEach(o=>{if(o.lite&&o.see>.2&&(!best||o.see>best.see))best=o});
+ if(best){best.el.__used=Date.now()}
+ const keep=all.filter(o=>o.lite&&o.el.__used&&o.el.querySelector("iframe")).sort((a,b)=>b.el.__used-a.el.__used).slice(0,best&&!best.el.querySelector("iframe")?1:2).map(o=>o.el);
  all.forEach(o=>{const el=o.el;let fr=el.querySelector("iframe");if(o.near)iphFit(el);
   if(o.lite){const m=el.querySelector(".iph-img"),w=iphShot(el.__want||el.dataset.frame);if(m.getAttribute("src")!==w){m.src=w}
-   if(o===best){if(!fr)iphMount(el)}else if(fr&&(best||!o.see))fr.remove();return}
+   if(o===best){if(!fr)iphMount(el)}else if(fr&&!keep.includes(el))fr.remove();return}
   if(o.near){if(!fr)iphMount(el)}else if(fr&&!el.__touched)fr.remove()})}
 function iphGo(el,screen){if(!el)return;el.__want=screen;if(el.classList.contains("lite"))el.querySelector(".iph-img").src=iphShot(screen);const fr=el.querySelector("iframe");if(fr&&fr.classList.contains("on"))try{fr.contentWindow.frameGo(screen)}catch(e){}}
 function iphInit(){clearInterval(window.__iphiv);if(!document.querySelector(".iph"))return;iphScan();window.__iphiv=setInterval(iphScan,600)}
 addEventListener("resize",()=>document.querySelectorAll(".iph").forEach(iphFit));
+/* once the page has settled, fetch the phone pictures and meal photos in the background */
+function warmUp(){if(window.__FRAME||window.__warm||(navigator.connection&&navigator.connection.saveData))return;window.__warm=1;
+ const list=[...document.querySelectorAll(".iph")].map(el=>iphShot(el.dataset.frame)).concat([...document.querySelectorAll("img[data-rk]")].map(i=>i.getAttribute("src")).filter(Boolean));
+ [...new Set(list)].forEach(u=>{const i=new Image();i.decoding="async";i.src=u})}
+addEventListener("load",()=>setTimeout(warmUp,1200));
 /* inside the frame */
 const FR={run:0,t:[]};
 function frameStop(){FR.run++;FR.t.forEach(clearTimeout);FR.t=[]}
