@@ -1771,6 +1771,19 @@ html[dir=rtl] .plan.tier .price{justify-content:flex-end}
 .gh-f input{flex:1;min-width:0;border:0;background:none;outline:0;color:inherit;font:16px inherit;font-family:inherit;padding:0 12px}
 .gh-f button{flex:none;width:42px;height:42px;border:0;border-radius:50%;background:#c9121a;color:#fff;cursor:pointer}
 [dir=rtl] .gh-f button{transform:scaleX(-1)}
+.xp-c{position:absolute;top:50px;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:12px;padding:6px 16px 14px;background:var(--bg);color:var(--ink);font-size:16px;overflow:hidden}
+.xp-h{display:flex;justify-content:space-between;align-items:center}.xp-h b{display:block;font-size:18px}.xp-h small{display:block;font-size:13px;opacity:.55}.xp-h>span{font-size:22px;font-weight:300}
+.xp-s{display:flex;gap:5px}.xp-s i{flex:1;height:5px;border-radius:9px;background:rgba(128,120,120,.3)}.xp-s i:nth-child(7){background:var(--red)}
+.xp-v{position:relative;flex:1;min-height:200px;border-radius:24px;overflow:hidden;background:#2a2626}
+.xp-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.xp-v span{position:absolute;top:14px;left:14px;padding:6px 14px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;font-size:13px}
+.xp-t h4{margin:0;font-size:24px;font-weight:300;line-height:1.4}.xp-t small{display:block;font-size:13px;opacity:.55;direction:ltr;text-align:end}
+.xp-g{display:grid;grid-template-columns:1fr 1fr;border:1px solid rgba(128,120,120,.28);border-radius:18px;overflow:hidden}
+.xp-g>div{padding:10px 16px;border:1px solid rgba(128,120,120,.14)}.xp-g small{display:block;font-size:12px;opacity:.55}.xp-g b{font-size:18px;font-weight:500}
+.xp-chip{align-self:flex-start;padding:7px 15px;border-radius:99px;background:rgba(var(--rgb),.2);color:var(--red);font-size:13px;font-weight:700}
+.xp-o{display:flex;gap:8px}.xp-o button{flex:1;padding:12px 6px;border-radius:99px;border:1px solid rgba(128,120,120,.4);background:none;color:inherit;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.xp-o button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.xp-pin{padding:13px;border:0;border-radius:99px;background:#c9121a;color:#fff;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
 .iph-img{position:absolute;top:50px;left:0;width:393px;height:calc(100% - 50px);object-fit:cover;object-position:top;display:block}
 .iph.lite iframe{pointer-events:auto}
 html.framed,html.framed body{overflow-x:hidden;overscroll-behavior:auto}
@@ -3981,7 +3994,7 @@ function pvHTML(ar){const T=(a,e)=>ar?a:e;
  <div class="pv-pdf" aria-hidden="true"><img loading="lazy" decoding="async" src="a/78252e87ca0c10bc.webp" alt=""><svg class="pv-xx" viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="28" class="xc"/><path d="M20 20L44 44" class="xa"/><path d="M44 20L20 44" class="xb"/></svg></div>
  <ul class="pv-n x"><li>${IC.x}${T("نفس الأرقام لكل الناس","Same numbers for everyone")}</li><li>${IC.x}${T("ما يتذكر ولا يتغير","Remembers nothing")}</li><li>${IC.x}${T("تخمّن متى تزيد","You guess when to add")}</li></ul></figure>
  <figure class="pv-c new"><div class="pv-lb"><b>${T("المنصة","The platform")}</b><small>ONEHARDSET</small></div>
- <div class="pv-fl">${iph("ex")}<svg class="pv-vv" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><path d="M19 33l9 9 17-19"/></svg></div>
+ <div class="pv-fl">${xpPhone()}<svg class="pv-vv" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><path d="M19 33l9 9 17-19"/></svg></div>
  <ul class="pv-n ok"><li>${IC.tick}${T("ابدأ التمرين","Start the workout")}</li><li>${IC.tick}${T("سجّل وزنك وعدّاتك","Log your weight and reps")}</li><li>${IC.tick}${T("حدد شدة المجموعة","Rate the effort")}</li><li>${IC.tick}${T("وزنك الجاي يتحدد لك","Your next load is set")}</li></ul>
  </figure></div>`}
 function sProblem(){const ar=isAr(),T=(a,e)=>ar?a:e;
@@ -4447,13 +4460,33 @@ const iphLite=()=>matchMedia("(max-width:899px),(pointer:coarse)").matches;
 function iphShot(screen){const t=themePref(),th=t==="light"||t==="dark"?t:matchMedia("(prefers-color-scheme:light)").matches?"light":"dark";return"img/app/"+screen.replace(":","-")+"-"+L()+"-"+th+".webp"}
 function iph(screen,touch){const lite=iphLite();return`<div class="iph${touch?" touch":""}${lite?" lite":""}" data-frame="${screen}"><div class="iph-s"><div class="iph-in"><div class="iph-sb"><span>9:41</span><i></i><svg width="66" height="14" viewBox="0 0 66 14" fill="currentColor"><path d="M0 10h3v4H0zM5 7h3v7H5zM10 4h3v10h-3zM15 1h3v13h-3z"/><path d="M32 3c3 0 5 1 7 3l-1.5 1.5C36 6 34 5 32 5s-4 1-5.500 2.500L25 6c2-2 4-3 7-3zm0 5c1.5 0 2.500 .5 3.500 1.500L32 13l-3.500-3.500C29.500 8.500 30.500 8 32 8z"/><rect x="43" y="2" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="45" y="4" width="16" height="6" rx="1.500"/><path d="M64 5h1.500v4H64z" opacity=".5"/></svg></div>${lite?`<img class="iph-img" src="${iphShot(screen)}" alt="" loading="lazy" decoding="async">`:""}</div></div></div>`}
 /* the Ghoul section phone: a still picture of the platform with a small live chat on top, so no app copy boots */
+/* the comparison phone: one exercise screen on its own, so it loads at once and has nowhere else to go */
+const XP=["Cuffed Behind-The-Back Lateral Raise","Cross-Body Cable Y-Raise","DB Lateral Raise"];
+function xpPhone(){const ar=isAr(),T=(a,e)=>ar?a:e,i=DATA.N.findIndex(x=>x[0]===XP[0]),u=VIDEOS[XP[0]],tech=DATA.T[1]?DATA.T[1][ar?1:0]:"";
+ const px=(k,v)=>`<div><small>${k}</small><b class="num" dir="auto">${v}</b></div>`;
+ return iph("ex").replace('class="iph','class="iph gh xp').replace(/<img[^>]*iph-img[^>]*>/,"").replace('<div class="iph-in">',`<div class="iph-in"><div class="xp-c" dir="${ar?"rtl":"ltr"}">
+ <div class="xp-h"><div><b>${T("علوي 1","Upper 1")}</b><small>${T("الأسبوع 1 · المرحلة 1 · البناء","Week 1 · Phase 1 · Build")}</small></div><span class="num" dir="ltr">0:53</span></div>
+ <div class="xp-s">${"<i></i>".repeat(8)}</div>
+ <div class="xp-v"><video muted loop playsinline preload="none" disablepictureinpicture data-mjv="${VPV(u)}" data-poster="${VTH(u)}"></video><span class="num" dir="ltr">1 / 7</span></div>
+ <div class="xp-t"><h4>${esc(ar&&i>=0?DATA.N[i][1]:XP[0])}</h4>${ar?`<small>${XP[0]}</small>`:""}</div>
+ <div class="xp-g">${px(T("مجموعات العمل","Working sets"),"3 × 10-12")}${px("RPE","10")}${px(T("راحة","Rest"),T("1–2 دقيقة","1–2 min"))}${px(T("إحماء","Warm-up"),"1–2")}</div>
+ ${tech?`<span class="xp-chip">${esc(tech)}</span>`:""}
+ <div class="xp-o">${[T("الأساسي","Main"),T("الخيار الأول","Option 1"),T("الخيار الثاني","Option 2")].map((x,k)=>`<button type="button" data-xp="${k}" aria-pressed="${k===0}">${x}</button>`).join("")}</div>
+ <button type="button" class="xp-pin">${T("ثبّت هذا التمرين لي","Pin this exercise for me")}</button></div>`)}
+function xpInit(){document.querySelectorAll(".iph.xp").forEach(el=>{if(el.__gh)return;el.__gh=1;iphFit(el);if(window.ResizeObserver)new ResizeObserver(()=>iphFit(el)).observe(el);
+ const ar=isAr(),T=(a,e)=>ar?a:e,v=el.querySelector("video"),pin=el.querySelector(".xp-pin"),opts=[...el.querySelectorAll("[data-xp]")];let cur=0,pinned=0;
+ const paint=()=>{pin.textContent=pinned===cur&&pin.__on?T("مثبّت لك ✓","Pinned ✓"):T("ثبّت هذا التمرين لي","Pin this exercise for me")};
+ opts.forEach(b=>b.onclick=()=>{cur=+b.dataset.xp;opts.forEach(o=>o.setAttribute("aria-pressed",o===b));
+  const n=XP[cur],i=DATA.N.findIndex(x=>x[0]===n),u=VIDEOS[n];el.querySelector(".xp-t h4").textContent=ar&&i>=0?DATA.N[i][1]:n;const s=el.querySelector(".xp-t small");if(s)s.textContent=n;
+  delete v.dataset.poster;v.poster=VTH(u);v.dataset.mjv=VPV(u);v.src=VPV(u);v.muted=true;v.play().catch(()=>{});paint()});
+ pin.onclick=()=>{pin.__on=true;pinned=cur;paint()}})}
 function ghPhone(){const ar=isAr(),T=(a,e)=>ar?a:e,sc=agentScenes(ar),q=[T("صوّر وجبتي","Photo my meal"),T("مشيت 8000 خطوة","I walked 8000 steps"),T("وش آكل الليلة؟","What do I eat tonight?")];
  return iph("today").replace('class="iph','class="iph gh').replace(/<img[^>]*iph-img[^>]*>/,"").replace('<div class="iph-in">',`<div class="iph-in"><img class="iph-img" loading="lazy" decoding="async" src="${iphShot("today")}" alt="">
  <div class="gh-c" dir="${ar?"rtl":"ltr"}"><div class="gh-h"><i></i><div><b>${T("الغول","Al-Ghoul")}</b><small>${T("تجربة، اضغط أو اكتب","Demo: tap or type")}</small></div></div>
  <div class="gh-m" data-lenis-prevent aria-live="polite"><div class="gh-b a">${T("هلا، أنا الغول. اختر سؤال من تحت أو اكتب لي.","Hi, I am Al-Ghoul. Pick a question below or type.")}</div></div>
  <div class="gh-q">${q.map((x,i)=>`<button type="button" data-gh="${i}">${x}</button>`).join("")}</div>
  <form class="gh-f"><input type="text" maxlength="120" enterkeyhint="send" aria-label="${T("اكتب رسالتك","Type your message")}" placeholder="${T("اكتب رسالتك...","Type a message...")}"><button aria-label="${T("إرسال","Send")}">➤</button></form></div>`)}
-function ghInit(){document.querySelectorAll(".iph.gh").forEach(el=>{if(el.__gh)return;el.__gh=1;iphFit(el);if(window.ResizeObserver)new ResizeObserver(()=>iphFit(el)).observe(el);
+function ghInit(){document.querySelectorAll(".iph.gh:not(.xp)").forEach(el=>{if(el.__gh)return;el.__gh=1;iphFit(el);if(window.ResizeObserver)new ResizeObserver(()=>iphFit(el)).observe(el);
  const ar=isAr(),T=(a,e)=>ar?a:e,sc=agentScenes(ar),box=el.querySelector(".gh-m"),form=el.querySelector(".gh-f"),inp=form.querySelector("input");let busy=false,n=0;
  const add=(cls,html)=>{const d=document.createElement("div");d.className="gh-b "+cls;d.innerHTML=html;box.appendChild(d);box.scrollTop=box.scrollHeight;return d};
  const cta=()=>`${T("هذي تجربة قصيرة. الغول الكامل يعرف أرقامك ويرد على أي سؤال داخل المنصة.","This is a short demo. The full Al-Ghoul knows your numbers and answers anything inside the platform.")}<button type="button" class="gh-go" data-start>${T("ابدأ 14 يوم مجانًا","Start 14 days free")}</button>`;
@@ -4480,7 +4513,7 @@ function iphScan(){const vh=innerHeight,all=[...document.querySelectorAll(".iph:
    if(o===best){if(!fr)iphMount(el)}else if(fr&&!keep.includes(el))fr.remove();return}
   if(o.near){if(!fr)iphMount(el)}else if(fr&&!el.__touched)fr.remove()})}
 function iphGo(el,screen){if(!el)return;el.__want=screen;if(el.classList.contains("lite"))el.querySelector(".iph-img").src=iphShot(screen);const fr=el.querySelector("iframe");if(fr&&fr.classList.contains("on"))try{fr.contentWindow.frameGo(screen)}catch(e){}}
-function iphInit(){clearInterval(window.__iphiv);ghInit();if(!document.querySelector(".iph:not(.gh)"))return;const go=()=>{clearInterval(window.__iphiv);iphScan();window.__iphiv=setInterval(iphScan,600)};
+function iphInit(){clearInterval(window.__iphiv);ghInit();xpInit();if(!document.querySelector(".iph:not(.gh)"))return;const go=()=>{clearInterval(window.__iphiv);iphScan();window.__iphiv=setInterval(iphScan,600)};
  if(iphLite()&&scrollY<innerHeight/2){const first=()=>{if(scrollY<innerHeight/2)return;removeEventListener("scroll",first,true);go();warmUp()};addEventListener("scroll",first,{capture:true,passive:true})}else{go();setTimeout(warmUp,1500)}}
 addEventListener("resize",()=>document.querySelectorAll(".iph").forEach(iphFit));
 /* once the page has settled, fetch the phone pictures and meal photos in the background */
