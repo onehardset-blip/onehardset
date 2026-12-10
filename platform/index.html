@@ -711,12 +711,16 @@ html[dir=rtl] .timer{padding:12px 18px 12px 12px}
 .timer .tp i{display:block;height:100%;background:var(--red);transition:width 1s linear}
 .toast{position:fixed;z-index:160;top:calc(16px + env(safe-area-inset-top,0px));inset-inline:0;margin:auto;width:max-content;max-width:calc(100% - 32px);padding:12px 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;box-shadow:var(--elev-2);animation:tin .3s var(--ease)}
 @keyframes tin{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
-.scrim{position:fixed;inset:0;z-index:95;background:var(--scrim);display:grid;place-items:center;padding:16px;animation:fade .2s}
+.scrim{position:fixed;inset:0;z-index:155;background:var(--scrim);display:grid;place-items:center;padding:16px;animation:fade .2s}
 .sheet{position:relative;width:min(560px,100%);max-height:min(88vh,860px);overflow:auto;background:var(--bg);border-radius:28px;padding:28px;display:grid;gap:18px;box-shadow:var(--elev-2);animation:pop .35s var(--ease)}
 .sheet.wide{width:min(820px,100%)}
 @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
 @media(max-width:560px){.scrim{align-items:end;padding:0}.sheet{border-radius:26px 26px 0 0;max-height:92vh;padding:24px 18px calc(24px + env(safe-area-inset-bottom,0px));animation:up .35s var(--ease)}@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}}
 .sheet .x{position:absolute;top:16px;inset-inline-end:16px}
+.sheet.rcm-sheet{display:block}
+@media(max-width:600px){.rcm-a .btn{flex-basis:100%;white-space:normal}}
+.sheet.rcm-sheet .x{position:sticky;top:0;inset-inline-end:auto;float:inline-end;z-index:5;margin:-12px -12px -34px 0;background:var(--card);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+html[dir=rtl] .sheet.rcm-sheet .x{margin:-12px 0 -34px -12px}
 .sheet h2{font-size:clamp(26px,3.4vw,36px);font-weight:200;margin:0;line-height:1.2;padding-inline-end:44px}
 .player{width:100%;aspect-ratio:16/10;border-radius:18px;background:#191717;object-fit:contain}
 .prs{display:flex;flex-wrap:wrap;gap:6px}
@@ -4242,14 +4246,14 @@ const MLQ=["pro_12","fun_14","pro_47","smo_7_0","fun_10","pro_42","fun_25","pro_
 function mlBuyTxt(id){const p=PACKS.find(x=>x.id===id),ar=isAr();return (ar?"اشترِ ":"Buy ")+pkNm(p)+" · "+(ar?"من ":"from ")+(pkPrice(id,2,false)+pkAdd(id))+" "+t("sar")+(ar?" / سنة":" / yr")}
 const RCPOS=[[0,1,34,.6,-4],[39,2,24,1.2,3],[68,0,32,.8,-3],[0,35,22,1.3,4],[23,24,47,.4,-1],[76,31,24,1.2,-4],[2,63,33,.7,3],[40,69,24,1.1,-2],[68,63,32,.6,-4]];
 const RCX=[[5.6,10.5,10,15,-4],[20,8,15,20,3],[49,10,19,23,-3],[75,8,18,20,4],[4.5,47,10,15,3],[54,38.5,7.5,11,-5],[7,76,7,11,-3],[27,77,16,20,2],[50,77,27,22,-2]];
-function rcExtra(){const used=new Set(["pro_12","fun_14","pro_47","smo_7_0","fun_10","pro_42","fun_25","pro_23","smo_10_0"]),all=[];for(const id in RCP)RCP[id].forEach(r=>{if(r[8]&&!used.has(r[8])&&RIM[r[8]])all.push(r[8])});const step=Math.max(1,Math.floor(all.length/RCX.length));return RCX.map((P,i)=>{const k=all[(i*step+3)%all.length];return k?`<span class="rc-xi" style="left:${P[0]}%;top:${P[1]}%;--w:${P[2]};--hh:${P[3]};--r:${P[4]}deg;--d:${(i*.9).toFixed(1)}s"><img data-rk="${k}" alt=""></span>`:""}).join("")}
+function rcExtra(){const used=new Set(["pro_12","fun_14","pro_47","smo_7_0","fun_10","pro_42","fun_25","pro_23","smo_10_0"]),all=[];for(const id in RCP)RCP[id].forEach(r=>{if(r[8]&&!used.has(r[8])&&RIM[r[8]])all.push(r[8])});const step=Math.max(1,Math.floor(all.length/RCX.length));return RCX.map((P,i)=>{const k=all[(i*step+3)%all.length];return k?`<span class="rc-xi" style="left:${P[0]}%;top:${P[1]}%;--w:${P[2]};--hh:${P[3]};--r:${P[4]}deg;--d:${(i*.9).toFixed(1)}s"><img data-rk="${k}" src="${RIM[k]||""}" loading="lazy" decoding="async" alt=""></span>`:""}).join("")}
 function rcFind(k){for(const id in RCP){const i=RCP[id].findIndex(r=>r[8]===k);if(i>=0)return[id,i,RCP[id][i]]}return null}
 function sRecipes(){const ar=isAr(),T=(a,e)=>ar?a:e,ks=["pro_12","fun_14","pro_47","smo_7_0","fun_10","pro_42","fun_25","pro_23","smo_10_0"];
  return`<section class="ch dk" data-k="recipes" data-tr="up"><div class="ch-in rc"><div class="rc-h"><p class="eyebrow" data-a="up">${T("وصفات التغذية","Nutrition recipes")}</p><h2 class="big4" data-a="mask">${words(ar?"ولا !تاكل !بالتخمين.":"Don't !eat !by !guessing.")}</h2>
  <p class="lead4 m" data-a="up">${T("١٠٥ وصفة بسعراتها وبروتينها، مكوّناتها بالجرام، وطريقة تحضير خطوة بخطوة. اضغط على أي صورة وشوف مكوناتها وسعراتها.","105 recipes with calories and protein, ingredients in grams and step-by-step method. Tap any photo to see its ingredients and calories.")}</p>
  <div class="rc-st" data-a="up"><div><b class="num">105</b><small>${T("وصفة","recipes")}</small></div><div><b class="num">4</b><small>${T("باقات","packs")}</small></div><div><b class="num">100%</b><small>${T("بالجرام","in grams")}</small></div></div>
  <div class="rc-v" data-a="up"><span>${T("ماكروز كاملة","Full macros")}</span><span>${T("كم تحرق منها","Burn-off estimate")}</span><span>${T("تنبيهات الحساسية","Allergen flags")}</span><span>${T("زر إضافة لسعرات اليوم","Add to today's calories")}</span></div></div>
- <div class="rc-c" data-a="up">${ks.map((k,i)=>{const f=rcFind(k),P=RCPOS[i];return`<button class="rc-i" data-rcr="${k}" style="left:${P[0]}%;top:${P[1]}%;width:${P[2]}%;--k:${P[3]};--r:${P[4]}deg;--d:${(i*.7).toFixed(1)}s" aria-label="${f?esc(f[2][0]):""}"><img data-rk="${k}" alt=""><span class="rc-kc"><b class="num">${f?f[2][1]:""}</b> kcal</span></button>`}).join("")}<p class="rc-hint">${T("اضغط على أي صورة","Tap any photo")}</p></div></div><div class="rc-x">${rcExtra()}</div></section>`}
+ <div class="rc-c" data-a="up">${ks.map((k,i)=>{const f=rcFind(k),P=RCPOS[i];return`<button class="rc-i" data-rcr="${k}" style="left:${P[0]}%;top:${P[1]}%;width:${P[2]}%;--k:${P[3]};--r:${P[4]}deg;--d:${(i*.7).toFixed(1)}s" aria-label="${f?esc(f[2][0]):""}"><img data-rk="${k}" src="${RIM[k]||""}" loading="lazy" decoding="async" alt=""><span class="rc-kc"><b class="num">${f?f[2][1]:""}</b> kcal</span></button>`}).join("")}<p class="rc-hint">${T("اضغط على أي صورة","Tap any photo")}</p></div></div><div class="rc-x">${rcExtra()}</div></section>`}
 function rcOpen(k){const f=rcFind(k);if(!f)return;const[id,i,r]=f,ar=isAr(),T=(a,e)=>ar?a:e,p=PACKS.find(x=>x.id===id),nf=x=>Math.round(x).toLocaleString("en");
  modal(`<div class="rcm"><div class="rcm-im"><img src="${RIM[k]||PCOV[id]}" alt=""></div><div class="rcm-b"><p class="eyebrow">${esc(pkNm(p))} · ${T("وصفة","Recipe")}</p><h3 class="h3" style="margin:4px 0 10px">${esc(r[0])}</h3>
  <div class="rcm-m"><div><b class="num">${nf(r[1])}</b><small>kcal</small></div><div><b class="num">${bkNum(r[2])}</b><small>${T("بروتين","Protein")}</small></div><div><b class="num">${bkNum(r[3])}</b><small>${T("كارب","Carbs")}</small></div><div><b class="num">${bkNum(r[4])}</b><small>${T("دهون","Fat")}</small></div></div>
@@ -4265,7 +4269,7 @@ function sMeals(){const ar=isAr(),T=(a,e)=>ar?a:e;
  <div class="ml-cta" data-a="up"><button class="btn btn-ink" data-pk="pro" data-mlbuy>${mlBuyTxt("pro")}</button><button class="btn btn-o" data-mlopen>${T("شوف الوصفة كاملة","Open full recipe")}</button></div>
  <ul class="ml-v" data-a="up"><li>${T("ماكروز كاملة","Full macros")}</li><li>${T("كم تحرق منها","Burn-off estimate")}</li><li>${T("تنبيهات الحساسية","Allergen flags")}</li><li>${T("زر إضافة لسعرات اليوم","Add to today's calories")}</li></ul></div>
  <div class="ml-ph" data-a="mock">${iph("book:pro",1)}</div></div>
- <div class="ml-mq" aria-hidden="true"><div class="ml-tr">${[0,1].map(()=>MLQ.map(k=>`<img data-rk="${k}" alt="">`).join("")).join("")}</div></div></section>`}
+ <div class="ml-mq" aria-hidden="true"><div class="ml-tr">${[0,1].map(()=>MLQ.map(k=>`<img data-rk="${k}" src="${RIM[k]||""}" loading="lazy" decoding="async" alt="">`).join("")).join("")}</div></div></section>`}
 function mlRender(){const ar=isAr(),T=(a,e)=>ar?a:e,id=ML.id,i=pkSamp(id),r=RCP[id][i],q=ML.q;
  document.querySelectorAll(".ml-in").forEach(el=>{const nf=x=>Math.round(x).toLocaleString("en"),tg=dkTargets(),base=1640,k=r[1]*q,cur=base+ML.add,al=ALG.filter(a=>bkAlg(r[6]).includes(a[0]));
   el.innerHTML=`<div class="mlp-top"><b>${esc(pkNm(PACKS.find(x=>x.id===id)))}</b><span class="chip rs">${T("عينة","Sample")}</span></div>
