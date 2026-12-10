@@ -1833,7 +1833,7 @@ html[dir=rtl] .plan.tier .price{justify-content:flex-end}
 /* closed: the platform and the agent button; open: a chat sheet with room above it for notifications */
 /* a white frame as each reminder lands, so the eye goes to it */
 .iph.gh .gh-nt.in{animation:ghnt 2.6s ease .25s}
-@keyframes ghnt{0%{box-shadow:0 0 0 0 rgba(255,255,255,0)}14%,38%{box-shadow:0 0 0 3px #fff,0 0 24px 8px rgba(255,255,255,.6)}52%{box-shadow:0 0 0 2px rgba(255,255,255,.7),0 0 10px 3px rgba(255,255,255,.3)}66%,80%{box-shadow:0 0 0 3px #fff,0 0 24px 8px rgba(255,255,255,.6)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+@keyframes ghnt{0%{box-shadow:0 0 0 0 rgba(255,255,255,0)}14%,38%{box-shadow:0 0 0 1.5px #fff,0 0 12px 3px rgba(255,255,255,.45)}52%{box-shadow:0 0 0 1px rgba(255,255,255,.7),0 0 6px 1px rgba(255,255,255,.25)}66%,80%{box-shadow:0 0 0 1.5px #fff,0 0 12px 3px rgba(255,255,255,.45)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
 .gh-c{top:218px!important;transform-origin:0 100%;transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1)}
 .iph.gh:not(.open) .gh-c{opacity:0;transform:scale(.12);pointer-events:none}
 .iph.gh:not(.open) .iph-img,.iph.gh:not(.open) iframe{filter:brightness(.85)}
@@ -4897,7 +4897,7 @@ async function coachHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r
    const to=`translate(${Math.round(f.left+px*s+2-(p.left+i.offsetLeft+i.offsetWidth/2))}px,${Math.round(f.top+py*s+11-(p.top+i.offsetTop+i.offsetHeight/2))}px)`;
    const mv=move(to+" scale(1)",sel===HIST+" .toggle-ico"?120:fast?350:800);if(act!=="read")await mv;if(off())break;
    if(act==="tap"){tapRing(w,t,450);await move(to+" scale(.74)",160);if(off())break;const at0=w.scrollY;t.click();/* choosing an option redraws the page: stay where we were */w.scrollTo(0,at0);const up=move(to+" scale(1)",200);w.scrollTo(0,at0);if(sel!==SW)await up;}
-   else if(act==="read"){if(sel!==NOTE){t.style.borderRadius="14px";t.style.padding="10px"}const on="0 0 0 2px #fff, 0 0 20px 5px rgba(255,255,255,.5)",no="0 0 0 0 rgba(255,255,255,0)";
+   else if(act==="read"){if(sel!==NOTE){t.style.borderRadius="14px";t.style.padding="10px"}const on="0 0 0 1.5px #fff, 0 0 10px 2px rgba(255,255,255,.4)",no="0 0 0 0 rgba(255,255,255,0)";
     const ms=sel===NAME?2200:3600;(sel===NAME?[t,t.previousElementSibling]:[t]).forEach(x=>x&&x.animate([{boxShadow:no,offset:0},{boxShadow:on,offset:.12},{boxShadow:on,offset:.88},{boxShadow:no,offset:1}],{duration:ms}));await sl(ms)}
    else await sl(1800)}catch(e){}}
  i.getAnimations().forEach(a=>a.cancel())}
@@ -4909,13 +4909,13 @@ function tapRing(w,x,ms=420){const q=x.getBoundingClientRect(),r=w.document.crea
  r.style.cssText="position:"+(fixed?"fixed":"absolute")+";margin:0;pointer-events:none;z-index:2147482000;left:0;top:0;width:"+q.width+"px;height:"+q.height+"px;border-radius:"+(parseFloat(rad)?rad:"12px");w.document.body.appendChild(r);
  {const o=r.getBoundingClientRect();r.style.left=q.left-o.left+"px";r.style.top=q.top-o.top+"px"}
  const sh=(a,b,c,d)=>"0 0 0 "+a+"px rgba(255,255,255,"+b+"), 0 0 "+c+"px "+(c/3)+"px rgba(255,255,255,"+d+")";
- r.animate([{boxShadow:sh(0,0,0,0)},{boxShadow:sh(3,1,12,.5),offset:.3},{boxShadow:sh(6,0,12,0)}],{duration:ms,easing:"ease-out",fill:"forwards"}).onfinish=()=>r.remove();return r}
+ r.animate([{boxShadow:sh(0,0,0,0)},{boxShadow:sh(1.5,1,8,.4),offset:.3},{boxShadow:sh(3,0,8,0)}],{duration:ms,easing:"ease-out",fill:"forwards"}).onfinish=()=>r.remove();return r}
 /* comparison phone: a whole walk through a workout. Switch between the three options, log every set
    (weight, reps, effort, done), use the rest timer, move to the next exercise, then start again */
 const LOG_TOUR=[["swap",1],["swap",2],["swap",0],...[0,1,2].flatMap(k=>{const r='.pg.on .srow[data-s="0|'+k+'"] ';return[["tap",r+'[data-step^="w|1"]'],["tap",r+'[data-step^="r|1"]'],["rpe",r+"select",["8","8.5","9"][k]],["tap",r+"[data-ck]"],["tap",".timer [data-p15]",900],["tap",".timer [data-skip]"]].map(x=>[x[0],x[1],x[2],k>0])}),["next"],["reset"]];
 async function logHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r=>setTimeout(r,ms)),off=()=>el.classList.contains("used")||el.__touched||el.__picked;let at="translate(0px,0px) scale(1)",k=0,seen=null;
  const move=async(to,ms)=>{const a=i.animate([{transform:at},{transform:to}],{duration:ms,easing:"cubic-bezier(.5,0,.2,1)",fill:"forwards"});at=to;await a.finished.catch(()=>{})};
- const on="0 0 0 3px #fff, 0 0 18px 6px rgba(255,255,255,.55)",no="0 0 0 0 rgba(255,255,255,0)";
+ const on="0 0 0 1.5px #fff, 0 0 10px 2px rgba(255,255,255,.4)",no="0 0 0 0 rgba(255,255,255,0)";
  const glow=(x,ms)=>x&&x.animate([{boxShadow:no,offset:0},{boxShadow:on,offset:.15},{boxShadow:on,offset:.85},{boxShadow:no,offset:1}],{duration:ms});
  while(el.isConnected&&!off()){await sl(150);
   const fr=el.querySelector("iframe"),r=el.getBoundingClientRect();
@@ -4957,7 +4957,7 @@ function tapHints(){if(!matchMedia("(max-width:899px)").matches)return;const T=(
     /* the fingertip sits a little up and left of the circle's centre */
     const to=`translate(${q.left+q.width/2+4-(p.left+i.offsetLeft+i.offsetWidth/2)}px,${q.top+q.height/2+9-(p.top+i.offsetTop+i.offsetHeight/2)}px) rotate(-14deg)`,home="translate(0px,0px) rotate(0deg)",o={duration:4000};
     const go=i.animate([{transform:home+" scale(1)",offset:0,easing:"cubic-bezier(.4,0,.2,1)"},{transform:to+" scale(1.06)",offset:.24},{transform:to+" scale(.78)",offset:.3},{transform:to+" scale(.78)",offset:.4},{transform:to+" scale(1)",offset:.48,easing:"cubic-bezier(.5,0,.2,1)"},{transform:home+" scale(1)",offset:.72},{transform:home+" scale(1)",offset:1}],o);go.onfinish=press;
-    anims=[go,s.animate([{opacity:0,boxShadow:"0 0 0 0 #fff",offset:0},{opacity:0,boxShadow:"0 0 0 0 #fff",offset:.22},{opacity:1,boxShadow:"0 0 0 3px #fff, 0 0 18px 6px rgba(255,255,255,.55)",offset:.28},{opacity:1,boxShadow:"0 0 0 3px #fff, 0 0 18px 6px rgba(255,255,255,.55)",offset:.42},{opacity:0,boxShadow:"0 0 0 12px rgba(255,255,255,0)",offset:.58},{opacity:0,boxShadow:"0 0 0 0 #fff",offset:1}],o)]};
+    anims=[go,s.animate([{opacity:0,boxShadow:"0 0 0 0 #fff",offset:0},{opacity:0,boxShadow:"0 0 0 0 #fff",offset:.22},{opacity:1,boxShadow:"0 0 0 1.5px #fff, 0 0 10px 2px rgba(255,255,255,.4)",offset:.28},{opacity:1,boxShadow:"0 0 0 1.5px #fff, 0 0 10px 2px rgba(255,255,255,.4)",offset:.42},{opacity:0,boxShadow:"0 0 0 12px rgba(255,255,255,0)",offset:.58},{opacity:0,boxShadow:"0 0 0 0 #fff",offset:1}],o)]};
    /* the chat opening or closing moves the target: drop the old pulse at once instead of leaving it behind */
    let was=el.classList.contains("open");new MutationObserver(()=>{const now=el.classList.contains("open");if(now===was)return;was=now;anims.forEach(a=>a.cancel());later(now?500:150)}).observe(el,{attributes:true,attributeFilter:["class"]});
    if(window.IntersectionObserver)new IntersectionObserver(es=>{if(es[es.length-1].isIntersecting&&!anims.some(a=>a.playState==="running"))later(0)},{threshold:.3}).observe(el);
