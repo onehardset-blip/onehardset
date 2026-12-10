@@ -1982,6 +1982,8 @@ html body .ch[data-k="pricing"] .ml-bd{border:0!important;margin-top:0!important
 html body .ch[data-k="pricing"] .ml-bd::before{content:none!important}
 /* phones: the try-it text comes first, the phone under it */
 @media(max-width:899px){html body .ch.ch.ch[data-k="try"] .tr4{display:flex!important;flex-direction:column!important}html body .ch.ch.ch[data-k="try"] .tr4>.tr4-t{order:1!important}html body .ch.ch.ch[data-k="try"] .tr4>.tr4-p{order:2!important}}
+/* phones: one block — steps, then the phone right under them, the coming-soon stores last; no trial button */
+@media(max-width:899px){html body .ch.ch.ch[data-k="try"] .tr4{row-gap:16px!important}html body .ch.ch.ch[data-k="try"] .tr4>.tr4-t{display:contents!important}html body .ch.ch.ch[data-k="try"] .tr4-t>*{order:1!important}html body .ch.ch.ch[data-k="try"] .tr4-t>.ctas{display:none!important}html body .ch.ch.ch[data-k="try"] .tr4-t>.tr4-app{order:3!important;margin:0!important;width:100%}}
 .iph-img{position:absolute;top:50px;left:0;width:393px;height:calc(100% - 50px);object-fit:cover;object-position:top;display:block}
 .iph.lite iframe{pointer-events:auto}
 html.framed,html.framed body{overflow-x:hidden;overscroll-behavior:auto}
