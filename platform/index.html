@@ -1785,6 +1785,8 @@ html[dir=rtl] .plan.tier .price{justify-content:flex-end}
 .xp-o button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .xp-pin{padding:13px;border:0;border-radius:99px;background:#c9121a;color:#fff;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
 html.framed .lc.lk video{filter:blur(9px) brightness(.45)}html.framed .lc.lk b,html.framed .lc.lk small{filter:blur(6px);user-select:none}.lib-more{text-align:center;margin:18px 0 4px;font-size:13px;color:var(--pm)}
+/* phones: the book picker below already shows the four books, so the cover grid is not repeated */
+@media(max-width:899px){html body .ch[data-k="meals"] .ml-tabs,html body .ch[data-k="meals"] .ml-cta,html body .ch[data-k="meals"] .ml-h .lead4{display:none!important}}
 .iph-img{position:absolute;top:50px;left:0;width:393px;height:calc(100% - 50px);object-fit:cover;object-position:top;display:block}
 .iph.lite iframe{pointer-events:auto}
 html.framed,html.framed body{overflow-x:hidden;overscroll-behavior:auto}
@@ -4348,7 +4350,7 @@ document.addEventListener("click",e=>{const box=e.target.closest&&e.target.close
  else if(b.hasAttribute("data-mlbgo")){if(!MLB.sel.length){box.querySelector(".pw-bks").scrollIntoView({behavior:"smooth",block:"center"});toast(isAr()?"اختر الكتب اللي تبيها أول":"Pick the books you want first");return}payGo({kind:"packs",items:MLB.sel.map(id=>({id,per:MLB.per,upd:UPD}))});return}
  box.innerHTML=mlbHTML()});
 function sMeals(){const ar=isAr(),T=(a,e)=>ar?a:e;
- return`<section class="ch" data-k="meals" data-tr="up"><div class="tr-glow"></div><div class="ch-in ml"><div class="ml-h"><p class="eyebrow" data-a="up">${T("وصفات التغذية","Nutrition recipes")}</p><h2 class="big4" data-a="mask">${words(ar?"جرّب !عينة !من !كل !كتاب.":"Try !a !sample !from !every !book.")}</h2>
+ return`<section class="ch" data-k="meals" data-tr="up"><div class="tr-glow"></div><div class="ch-in ml"><div class="ml-h"><p class="eyebrow" data-a="up">${T("وصفات التغذية","Nutrition recipes")}</p><h2 class="big4" data-a="mask">${words(matchMedia("(max-width:899px)").matches?(ar?"اختر !كتبك.":"Pick !your !books."):(ar?"جرّب !عينة !من !كل !كتاب.":"Try !a !sample !from !every !book."))}</h2>
  <p class="lead4 m" data-a="up">${T("اختر الباقة، غيّر الحصص وأضف الوصفة لسعرات يومك. السعر يظهر تحت كل غلاف.","Pick a pack, change servings and add the recipe to your day. The price shows under every cover.")}</p>
  <div class="ml-tabs" data-a="up" role="tablist">${PACKS.map(p=>`<button role="tab" data-mlp="${p.id}" aria-selected="${p.id==="pro"}"><span class="mlt-im"><picture><source media="(max-width:700px)" srcset="${PCOV[p.id]}"><img src="${PCOVL[p.id]}" alt="${esc(pkNm(p))}" loading="lazy"></picture></span><span class="mlt-b"><span class="mlt-t"><b>${esc(pkNm(p))}</b><small>${p.n} ${T("وصفة","recipes")}</small></span><span class="mlt-p"><small>${T("من","From")}</small><b class="num">${pkPrice(p.id,2,false)+pkAdd(p.id)}</b><small>${t("sar")} / ${T("سنة","yr")}</small></span></span></button>`).join("")}</div>
  <div class="ml-cta" data-a="up"><button class="btn btn-ink" data-pk="pro" data-mlbuy>${mlBuyTxt("pro")}</button><button class="btn btn-o" data-mlopen>${T("شوف الوصفة كاملة","Open full recipe")}</button></div>
