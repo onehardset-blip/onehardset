@@ -1888,6 +1888,17 @@ html body .ch.ch.ch[data-k="recipes"] .rc-pair .rc-hint{display:none!important}
 html body .ch.ch.ch[data-k="recipes"] .rc-pair .rc-ph{flex:none!important;width:100%}
 html body .ch.ch.ch[data-k="recipes"] .rc-pair .rc-ph .iph{max-width:280px!important}
 }
+.pz-tr b{color:var(--red);font-weight:700}
+.home-cart .pw-code+small{display:block;margin:-4px 0 8px}
+/* phones: a slimmer all-four box with a price the size of the others, and the trial terms in their own box */
+@media(max-width:899px){
+html body .pw-all.pw-all{padding:9px 12px!important;min-height:0!important;margin-top:8px!important}
+html body .pw-all.pw-all .pw-allp{gap:1px!important}
+html body .pw-all.pw-all .pw-allp b,html body .pw-all.pw-all .pw-allp b.num{font-size:19px!important;line-height:1.2!important}
+html body .pw-all.pw-all .pw-allp s{font-size:11px!important}
+html body .pw-all.pw-all .pw-allp em{padding:1px 7px!important;margin:0!important;min-height:0!important}
+html body .ch[data-k="pricing"] .pz-l.pz-tr{border:1px solid rgba(var(--rgb),.55);background:rgba(var(--rgb),.1);border-radius:14px;padding:11px 13px;font-size:14px;line-height:1.75;opacity:1}
+}
 /* phones: the try-it phone is the same size as the coach phone above it */
 @media(max-width:899px){html body .ch.ch[data-k="try"] .tr4-p .iph{height:min(512px,-104px + 80svh)!important}}
 /* plans: pick a card, then one start button, like a checkout */
@@ -3931,7 +3942,7 @@ const OBX={
   yourplan:"Your daily target",
   s3h:"Pick your split",s3p:"Same exercises and volume in all three. Choose the schedule that fits your week.",rec:"Recommended for you",
   s4h:"Start 14 days free",s4p:"Pick your plan and add your books. The plan is free for 14 days and you can cancel before day 15.",
-  tl1:"Today",tl1d:"Full access starts. 0 SAR charged.",tl2:"Day 12",tl2d:"We remind you by email and WhatsApp.",tl3:"Day 15",tl3d:"Your plan starts: ",
+  tl1:"Today",tl1d:"Full access starts. 0 SAR charged.",tl2:"Day 13",tl2d:"We remind you by email and WhatsApp.",tl3:"Day 15",tl3d:"Your plan starts: ",
   pay:"Payment method",payNote:"You'll confirm on the secure payment page. Card details never touch ONEHARDSET servers.",
   startTrial:"Start my free trial",due:"Due today",
   done_h:"You're in.",done_p:"Your first workout is ready. The coach sets your targets after your first session.",go:"Open my program"},
@@ -3943,7 +3954,7 @@ const OBX={
   yourplan:"هدفك اليومي",
   s3h:"اختر السبلت",s3p:"نفس التمارين ونفس الفوليوم في الثلاثة. اختر الجدول اللي يناسب أسبوعك.",rec:"ننصحك فيه",
   s4h:"ابدأ 14 يوم مجانًا",s4p:"اختر اشتراكك وأضف كتبك الرقمية. الاشتراك مجاني 14 يوم وتقدر تلغي قبل اليوم 15.",
-  tl1:"اليوم",tl1d:"يبدأ وصولك الكامل. 0 ر.س.",tl2:"اليوم 12",tl2d:"نذكّرك بالإيميل والواتساب.",tl3:"اليوم 15",tl3d:"تبدأ باقتك: ",
+  tl1:"اليوم",tl1d:"يبدأ وصولك الكامل. 0 ر.س.",tl2:"اليوم 13",tl2d:"نذكّرك بالإيميل والواتساب.",tl3:"اليوم 15",tl3d:"تبدأ باقتك: ",
   pay:"طريقة الدفع",payNote:"بتأكد الدفع في صفحة الدفع الآمنة. بيانات بطاقتك ما توصل لسيرفرات ONEHARDSET.",
   startTrial:"ابدأ تجربتي المجانية",due:"المطلوب اليوم",
   done_h:"حيّاك الله.",done_p:"أول تمرين جاهز. المدرب يحدد أهدافك بعد أول حصة تسجّلها.",go:"افتح برنامجي"}};
@@ -4487,13 +4498,16 @@ let HOME={tier:"plus",plan:"y"};const CARTK="ohs.cart";
 function homeCart(){const T=(a,e)=>isAr()?a:e,n=MLB.sel.length,keep=[PW,PWB];
  PW=HOME;PWB={per:MLB.per,sel:MLB.sel.slice()};const bill=pwBill(false,true);[PW,PWB]=keep;
  const p=TIERP[HOME.tier][HOME.plan],solo=(n===PACKS.length?bunPr(MLB.per,false):MLB.sel.reduce((a,id)=>a+pkPrice(id,MLB.per,false),0))+(UPD&&n?(n===PACKS.length?UPB:n*UPA):0);
- return`<div class="home-cart">${bill}<button type="button" class="btn btn-r block lg" data-cartgo>${n?T("ابدأ التجربة وادفع الكتب","Start the trial and pay for the books"):T("ابدأ تجربتي المجانية","Start my free trial")}</button>
- <p class="hint">${T(`بعد 14 يوم ينسحب ${p} ريال، ونذكّرك قبلها. عندك كود خصم؟ تحطه في صفحة الدفع.`,`After 14 days you're charged ${p} SAR. We'll remind you first. Have a code? Add it on the payment page.`)}</p>
+ return`<div class="home-cart">${bill}<div class="pw-code"><input id="hc-code" class="ltr" placeholder="${T("كود خصم (اختياري)","Discount code (optional)")}" value="${esc(HCODE)}" autocomplete="off" autocapitalize="characters"><button type="button" class="btn btn-o sm" data-hccode>${T("إضافة","Add")}</button></div>${HCODE?`<small class="${PWC.code===HCODE&&PWC.bad?"pw-cbad":"pw-cok"}">${PWC.code===HCODE&&PWC.bad?T("الكود غير صالح لهذا الطلب","This code isn't valid for this order"):PWC.code===HCODE&&PWC.key?T("تم تطبيق الكود ✓","Code applied ✓"):T("انحفظ الكود، ويتطبّق في صفحة الدفع ✓","Code saved. It applies on the payment page ✓")}</small>`:""}<button type="button" class="btn btn-r block lg" data-cartgo>${n?T("ابدأ التجربة وادفع الكتب","Start the trial and pay for the books"):T("ابدأ تجربتي المجانية","Start my free trial")}</button>
+ <p class="hint">${T(`بعد 14 يوم ينسحب ${p} ريال، ويجيك تنبيه قبلها بيوم إذا حاب تلغي.`,`After 14 days you're charged ${p} SAR. We'll remind you the day before, in case you want to cancel.`)}</p>
  ${n?`<button type="button" class="btn btn-o block" data-mlbgo>${T(`الكتب بس بدون اشتراك · ${solo} ${t("sar")}`,`Just the books, no plan · ${solo} ${t("sar")}`)}</button>`:""}</div>`}
+let HCODE="";
+function pwcTry(v){const c=HOME,sel=MLB.sel.slice();if(!v||!SB.on||!SB.user)return cartDraw();const keep=[PW,PWB];
+ SB.cl.functions.invoke("moyasar",{body:{action:"sub_code",code:v,tier:c.tier,plan:c.plan,items:sel.map(id=>({id,per:MLB.per,upd:UPD}))}}).then(({data})=>{const k=[PW,PWB];PW=c;PWB={per:MLB.per,sel};PWC=data&&data.ok?{code:v,books:data.books||null,plan:data.plan||null,key:pwcKey(),bad:0}:{code:v,books:null,plan:null,key:"",bad:1};[PW,PWB]=k;cartDraw()}).catch(()=>cartDraw())}
 const cartDraw=()=>document.querySelectorAll(".ml-bd").forEach(b=>b.innerHTML=mlbHTML());
-function cartGo(){const c={tier:HOME.tier,plan:HOME.plan,per:MLB.per,sel:MLB.sel.slice(),upd:UPD,at:Date.now()};try{localStorage.setItem(CARTK,JSON.stringify(c))}catch(e){}
- stopDeck();curtain(()=>{if(needPay()){S.view="app";save();render();scrollTo(0,0);return}onboard();if(S.ob&&S.ob.d){Object.assign(S.ob.d,{tier:c.tier,plan:c.plan,bkp:c.per});if(!SB.on)S.ob.d.bk=c.sel;save()}})}
-function cartTake(){try{const c=JSON.parse(localStorage.getItem(CARTK)||"null");if(!c)return;localStorage.removeItem(CARTK);if(Date.now()-c.at>864e5)return;PW={tier:c.tier,plan:c.plan};PWB={per:c.per,sel:(c.sel||[]).filter(id=>PACKS.some(p=>p.id===id))};UPD=!!c.upd}catch(e){}}
+function cartGo(){const c={tier:HOME.tier,plan:HOME.plan,per:MLB.per,sel:MLB.sel.slice(),upd:UPD,code:HCODE,at:Date.now()};try{localStorage.setItem(CARTK,JSON.stringify(c))}catch(e){}
+ stopDeck();curtain(()=>{if(needPay()){S.view="app";save();render();scrollTo(0,0);return}onboard();if(S.ob&&S.ob.d){Object.assign(S.ob.d,{tier:c.tier,plan:c.plan,bkp:c.per});if(c.code)S.ob.d.code=c.code;if(!SB.on)S.ob.d.bk=c.sel;save()}})}
+function cartTake(){try{const c=JSON.parse(localStorage.getItem(CARTK)||"null");if(!c)return;localStorage.removeItem(CARTK);if(Date.now()-c.at>864e5)return;PW={tier:c.tier,plan:c.plan};PWB={per:c.per,sel:(c.sel||[]).filter(id=>PACKS.some(p=>p.id===id))};UPD=!!c.upd;if(c.code)PWC={code:c.code,books:null,plan:null,key:"",bad:0}}catch(e){}}
 function mlbHTML(){const T=(a,e)=>isAr()?a:e,plus=mlbPlus()||(!subOk()&&HOME.tier==="plus"&&HOME.plan==="y"),n=MLB.sel.length,all=n===PACKS.length,sar=t("sar"),per=MLB.per;
  const pp=id=>pkPrice(id,per,plus),sum=PACKS.reduce((t,p)=>t+pkPrice(p.id,per,false),0),bun=bunPr(per,plus),total=(all?bun:MLB.sel.reduce((t,id)=>t+pp(id),0))+(UPD&&n?(all?UPB:n*UPA):0);
  return`<p class="eyebrow">${T("اجمعها ووفّر","Bundle and save")}</p><p class="hint">${T("اختر كتاب أو أكثر وادفع مرة وحدة. الأربعة كلها بخصم.","Pick one or more books and pay once. All four come at a discount.")}</p>
@@ -4563,7 +4577,7 @@ function sSubs(){const T=(a,e)=>isAr()?a:e;const inner=h=>h.slice(h.indexOf('<di
  return`<section class="ch" data-k="pricing" data-tr="up"><div class="sb-tabs" role="tablist"><button role="tab" data-sbt="0" aria-selected="true">${T("اشتراك المنصة","Platform plans")}</button><button role="tab" data-sbt="1" aria-selected="false">${T("باقات الوصفات","Recipe packs")}</button></div><div class="sb-pane on" data-sbp="0">${inner(sPricing())}</div><div class="sb-pane" data-sbp="1">${inner(sPacks())}</div></section>`}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sbt]");if(!b)return;const sec=b.closest(".ch"),i=+b.dataset.sbt;sec.querySelectorAll("[data-sbt]").forEach(x=>x.setAttribute("aria-selected",String(x===b)));sec.querySelectorAll("[data-sbp]").forEach(x=>{const on=+x.dataset.sbp===i;x.classList.toggle("on",on);if(on&&window.gsap){x.querySelectorAll("[data-a]").forEach(el=>{el.style.opacity=1;el.style.transform="none"});gsap.fromTo(x.querySelector(".ch-in"),{y:18,opacity:0},{y:0,opacity:1,duration:.5,ease:"power3.out",clearProps:"all"})}})});
 function sPricing(){const ar=isAr(),T=(a,e)=>ar?a:e,i0=2,list=pkList(i0);
- return`<section class="ch" data-k="pricing" data-tr="up"><div class="ch-in pz"><div class="pz-h"><div><p class="eyebrow" data-a="up">${t("price_eye")}</p><h2 class="big4" data-a="mask">${words(matchMedia("(max-width:899px)").matches?(ar?"ابدأ بـ !14 !يوم !مجانًا !واختر !كتبك.":"Start with !14 !free !days !and !pick !your !books."):(ar?"ابدأ بـ !14 !يوم !مجانًا.":"Start with !14 !free !days."))}</h2></div><div class="pz-s"><p class="pz-l" data-a="up">${T("ما تدفع شي اليوم. تلغي قبل اليوم 15 وما ينخصم منك شي.","Nothing to pay today. Cancel before day 15 and you're never charged.")}</p></div></div>
+ return`<section class="ch" data-k="pricing" data-tr="up"><div class="ch-in pz"><div class="pz-h"><div><p class="eyebrow" data-a="up">${t("price_eye")}</p><h2 class="big4" data-a="mask">${words(matchMedia("(max-width:899px)").matches?(ar?"ابدأ بـ !14 !يوم !مجانًا !واختر !كتبك.":"Start with !14 !free !days !and !pick !your !books."):(ar?"ابدأ بـ !14 !يوم !مجانًا.":"Start with !14 !free !days."))}</h2></div><div class="pz-s"><p class="pz-l pz-tr" data-a="up">${T("الاشتراك ما ينسحب اليوم: <b>ينسحب بعد 14 يوم</b> لما تخلص التجربة، <b>ويجيك تنبيه قبلها بيوم</b> إذا حاب تلغي. تلغي قبل اليوم 15 وما ينخصم منك شي.","Your plan isn't charged today: <b>it is charged after 14 days</b>, when the trial ends, <b>and you get a reminder the day before</b> in case you want to cancel. Cancel before day 15 and you're never charged.")}</p></div></div>
  <div class="plans4 pz-pl">${tiersHTML()}</div>
  ${matchMedia("(max-width:899px)").matches?`<div class="ml-bd pw-bk" data-a="up">${mlbHTML()}</div>`:""}
  </div></section>`}
@@ -6146,7 +6160,7 @@ function POL_AR(){return`سياسة الاشتراك والإلغاء والاس
 الأسعار المعروضة بالريال السعودي وتشمل ضريبة القيمة المضافة، ويظهر لك الإجمالي قبل تأكيد الطلب.
 
 3. التجربة المجانية (14 يومًا)
-تبدأ التجربة عند تسجيلك ولا يُخصم أي مبلغ للاشتراك خلالها. نرسل لك تذكيرًا في اليوم 12. تقدر تلغي من حسابك أو عبر التواصل معنا في أي وقت قبل نهاية اليوم 14 ولا يُخصم عليك شيء.
+تبدأ التجربة عند تسجيلك ولا يُخصم أي مبلغ للاشتراك خلالها. نرسل لك تذكيرًا في اليوم 13. تقدر تلغي من حسابك أو عبر التواصل معنا في أي وقت قبل نهاية اليوم 14 ولا يُخصم عليك شيء.
 
 4. بداية الاشتراك المدفوع والتجديد
 إذا لم تلغِ قبل نهاية التجربة، يبدأ الاشتراك المدفوع في اليوم 15 ويُخصم أول مبلغ تلقائيًا. يتجدد الاشتراك تلقائيًا بنفس المدة (شهريًا أو سنويًا) بنفس سعر الباقة المعروض عند الاشتراك حتى تلغيه، ونرسل لك تذكيرًا قبل كل تجديد. الإلغاء يوقف التجديد القادم ويبقى وصولك حتى نهاية المدة المدفوعة.
@@ -6182,7 +6196,7 @@ Last updated: 28 Nov 2026
 
 1. Operator: ONEHARDSET Club is operated by Faisal Mohammed Mushlah Alqahtani For Sports Equipment Establishment, Jeddah, Saudi Arabia. CR 4030552371, VAT 310864875900003. Contact: ${ADM.cfg.email} or the store WhatsApp.
 2. Prices are in SAR and include VAT. You see the total before you confirm.
-3. 14-day free trial: nothing is charged for the plan during the trial. We remind you on day 12. Cancel any time before the end of day 14 and you pay nothing.
+3. 14-day free trial: nothing is charged for the plan during the trial. We remind you on day 13. Cancel any time before the end of day 14 and you pay nothing.
 4. Billing and renewal: unless you cancel before the trial ends, the paid plan starts on day 15 and the first payment is charged automatically. It renews automatically for the same period (monthly or yearly) at the price shown when you subscribed, until you cancel. We remind you before each renewal. Cancelling stops the next renewal and keeps your access until the end of the paid period.
 5. Refunds: a subscription is a digital service delivered as soon as you pay. Because you try the full platform free for 14 days before any payment: (a) a subscription you have started using is not refunded, and no refund is given after 14 days from the start of a paid period; (b) as an exception, you may cancel and request a refund within 7 days of a payment if you have not used the service since that payment (Article 13, E-Commerce Law); (c) you are entitled to a refund where the law provides, including a delay or failure in delivering the service on our side of more than 15 days (Article 14).
 6. Digital books: delivered at purchase; not refundable once opened or viewed. If not opened within 7 days of purchase, you may cancel and request a refund.
@@ -6354,7 +6368,7 @@ async function pwCombo(){const T=(a,e)=>isAr()?a:e;if(window.__payBusy)return;wi
   let pk="",amt=100;try{const ps=await(await fetch("https://api.moyasar.com/v1/public_subscriptions/"+data.id)).json();pk=ps.account&&ps.account.publishable_key||"";if(ps.amount_due>0)amt=ps.amount_due}catch(x){}
   if(!pk){location.href=data.url;return}
   await mysrLoad();window.__payBusy=0;
-  modal(`<div class="pw-mf"><p class="eyebrow">${T("الدفع الآمن عبر ميسر","Secure payment by Moyasar")}</p><h2>${T("أدخل بطاقتك مرة وحدة","Enter your card once")}</h2><div class="pw-mfs"><div><span>${T("كتب الوصفات وتحديثاتها","Recipe books and updates")}</span><b class="num">${bk} ${t("sar")}</b></div><small>${T("تنخصم الحين من نفس البطاقة","Charged now to the same card")}</small><div><span>${T("الاشتراك","Plan")}: ${PW.tier==="plus"?"Plus":T("عادي","Standard")}</span><b class="num">${plan} ${t("sar")}</b></div><small>${T("بعد 14 يوم، ونذكّرك قبلها. نحجز 1 ريال للتحقق من البطاقة ويرجع لك.","After 14 days, with a reminder first. A 1 SAR card check is released.")}</small></div><div class="mysr-form"></div></div>`,"wide");
+  modal(`<div class="pw-mf"><p class="eyebrow">${T("الدفع الآمن عبر ميسر","Secure payment by Moyasar")}</p><h2>${T("أدخل بطاقتك مرة وحدة","Enter your card once")}</h2><div class="pw-mfs"><div><span>${T("كتب الوصفات وتحديثاتها","Recipe books and updates")}</span><b class="num">${bk} ${t("sar")}</b></div><small>${T("تنخصم الحين من نفس البطاقة","Charged now to the same card")}</small><div><span>${T("الاشتراك","Plan")}: ${PW.tier==="plus"?"Plus":T("عادي","Standard")}</span><b class="num">${plan} ${t("sar")}</b></div><small>${T("بعد 14 يوم، ونذكّرك قبلها بيوم. نحجز 1 ريال للتحقق من البطاقة ويرجع لك.","After 14 days, with a reminder first. A 1 SAR card check is released.")}</small></div><div class="mysr-form"></div></div>`,"wide");
   Moyasar.init({element:".mysr-form",amount:amt,currency:"SAR",description:"ONEHARDSET "+(PW.tier==="plus"?"Plus":"Standard"),publishable_api_key:pk,callback_url:location.origin+"/?ms=1",subscription_id:data.id,methods:["creditcard"],supported_networks:["mada","visa","mastercard"],credit_card:{save_card:true},language:isAr()?"ar":"en"});
  }catch(e){console.warn("pwCombo",e);window.__payBusy=0;closeModal();toast(T("تعذّر فتح الدفع. جرّب مرة ثانية.","Couldn't open the payment. Please try again."))}}
 async function pwBooksCharge(bks){const T=(a,e)=>isAr()?a:e;toast(T("بدأت تجربتك! نخصم الكتب من بطاقتك…","Trial started! Charging the books to your card…"));
@@ -6441,7 +6455,7 @@ function payWall(){const T=(a,e)=>isAr()?a:e;
   ${pwBill(bad)}
   ${PWB.sel.length&&!bad?`<p class="pw-1s">${T(`تدخل بطاقتك مرة وحدة: ينخصم <b class="num">${pwbTotal()}</b> ريال للكتب الحين، والاشتراك يبدأ بعد 14 يوم.`,`Enter your card once: <b class="num">${pwbTotal()}</b> SAR for the books now, the plan starts after 14 days.`)}</p>`:""}
   <button class="btn btn-ink block lg" data-pwgo>${bad?T("رجّع اشتراكي","Restart my plan"):PWB.sel.length?T("ابدأ التجربة وادفع الكتب","Start the trial and pay for the books"):T("ابدأ تجربتي المجانية","Start my free trial")}</button>
-  <p class="hint pw-fine">${bad?T(`ينسحب ${p} ريال الحين.`,`${p} SAR is charged now.`):T(`بعد 14 يوم ينسحب ${p} ريال، ونذكّرك قبلها.`,`After 14 days you're charged ${p} SAR. We'll remind you first.`)} ${ob("payNote")}</p>
+  <p class="hint pw-fine">${bad?T(`ينسحب ${p} ريال الحين.`,`${p} SAR is charged now.`):T(`بعد 14 يوم ينسحب ${p} ريال، ونذكّرك قبلها بيوم.`,`After 14 days you're charged ${p} SAR. We'll remind you the day before.`)} ${ob("payNote")}</p>
   <button class="btn btn-o block lg pw-bonly" data-pwbonly>${T("أبي الكتب بس، بدون اشتراك التدريب","Just the books, no training plan")}</button>
   </div></div>
   <div class="pw-ft">${ownsPack()?`<button class="btn btn-o sm" data-pwbooks>${T("كتبي","My books")}</button>`:""}<button class="btn btn-o sm" data-site>${T("الموقع","Website")}</button><button class="btn btn-o sm" data-pwout>${T("تسجيل خروج","Sign out")}</button></div>
@@ -6456,6 +6470,7 @@ document.addEventListener("click",e=>{const T=(a,b)=>isAr()?a:b;
  if(e.target.closest("[data-pwall]")){PWB.sel=PWB.sel.length===PACKS.length?[]:PACKS.map(p=>p.id);render();return}
  const bk=e.target.closest("[data-pwbk]");if(bk){const id=bk.dataset.pwbk;PWB.sel=PWB.sel.includes(id)?PWB.sel.filter(x=>x!==id):PWB.sel.concat(id);render();return}
  if(e.target.closest("[data-pwbonly]")){if(!PWB.sel.length){const b=document.querySelector(".pw-bks");if(b)b.scrollIntoView({behavior:"smooth",block:"center"});toast(isAr()?"اختر الكتب اللي تبيها أول":"Pick the books you want first");return}payGo({kind:"packs",items:PWB.sel.map(id=>({id,per:PWB.per,upd:UPD})),code:pwcOn()?PWC.code:""});return}
+ if(e.target.closest("[data-hccode]")){const i=e.target.closest(".pw-code").querySelector("input");HCODE=(i.value||"").trim().toUpperCase().replace(/[^A-Z0-9_-]/g,"");PWC={code:"",books:null,plan:null,key:"",bad:0};cartDraw();pwcTry(HCODE);return}
  if(e.target.closest("[data-pwcode]")){const v=((document.getElementById("pw-code")||{}).value||"").trim().toUpperCase().replace(/[^A-Z0-9_-]/g,"");if(!v){PWC={code:"",books:null,plan:null,key:"",bad:0};render();return}if(!SB.on||!SB.user){toast(isAr()?"سجّل دخولك عشان تطبّق الكود":"Sign in to apply the code");return}
   SB.cl.functions.invoke("moyasar",{body:{action:"sub_code",code:v,tier:PW.tier,plan:PW.plan,items:PWB.sel.map(id=>({id,per:PWB.per,upd:UPD}))}}).then(({data})=>{if(data&&data.ok){PWC={code:v,books:data.books||null,plan:data.plan||null,key:pwcKey(),bad:0};toast(isAr()?"تم تطبيق الكود":"Code applied")}else PWC={code:v,books:null,plan:null,key:"",bad:1};render()}).catch(()=>toast(isAr()?"تعذّر التحقق من الكود":"Couldn't check the code"));return}
  if(e.target.closest("[data-pwgo]")){try{sessionStorage.setItem(PWCK,pwcOn()?PWC.code:"");if(PWB.sel.length)sessionStorage.setItem(PWBK,JSON.stringify(PWB.sel.map(id=>({id,per:PWB.per,upd:UPD}))));else sessionStorage.removeItem(PWBK)}catch(x){}if(PWB.sel.length&&SB.on&&SB.user)pwCombo();else payGo({kind:"plan",tier:PW.tier,plan:PW.plan,code:pwcOn()?PWC.code:""});return}
