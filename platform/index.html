@@ -1831,6 +1831,9 @@ html[dir=rtl] .plan.tier .price{justify-content:flex-end}
 .iph.gh .iph-img,.iph.gh iframe{filter:brightness(.5)}
 .gh-c{position:absolute;left:10px;right:10px;bottom:14px;top:118px;display:flex;flex-direction:column;border-radius:30px;overflow:hidden;background:rgba(24,18,18,.96);border:1px solid rgba(255,255,255,.12);color:#f7f5f5;font-size:16px;box-shadow:0 -20px 60px rgba(0,0,0,.5)}
 /* closed: the platform and the agent button; open: a chat sheet with room above it for notifications */
+/* a white frame as each reminder lands, so the eye goes to it */
+.iph.gh .gh-nt.in{animation:ghnt 2.6s ease .25s}
+@keyframes ghnt{0%{box-shadow:0 0 0 0 rgba(255,255,255,0)}14%,38%{box-shadow:0 0 0 3px #fff,0 0 24px 8px rgba(255,255,255,.6)}52%{box-shadow:0 0 0 2px rgba(255,255,255,.7),0 0 10px 3px rgba(255,255,255,.3)}66%,80%{box-shadow:0 0 0 3px #fff,0 0 24px 8px rgba(255,255,255,.6)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
 .gh-c{top:218px!important;transform-origin:0 100%;transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1)}
 .iph.gh:not(.open) .gh-c{opacity:0;transform:scale(.12);pointer-events:none}
 .iph.gh:not(.open) .iph-img,.iph.gh:not(.open) iframe{filter:brightness(.85)}
