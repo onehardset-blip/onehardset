@@ -4862,7 +4862,7 @@ async function demoHand(el,n,steps=DEMO){const i=n.querySelector("i"),sl=ms=>new
    if(el.__tile)el.__tile(tile);
    const f=fr.getBoundingClientRect(),s=f.width/fr.offsetWidth,p=n.getBoundingClientRect();
    const to=`translate(${Math.round(f.left+(q.left+q.width/2)*s+2-(p.left+i.offsetLeft+i.offsetWidth/2))}px,${Math.round(f.top+(q.top+q.height/2)*s+11-(p.top+i.offsetTop+i.offsetHeight/2))}px)`;
-   n.classList.add("drv");await move(to+" scale(1)",sel===HIST+" .toggle-ico"?120:800);if(off())break;
+   n.classList.add("drv");await move(to+" scale(1)",800);if(off())break;
    await move(to+" scale(.74)",160);if(off())break;t.click();await move(to+" scale(1)",200);await sl(1200);
    if(look&&!off()){w.scrollTo({top:430,behavior:"smooth"});await sl(1500);if(off())break;w.scrollTo({top:0,behavior:"smooth"});await sl(700)}k++}catch(e){k++}}
  i.getAnimations().forEach(a=>a.cancel())}
