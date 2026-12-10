@@ -1929,6 +1929,7 @@ html.fr-coach body .pl-nav,html.fr-log body .pl-nav{position:fixed!important;lef
 .iph.gh.auto .gh-try{display:block;position:absolute;z-index:3;top:92px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:12px 26px;border:0;border-radius:99px;background:linear-gradient(135deg,#ff3a40,#c9121a);color:#fff;font-family:inherit;font-size:17px;font-weight:700;box-shadow:0 10px 30px rgba(var(--rgb),.5);cursor:pointer;pointer-events:auto}
 .iph.gh.auto .gh-m{margin-top:72px}
 .iph.gh.auto .gh-q{display:none}
+.gh .gh-cam:disabled,.gh [data-gh]:disabled{opacity:.35;cursor:default;pointer-events:none}
 .gh-f button.gh-cam{transform:none;display:grid;place-items:center;background:rgba(255,255,255,.1)}
 /* phones: the PDF sheets stand exactly as tall as the platform phone beside them */
 @media(max-width:899px){
@@ -4798,7 +4799,8 @@ function ghInit(){document.querySelectorAll(".iph.gh:not(.xp)").forEach(el=>{if(
  const ar=isAr(),T=(a,e)=>ar?a:e,sc=agentScenes(ar),box=el.querySelector(".gh-m"),form=el.querySelector(".gh-f"),inp=form.querySelector("input");let busy=false,n=0;
  const add=(cls,html)=>{const d=document.createElement("div");d.className="gh-b "+cls;d.innerHTML=html;box.appendChild(d);box.scrollTop=box.scrollHeight;return d};
  const cta=()=>`${T("هذي تجربة قصيرة. الغول الكامل يعرف أرقامك ويرد على أي سؤال داخل المنصة.","This is a short demo. The full Al-Ghoul knows your numbers and answers anything inside the platform.")}<button type="button" class="gh-go" data-start>${T("ابدأ 14 يوم مجانًا","Start 14 days free")}</button>`;
- const say=(i,text)=>{if(busy)return;busy=true;n++;const s=sc[i];add("u",i===0&&!text?'<img src="img/agent-kabsa.jpg" alt="" width="170" height="128">':esc(text||s.u));
+ /* the demo has one meal photo: it is sent once, from the camera or its quick button */
+ const say=(i,text)=>{const photo=i===0&&!text;if(busy||(photo&&el.__sent))return;if(photo){el.__sent=1;el.querySelectorAll('.gh-cam,[data-gh="0"]').forEach(b=>b.disabled=true)}busy=true;n++;const s=sc[i];add("u",i===0&&!text?'<img src="img/agent-kabsa.jpg" alt="" width="170" height="128">':esc(text||s.u));
   const tp=add("a tp","<i></i><i></i><i></i>");setTimeout(()=>{tp.remove();
    if(!s||n>5)add("a",cta());else add("a",`${esc(s.a).split(String.fromCharCode(10)).join("<br>")}<button type="button" class="gh-ok" data-done="${esc(s.chip[1])}">${esc(s.chip[0])}</button>`);
    box.scrollTop=box.scrollHeight;busy=false},900)};
