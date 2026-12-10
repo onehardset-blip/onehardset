@@ -1857,7 +1857,7 @@ html body .ch.ch.ch[data-k="problem"] .pv-c.old .pv-pdf .pv-pg{flex:1 1 0;min-he
 html body .plans4 .plan.tier{position:relative;cursor:pointer;border-color:var(--line)}
 html body .plans4 .plan.tier.sel{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
 html body .plans4 .plan.tier .ph{padding-inline-end:32px}
-.pk-r{position:absolute;top:12px;inset-inline-end:12px;width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;padding:0;border-radius:50%;border:2px solid rgba(128,120,120,.55);background:none;cursor:pointer}
+.pk-r{position:absolute;top:16px;inset-inline-end:12px;width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;padding:0;border-radius:50%;border:2px solid rgba(128,120,120,.55);background:none;cursor:pointer}
 .plan.sel .pk-r{border-color:var(--red);background:radial-gradient(circle,var(--red) 0 5px,transparent 6px)}
 .pk-co{grid-column:1/-1;display:grid;gap:10px;justify-self:center;width:100%;max-width:460px}
 .pk-sum{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-radius:18px;border:1px solid var(--line);font-size:14px}
@@ -1870,6 +1870,10 @@ html body .ch.ch.ch[data-k="meals"] .ch-in{padding-top:8px!important;margin-top:
 html body .ch.ch.ch[data-k="pricing"] .ch-in{padding-bottom:4px!important}
 }
 html body .plans4 .plan.tier li.pl{font-weight:inherit}
+/* picking books looks like picking a plan: a ring that fills with a red dot */
+html body .pz-ck,html body .pw-ck{width:24px!important;height:24px!important;border-radius:50%!important;border:2px solid rgba(200,195,195,.75)!important;background:rgba(20,18,18,.45)!important}
+html body [aria-pressed="true"] .pz-ck,html body [aria-pressed="true"] .pw-ck{border-color:var(--red)!important;background:radial-gradient(circle,var(--red) 0 5.5px,#fff 6.5px)!important}
+html body .pz-ck::after,html body .pw-ck::after{content:none!important}
 /* phones: the try-it text comes first, the phone under it */
 @media(max-width:899px){html body .ch.ch.ch[data-k="try"] .tr4{display:flex!important;flex-direction:column!important}html body .ch.ch.ch[data-k="try"] .tr4>.tr4-t{order:1!important}html body .ch.ch.ch[data-k="try"] .tr4>.tr4-p{order:2!important}}
 .iph-img{position:absolute;top:50px;left:0;width:393px;height:calc(100% - 50px);object-fit:cover;object-position:top;display:block}
