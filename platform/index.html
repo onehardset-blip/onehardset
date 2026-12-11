@@ -1696,6 +1696,7 @@ html.cin #mcd,html.cin #mcr{opacity:1}
 #mcr.h{width:64px;height:64px;margin:-32px 0 0 -32px}
 #mcr.p{width:76px;height:76px;margin:-38px 0 0 -38px;background:var(--red);border-radius:50%;mix-blend-mode:normal}#mcr.p i{opacity:0}#mcr.p b{opacity:1}
 #mcr.t{width:3px;height:28px;margin:-14px 0 0 -1px;background:var(--red)}#mcr.t i{display:none}
+#mcr.s{width:8px;height:8px;margin:-4px 0 0 -4px;transition:none}
 #mcr.d{transform:scale(.8)}
 /* try chapter */
 .try4{background:#191717}
@@ -1712,7 +1713,48 @@ html.cin #mcd,html.cin #mcr{opacity:1}
 .tr4-st button.on small{max-height:60px;opacity:1;margin-top:3px}
 .tr4-st button:hover{border-color:rgba(255,255,255,.5)}
 .tr4-p{display:grid;place-items:center}
-.tr4-ic,.tr4-d{display:none}
+.tr4-ic,.tr4-d,.tr4-hint{display:none}
+/* phones: a tapping hand beside the live phone, so people know they can use it; gone after the first touch */
+@media(max-width:899px){
+html body .ch.ch.ch[data-k="try"] .tr4-p{width:100%}
+html body .ch .iph .tr4-hint{display:flex!important;flex-direction:column;align-items:center;gap:8px;position:absolute;right:-8px;top:30%;width:78px;pointer-events:none;z-index:6;transition:opacity .4s}
+html body .ch .iph.used .tr4-hint{opacity:0}
+/* keep clear of the floating chips and the old PDF beside these two phones */
+html body .ch[data-k="coach"] .iph .tr4-hint{top:57%}
+@media(max-width:899px){/* the two lists hug the edges; the hand sits between them */
+html body .ch.ch.ch[data-k="problem"] .pv-c .pv-n{width:max-content!important;max-width:100%}
+html body .ch.ch.ch[data-k="problem"] .pv-c.old .pv-n{justify-self:left}
+html body .ch.ch.ch[data-k="problem"] .pv-c.new .pv-n{justify-self:right}
+html body .ch.ch.ch[data-k="problem"] .pv .pv-n li{font-size:11.5px;gap:6px}}
+@media(max-width:899px){/* old PDFs sit beside the phone, top to bottom; the cross mirrors the tick on the first one */
+html body .ch.ch.ch[data-k="problem"] .pv-c.old .pv-pdf{position:relative;justify-content:flex-start;gap:0}
+html body .ch.ch.ch[data-k="problem"] .pv-c.old .pv-pdf .pv-pg~.pv-pg{margin-top:-23%!important}
+html body .ch.ch.ch[data-k="problem"] .pv-c.old .pv-pdf .pv-xx{left:-7px!important;top:10px!important;right:auto!important;margin:0!important;width:52px!important;height:52px!important}}
+.tr4-hint b{text-shadow:0 1px 3px #000,0 0 8px #000}
+/* Al-Ghoul: the hand waits beside the phone with a line, then goes and presses Try it yourself */
+html body .ch .iph .tr4-hint.drv i{animation:none!important}
+html body .ch .iph .tr4-hint.drv i::before,html body .ch .iph .tr4-hint.drv i::after{display:none}
+html body .ch .iph.gh .tr4-hint{top:20%}
+html body .ch .iph.gh:not(.auto) .tr4-hint{opacity:0}
+html body .ch .iph.gh .tr4-hint i{animation:none!important;z-index:2}
+html body .ch .iph.gh .tr4-hint i::before,html body .ch .iph.gh .tr4-hint i::after{display:none}
+html body .ch .iph.gh .tr4-hint b{white-space:nowrap;font-size:11.5px}
+/* the button lights up as the finger lands on it */
+html body .ch .iph .tr4-hint s{display:none}
+html body .ch .iph.gh .tr4-hint s{display:block;position:absolute;left:var(--bx,0);top:var(--by,0);width:var(--bw,0);height:var(--bh,0);border-radius:99px;opacity:0}
+html body .ch .iph.gh .tr4-hint i::after{animation:tr4ringg 4s ease-out infinite}
+/* the hand reaches into the screen, taps, swipes up, comes back */
+.tr4-hint i{position:relative;z-index:1;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--red);color:#fff;box-shadow:0 12px 28px -8px rgba(var(--rgb),.95),0 0 0 6px rgba(var(--rgb),.18);animation:tr4hand 3.6s cubic-bezier(.5,0,.2,1) infinite}
+.tr4-hint i::before{content:"";position:absolute;left:50%;top:60%;width:12px;height:70px;margin-left:-6px;border-radius:12px;background:linear-gradient(rgba(var(--rgb),.9),transparent);z-index:-1;opacity:0;transform-origin:top;animation:tr4trail 3.6s ease-out infinite}
+.tr4-hint i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2.5px solid #fff;opacity:0;animation:tr4ring 3.6s ease-out infinite}
+.tr4-hint i svg{width:27px;height:27px}
+html body .ch .iph .tr4-hint.lft i{animation-name:tr4handL}
+.tr4-hint b{font-size:12px;line-height:1.45;font-weight:700;text-align:center;color:#fff}
+}
+@keyframes tr4hand{0%,8%{transform:translate(0,0) scale(1) rotate(0)}26%{transform:translate(-70px,34px) scale(1.08) rotate(-16deg)}32%,38%{transform:translate(-70px,34px) scale(.82) rotate(-16deg)}44%{transform:translate(-70px,34px) scale(1) rotate(-16deg)}64%{transform:translate(-70px,-46px) scale(.9) rotate(-16deg)}72%{transform:translate(-70px,-52px) scale(1.06) rotate(-16deg)}90%,100%{transform:translate(0,0) scale(1) rotate(0)}}
+@keyframes tr4handL{0%,8%{transform:translate(0,0) scale(1) rotate(0)}26%{transform:translate(70px,34px) scale(1.08) rotate(16deg)}32%,38%{transform:translate(70px,34px) scale(.82) rotate(16deg)}44%{transform:translate(70px,34px) scale(1) rotate(16deg)}64%{transform:translate(70px,-46px) scale(.9) rotate(16deg)}72%{transform:translate(70px,-52px) scale(1.06) rotate(16deg)}90%,100%{transform:translate(0,0) scale(1) rotate(0)}}
+@keyframes tr4trail{0%,45%{opacity:0;transform:scaleY(.1)}58%{opacity:.9;transform:scaleY(1)}72%,100%{opacity:0;transform:scaleY(.2)}}
+@keyframes tr4ring{0%,31%{opacity:0;transform:scale(.7)}33%{opacity:1;transform:scale(.9)}52%,100%{opacity:0;transform:scale(2.3)}}
 /* phones: six tappable tiles, the lit one fills while the tour runs, one line under them says what it does */
 @media(max-width:899px){
 html body .ch.ch.ch[data-k="try"] .tr4-st{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;width:100%}
@@ -1730,6 +1772,15 @@ html body .ch.ch.ch[data-k="try"] .tr4-st.held button.on::after{display:none}
 html body .ch.ch.ch[data-k="try"] .tr4-d{display:block!important;margin:-6px 0 0!important;min-height:3.2em;font-size:13.5px;line-height:1.6;text-align:center;color:rgba(255,255,255,.72)}
 html body .ch.ch.ch[data-k="try"] .tr4-d.in{animation:tr4in .35s ease both}
 }
+/* the hint is just a yellow finger and yellow words: no circle to cover what is under it */
+html body .ch .iph .tr4-hint i{background:none!important;box-shadow:none!important;color:#f0a43a}
+html body .ch .iph .tr4-hint i::before,html body .ch .iph .tr4-hint i::after{display:none!important}
+html body .ch .iph .tr4-hint i svg{width:32px;height:32px;filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 5px rgba(0,0,0,.9))}
+html body .ch .iph .tr4-hint b{color:#f0a43a;margin-top:-6px;position:relative;z-index:1;border:1.5px solid #f0a43a;border-radius:10px;padding:2px 5px;line-height:1.45;white-space:nowrap;font-size:9px!important}/* a hollow amber tag the hand is tied to */
+html body .ch .iph .tr4-hint:not(.lft) b{right:11px}/* stay clear of the screen edge */
+html body .ch[data-k="problem"] .iph .tr4-hint:not(.lft) b{right:0}/* centred between the two lists */
+html body .ch .iph .tr4-hint i svg{stroke-width:1.125}
+.tr4-rope{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;z-index:0;pointer-events:none}
 @keyframes tr4bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes tr4in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 html.deckon .tr4{padding-block:96px 40px}
@@ -1781,8 +1832,24 @@ html[dir=rtl] .plan.tier .price{justify-content:flex-end}
 .iph-sb i{position:absolute;left:50%;top:11px;width:122px;height:34px;margin-left:-61px;background:#000;border-radius:20px}
 .iph iframe{position:absolute;top:50px;left:0;width:393px;height:calc(100% - 50px);border:0;opacity:0;transition:opacity .4s;pointer-events:none}
 .iph iframe.on{opacity:1}
-.iph.gh .iph-img{filter:brightness(.5)}
+.iph.gh .iph-img,.iph.gh iframe{filter:brightness(.5)}
 .gh-c{position:absolute;left:10px;right:10px;bottom:14px;top:118px;display:flex;flex-direction:column;border-radius:30px;overflow:hidden;background:rgba(24,18,18,.96);border:1px solid rgba(255,255,255,.12);color:#f7f5f5;font-size:16px;box-shadow:0 -20px 60px rgba(0,0,0,.5)}
+/* closed: the platform and the agent button; open: a chat sheet with room above it for notifications */
+/* a white frame as each reminder lands, so the eye goes to it */
+.iph.gh .gh-nt.in{animation:ghnt 2.6s ease .25s}
+@keyframes ghnt{0%{box-shadow:0 0 0 0 rgba(255,255,255,0)}14%,38%{box-shadow:0 0 0 1.5px #fff,0 0 12px 3px rgba(255,255,255,.45)}52%{box-shadow:0 0 0 1px rgba(255,255,255,.7),0 0 6px 1px rgba(255,255,255,.25)}66%,80%{box-shadow:0 0 0 1.5px #fff,0 0 12px 3px rgba(255,255,255,.45)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+html::view-transition-old(root),html::view-transition-new(root){animation-duration:.45s}
+.gh-c{top:218px!important;transform-origin:0 100%;transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1)}
+.iph.gh:not(.open) .gh-c{opacity:0;transform:scale(.12);pointer-events:none}
+.iph.gh:not(.open) .iph-img,.iph.gh:not(.open) iframe{filter:brightness(.85)}
+.gh-orb .cx-orb{--s:44px;display:block;animation:none;box-shadow:0 0 22px 3px rgba(220,47,54,.33),inset -4px -6px 13px rgba(70,0,4,.55),inset 3px 3px 9px rgba(255,255,255,.45)}
+.gh-orb{position:absolute;left:14px;bottom:88px;width:44px;height:44px;z-index:2;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;pointer-events:auto;transition:opacity .3s}
+.iph.gh.open .gh-orb{opacity:0;pointer-events:none}
+.gh-nt{position:absolute;left:10px;right:10px;top:60px;z-index:4;display:flex;gap:11px;align-items:flex-start;padding:12px 14px;border-radius:22px;background:rgba(48,42,42,.94);color:#f7f5f5;box-shadow:0 18px 40px -14px rgba(0,0,0,.7);opacity:0;transform:translateY(-130%);transition:opacity .4s,transform .55s cubic-bezier(.2,.9,.3,1);pointer-events:none}
+.gh-nt.in{opacity:1;transform:none}
+.gh-nt .gh-ic{opacity:1;flex:none;width:36px;height:36px;border-radius:9px;background:#141111;display:grid;place-items:center}
+.gh-nt .gh-ic s{display:block;width:28px;height:19px;background:url(a/a89c83786d231c9c.webp) top center/28px auto no-repeat;filter:brightness(1.45) saturate(1.25)}
+.gh-nt b{display:block;font-size:14.5px}.gh-nt p{margin:2px 0 0;font-size:13px;line-height:1.5;opacity:.8}
 .gh-h{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
 .gh-h i{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9a9a,#c9121a 60%,#5c070b);box-shadow:0 0 18px rgba(var(--rgb),.55)}
 .gh-h b{display:block;font-size:18px}.gh-h small{display:block;font-size:13px;opacity:.6}
@@ -1791,6 +1858,8 @@ html[dir=rtl] .plan.tier .price{justify-content:flex-end}
 .gh-b{flex:none;max-width:86%;padding:11px 14px;border-radius:18px;line-height:1.6;animation:cxMsg .35s both}
 .gh-b.u{align-self:flex-end;background:linear-gradient(135deg,#ff3a40,#c9121a);color:#fff}
 .gh-b.u img{display:block;border-radius:12px}
+.gh-b.u:has(img){background:none;padding:0;box-shadow:none}
+.gh-b.u img{border:1px solid rgba(var(--rgb),.75);border-radius:16px}
 .gh-b.a{align-self:flex-start;background:rgba(255,255,255,.09)}
 .gh-b.tp{display:flex;gap:5px}.gh-b.tp i{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.5;animation:ghd .9s infinite}.gh-b.tp i:nth-child(2){animation-delay:.15s}.gh-b.tp i:nth-child(3){animation-delay:.3s}
 @keyframes ghd{50%{opacity:1;transform:translateY(-4px)}}
@@ -1856,12 +1925,18 @@ html body .srow.srow select:has(option[value=""]:checked){color:var(--faint);fon
 /* compare phone: a shorter video so the set rows show */
 html.fr-log body .wa-f,html.fr-log body #cx-f{display:none!important}
 /* body scrolls inside the frame, so the sticky next-exercise bar is pinned by hand */
+/* room under the history, so its + can be scrolled up clear of the bottom buttons */
+/* the coach phone ends where the real app ends: no spare room under the history */
 html.fr-coach body .pl-nav,html.fr-log body .pl-nav{position:fixed!important;left:16px;right:16px;bottom:14px;margin:0!important;z-index:30}
 /* Al-Ghoul demo: plays by itself until "try it yourself" */
 .gh-try{display:none}
 .iph.gh.auto .gh-try{display:block;position:absolute;z-index:3;top:92px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:12px 26px;border:0;border-radius:99px;background:linear-gradient(135deg,#ff3a40,#c9121a);color:#fff;font-family:inherit;font-size:17px;font-weight:700;box-shadow:0 10px 30px rgba(var(--rgb),.5);cursor:pointer;pointer-events:auto}
 .iph.gh.auto .gh-m{margin-top:72px}
 .iph.gh.auto .gh-q{display:none}
+html body .ch .iph.gh iframe,.iph.gh iframe{pointer-events:none!important}
+/* while it plays by itself a finger over the chat scrolls the page, not the chat */
+html body .ch .iph.gh.auto .gh-m{overflow:hidden!important;touch-action:pan-y}
+.gh .gh-cam:disabled,.gh [data-gh]:disabled{opacity:.35;cursor:default;pointer-events:none}
 .gh-f button.gh-cam{transform:none;display:grid;place-items:center;background:rgba(255,255,255,.1)}
 /* phones: the PDF sheets stand exactly as tall as the platform phone beside them */
 @media(max-width:899px){
@@ -2431,6 +2506,12 @@ html.deckon .ml .ml-v{display:none}
 .fu-r .bar{height:7px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
 .fu-r s{display:block;height:100%;width:var(--p,0%);border-radius:99px;background:linear-gradient(90deg,rgba(var(--rgb),.5),var(--red));box-shadow:0 0 12px rgba(var(--rgb),.6);transition:width 1s cubic-bezier(.2,.8,.2,1)}
 .fu-r b{font-size:13px;font-weight:600;direction:ltr;white-space:nowrap}.fu-r b em{font-style:normal;color:#fff}.fu-r b small{margin-inline-start:3px;color:rgba(255,255,255,.5);font-size:.8em}
+.fu-st{display:grid}.fu-st>.fu-sc{grid-area:1/1;display:grid;visibility:hidden;align-content:start}.fu-st>.fu-sc.on{visibility:visible}.fu-st>.fu-sc.a{align-content:space-evenly}
+.fu-s{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid transparent;opacity:.4;transition:.4s}.fu-s.on{opacity:1;border-color:rgba(var(--rgb),.4)}
+.fu-s>i{width:22px;height:22px;border-radius:99px;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;background:rgba(var(--rgb),.3);color:#fff}
+.fu-s div b{display:block;font-size:13px;font-weight:600;color:#fff}.fu-s div small,.fu-s .v small{display:block;font-size:10.5px;line-height:1.45;color:rgba(255,255,255,.55)}
+.fu-s .v{font-size:14px;font-weight:600;color:#fff;text-align:end;white-space:nowrap}.fu-s .v em{font-style:normal;font-size:20px;font-weight:300}
+.fu-s u{text-decoration:none;font-size:9.5px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--red);color:#fff;margin-inline-start:4px;vertical-align:middle}
 .fu-hint{margin:2px 0 0;font-size:12px;color:rgba(255,255,255,.55)}
 .fu-w{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(var(--rgb),.4)}
 .fu-w small{font-size:12px;color:rgba(255,255,255,.7)}.fu-w b{font-size:26px;font-weight:300;direction:ltr}.fu-w b em{font-style:normal}.fu-w b i{font-style:normal;font-size:13px;margin-inline-start:4px;color:rgba(255,255,255,.55)}
@@ -2988,6 +3069,7 @@ html[dir=ltr] #cx-f:not(.in-app){bottom:calc(84px + env(safe-area-inset-bottom,0
 .cx-b.u{align-self:flex-end;background:linear-gradient(135deg,#ff3a40,#c9121a);color:#fff;border-end-end-radius:5px;box-shadow:0 6px 18px rgba(220,47,54,0.165)}
 .cx-b.a{align-self:flex-start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);border-end-start-radius:5px}
 .cx-b img{display:block;max-width:190px;border-radius:12px;margin-bottom:6px}
+.cx-b.u:has(img){padding:1px}.cx-b.u:has(img) img{margin:0;border-radius:inherit}.cx-b.u:has(img) span{display:block;padding:9px 12px}
 .cx-act{align-self:flex-start;width:88%;border:1px solid rgba(255,255,255,.1);border-inline-start:3px solid #dc2f36;border-radius:14px;padding:11px 13px;font-size:13px;display:grid;gap:8px;background:rgba(255,255,255,.05);animation:cxMsg .4s cubic-bezier(.2,1.2,.4,1) both}
 .cx-act b{font-size:14px}.cx-act .mc{color:var(--cxm);font-size:12.5px}
 .cx-act ul{margin:0;padding-inline-start:18px;color:var(--cxm);font-size:12px}
@@ -3049,7 +3131,7 @@ html[dir=ltr] #cx-f:not(.in-app){bottom:calc(84px + env(safe-area-inset-bottom,0
 .ag-m.fade{opacity:0}
 .ag-b{max-width:88%;padding:8px 10px;border-radius:14px;line-height:1.55;font-size:11.5px;animation:cxMsg .35s cubic-bezier(.2,1.2,.4,1) both}
 .ag-b.u{align-self:flex-end;background:linear-gradient(135deg,#ff3a40,#c9121a);color:#fff;border-end-end-radius:4px}
-.ag-b.u.ph{padding:4px;background:#2a2222}.ag-b.u.ph svg{display:block;border-radius:8px}
+.ag-b.u.ph{padding:1px;background:rgba(var(--rgb),.75)}.ag-b.u.ph svg{display:block;border-radius:8px}
 .ag-b.a{align-self:flex-start;background:rgba(255,255,255,.08);border-end-start-radius:4px}
 .ag-chip{display:block;margin-top:7px}
 .ag-chip .x,.ag-chip .y{display:inline-block;padding:5px 11px;border-radius:99px;font-size:10.5px;font-weight:700}
@@ -3083,6 +3165,9 @@ html[dir=ltr] #cx-f:not(.in-app){bottom:calc(84px + env(safe-area-inset-bottom,0
 .ag4-d{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 14px 3px rgba(var(--rgb),.7);animation:agf 7s ease-in-out infinite;pointer-events:none}
 .ag4-d.d1{top:8%;inset-inline-start:-14%}.ag4-d.d2{bottom:14%;inset-inline-end:-16%;animation-delay:-2.5s;width:5px;height:5px}.ag4-d.d3{top:42%;inset-inline-end:-26%;animation-delay:-4.5s}
 @keyframes agf{0%,100%{transform:translate(0,0);opacity:.4}50%{transform:translate(14px,-26px);opacity:1}}
+.ag4-pl{margin:0;font-size:13px;font-weight:700;padding:7px 18px;border-radius:99px;border:1px solid rgba(var(--rgb),.5);color:#fff;background:rgba(var(--rgb),.18)}
+/* keeps the room the trial button used to take */
+.ag4-n{margin-bottom:64px}
 .ag4-n{display:flex;align-items:center;gap:14px;width:min(100%,820px);padding:12px 18px;border-radius:18px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(120deg,rgba(var(--rgb),.16),rgba(255,255,255,.03) 55%);text-align:start}
 .ag4-n .bl{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--rgb),.2);color:var(--red)}
 .ag4-n div{flex:1}.ag4-n b{font-size:15px}.ag4-n p{margin:2px 0 0;font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.72)}
@@ -4637,21 +4722,23 @@ document.addEventListener("click",e=>{const tb=e.target.closest("[data-mlp]");if
 /* Fuel: animated daily log + mini cut weigh-in */
 const FU={run:0,t:[]};
 function fuelTrk(){FU.run++;FU.t.forEach(clearTimeout);FU.t=[];const box=document.querySelector(".fu-trk");if(!box)return;const tok=FU.run,alive=()=>tok===FU.run&&document.body.contains(box),sl=ms=>new Promise(r=>FU.t.push(setTimeout(r,ms)));
- const tabs=[...box.querySelectorAll(".fu-tb b")],A=box.querySelector(".fu-sc.a"),B=box.querySelector(".fu-sc.b"),rows=[...A.querySelectorAll(".fu-r")],pts=[...B.querySelectorAll(".pt")],ln=B.querySelector(".ln"),wv=B.querySelector(".fu-w em"),av=B.querySelector(".fu-av"),W=[92.6,92.4,92.5,92.1,92.0,91.8,91.6];
+ const tabs=[...box.querySelectorAll(".fu-tb b")],A=box.querySelector(".fu-sc.a"),B=box.querySelector(".fu-sc.b"),rows=[...A.querySelectorAll(".fu-r")],pts=[...B.querySelectorAll(".pt")],ln=B.querySelector(".ln"),wv=B.querySelector(".fu-w em"),st=[...B.querySelectorAll(".fu-s")],av=B.querySelector(".fu-av"),W=[92.6,92.4,92.5,92.1,92.0,91.8,91.6];
  const count=(el,to,ms)=>new Promise(r=>{const t0=performance.now(),f=n=>{if(!alive()){r();return}const k=Math.min(1,(n-t0)/ms),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e).toLocaleString("en");k<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)});
  const tab=i=>{tabs.forEach((b,k)=>b.classList.toggle("on",k===i));A.classList.toggle("on",i===0);B.classList.toggle("on",i===1)};
  (async()=>{while(alive()){tab(0);rows.forEach(r=>{r.querySelector("s").style.setProperty("--p","0%");r.querySelector("em").textContent="0";r.classList.remove("on")});await sl(700);
   for(const r of rows){if(!alive())return;r.classList.add("on");r.querySelector("s").style.setProperty("--p",Math.round(r.dataset.v/r.dataset.t*100)+"%");count(r.querySelector("em"),+r.dataset.v,900);await sl(750)}
-  await sl(2200);if(!alive())return;tab(1);pts.forEach(p=>p.classList.remove("on"));ln.style.strokeDashoffset=1;av.classList.remove("on");wv.textContent="--";await sl(800);
-  for(let i=0;i<7;i++){if(!alive())return;wv.textContent=W[i].toFixed(1);pts[i].classList.add("on");ln.style.strokeDashoffset=1-i/6;await sl(650)}
-  await sl(300);av.classList.add("on");await sl(3200)}})()}
+  await sl(2200);if(!alive())return;tab(1);pts.forEach(p=>p.classList.remove("on"));ln.style.strokeDashoffset=1;av.classList.remove("on");wv.textContent="--";st.forEach(s=>s.classList.remove("on"));await sl(800);st[0].classList.add("on");
+  for(let i=0;i<7;i++){if(!alive())return;wv.textContent=W[i].toFixed(1);pts[i].classList.add("on");ln.style.strokeDashoffset=1-i/6;await sl(480)}
+  for(const s of st.slice(1)){await sl(1300);if(!alive())return;s.classList.add("on")}
+  await sl(900);av.classList.add("on");await sl(3600)}})()}
 function sFuel(){return`<section class="ch" data-k="fuel" data-tr="side"><div class="ch-in fuel4"><div class="f4-vis"><figure class="f4-im" data-a="img"><img loading="lazy" decoding="async" class="f4-model" src="a/6c1d4b94ce8003d8.webp" alt="${T("المودل ياكل وجبة من ONEHARDSET في البيت","Our athlete eating a ONEHARDSET meal at home")}"><figcaption class="glass"><small>${T("هدفك اليومي","Daily target")}</small><b class="num" data-cu="2347">2,347</b><span>kcal</span></figcaption></figure><figure class="f4-ib" data-a="up"><img src="img/agent-inbody.jpg" alt="${T("قياس الجسم على جهاز InBody","Body scan on an InBody machine")}" loading="lazy"><figcaption><b>InBody</b><span>${T("سجّل قياساتك","Log your scan")}</span></figcaption></figure></div>
  <div class="f4-c"><p class="eyebrow" data-a="up">${T("التغذية والميني كت","Fuel & Mini Cut")}</p><h2 class="big4" data-a="mask">${words(isAr()?"أكل على قد !هدفك.":"Food built for !your !goal.")}</h2><p class="lead4 m" data-a="up">${t("f4p")}</p>
  <div class="fu-trk glass" data-a="up"><div class="fu-tb"><b class="on">${T("يومك","Your day")}</b><b>${T("الميني كت","Mini cut")}</b></div>
- <div class="fu-sc a on">${[[T("السعرات","Calories"),1840,2347,"kcal"],[T("البروتين","Protein"),164,202,"g"],[T("الكارب","Carbs"),190,238,"g"],[T("الدهون","Fat"),48,65,"g"],[T("الخطوات","Steps"),7400,10000,""]].map(r=>`<div class="fu-r" data-v="${r[1]}" data-t="${r[2]}"><span>${r[0]}</span><div class="bar"><s></s></div><b class="num"><em>0</em> / ${r[2].toLocaleString("en")}<small>${r[3]}</small></b></div>`).join("")}<p class="fu-hint">${T("عبّي وجباتك وخطواتك، والعدّاد يتحدث قدامك.","Log your meals and steps and the counters update live.")}</p></div>
- <div class="fu-sc b"><div class="fu-w"><small>${T("وزنك على الريق","Fasted weigh-in")}</small><b class="num"><em>--</em><i>kg</i></b></div>
+ <div class="fu-st"><div class="fu-sc a on">${[[T("السعرات","Calories"),1840,2347,"kcal"],[T("البروتين","Protein"),164,202,"g"],[T("الكارب","Carbs"),190,238,"g"],[T("الدهون","Fat"),48,65,"g"],[T("الخطوات","Steps"),7400,10000,""]].map(r=>`<div class="fu-r" data-v="${r[1]}" data-t="${r[2]}"><span>${r[0]}</span><div class="bar"><s></s></div><b class="num"><em>0</em> / ${r[2].toLocaleString("en")}<small>${r[3]}</small></b></div>`).join("")}<p class="fu-hint">${T("عبّي وجباتك وخطواتك، والعدّاد يتحدث قدامك.","Log your meals and steps and the counters update live.")}</p></div>
+ <div class="fu-sc b"><div class="fu-w fu-s"><i>1</i><div><b>${T("وزنك على الريق","Fasted weigh-in")}</b><small>${T("أول ما تصحى، قبل الأكل والشرب","On waking, before food or drink")}</small></div><span class="v"><em>--</em> kg</span></div>
+ ${[[T("حاسبة الماكرو","Macro calculator"),T("هدفك من وزنك وطولك ونشاطك","Your target from weight, height and activity"),"2,347 kcal",T("بروتين 202 · كارب 238 · دهون 65","Protein 202 · Carbs 238 · Fat 65")],[T("أكلك اليوم","Food eaten"),T("ينجمع من وجباتك اللي تسجلها","Adds up from the meals you log"),"1,840 kcal",T("باقي 507","507 left")],[T("خطواتك","Your steps"),T("تكتبها وتنحسب مقابل هدفك","Logged against your goal"),"7,400",T("من 10,000","of 10,000")],[T("الكارديو","Cardio")+" <u>Plus</u>",T("سجّل المدة وفئة النبض وتنحسب لك الجلسة","Log minutes and heart-rate zone, the session counts"),T("30 د","30 min"),T("فئة 2","Zone 2")]].map((r,i)=>`<div class="fu-s"><i>${i+2}</i><div><b>${r[0]}</b><small>${r[1]}</small></div><span class="v">${r[2]}<small>${r[3]}</small></span></div>`).join("")}
  <svg viewBox="0 0 300 130" class="fu-ch" aria-hidden="true"><path class="avg" d="M20 52H280"/><path class="ln" pathLength="1" d="M20 22L63.3 40L106.7 34L150 62L193.3 70L236.7 88L280 104"/>${[0,1,2,3,4,5,6].map(i=>`<circle class="pt" r="4.5" cx="${(20+i*43.33).toFixed(1)}" cy="${[22,40,34,62,70,88,104][i]}"/>`).join("")}${(ar=>["س","ح","ن","ث","ر","خ","ج"])().map((d,i)=>`<text x="${(20+i*43.33).toFixed(1)}" y="124" text-anchor="middle">${isAr()?d:["S","S","M","T","W","T","F"][i]}</text>`).join("")}</svg>
- <div class="fu-av"><span>${T("متوسط الأسبوع","Weekly average")}</span><b class="num">92.1 kg</b><em class="num">↓ 0.5</em></div></div></div></div></div></section>`}
+ <div class="fu-av"><span>${T("متوسط الأسبوع هو الحكم","The weekly average decides")}</span><b class="num">92.1 kg</b><em class="num">↓ 0.5</em></div></div></div></div></div></div></section>`}
 function planCard(pl,btnAttr){const best=pl.k==="y",sv2=planSave(pl);
  return`<div class="plan ${best?"best":""}" data-a="up"><div class="ph"><b>${planName(pl.k)}</b>${best?`<span class="chip rs">${pl_("bv")}</span>`:`<span class="chip gl">${pl_("tag_m")}</span>`}</div>
  <div class="price"><b class="num">${pl.p}</b><small>${t("sar")} ${pl.n===1?t("mo"):t("yr")}</small></div>
@@ -4716,7 +4803,8 @@ function iph(screen,touch){const lite=iphLite();return`<div class="iph${touch?" 
 /* the comparison phone: one exercise screen on its own, so it loads at once and has nowhere else to go */
 const XP=["Cuffed Behind-The-Back Lateral Raise","Cross-Body Cable Y-Raise","DB Lateral Raise"];
 function ghPhone(){const ar=isAr(),T=(a,e)=>ar?a:e,sc=agentScenes(ar),q=[T("صوّر وجبتي","Photo my meal"),T("مشيت 8000 خطوة","I walked 8000 steps"),T("وش آكل الليلة؟","What do I eat tonight?")];
- return iph("today").replace('class="iph','class="iph gh').replace(/<img[^>]*iph-img[^>]*>/,"").replace('<div class="iph-in">',`<div class="iph-in"><img class="iph-img" loading="lazy" decoding="async" src="${iphShot("today")}" alt="">
+ return iph("today").replace('class="iph','class="iph gh').replace(/<img[^>]*iph-img[^>]*>/,"").replace('<div class="iph-in">',`<div class="iph-in"><img class="iph-img" loading="lazy" decoding="async" src="${iphShot("today0")}" alt="">
+ <button type="button" class="gh-orb" aria-label="${T("افتح الغول","Open Al-Ghoul")}"><span class="cx-orb"><i></i><i></i><i></i></span></button>
  <div class="gh-c" dir="${ar?"rtl":"ltr"}"><div class="gh-h"><i></i><div><b>${T("الغول","Al-Ghoul")}</b><small>${T("تجربة، اضغط أو اكتب","Demo: tap or type")}</small></div></div>
  <button type="button" class="gh-try">${T("جرّب بنفسك","Try it yourself")}</button>
  <div class="gh-m" data-lenis-prevent><div class="gh-b a">${T("هلا، أنا الغول. اختر سؤال من تحت أو اكتب لي.","Hi, I am Al-Ghoul. Pick a question below or type.")}</div></div>
@@ -4725,8 +4813,9 @@ function ghPhone(){const ar=isAr(),T=(a,e)=>ar?a:e,sc=agentScenes(ar),q=[T("صو
 function ghInit(){document.querySelectorAll(".iph.gh:not(.xp)").forEach(el=>{if(el.__gh)return;el.__gh=1;iphFit(el);if(window.ResizeObserver)new ResizeObserver(()=>iphFit(el)).observe(el);
  const ar=isAr(),T=(a,e)=>ar?a:e,sc=agentScenes(ar),box=el.querySelector(".gh-m"),form=el.querySelector(".gh-f"),inp=form.querySelector("input");let busy=false,n=0;
  const add=(cls,html)=>{const d=document.createElement("div");d.className="gh-b "+cls;d.innerHTML=html;box.appendChild(d);box.scrollTop=box.scrollHeight;return d};
- const cta=()=>`${T("هذي تجربة قصيرة. الغول الكامل يعرف أرقامك ويرد على أي سؤال داخل المنصة.","This is a short demo. The full Al-Ghoul knows your numbers and answers anything inside the platform.")}<button type="button" class="gh-go" data-start>${T("ابدأ 14 يوم مجانًا","Start 14 days free")}</button>`;
- const say=(i,text)=>{if(busy)return;busy=true;n++;const s=sc[i];add("u",i===0&&!text?'<img src="img/agent-kabsa.jpg" alt="" width="170" height="128">':esc(text||s.u));
+ const cta=()=>`${T("هذي تجربة قصيرة. الغول الكامل يعرف أرقامك ويرد على أي سؤال داخل المنصة.","This is a short demo. The full Al-Ghoul knows your numbers and answers anything inside the platform.")}<button type="button" class="gh-go">${T("ابدأ 14 يوم مجانًا","Start 14 days free")}</button>`;
+ /* the demo has one meal photo: it is sent once, from the camera or its quick button */
+ const say=(i,text)=>{const photo=i===0&&!text;if(busy||(photo&&el.__sent))return;if(photo){el.__sent=1;el.querySelectorAll('.gh-cam,[data-gh="0"]').forEach(b=>b.disabled=true)}busy=true;n++;const s=sc[i];add("u",i===0&&!text?'<img src="img/agent-kabsa.jpg" alt="" width="170" height="128">':esc(text||s.u));
   const tp=add("a tp","<i></i><i></i><i></i>");setTimeout(()=>{tp.remove();
    if(!s||n>5)add("a",cta());else add("a",`${esc(s.a).split(String.fromCharCode(10)).join("<br>")}<button type="button" class="gh-ok" data-done="${esc(s.chip[1])}">${esc(s.chip[0])}</button>`);
    box.scrollTop=box.scrollHeight;busy=false},900)};
@@ -4734,7 +4823,10 @@ function ghInit(){document.querySelectorAll(".iph.gh:not(.xp)").forEach(el=>{if(
  /* until the visitor takes over, the phone plays a conversation by itself */
  const hello=box.innerHTML;let auto=true,run=0;el.classList.add("auto");
  const play=async my=>{const sl=ms=>new Promise(r=>setTimeout(r,ms)),ok=()=>my===run&&auto&&el.isConnected;
-  while(ok()){box.innerHTML=hello;inp.value="";await sl(1200);
+  while(ok()){box.innerHTML=hello;inp.value="";el.classList.remove("open");
+   /* wait for the hand to press the agent button (or open by itself where there is no hand) */
+   for(let t=0,max=matchMedia("(max-width:899px)").matches?9000:2400;ok()&&!el.classList.contains("open");t+=200){if(t>=max)el.__open();await sl(200)}
+   await sl(900);
    for(let i=0;i<sc.length&&ok();i++){const s=sc[i],photo=s.u==="photo";
     if(!photo){for(let k=1;k<=s.u.length&&ok();k++){inp.value=s.u.slice(0,k);await sl(55)}await sl(350)}
     if(!ok())return;inp.value="";add("u",photo?'<img src="img/agent-kabsa.jpg" alt="" width="170" height="128">':esc(s.u));
@@ -4742,18 +4834,29 @@ function ghInit(){document.querySelectorAll(".iph.gh:not(.xp)").forEach(el=>{if(
     const d=add("a",`${esc(s.a).split(String.fromCharCode(10)).join("<br>")}<button type="button" class="gh-ok" data-done="${esc(s.chip[1])}">${esc(s.chip[0])}</button>`);
     await sl(1900);if(!ok())return;d.querySelector(".gh-ok").click();await sl(1600)}
    await sl(2500)}};
- const takeOver=()=>{if(!auto)return;auto=false;run++;el.classList.remove("auto");box.innerHTML=hello;box.setAttribute("aria-live","polite");inp.value=""};
+ el.__open=()=>el.classList.add("open");
+ el.querySelector(".gh-orb").onclick=()=>{el.__open();takeOver()};
+ /* the app's reminders drop in above the chat */
+ const nts=agentNotifs(ar);let nk=0;const note=()=>{if(!el.isConnected){clearInterval(niv);return}const r=el.getBoundingClientRect();if(r.bottom<innerHeight*.3||r.top>innerHeight*.7)return;const x=nts[nk++%nts.length],d=document.createElement("div");d.className="gh-nt";d.dir=ar?"rtl":"ltr";d.innerHTML=`<span class="gh-ic"><s></s></span><div><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div>`;el.querySelector(".iph-in").appendChild(d);setTimeout(()=>d.classList.add("in"),40);setTimeout(()=>{d.classList.remove("in");setTimeout(()=>d.remove(),600)},3900)};
+ const niv=setInterval(note,5200);setTimeout(note,2200);
+ const live=()=>{const inn=el.querySelector(".iph-in"),c=el.querySelector(".gh-c");if(!inn||!c||inn.querySelector("iframe"))return;const fr=document.createElement("iframe");fr.title="ONEHARDSET";fr.tabIndex=-1;fr.setAttribute("aria-hidden","true");let up=0;const show=()=>{if(!up){up=1;fr.classList.add("on")}};fr.__ready=()=>setTimeout(show,250);fr.onload=()=>setTimeout(show,700);fr.src=iphSrc("today");inn.insertBefore(fr,c)};
+ if(window.IntersectionObserver&&!window.__FRAME){const io=new IntersectionObserver(es=>{if(es[es.length-1].isIntersecting){io.disconnect();live()}},{rootMargin:"60% 0px"});io.observe(el)}
+ const takeOver=()=>{el.__open();if(!auto)return;auto=false;run++;el.classList.remove("auto");box.innerHTML=hello;box.setAttribute("aria-live","polite");inp.value=""};
  el.querySelector(".gh-try").onclick=takeOver;
  /* the camera sends the sample meal photo */
  el.querySelector(".gh-cam").onclick=()=>{takeOver();say(0)};inp.addEventListener("focus",takeOver);
  if(window.IntersectionObserver)new IntersectionObserver(es=>{const on=es[es.length-1].isIntersecting;if(!auto)return;run++;if(on)play(run)},{threshold:.35}).observe(el);else play(run);
+ /* the offer inside the chat takes the visitor down to the plans to pick one (it is added after the page is
+    wired up, so it needs its own handler) */
+ box.addEventListener("click",e=>{if(!e.target.closest(".gh-go"))return;const all=[...document.querySelectorAll(".ch")],k=all.findIndex(c=>c.dataset.k==="pricing");
+  if(k<0){stopDeck();curtain(onboard)}else if(DECK.on)deckGo(k);else all[k].scrollIntoView({behavior:RM()?"auto":"smooth"})});
  box.addEventListener("click",e=>{const b=e.target.closest(".gh-ok");if(b&&!b.disabled){b.disabled=true;b.textContent="✓ "+b.dataset.done}});
  form.onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!v||busy)return;inp.value="";
   say(/خطو|مشي|step|walk/i.test(v)?1:/آكل|اكل|عشا|غدا|فطور|وصف|بروتين|eat|dinner|protein|recipe/i.test(v)?2:/كبس|مندي|برجر|برغر|وجب|صور|meal|photo|kabsa|burger/i.test(v)?0:-1,v)}})}
 function iphSrc(screen){const t=themePref();return location.pathname+"?frame="+screen+"&lang="+L()+(t==="system"?"":"&theme="+t)}
 function iphFit(el){const s=el.querySelector(".iph-s"),i=el.querySelector(".iph-in");if(!s.clientWidth)return;const k=s.clientWidth/393;el.style.setProperty("--s",k);i.style.height=s.clientHeight/k+"px"}
 /* only phones near the screen run an app; the rest are empty shells */
-function iphMount(el){const fr=document.createElement("iframe");fr.title="ONEHARDSET";if(!el.classList.contains("touch")&&!el.classList.contains("lite"))fr.tabIndex=-1;let up=0;const show=()=>{if(up)return;up=1;fr.classList.add("on");if(el.__want){try{fr.contentWindow.frameGo(el.__want)}catch(e){}}try{fr.contentWindow.addEventListener("pointerdown",()=>el.__touched=1)}catch(e){}};fr.__ready=()=>setTimeout(show,120);fr.onload=()=>setTimeout(show,500);fr.src=iphSrc(el.dataset.frame);el.querySelector(".iph-in").appendChild(fr)}
+function iphMount(el){const fr=document.createElement("iframe");fr.title="ONEHARDSET";if(!el.classList.contains("touch")&&!el.classList.contains("lite"))fr.tabIndex=-1;let up=0;const show=()=>{if(up)return;up=1;fr.classList.add("on");if(el.__want){try{fr.contentWindow.frameGo(el.__want)}catch(e){}}try{fr.contentWindow.addEventListener("pointerdown",()=>{el.__touched=1;el.classList.add("used")})}catch(e){}};fr.__ready=()=>setTimeout(show,120);fr.onload=()=>setTimeout(show,500);fr.src=iphSrc(el.dataset.frame);el.querySelector(".iph-in").appendChild(fr)}
 /* desktop runs the phones near the screen; phones and tablets run only the one the visitor is looking at */
 function iphScan(){const vh=innerHeight,all=[...document.querySelectorAll(".iph:not(.gh)")].map(el=>{const c=el.closest(".ch"),r=el.getBoundingClientRect(),cs=c&&getComputedStyle(c),shown=r.width>0&&!(cs&&(cs.visibility==="hidden"||+cs.opacity<.05));
   return{el,lite:el.classList.contains("lite"),ahead:shown&&r.top>=vh*.5&&r.top<vh*2.5?r.top:0,near:shown&&r.bottom>-vh*.5&&r.top<vh*1.5,see:shown?Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0))/Math.min(r.height,vh):0}});
@@ -4766,7 +4869,178 @@ function iphScan(){const vh=innerHeight,all=[...document.querySelectorAll(".iph:
    if(o===best){if(!fr)iphMount(el)}else if(fr&&!keep.includes(el))fr.remove();return}
   if(o.near){if(!fr)iphMount(el)}else if(fr&&!el.__touched)fr.remove()})}
 function iphGo(el,screen){if(!el)return;el.__want=screen;if(el.classList.contains("lite"))el.querySelector(".iph-img").src=iphShot(screen);const fr=el.querySelector("iframe");if(fr&&fr.classList.contains("on"))try{fr.contentWindow.frameGo(screen)}catch(e){}}
-function iphInit(){clearInterval(window.__iphiv);ghInit();if(!document.querySelector(".iph:not(.gh)"))return;const go=()=>{clearInterval(window.__iphiv);iphScan();window.__iphiv=setInterval(iphScan,600)};
+/* the try-it hand really presses things: [tile, button, which one, screen to open first] */
+/* [tile, button, which one, screen to open first, then look down the page]. No videos: they would make noise. */
+const TB=".tabbar [data-tab]",SW=".pg.on [data-swap]",DEMO=[[0,TB,1,"today",1],[2,TB,2,0,1],[4,TB,3,0,1],[3,TB,4,0,1],[0,TB,0,0,1]];
+const steady=async el=>{const a=el.getBoundingClientRect();await new Promise(r=>setTimeout(r,600));const b=el.getBoundingClientRect();return b.width>0&&Math.abs(a.top-b.top)<1&&Math.abs(a.left-b.left)<1&&Math.abs(a.width-b.width)<1};
+async function demoHand(el,n,steps=DEMO){const i=n.querySelector("i"),sl=ms=>new Promise(r=>setTimeout(r,ms)),off=()=>el.classList.contains("used")||el.__picked;let at="translate(0px,0px) scale(1)",k=0,went=false;
+ const move=async(to,ms)=>{const a=i.animate([{transform:at},{transform:to}],{duration:ms,easing:"cubic-bezier(.5,0,.2,1)",fill:"forwards"});at=to;await a.finished.catch(()=>{})};
+ while(el.isConnected&&!off()){await sl(300);
+  const fr=el.querySelector("iframe"),r=el.getBoundingClientRect();
+  if(!fr||!fr.classList.contains("on")||r.bottom<innerHeight*.35||r.top>innerHeight*.65)continue;
+  const[tile,sel,nth,go,look]=steps[k%steps.length];
+  if(!await steady(el))continue;
+  try{const w=fr.contentWindow;if(go&&!went){went=true;w.document.documentElement.classList.remove("fr-log");w.frameGo(go);await sl(1100)}
+   const t=[...w.document.querySelectorAll(sel)].filter(x=>x.getClientRects().length)[nth||0];if(!t){k++;continue}
+   let q=t.getBoundingClientRect();if(q.top<0||q.bottom>w.innerHeight){t.scrollIntoView({block:"center",behavior:"smooth"});await sl(600);q=t.getBoundingClientRect()}
+   if(el.__tile)el.__tile(tile);
+   const f=fr.getBoundingClientRect(),s=f.width/fr.offsetWidth,p=n.getBoundingClientRect();
+   const to=`translate(${Math.round(f.left+(q.left+q.width/2)*s+2-(p.left+i.offsetLeft+i.offsetWidth/2))}px,${Math.round(f.top+(q.top+q.height/2)*s+11-(p.top+i.offsetTop+i.offsetHeight/2))}px)`;
+   n.classList.add("drv");await move(to+" scale(1)",550);if(off())break;
+   await move(to+" scale(.74)",160);if(off())break;t.click();await move(to+" scale(1)",200);await sl(500);
+   /* look through the section to its very end, brisk and even */
+   if(look&&!off()){const y0=w.scrollY,end=Math.max(0,w.document.documentElement.scrollHeight-w.innerHeight),ms=1700;
+    await new Promise(done=>{const t0=w.performance.now(),step=now=>{const x=Math.min(1,Math.max(0,(now-t0)/ms)),e=x<.5?2*x*x:1-(2-2*x)*(2-2*x)/2;w.scrollTo({top:y0+(end-y0)*e,behavior:"instant"});x<1&&!off()?w.requestAnimationFrame(step):done()};w.requestAnimationFrame(step)});await sl(450)}k++}catch(e){k++}}
+ i.getAnimations().forEach(a=>a.cancel())}
+/* coach phone: start on an option the coach has never seen, switch to the main exercise so the
+   suggestion appears, then open the past weeks. [what to do, selector, which one, distance from the top] */
+const NOTE=".pg.on .note",HIST=".pg.on .more2",NAME=".pg.on .xt",COACH=[["read",NOTE],["tap",SW,0],["read",NAME,0,900],["read",NOTE],["swipe",HIST+" summary",0,300],["tap",HIST+" .toggle-ico"],["read",HIST+" .fld",0,150],["shut",HIST],["tap",SW,2],["read",NAME,0,900],["read",NOTE],["tap",SW,1],["read",NAME,0,900]];
+async function coachHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r=>setTimeout(r,ms)),off=()=>el.classList.contains("used")||el.__touched;let at="translate(0px,0px) scale(1)",k=0,seen=null;
+ const move=async(to,ms)=>{const a=i.animate([{transform:at},{transform:to}],{duration:ms,easing:"cubic-bezier(.5,0,.2,1)",fill:"forwards"});at=to;await a.finished.catch(()=>{})};
+ while(el.isConnected&&!off()){await sl([NOTE,NAME,HIST+" .toggle-ico",HIST+" .fld"].includes(COACH[k%COACH.length][1])?30:400);
+  const fr=el.querySelector("iframe"),r=el.getBoundingClientRect();
+  if(!fr||!fr.classList.contains("on"))continue;
+  try{const w=fr.contentWindow,all=s=>[...w.document.querySelectorAll(s)].filter(x=>x.getClientRects().length);
+   /* before anyone looks: put the first exercise on its second option */
+   if(fr!==seen){const o=all(SW)[1];if(!o)continue;o.click();seen=fr;k=0;await sl(900)}
+   if(r.bottom<innerHeight*.35||r.top>innerHeight*.65||(![NOTE,NAME,HIST+" .toggle-ico",HIST+" .fld"].includes(COACH[k%COACH.length][1])&&!await steady(el)))continue;
+   const fast=[NOTE,NAME,HIST+" .fld"].includes(COACH[k%COACH.length][1]);
+   const[act,sel,nth,y]=COACH[k%COACH.length];k++;
+   if(act==="shut"){const d=w.document.querySelector(sel);if(d)d.open=false;continue}
+   const t=all(sel)[nth||0];if(!t)continue;
+   /* a finger swipe up the screen while the page scrolls down */
+   if(act==="swipe"){/* the finger heads straight for the + while the page scrolls to it */
+    const ico=t.querySelector(".toggle-ico")||t,q=ico.getBoundingClientRect(),to2=Math.max(0,Math.min(w.document.documentElement.scrollHeight-w.innerHeight,t.getBoundingClientRect().top+w.scrollY-y)),f=fr.getBoundingClientRect(),s=f.width/fr.offsetWidth,p=n.getBoundingClientRect();
+    w.scrollTo({top:to2,behavior:"smooth"});
+    await move(`translate(${Math.round(f.left+(q.left+q.width/2)*s+2-(p.left+i.offsetLeft+i.offsetWidth/2))}px,${Math.round(f.top+(q.top+q.height/2-(to2-w.scrollY))*s+11-(p.top+i.offsetTop+i.offsetHeight/2))}px) scale(1)`,850);continue}
+   const sw=all(SW)[0],anchor=sel===NOTE||sel===SW?sw:y!=null?t:null;
+   if(anchor){const to=Math.max(0,anchor.getBoundingClientRect().top+w.scrollY-(y!=null?y:190));if(Math.abs(to-w.scrollY)>8){w.scrollTo({top:to,behavior:"smooth"});await sl(fast?320:800)}}
+   const q=t.getBoundingClientRect(),f=fr.getBoundingClientRect(),s=f.width/fr.offsetWidth,p=n.getBoundingClientRect();
+   /* when reading, the finger waits under the words instead of covering them */
+   const px=q.left+q.width/2,py=act==="read"?Math.min(q.bottom+30,w.innerHeight-110):q.top+q.height/2;
+   const to=`translate(${Math.round(f.left+px*s+2-(p.left+i.offsetLeft+i.offsetWidth/2))}px,${Math.round(f.top+py*s+11-(p.top+i.offsetTop+i.offsetHeight/2))}px)`;
+   const mv=move(to+" scale(1)",sel===HIST+" .toggle-ico"?120:fast?350:800);if(act!=="read")await mv;if(off())break;
+   if(act==="tap"){tapRing(w,t,450,()=>all(sel)[nth||0]);await move(to+" scale(.74)",160);if(off())break;if(sel===SW){await sl(180);w.document.querySelectorAll("body>i[aria-hidden]").forEach(x=>x.remove());await softSwap(w,t)}else t.click();await move(to+" scale(1)",200);}
+   else if(act==="read"){if(sel!==NOTE){t.style.borderRadius="14px";t.style.padding="10px"}const on="0 0 0 1.5px #fff, 0 0 10px 2px rgba(255,255,255,.4)",no="0 0 0 0 rgba(255,255,255,0)";
+    const ms=sel===NAME?2200:3600;(sel===NAME?[t,t.previousElementSibling]:[t]).forEach(x=>x&&x.animate([{boxShadow:no,offset:0},{boxShadow:on,offset:.12},{boxShadow:on,offset:.88},{boxShadow:no,offset:1}],{duration:ms}));await sl(ms)}
+   else await sl(1800)}catch(e){}}
+ i.getAnimations().forEach(a=>a.cancel())}
+/* the white pulse on a pressed button is its own layer: pressing can redraw the button or clip a shadow
+   drawn on it, which made the glow flicker and break */
+function tapRing(w,x,ms=420,find){const q=x.getBoundingClientRect(),r=w.document.createElement("i"),rad=w.getComputedStyle(x).borderRadius;r.setAttribute("aria-hidden","true");
+ /* part of the page, so it scrolls with its button; only the bottom bars stay put */
+ let fixed=false;for(let n=x;n&&n!==w.document.body;n=n.parentElement)if(/fixed|sticky/.test(w.getComputedStyle(n).position)){fixed=true;break}
+ r.style.cssText="position:"+(fixed?"fixed":"absolute")+";margin:0;pointer-events:none;z-index:2147482000;left:0;top:0;width:"+q.width+"px;height:"+q.height+"px;border-radius:"+(parseFloat(rad)?rad:"12px");w.document.body.appendChild(r);
+ /* follow the button every frame: switching exercise redraws it, and the row can sit higher or lower */
+ const stick=()=>{const b=find?find():x;if(!b||!b.isConnected)return;const p=b.getBoundingClientRect(),o=r.getBoundingClientRect();
+  r.style.left=(parseFloat(r.style.left)||0)+p.left-o.left+"px";r.style.top=(parseFloat(r.style.top)||0)+p.top-o.top+"px";r.style.width=p.width+"px";r.style.height=p.height+"px"};
+ stick();const loop=()=>{if(!r.isConnected)return;stick();w.requestAnimationFrame(loop)};w.requestAnimationFrame(loop);
+ const sh=(a,b,c,d)=>"0 0 0 "+a+"px rgba(255,255,255,"+b+"), 0 0 "+c+"px "+(c/3)+"px rgba(255,255,255,"+d+")";
+ r.animate([{boxShadow:sh(0,0,0,0)},{boxShadow:sh(1.5,1,8,.4),offset:.3},{boxShadow:sh(3,0,8,0)}],{duration:ms,easing:"ease-out",fill:"forwards"}).onfinish=()=>r.remove();return r}
+/* switching exercise redraws the whole screen, which read as a reload: keep the place, skip the
+   page's entrance animation, wait for the new picture and cross-fade into it */
+async function softSwap(w,b){const D=w.document,go=async()=>{const y=w.scrollY;b.click();const pg=D.querySelector(".pg.on");if(pg)pg.style.animation="none";w.scrollTo({top:y,behavior:"instant"});
+  const v=pg&&pg.querySelector("video[poster]");if(v){const im=new w.Image();im.src=v.poster;await Promise.race([im.decode().catch(()=>{}),new Promise(r=>setTimeout(r,700))])}};
+ if(!D.startViewTransition){await go();return}await D.startViewTransition(go).finished.catch(()=>{})}
+/* comparison phone: a whole walk through a workout. Switch between the three options, log every set
+   (weight, reps, effort, done), use the rest timer, move to the next exercise, then start again */
+const LOG_TOUR=[["swap",1],["swap",2],["swap",0],...[0,1,2].flatMap(k=>{const r='.pg.on .srow[data-s="0|'+k+'"] ';return[["tap",r+'[data-step^="w|1"]'],["tap",r+'[data-step^="r|1"]'],["rpe",r+"select",["8","8.5","9"][k]],["tap",r+"[data-ck]"],["tap",".timer [data-p15]",900],["tap",".timer [data-skip]"]].map(x=>[x[0],x[1],x[2],k>0])}),["next"],["reset"]];
+async function logHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r=>setTimeout(r,ms)),off=()=>el.classList.contains("used")||el.__touched||el.__picked;let at="translate(0px,0px) scale(1)",k=0,seen=null;
+ const move=async(to,ms)=>{const a=i.animate([{transform:at},{transform:to}],{duration:ms,easing:"cubic-bezier(.5,0,.2,1)",fill:"forwards"});at=to;await a.finished.catch(()=>{})};
+ const on="0 0 0 1.5px #fff, 0 0 10px 2px rgba(255,255,255,.4)",no="0 0 0 0 rgba(255,255,255,0)";
+ const glow=(x,ms)=>x&&x.animate([{boxShadow:no,offset:0},{boxShadow:on,offset:.15},{boxShadow:on,offset:.85},{boxShadow:no,offset:1}],{duration:ms});
+ while(el.isConnected&&!off()){await sl(150);
+  const fr=el.querySelector("iframe"),r=el.getBoundingClientRect();
+  if(!fr||!fr.classList.contains("on")||r.bottom<innerHeight*.35||r.top>innerHeight*.65)continue;
+  try{const w=fr.contentWindow,one=s=>[...w.document.querySelectorAll(s)].find(x=>x.getClientRects().length);
+   if(fr!==seen){seen=fr;k=LOG_TOUR.length-1}
+   const[act,sel,arg,quick]=LOG_TOUR[k%LOG_TOUR.length],t=ms=>quick?Math.round(ms*.4):ms;k++;
+   if(act==="reset"){w.frameGo("log");await sl(1300);continue}
+   const scroll=async(x,y,ms=t(500))=>{const to=Math.max(0,x.getBoundingClientRect().top+w.scrollY-y);if(Math.abs(to-w.scrollY)>8){w.scrollTo({top:to,behavior:"smooth"});await sl(ms)}};
+   let ring;const press=async b=>{const q=b.getBoundingClientRect(),f=fr.getBoundingClientRect(),s=f.width/fr.offsetWidth,p=n.getBoundingClientRect();
+    const to=`translate(${Math.round(f.left+(q.left+q.width/2)*s+2-(p.left+i.offsetLeft+i.offsetWidth/2))}px,${Math.round(f.top+(q.top+q.height/2)*s+11-(p.top+i.offsetTop+i.offsetHeight/2))}px)`;
+    await move(to+" scale(1)",t(520));if(off())return false;ring=tapRing(w,b,Math.max(280,t(420)),act==="swap"?()=>w.document.querySelectorAll(".pg.on [data-swap]")[sel]:null);await move(to+" scale(.74)",t(140));if(off())return false;return to};
+   const name=async()=>{const x=one(".pg.on .xt");if(!x)return;if(w.scrollY>8){w.scrollTo({top:0,behavior:"smooth"});await sl(600)}x.style.borderRadius="14px";x.style.padding="10px";glow(x,1500);glow(x.previousElementSibling,1500);await sl(1500)};
+   if(act==="next"){const nx=one("#plnext");if(!nx)continue;const to=await press(nx);if(!to)break;w.__tour=1;nx.click();w.__tour=0;await move(to+" scale(1)",160);await sl(700);await name();await sl(600);continue}
+   const target=act==="swap"?[...w.document.querySelectorAll(".pg.on [data-swap]")][sel]:one(sel);
+   if(!target)continue;
+   if(sel&&String(sel).includes('"r|1"')){const x=target.closest(".srow").querySelector('[data-f="r"]');if(!x.value)x.placeholder="10"}
+   if(act==="swap")await scroll(target,520);else if(!sel.startsWith(".timer"))await scroll(target.closest(".srow"),230);
+   const to=await press(target);if(!to)break;
+   if(act==="rpe"){target.value=arg;target.dispatchEvent(new w.Event("input"))}
+   else if(act==="swap"){await sl(240);if(ring)ring.remove();await softSwap(w,target)}
+   else{target.click();if(sel.includes&&sel.includes("data-skip")&&ring)ring.remove()}
+   await move(to+" scale(1)",t(160));
+   if(act==="swap"){await sl(100);await name()}else await sl(t(typeof arg==="number"?arg:sel.startsWith(".timer")?400:320))}catch(e){}}
+ i.getAnimations().forEach(a=>a.cancel())}
+/* phones: every live phone gets the tapping hand beside it */
+/* a rope from the bottom of the tag to the hand; it hangs and swings behind the hand as it moves */
+let ropeN=0;function ropeHint(el,n){const i=n.querySelector("i"),b=n.querySelector("b"),id="rope"+(++ropeN),NS="http://www.w3.org/2000/svg",s=document.createElementNS(NS,"svg");s.setAttribute("class","tr4-rope");s.setAttribute("aria-hidden","true");
+ s.innerHTML='<mask id="'+id+'" maskUnits="userSpaceOnUse" x="-400" y="-300" width="900" height="800"><rect x="-400" y="-300" width="900" height="800" fill="#fff"/><rect rx="10" fill="#000"/></mask><g mask="url(#'+id+')" fill="none" stroke-linecap="round"><path stroke="rgba(0,0,0,.45)" stroke-width="2.6"/><path stroke="#f0a43a" stroke-width="1.5"/></g>';
+ n.appendChild(s);const hole=s.querySelector("mask rect+rect"),cord=s.querySelectorAll("g path");let M=null,U=null,raf=0;
+ const draw=()=>{if(!el.isConnected)return;raf=requestAnimationFrame(draw);const o=n.getBoundingClientRect(),q=b.getBoundingClientRect(),r=i.firstElementChild.getBoundingClientRect();if(!o.width||!n.offsetWidth)return;const k=o.width/n.offsetWidth,X=v=>(v-o.left)/k,Y=v=>(v-o.top)/k;
+  const hx=X(r.left+r.width*13.3/24),by=Y(r.top+r.height*20.8/24),ax=X(q.left+q.width/2);
+  U=(U===null?0:U)+(Math.max(0,Math.min(1,(Y(q.top)+30-by)/60))-(U===null?0:U))*.07;
+  const up=U,ay=Y(q.bottom)-2-(q.height/k-4)*up,dist=Math.hypot(hx-ax,by-ay),floor=Y(q.bottom)+(Math.max(0,by-Y(q.bottom))+200)*(1-up),edge=Math.min(floor,Y(el.getBoundingClientRect().bottom)-12);
+  /* one single curve, so it can never kink. It hangs like a rope: high above, it lies out from the tag and then
+     rises straight up into the hand from below; beside it, it droops. Only the two handles have weight */
+  const rise=ay-by,L=el.closest('[data-k="try"]')?1:0,sag=Math.max(L?95:55,Math.min(180,12+dist*1.05)-Math.max(0,dist-180)*(L?.4:.55)),mix=(a,b)=>a+(b-a)*up;
+  const t=[mix(ax,ax+(hx-ax)*.8),Math.min(edge,mix(Math.max(ay+sag,L?by+34:0),ay-rise*.08)),mix(hx+(ax-hx)*(L?.8:.04),hx+(hx-ax)*.05),Math.min(edge,mix(by+(L?30:sag*.85),by+rise*.65))];
+  if(!M)M=t.slice();for(let j=0;j<4;j++){M[j]+=(t[j]-M[j])*.09;M[j]=Math.max(t[j]-70,Math.min(t[j]+70,M[j]))}
+  const d="M"+ax+" "+ay+"C"+M[0]+" "+M[1]+" "+M[2]+" "+Math.max(M[3],by+26)+" "+hx+" "+by;cord.forEach(p=>p.setAttribute("d",d));
+
+  for(const[a,v] of [["x",X(q.left)],["y",Y(q.top)],["width",q.width/k],["height",q.height/k]])hole.setAttribute(a,v);
+  s.style.opacity=getComputedStyle(i).opacity};
+ if(window.IntersectionObserver)new IntersectionObserver(es=>{cancelAnimationFrame(raf);if(es[es.length-1].isIntersecting)draw()}).observe(el);else draw()}
+/* the recipe phone tour: change the amounts you used, watch the calories follow, then put them back */
+const RC_TOUR=[["read",".bk-mac",0,330,1800],["tap",".bk-eb",0,330],...[0,0,0,1,1].map((x,k)=>["tap",'[data-bkst="1"]',x,360,k&&k!==3]),["tap",".bk-eb",0,330],["read",".bk-mac",0,330,2600],["tap",".bk-adj [data-bkreset]",0,420],["read",".bk-mac",0,330,1500],["read",".bk-sl",0,170,1800],["read","div.bk-al",0,280,2200],["read",".bk-tip",0,200,3400]];
+async function recipeHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r=>setTimeout(r,ms)),off=()=>el.classList.contains("used")||el.__touched;let at="translate(0px,0px) scale(1)",k=0,seen=null;
+ const move=async(to,ms)=>{const a=i.animate([{transform:at},{transform:to}],{duration:ms,easing:"cubic-bezier(.5,0,.2,1)",fill:"forwards"});at=to;await a.finished.catch(()=>{})};
+ while(el.isConnected&&!off()){await sl(350);
+  const fr=el.querySelector("iframe"),r=el.getBoundingClientRect();
+  if(!fr||!fr.classList.contains("on")||r.bottom<innerHeight*.35||r.top>innerHeight*.65)continue;
+  try{const w=fr.contentWindow,all=s=>[...w.document.querySelectorAll(s)].filter(x=>x.getClientRects().length),box=w.document.querySelector(".bk-in");if(!box)continue;
+   if(fr!==seen){seen=fr;k=0;await sl(500)}
+   const[act,sel,nth,y,x]=RC_TOUR[k%RC_TOUR.length];k++;
+   const t=all(sel)[nth];if(!t)continue;
+   const sc=box.parentElement,to2=Math.max(0,Math.min(sc.scrollHeight-sc.clientHeight,sc.scrollTop+t.getBoundingClientRect().top-y));
+   if(Math.abs(to2-sc.scrollTop)>8){sc.scrollTo({top:to2,behavior:"smooth"});await sl(850)}
+   const q=t.getBoundingClientRect(),f=fr.getBoundingClientRect(),s=f.width/fr.offsetWidth,p=n.getBoundingClientRect();
+   /* when reading, the finger waits under the numbers instead of covering them */
+   const py=act==="read"?Math.min(q.bottom+30,w.innerHeight*.66):q.top+q.height/2;
+   const to=`translate(${Math.round(f.left+(q.left+q.width/2)*s+2-(p.left+i.offsetLeft+i.offsetWidth/2))}px,${Math.round(f.top+py*s+11-(p.top+i.offsetTop+i.offsetHeight/2))}px)`;
+   const quick=act==="tap"&&x;await move(to+" scale(1)",quick?120:650);if(off())break;
+   if(act==="tap"){tapRing(w,t,quick?280:420,()=>all(sel)[nth]);await move(to+" scale(.74)",quick?90:160);if(off())break;t.click();await move(to+" scale(1)",quick?110:200)}
+   else{const on="0 0 0 1.5px #fff, 0 0 10px 2px rgba(255,255,255,.4)",no="0 0 0 0 rgba(255,255,255,0)";t.style.borderRadius="14px";
+    t.animate([{boxShadow:no,offset:0},{boxShadow:on,offset:.14},{boxShadow:on,offset:.86},{boxShadow:no,offset:1}],{duration:x});await sl(x)}}catch(e){}}
+ i.getAnimations().forEach(a=>a.cancel())}
+function tapHints(){if(!matchMedia("(max-width:899px)").matches)return;const T=(a,e)=>isAr()?a:e;
+ document.querySelectorAll(".ch .iph").forEach(el=>{if(el.querySelector(":scope>.tr4-hint"))return;el.insertAdjacentHTML("beforeend",`<span class="tr4-hint" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5V4.8a1.6 1.6 0 0 1 3.2 0V10l5.2 1.1a2 2 0 0 1 1.5 2.3l-.9 5.1a3 3 0 0 1-3 2.500h-3.4a3 3 0 0 1-2.4-1.200l-3.5-4.700a1.6 1.6 0 0 1 2.4-2.100z"/></svg></i><b>${T("شاهد الشرح أولًا<br>بعدين تحكّم بنفسك","Watch it first,<br>then take over")}</b></span>`);
+  el.addEventListener("pointerdown",()=>el.classList.add("used"));
+  /* beside the phone on whichever side has more room; the hand always reaches inward */
+  const n=el.lastElementChild;ropeHint(el,n);
+  if(el.classList.contains("gh")||el.closest('[data-k="try"],[data-k="problem"],[data-k="coach"],[data-k="recipes"]'))n.classList.add("drv");
+  if(el.closest('[data-k="recipes"]'))recipeHand(el,n);
+  if(el.classList.contains("gh")){n.insertAdjacentHTML("beforeend","<s></s>");n.querySelector("b").innerHTML=T("شاهد الشرح أولًا<br>بعدين تحكّم بنفسك","Watch it first,<br>then take over");
+   const i=n.querySelector("i"),s=n.querySelector("s");let wait=0,anims=[];const later=ms=>{clearTimeout(wait);wait=setTimeout(press,ms)},press=()=>{if(!el.isConnected)return;const v=el.getBoundingClientRect();
+    if(v.bottom<innerHeight*.3||v.top>innerHeight*.75){later(150);return}const shut=!el.classList.contains("open"),b=el.querySelector(shut?".gh-orb":".gh-try"),q=b&&b.getBoundingClientRect(),p=n.getBoundingClientRect();
+    if(!q||!q.width||!p.width||!el.classList.contains("auto")){later(150);return}
+    if(shut)setTimeout(()=>{if(el.classList.contains("auto")&&!el.classList.contains("open")&&el.__open)el.__open()},1300);
+        const o2=shut&&b.querySelector(".cx-orb"),rq=o2?o2.getBoundingClientRect():q;Object.assign(s.style,{left:rq.left-p.left+"px",top:rq.top-p.top+"px",width:rq.width+"px",height:rq.height+"px"});
+    /* the fingertip sits a little up and left of the circle's centre */
+    const to=`translate(${q.left+q.width/2+4-(p.left+i.offsetLeft+i.offsetWidth/2)}px,${q.top+q.height/2+9-(p.top+i.offsetTop+i.offsetHeight/2)}px) rotate(-14deg)`,home="translate(0px,0px) rotate(0deg)",o={duration:4000};
+    const go=i.animate([{transform:home+" scale(1)",offset:0,easing:"cubic-bezier(.4,0,.2,1)"},{transform:to+" scale(1.06)",offset:.24},{transform:to+" scale(.78)",offset:.3},{transform:to+" scale(.78)",offset:.4},{transform:to+" scale(1)",offset:.48,easing:"cubic-bezier(.5,0,.2,1)"},{transform:home+" scale(1)",offset:.72},{transform:home+" scale(1)",offset:1}],o);go.onfinish=press;
+    anims=[go,s.animate([{opacity:0,boxShadow:"0 0 0 0 #fff",offset:0},{opacity:0,boxShadow:"0 0 0 0 #fff",offset:.22},{opacity:1,boxShadow:"0 0 0 1.5px #fff, 0 0 10px 2px rgba(255,255,255,.4)",offset:.28},{opacity:1,boxShadow:"0 0 0 1.5px #fff, 0 0 10px 2px rgba(255,255,255,.4)",offset:.42},{opacity:0,boxShadow:"0 0 0 12px rgba(255,255,255,0)",offset:.58},{opacity:0,boxShadow:"0 0 0 0 #fff",offset:1}],o)]};
+   /* the chat opening or closing moves the target: drop the old pulse at once instead of leaving it behind */
+   let was=el.classList.contains("open");new MutationObserver(()=>{const now=el.classList.contains("open");if(now===was)return;was=now;anims.forEach(a=>a.cancel());later(now?500:150)}).observe(el,{attributes:true,attributeFilter:["class"]});
+   if(window.IntersectionObserver)new IntersectionObserver(es=>{if(es[es.length-1].isIntersecting&&!anims.some(a=>a.playState==="running"))later(0)},{threshold:.3}).observe(el);
+   later(100)}
+  if(el.closest('[data-k="try"]'))demoHand(el,n);
+  if(el.closest('[data-k="coach"]')){n.querySelector("b").innerHTML=T("شاهد الشرح أولًا<br>بعدين تحكّم بنفسك","Watch it first,<br>then take over");coachHand(el,n)}
+  if(el.closest('[data-k="problem"]')){n.querySelector("b").innerHTML=T("شاهد الشرح أولًا<br>بعدين تحكّم بنفسك","Watch it first,<br>then take over");logHand(el,n)}
+  const place=()=>{const r=el.getBoundingClientRect();if(!r.width)return;
+   const c=el.closest('[data-k="problem"]');if(c){const a=c.querySelector(".pv-c.old .pv-n"),b=c.querySelector(".pv-c.new .pv-n");if(a&&b){const p=a.getBoundingClientRect(),q=b.getBoundingClientRect(),k=r.width/el.offsetWidth;n.style.left=((p.right+q.left)/2-r.left)/k-n.offsetWidth/2+"px";n.style.right="auto";n.style.top=(p.top-r.top)/k-27+"px"}return}const R=innerWidth-r.right,L=r.left,left=L>R+8;n.classList.toggle("lft",left);const o=-Math.max(0,Math.min(86,(left?L:R)-4))+"px";n.style.left=left?o:"auto";n.style.right=left?"auto":o};place();setTimeout(place,1500);setTimeout(place,3000)})}
+function iphInit(){clearInterval(window.__iphiv);ghInit();tapHints();if(!document.querySelector(".iph:not(.gh)"))return;const go=()=>{clearInterval(window.__iphiv);iphScan();window.__iphiv=setInterval(iphScan,600)};
  if(iphLite()&&scrollY<innerHeight/2){const first=()=>{if(scrollY<innerHeight/2)return;removeEventListener("scroll",first,true);go();warmUp()};addEventListener("scroll",first,{capture:true,passive:true})}else{go();setTimeout(warmUp,1500)}}
 addEventListener("resize",()=>document.querySelectorAll(".iph").forEach(iphFit));
 /* once the page has settled, fetch the phone pictures and meal photos in the background */
@@ -4777,7 +5051,7 @@ function warmUp(){if(window.__FRAME||window.__warm||(navigator.connection&&navig
 const FR={run:0,t:[]};
 function frameStop(){FR.run++;FR.t.forEach(clearTimeout);FR.t=[]}
 function frameGo(screen){const p=screen.split(":"),k=p[0];frameStop();closeModal();bkClose();stopTimer();if(CX.open)cxToggle(false);
- if(k==="log"){S.view="app";S.tab="today";startWorkout(0,0);window.__pg=1;render();document.documentElement.classList.add("fr-log");setTimeout(()=>scrollTo(0,0),500);return}
+ if(k==="log"){S.view="app";S.tab="today";S.active=null;startWorkout(0,0);window.__pg=1;render();document.documentElement.classList.add("fr-log");setTimeout(()=>scrollTo(0,0),500);return}
  if(k==="ex"||k==="coach"){S.view="app";S.tab="today";if(k==="coach")coachStory();startWorkout(0,0);{const e=S.active.ex[0],r=recommend(e.id,exObj(prog()[0].days[0].ex[0]));e.sets.slice(0,2).forEach((s,j)=>{const g=r.sets[j];if(g&&g.w>0){s.w=String(g.w);s.r=String(parseInt(g.r)||10);s.rpe=j?"9":"8";s.done=true}})}window.__pg=1;render();
   if(k==="coach")document.documentElement.classList.add("fr-coach");
  if(k==="coach")setTimeout(()=>{const e=document.querySelector(".srow");if(e)scrollTo({top:Math.max(0,e.getBoundingClientRect().top+scrollY-260),behavior:"smooth"})},700);else scrollTo(0,0);return}
@@ -4791,13 +5065,20 @@ function frameChat(){const tok=FR.run,sl=ms=>new Promise(r=>FR.t.push(setTimeout
   for(let i=0;i<sc.length;i++){const s=sc[i];if(tok!==FR.run)return;CX.msgs.push(s.u==="photo"?{r:"u",t:"",img:"img/agent-kabsa.jpg"}:{r:"u",t:s.u});CX.busy=true;cxView();await sl(1500);if(tok!==FR.run)return;CX.busy=false;
    const a=acts[i]?{...acts[i]}:null;CX.msgs.push({r:"a",t:s.a,a:a?[a]:[]});cxView();await sl(1700);if(a){a.done=true;cxView()}await sl(1500)}
   await sl(3000)}})()}
+/* the camera in the live phone sends the sample meal, so the visitor sees how it works */
+function frameSnap(){const tok=++FR.run,ar=isAr();CX.msgs.push({r:"u",t:"",img:"img/agent-kabsa.jpg"});CX.busy=true;cxView();
+ setTimeout(()=>{if(tok!==FR.run)return;CX.busy=false;CX.msgs.push({r:"a",t:agentScenes(ar)[0].a,a:[{type:"log_meal",name:ar?"كبسة دجاج":"Chicken kabsa",kcal:720,protein:38,carb:85,fat:22,date:today()}]});cxView()},1300)}
 /* the coach phone tells a different story on each of today's exercises: up, down, one more rep */
 function coachStory(){const d=addDays(today(),-7);let n=0;
  prog()[0].days[0].ex.forEach(a=>{const ex=exObj(a),id=chosen(ex),rx=parseReps(ex.reps),h=S.logs[id];if(!h||!h.length||rx.timed||rx.list)return;
   const w=Math.max(0,...h[h.length-1].sets.map(s=>s.w||0));if(!w)return;
   let kind=["up","down","reps"][n++%3];if(kind==="down"&&rnd(w*.93,stepFor(id))>=w)kind="reps";
   const sets=parseInt(ex.sets)||3,rpeL=parseRPE(ex.rpe2),rpeE=parseRPE(ex.rpe1),r=kind==="up"?rx.hi:kind==="down"?Math.max(1,rx.lo-3):rx.lo;
-  S.logs[id]=[{d,wi:0,rx:{lo:rx.lo,hi:rx.hi,rpe:rpeL},sets:Array.from({length:sets},(_,i)=>({w,r,rpe:kind==="down"?10:i<sets-1?rpeE:rpeL}))}]})}
+  const st=stepFor(id),w1=Math.max(st,rnd(w-st,st)),week=(wi,ago,ww,rr,hard)=>({d:addDays(today(),-ago),wi,rx:{lo:rx.lo,hi:rx.hi,rpe:rpeL},sets:Array.from({length:sets},(_,i)=>({w:ww,r:rr,rpe:hard?10:i<sets-1?rpeE:rpeL}))});
+  S.logs[id]=[{...week(0,21,w1,Math.max(1,rx.hi-1)),plan:{w:w1,r:rx.lo}},week(1,14,w1,rx.hi),{...week(2,7,w,r,kind==="down"),d}]});
+ {const ex=exObj(prog()[0].days[0].ex[0]),subs=wpOptions(ex.id)||[ex.id,ex.s1,ex.s2].filter(x=>x>=0),rx=parseReps(ex.reps),sets=parseInt(ex.sets)||3;if(subs.length>2){delete S.logs[subs[1]];
+  const id=subs[2],st=stepFor(id),heavy=x=>rnd(x*.93,st)<x?x:heavy(x+st),w=heavy(Math.max(st*3,baseW(id)||0)),low=Math.max(1,rx.lo-3),wk=(wi,ago,ww,rr,rpe)=>({d:addDays(today(),-ago),wi,rx:{lo:rx.lo,hi:rx.hi,rpe:parseRPE(ex.rpe2)},sets:Array.from({length:sets},()=>({w:ww,r:rr,rpe}))});
+  S.logs[id]=[{...wk(0,21,rnd(w-st,st),rx.lo,9),plan:{w:rnd(w-st,st),r:rx.lo}},wk(1,14,rnd(w-st,st),rx.hi,9),wk(2,7,w,low,10)]}}}
 function frameBoot(){S.lang=window.__FLANG;enterDemo();S.demo=false;Object.assign(S.user,{tier:"plus",plan:"y",sex:"m",age:29,h:178,w:92,goal:"cut"});syncWeight();if(S.calc)delete S.calc.syncMsg;S.packs={};render();frameGo(window.__FRAME);try{window.frameElement&&window.frameElement.__ready&&window.frameElement.__ready()}catch(e){}}
 function mjPool(){
  const keys=Object.keys(VIDEOS);const idOf=n=>DATA.N.findIndex(x=>x[0]===n);
@@ -4846,22 +5127,21 @@ function agentInit(){agentStop();const box=document.querySelector(".ag4 .ag-m");
   for(const n of agentNotifs(ar)){if(!alive()){nt.remove();return}const d=document.createElement("div");d.className="ag-nt";d.innerHTML=`<span class="ic"><img loading="lazy" decoding="async" src="${MONO}" alt=""></span><div><small><b>ONEHARDSET</b><em>${ar?"الآن":"now"}</em></small><strong>${esc(n[0])}</strong><p>${esc(n[1])}</p></div>`;nt.appendChild(d);await sl(120);d.classList.add("in");await sl(2300)}
   await sl(900);nt.remove();box.classList.remove("fade")}})()}
 function agentDots(){let s=7,r=()=>(s=(s*16807)%2147483647)/2147483647,o="";for(let i=0;i<46;i++){const z=.4+r()*1.1;o+=`<i style="left:${(r()*100).toFixed(1)}%;top:${(r()*100).toFixed(1)}%;--z:${z.toFixed(2)};--dx:${Math.round((r()-.5)*70)}px;--dy:${Math.round(-30-r()*90)}px;animation-duration:${(5+r()*8).toFixed(1)}s,${(2+r()*4).toFixed(1)}s;animation-delay:${(-r()*10).toFixed(1)}s,${(-r()*5).toFixed(1)}s"></i>`}return o}
-function agentNotifs(ar){const T=(a,e)=>ar?a:e;return[[T("وقت تمرينك","Workout time"),T("عادةً تتمرن الساعة 5:30. صدرك جاهز اليوم، يلا؟","You usually train at 5:30. Chest is ready today. Let's go?")],[T("صباح الخير","Good morning"),T("لا تنسى تزن وزنك اليوم على الريق.","Do not forget your fasted weigh-in today.")],[T("ما سجلت خطوات اليوم","No steps logged today"),T("ربع ساعة مشي بس تفرق. قوم تحرك.","Even 15 minutes of walking counts. Get moving.")],[T("الغول","Al-Ghoul"),T("باقي لك 38g بروتين اليوم. أقترح عليك وجبة من كتابك؟","You have 38g protein left today. Want a recipe from your book?")]]}
+function agentNotifs(ar){const T=(a,e)=>ar?a:e;return[[T("وقت تمرينك","Workout time"),T("عادةً تتمرن الساعة 5:30. صدرك جاهز اليوم، يلا؟","You usually train at 5:30. Chest is ready today. Let's go?")],[T("صباح الخير","Good morning"),T("لا تنسى تزن وزنك اليوم على الريق.","Do not forget your fasted weigh-in today.")],[T("باقي لك 1,000 خطوة","1,000 steps to go"),T("ربع ساعة مشي وتقفل هدف اليوم. قوم تحرك.","A 15 minute walk closes today's goal. Get moving.")],[T("الغول","Al-Ghoul"),T("باقي لك 38g بروتين اليوم. أقترح عليك وجبة من كتابك؟","You have 38g protein left today. Want a recipe from your book?")]]}
 function sAgent(){const ar=isAr(),T=(a,e)=>ar?a:e;
  const K=[[T("صوّر وجبتك","Photo your meal"),T("صوّر أي وجبة، حتى برا البيت، والغول يقدّر سعراتها وماكروزها.","Snap any meal, even eating out, and Al-Ghoul estimates calories and macros."),[T("كبسة، مندي، برغر، أي شي","Kabsa, mandi, burgers, anything"),T("تنضاف ليومك بضغطة","Added to your day in one tap"),T("تراجع لو ما عجبك الرقم","Undo if the number is off")]],
   [T("عدّل بالكلام","Edit by talking"),T("قل له رقمك وهو يعدّله، بدل ما تدخله بيدك.","Tell it your number and it updates it, no typing into fields."),[T("الخطوات وسعرات اليوم","Steps and daily calories"),T("اليوم أو أمس","Today or yesterday"),T("يطلب تأكيدك قبل أي تغيير","Asks you before any change")]],
   [T("وصفات من كتبك","Recipes from your books"),T("يختار لك من الكتب اللي اشتريتها حسب اللي باقي لك من ماكروز.","Picks from the books you own, based on the macros you have left."),[T("بروتين عالي وسعرات واطية","High protein, low calorie"),T("ماكروز كل وصفة جاهزة","Macros on every recipe"),T("تنضاف لليوم بضغطة","Add to today in one tap")]],
   [T("يعرف رحلتك","Knows your journey"),T("يشوف أسبوعك وهدفك ويجاوبك على أي سؤال بالتمرين والتغذية.","Sees your week and goal and answers any training or nutrition question."),[T("تنشيف أو بناء عضل","Fat loss or muscle gain"),T("مبني على بياناتك أنت","Built on your own data"),T("قريبًا: تنبيهات وتحفيز بالتطبيق","Soon: reminders and nudges in the app")]]];
  const card=(k,i)=>`<article class="ag4-k" data-a="up"><span class="n num">0${i+1}</span><h3>${k[0]}</h3><p>${k[1]}</p><ul>${k[2].map(x=>`<li>${x}</li>`).join("")}</ul></article>`;
- return`<section class="ch dk ag4" data-k="agent" data-tr="zoom"><div class="tr-glow"></div><div class="ag4-pt" aria-hidden="true">${agentDots()}</div><div class="ch-in ag4-in"><div class="ag4-h"><p class="eyebrow" data-a="up"><span class="dot"></span>${T("ضمن باقة Plus","Included in Plus")}</p>
+ return`<section class="ch dk ag4" data-k="agent" data-tr="zoom"><div class="tr-glow"></div><div class="ag4-pt" aria-hidden="true">${agentDots()}</div><div class="ch-in ag4-in"><div class="ag4-h"><p class="ag4-pl" data-a="up">${T("ضمن باقة Plus","Included in Plus")}</p>
  <h2 class="big4" data-a="mask">${words(ar?"الغول !يتولى !كل شيء.":"Al-Ghoul !handles !everything.")}</h2>
  <p class="lead4" data-a="up">${T("في باقة Plus يكون معك مدرب بالذكاء الاصطناعي: يعرف يومك، يحسب سعراتك من صورة، ويعدّل أرقامك بكلمة.","With Plus you get Al-Ghoul, an AI coach that knows your day, counts calories from a photo, and updates your numbers with one sentence.")}</p></div>
  <div class="ag4-g"><div class="ag4-c">${K.slice(0,2).map((k,i)=>card(k,i)).join("")}</div>
  <div class="ag4-p" data-a="up">${ghPhone()}</div>
  <div class="ag4-c">${K.slice(2).map((k,i)=>card(k,i+2)).join("")}</div></div>
 
- <div class="ag4-n" data-a="up"><span class="bl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><div><b>${T("تنبيهات ذكية بالتطبيق","Smart app notifications")}</b><p>${T("تذكير بتمرينك كل يوم حسب عادتك، وتنبيه لو كنت خامل ولا مشيت، وتذكير بوزنك على الريق أول ما تصحى.","A reminder for your workout at your usual time, a nudge when you have been idle, and a fasted weigh-in reminder when you wake up.")}</p></div><em>${T("في Plus","In Plus")}</em></div>
- <div class="ctas ag4-cta" data-a="up"><button class="pill red lg" data-start>${T("ابدأ 14 يوم مجانًا","Start 14 days free")} ${IC.arr}</button></div></div></section>`}
+ <div class="ag4-n" data-a="up"><span class="bl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><div><b>${T("تنبيهات ذكية بالتطبيق","Smart app notifications")}</b><p>${T("تذكير بتمرينك كل يوم حسب عادتك، وتنبيه لو كنت خامل ولا مشيت، وتذكير بوزنك على الريق أول ما تصحى.","A reminder for your workout at your usual time, a nudge when you have been idle, and a fasted weigh-in reminder when you wake up.")}</p></div></div></div></section>`}
 function mjVids(n,k,m){try{const P=mjPool();return P.sub.filter((o,i)=>i%m===k).slice(0,n).map(o=>`<video muted loop playsinline preload="none" data-mjv="${VPV(o.u)}" data-poster="${VTH(o.u)}"></video>`).join("")}catch(e){return""}}
 function sLib(){const ar=isAr(),T=(a,e)=>ar?a:e;let P;try{P=mjPool()}catch(e){return""}
  const nEx=DATA.N.length,nVid=P.all.length,cnt={};DATA.N.forEach((x,i)=>{const g=mgOf(i);cnt[g]=(cnt[g]||0)+1});
@@ -4881,7 +5161,7 @@ function sEndVids(){let P;try{P=mjPool()}catch(e){return""}
  return`<div class="ch-bg mjv end-vid">${pick.map((o,i)=>`<video class="${i?"":"on"}" muted loop playsinline preload="none" data-mjv="${VPV(o.u)}" data-poster="${VTH(o.u)}"></video>`).join("")}</div>`}
 /* pricing tiers */
 /* the same list everywhere a plan is described: [plusOnly, text] */
-function planFt(){const T=(a,e)=>isAr()?a:e;return [[0,T("برنامج تمرين كامل حسب هدفك وأيامك","A full program for your goal and days")],[0,T("فيديو مدرب يشرح كل تمرين","Coach video for every exercise")],[0,T("مكتبة التمارين كاملة","The full exercise library")],[0,T("تسجيل أوزانك وعدّاتك ومؤقت الراحة","Log weights and reps, with a rest timer")],[0,T("متابعة تقدمك وحصصك المنجزة","Track your progress and sessions")],[0,T("سجل InBody: العضل والدهون","InBody log: muscle and fat")],[0,T("عربي وإنجليزي بضغطة","Arabic and English in one tap")],[1,T("الغول يحدد وزنك وعدّاتك لكل حصة حسب أدائك","Al-Ghoul sets your weight and reps each session from your performance")],[1,T("اسأل الغول: يجاوبك على أرقامك، ويقرأ صور وجباتك ويسجلها بضغطة","Ask Al-Ghoul: it answers questions from your own numbers, reads meal photos and logs them in one tap")],[1,T("حاسبة السعرات والماكروز حسب هدفك","Calorie and macro calculator for your goal")],[1,T("سجّل جلسات الكارديو الأسبوعية وتابعها: المدة وفئة النبض","Log and track your weekly cardio: duration and heart-rate zone")],[1,T("متتبع الميني كت 16 أسبوع مع متوسط أسبوعي","16-week Mini Cut tracker with weekly averages")],[1,T("مع السنوي: خصم 25% على أي كتاب و50% على الأربعة","On yearly: 25% off any book, 50% off all four")]];}
+function planFt(){const T=(a,e)=>isAr()?a:e;return [[0,T("برنامج تمرين كامل حسب هدفك وأيامك","A full program for your goal and days")],[0,T("فيديو مدرب يشرح كل تمرين","Coach video for every exercise")],[0,T("مكتبة التمارين كاملة","The full exercise library")],[0,T("تسجيل أوزانك وعدّاتك ومؤقت الراحة","Log weights and reps, with a rest timer")],[0,T("متابعة تقدمك وحصصك المنجزة","Track your progress and sessions")],[0,T("سجل InBody: العضل والدهون","InBody log: muscle and fat")],[0,T("عربي وإنجليزي بضغطة","Arabic and English in one tap")],[1,T("الغول يحدد وزنك وعدّاتك لكل حصة حسب أدائك","Al-Ghoul sets your weight and reps each session from your performance")],[1,T("اسأل الغول: يجاوبك على أرقامك، ويقرأ صور وجباتك ويسجلها بضغطة","Ask Al-Ghoul: it answers questions from your own numbers, reads meal photos and logs them in one tap")],[0,T("حاسبة السعرات والماكروز حسب هدفك","Calorie and macro calculator for your goal")],[1,T("سجّل جلسات الكارديو الأسبوعية وتابعها: المدة وفئة النبض","Log and track your weekly cardio: duration and heart-rate zone")],[0,T("متتبع الميني كت 16 أسبوع مع متوسط أسبوعي","16-week Mini Cut tracker with weekly averages")],[1,T("مع السنوي: خصم 25% على أي كتاب و50% على الأربعة","On yearly: 25% off any book, 50% off all four")]];}
 function tiersHTML(){const ar=isAr(),T=(a,e)=>ar?a:e,sar=t("sar"),f=n=>n.toLocaleString("en");
  const FT=planFt(),base=FT.filter(x=>!x[0]).map(x=>x[1]),pl=FT.filter(x=>x[0]).map(x=>x[1]);
  const sv=k=>Math.round((1-TIERP[k].y/(12*TIERP[k].m))*100);
@@ -4891,7 +5171,7 @@ function tiersHTML(){const ar=isAr(),T=(a,e)=>ar?a:e,sar=t("sar"),f=n=>n.toLocal
  <p class="tg-l">${tag}</p><div class="price"><b class="num" data-m="${TIERP[k].m}" data-y="${f(TIERP[k].y)}">${f(TIERP[k].y)}</b><small data-m="${perM}" data-y="${perY}">${perY}</small><s class="num" data-m="" data-y="${f(TIERP[k].m*12)}">${f(TIERP[k].m*12)}</s></div>
  <div class="ppm sv" data-m="${T("بدون التزام · تلغي بأي وقت","No commitment · cancel any time")}" data-y="${yl(k)}">${yl(k)}</div>
  <ul>${base.map(x=>`<li>${IC.tick}<span>${x}</span></li>`).join("")}${pl.map(x=>k==="plus"?`<li class="pl">${IC.tick}<span>${x}</span></li>`:`<li class="no"><i>✕</i><span>${x}</span></li>`).join("")}</ul></div>`;
- return`<div class="bill4" data-a="up"><div><button data-bill="m">${T("شهري","Monthly")}</button><button data-bill="y" class="on">${T("سنوي","Yearly")} <em>-33%</em></button></div></div><div class="tsw"><button data-tsw="std">${T("عادي","Standard")}</button><button data-tsw="plus" class="on">Plus</button></div>${card("std",T("عادي","Standard"),T("كل اللي تحتاجه عشان تتدرب صح","All you need to train right"))}${card("plus","Plus",T("التدريب + الغول + التغذية","Training + Al-Ghoul + nutrition"),T("الأكثر اختيارًا","Most chosen"))}<div class="pk-co" data-a="up"><div class="pk-sum" aria-live="polite"><span>${T("باقة Plus · سنوي","Plus · Yearly")}</span><b>${f(TIERP.plus.y)} ${sar} / ${T("سنة","year")}</b></div><button class="pill red block" data-startplan="y" data-tier="plus">${T("ابدأ 14 يوم مجانًا","Start 14 days free")}</button><small>${T("اليوم ما تدفع شي","Nothing to pay today")}</small></div>`}
+ return`<div class="bill4" data-a="up"><div><button data-bill="m">${T("شهري","Monthly")}</button><button data-bill="y" class="on">${T("سنوي","Yearly")} <em>-33%</em></button></div></div><div class="tsw"><button data-tsw="std">${T("عادي","Standard")}</button><button data-tsw="plus" class="on">Plus</button></div>${card("std",T("عادي","Standard"),T("كل اللي تحتاجه عشان تتدرب صح","All you need to train right"))}${card("plus","Plus",T("التدريب + الغول + الكارديو","Training + Al-Ghoul + cardio"),T("الأكثر اختيارًا","Most chosen"))}<div class="pk-co" data-a="up"><div class="pk-sum" aria-live="polite"><span>${T("باقة Plus · سنوي","Plus · Yearly")}</span><b>${f(TIERP.plus.y)} ${sar} / ${T("سنة","year")}</b></div><button class="pill red block" data-startplan="y" data-tier="plus">${T("ابدأ 14 يوم مجانًا","Start 14 days free")}</button><small>${T("اليوم ما تدفع شي","Nothing to pay today")}</small></div>`}
 /* the summary under the two plans follows the picked plan and period */
 function planSum(w){const c=w.querySelector(".plan.sel"),bl=w.querySelector("[data-bill].on"),btn=w.querySelector(".pk-co [data-startplan]");if(!c||!bl||!btn)return;const ar=isAr(),k=c.dataset.pick,md=bl.dataset.bill;
  w.querySelector(".pk-sum span").textContent=(ar?"باقة ":"")+(k==="plus"?"Plus":(ar?"عادي":"Standard"))+" · "+(md==="y"?(ar?"سنوي":"Yearly"):(ar?"شهري":"Monthly"));
@@ -4920,8 +5200,9 @@ function mjBind(){try{mlInit()}catch(e){console.warn("ml",e)}try{fuelAnim()}catc
  if(root){const st=mjSteps(isAr()),btn=[...document.querySelectorAll("[data-ts]")];let cur=0,picked=false;
   const grid=document.querySelector(".tr4-st"),desc=document.querySelector(".tr4-d");
   const run=i=>{cur=i;btn.forEach((b,k)=>b.classList.toggle("on",k===i));if(desc){desc.textContent=st[i][1];desc.classList.remove("in");void desc.offsetWidth;desc.classList.add("in")}iphGo(root,st[i][2])};
-  btn.forEach((b,i)=>b.onclick=()=>{picked=true;if(grid)grid.classList.add("held");run(i);if(innerWidth<900&&grid)scrollTo({top:grid.getBoundingClientRect().top+scrollY-74,behavior:"smooth"})});
-  const sec=root.closest(".ch");G.iv=setInterval(()=>{if(root.__touched&&grid)grid.classList.add("held");if(picked||root.__touched||!sec.isConnected)return;const r=sec.getBoundingClientRect(),cs=getComputedStyle(sec);if(cs.visibility==="hidden"||+cs.opacity<.9||r.bottom<0||r.top>innerHeight)return;run((cur+1)%st.length)},6000)}
+  root.__tile=i=>{cur=i;btn.forEach((b,k)=>b.classList.toggle("on",k===i));if(desc)desc.textContent=st[i][1];if(grid)grid.classList.add("held")};
+  btn.forEach((b,i)=>b.onclick=()=>{picked=true;root.__picked=true;if(grid)grid.classList.add("held");run(i);if(innerWidth<900&&grid)scrollTo({top:grid.getBoundingClientRect().top+scrollY-74,behavior:"smooth"})});
+  const sec=root.closest(".ch");G.iv=setInterval(()=>{if(root.__touched&&grid)grid.classList.add("held");if(picked||root.__touched||!sec.isConnected||matchMedia("(max-width:899px)").matches)return;const r=sec.getBoundingClientRect(),cs=getComputedStyle(sec);if(cs.visibility==="hidden"||+cs.opacity<.9||r.bottom<0||r.top>innerHeight)return;run((cur+1)%st.length)},6000)}
  iphInit();
  const ev=[...document.querySelectorAll(".end-vid video")];
  if(ev.length>1){let k=0;const iv=setInterval(()=>{if(!ev[0].isConnected){clearInterval(iv);return}const c=ev[0].closest(".ch"),r=c.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||getComputedStyle(c).visibility==="hidden")return;ev[k].classList.remove("on");k=(k+1)%ev.length;ev[k].classList.add("on");try{ev[k].currentTime=0}catch(e){}},3600)}
@@ -4937,7 +5218,7 @@ function mjCursor(){
  const d=document.createElement("div");d.id="mcd";const r=document.createElement("div");r.id="mcr";r.innerHTML="<i></i><i></i><i></i><i></i><b></b>";document.body.append(d,r);
  const H=document.documentElement,lb=r.querySelector("b");H.classList.add("hc");
  let x=0,y=0,rx=0,ry=0,seen=0,cls="";
- addEventListener("mousemove",e=>{x=e.clientX;y=e.clientY;if(!seen){seen=1;rx=x;ry=y;H.classList.add("cin")}d.style.transform=`translate(${x}px,${y}px)`;
+ addEventListener("mousemove",e=>{x=e.clientX;y=e.clientY;if(!seen){seen=1;rx=x;ry=y;H.classList.add("cin")}else if(e.target.tagName!=="IFRAME"&&!H.classList.contains("cin"))H.classList.add("cin");d.style.transform=`translate(${x}px,${y}px)`;
   const t=e.target;let c="",l="";const q=s=>t.closest&&t.closest(s);
   if(q("input,textarea"))c="t";
   else if(q(".mjp .scr")){c="p";l="TAP"}
@@ -4945,6 +5226,8 @@ function mjCursor(){
   else if(q("a,button,summary,label,.lt,.plan"))c="h";
   if(c!==cls){r.className=c+(r.classList.contains("d")?" d":"");cls=c}lb.textContent=l});
  document.addEventListener("mouseleave",()=>H.classList.remove("cin"));document.addEventListener("mouseenter",()=>{if(seen)H.classList.add("cin")});
+ /* a framed screen takes the mouse over: hide ours there, and grow back from a dot on the way out */
+ let inside=0;addEventListener("mouseover",e=>{if(e.target.tagName==="IFRAME"){inside=1;H.classList.remove("cin")}else if(inside){inside=0;x=rx=e.clientX;y=ry=e.clientY;d.style.transform=`translate(${x}px,${y}px)`;r.classList.add("s");void r.offsetWidth;H.classList.add("cin");r.classList.remove("s")}});
  addEventListener("mousedown",()=>r.classList.add("d"));addEventListener("mouseup",()=>r.classList.remove("d"));
  (function f(){rx+=(x-rx)*.18;ry+=(y-ry)*.18;r.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(f)})();
 }
@@ -5107,7 +5390,7 @@ function obBooks(d){const pl=obTier(d)==="plus"&&d.plan!=="m",i=d.bkp==null?2:d.
 function obUp(d,key,eyebrow,h,p,cta,fn){d.seen=d.seen||{};if(d.seen[key])return;d.seen[key]=1;save();
  modal(`<p class="eyebrow">${eyebrow}</p><h2>${h}</h2><p class="sub" style="margin:0">${p}</p><div style="display:grid;gap:10px;margin-top:6px"><button class="btn btn-r" data-yes data-focus>${cta}</button><button class="btn btn-o" data-x>${T("لا، كمّل","No thanks")}</button></div>`).querySelector("[data-yes]").onclick=()=>{closeModal();fn();save();render()}}
 function obPops(d,ev){const sar=t("sar"),all=PACKS.map(p=>p.id);
- if(ev==="std")obUp(d,"toPlus",T("قبل ما تكمّل","Before you continue"),T("Plus يوفّر عليك أكثر","Plus saves you more"),T(`بفرق ${TIERP.plus.m-TIERP.std.m} ${sar} بالشهر تحصل الغول والسعرات والماكروز، ومع السنوي خصم 25% على أي كتاب و50% على الأربعة.`,`For ${TIERP.plus.m-TIERP.std.m} ${sar} more a month you get Al-Ghoul, calories & macros and, on yearly, 25% off any book, 50% off all four.`),T("رقّني إلى Plus","Upgrade me to Plus"),()=>{d.tier="plus"});
+ if(ev==="std")obUp(d,"toPlus",T("قبل ما تكمّل","Before you continue"),T("Plus يوفّر عليك أكثر","Plus saves you more"),T(`بفرق ${TIERP.plus.m-TIERP.std.m} ${sar} بالشهر تحصل الغول وتسجيل الكارديو، ومع السنوي خصم 25% على أي كتاب و50% على الأربعة.`,`For ${TIERP.plus.m-TIERP.std.m} ${sar} more a month you get Al-Ghoul, cardio logging and, on yearly, 25% off any book, 50% off all four.`),T("رقّني إلى Plus","Upgrade me to Plus"),()=>{d.tier="plus"});
  else if(ev==="monthly")obUp(d,"toYear",T("وفّر أكثر","Save more"),T("السنوي أوفر بـ 33%","Yearly saves 33%"),T(`بدل ${TIERP[obTier(d)].m*12} ${sar} تدفع ${TIERP[obTier(d)].y} ${sar} للسنة، يعني توفّر ${TIERP[obTier(d)].m*12-TIERP[obTier(d)].y} ${sar}.`,`Instead of ${TIERP[obTier(d)].m*12} ${sar} you pay ${TIERP[obTier(d)].y} ${sar} a year and keep ${TIERP[obTier(d)].m*12-TIERP[obTier(d)].y} ${sar}.`),T("حوّلني للسنوي","Switch me to yearly"),()=>{d.plan="y"});
  else if(ev==="nobooks"){const q=obBooks({...d,bk:all});const sv=Math.round((1-q.total/q.list)*100);obUp(d,"books1",T("كتب الوصفات","Recipe books"),T(`الأربعة كلها ووفّر ${sv}%`,`All four books, save ${sv}%`),T(`الأربع كتب (105 وصفة) بـ ${q.total} ${sar} بدل ${q.list} ${sar}.`,`All four books (105 recipes) for ${q.total} ${sar} instead of ${q.list} ${sar}.`),T("أضف الأربع كتب","Add all four books"),()=>{d.bk=all})}
  else if(ev==="some"){const q=obBooks({...d,bk:all});const sv=Math.round((1-q.total/q.list)*100);obUp(d,"rest",T("كمّل مجموعتك","Complete your set"),T(`وفّر ${sv}% لو كمّلت الأربع`,`Save ${sv}% when you add all four`),T(`باقي الكتب بين يدك: الأربع كلها بـ ${q.total} ${sar} فقط بدل ${q.list} ${sar}.`,`The whole set is ${q.total} ${sar} instead of ${q.list} ${sar}.`),T("كمّل الأربع بالخصم","Complete the set"),()=>{d.bk=all})}
@@ -5133,7 +5416,7 @@ function signup(){const st=S.ob.step,d=S.ob.d;const steps=d.__setup||SB.on?ob("s
  if(st===3){const rec=d.exp==1?"fb":d.exp==3?"ppl":"ul";body=`<div style="display:grid;gap:10px">${["ppl","ul","fb"].map(k=>{const w=DATA.P[k][0];const tr=w.days.filter(x=>!x.r).length;return`<button class="opt" data-osp="${k}" aria-pressed="${d.split===k}" style="flex-direction:column;gap:12px"><span style="display:flex;justify-content:space-between;gap:10px;width:100%;align-items:flex-start"><span class="o-b"><b>${PROG[k][L()]}</b><span>${t(k+"_who")}</span></span>${k===rec?`<span class="chip ok">${ob("rec")}</span>`:`<span class="chip num">${tr} ${t("sessions")}</span>`}</span><span style="width:100%">${cycleViz(k)}</span></button>`}).join("")}</div>
   <div class="fld"><span class="lbl">${t("ob_wp")}</span><div class="seg" data-os="wp" role="group">${DATA.WP.map((w,i)=>`<button data-v="${i}" aria-pressed="${d.wp==i}">${esc(w.m[ar?1:0])}</button>`).join("")}</div></div>`}
  if(st===4){const price=planP(d.plan);const tier=obTier(d),bk=obBooks(d),pls=tier==="plus"&&d.plan!=="m",bi=bk.i;
-  const tierH=["std","plus"].map(k=>`<button class="opt" data-otier="${k}" aria-pressed="${tier===k}" style="flex-direction:column;gap:6px"><span style="display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px"><b>${k==="plus"?"Plus":T("عادي","Standard")}</b>${k==="plus"?`<span class="chip rs">${T("الأكثر اختيارًا","Most popular")}</span>`:""}</span><span class="price" style="width:100%"><b class="num" style="font-size:44px">${d.plan==="y"?TIERP[k].y.toLocaleString("en"):TIERP[k].m}</b><span class="mute" style="font-size:15px;margin-inline-start:6px">${t("sar")} / ${d.plan==="y"?T("سنة","year"):T("شهر","month")}</span></span><small class="mute" style="line-height:1.6">${k==="plus"?T("الغول + السعرات والماكروز + خصم على الكتب حتى 50% مع السنوي","Al-Ghoul + calories & macros + up to 50% off books on yearly"):T("الأنظمة الثلاثة + فيديو لكل تمرين + تسجيل الأوزان","3 programs + exercise videos + logging")}</small></button>`).join("");
+  const tierH=["std","plus"].map(k=>`<button class="opt" data-otier="${k}" aria-pressed="${tier===k}" style="flex-direction:column;gap:6px"><span style="display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px"><b>${k==="plus"?"Plus":T("عادي","Standard")}</b>${k==="plus"?`<span class="chip rs">${T("الأكثر اختيارًا","Most popular")}</span>`:""}</span><span class="price" style="width:100%"><b class="num" style="font-size:44px">${d.plan==="y"?TIERP[k].y.toLocaleString("en"):TIERP[k].m}</b><span class="mute" style="font-size:15px;margin-inline-start:6px">${t("sar")} / ${d.plan==="y"?T("سنة","year"):T("شهر","month")}</span></span><small class="mute" style="line-height:1.6">${k==="plus"?T("الغول + الكارديو + خصم على الكتب حتى 50% مع السنوي","Al-Ghoul + cardio + up to 50% off books on yearly"):T("الأنظمة الثلاثة + فيديو لكل تمرين + تسجيل الأوزان","3 programs + exercise videos + logging")}</small></button>`).join("");
   const bkH=PACKS.map(p=>{const on=bk.ids.includes(p.id);const pr=pkPrice(p.id,bi,pls);return`<button class="opt" data-obk="${p.id}" aria-pressed="${on}" style="align-items:center;gap:12px;padding:12px 14px"><img src="${PCOV[p.id]}" alt="" width="52" height="52" style="border-radius:10px;object-fit:cover;flex:none"><span style="flex:1;display:grid;gap:2px"><b>${esc(pkNm(p))}</b><small class="mute">${p.n} ${T("وصفة","recipes")}</small></span><span class="num" style="font-weight:700">${pr} ${t("sar")}</span></button>`}).join("");
   const allP=bunPr(bi,pls),allL=pkList(bi);
   const bunH=`<button class="opt" data-obk="all" aria-pressed="${bk.all}" style="align-items:center;gap:12px;padding:12px 14px;border-style:dashed"><span style="flex:1;display:grid;gap:2px"><b>${T("الأربع كتب معًا","All four books")}</b><small class="mute">${T("105 وصفة · وفّر ","105 recipes · save ")}${allL-allP} ${t("sar")}</small></span><span class="num" style="font-weight:700"><s class="mute" style="font-weight:400">${allL}</s> ${allP} ${t("sar")}</span></button>`;
@@ -5521,7 +5804,7 @@ function exCard(ex,i,n){const A=S.active;const st=A.ex[i];const id=st.id;const r
 function histBox(id,ex){const h=S.logs[id]||[];if(!h.length)return`<p class="hint">${ck("tb_none")}</p>`;
  const u=exU(id),sw=(w,r)=>fw(w>0?dv(w,u):w,r);
  const rows=h.map((x,k)=>({x,k})).slice(-4).reverse().map(({x,k})=>{const did=x.sets.filter(q=>q.r>0).map(q=>`<span class="hs">${sw(q.w,q.r)}${q.rpe?`<i class="${q.rpe>=10?"f":""}">@${q.rpe}</i>`:""}</span>`).join("");const sg=sugAt(id,ex,k).sets;const sug=sg.length?(sg[0].w!=null?fw(sg[0].w>0?tv(sg[0].w,u):sg[0].w,sg[0].r)+(sg.length>1?" ×"+sg.length:""):String(sg[0].r)):"–";
-  return`<tr><td><b>${x.wi!=null?x.wi+1:"–"}</b><br><small class="mute">${esc(x.d||"")}</small></td><td style="white-space:normal">${did}</td><td class="mute">${k===0?"—":sug}</td></tr>`}).join("");
+  return`<tr><td><b>${x.wi!=null?x.wi+1:"–"}</b><br><small class="mute">${esc(x.d||"")}</small></td><td style="white-space:normal">${did}</td><td class="mute">${x.plan?fw(tv(x.plan.w,u),x.plan.r)+" ×"+x.sets.length:k===0?"—":sug}</td></tr>`}).join("");
  return`<div class="fld"><span class="lbl">${ck("tb_hist")} <small class="mute">(${u==="lb"?T("باوند","lb"):T("كجم","kg")})</small></span><div class="tbl-w"><table class="tbl num"><thead><tr><th>${ck("tb_wk")}</th><th>${ck("tb_did")}</th><th>${ck("tb_sug")}</th></tr></thead><tbody>${rows}</tbody></table></div></div>`}
 let TIMER=null;
 function startTimer(sec){stopTimer();let left=sec,total=sec;const el=document.createElement("div");el.className="timer";el.setAttribute("role","timer");el.setAttribute("aria-live","off");
@@ -5683,7 +5966,7 @@ function admSeed(){if(ADM.seeded)return;let a=20261128;const rnd=()=>{a|=0;a=a+0
   C.push(c)}
  ADM.customers=C;ADM.orders=O.filter(o=>o.date<=td);
  ADM.codes.forEach(k=>k.uses=C.filter(c=>c.code===k.code).length);
- ADM.tickets=[{id:"T1001",type:"شكوى",name:"فهد العتيبي",contact:"966512345678",subject:"ما وصلني إيميل التفعيل",msg:"سجّلت من يومين وما وصلني إيميل التأكيد.",status:"new",created:addDays(td,-1),replies:[],demo:true},{id:"T1002",type:"استفسار",name:"ريم الشهري",contact:"reem@example.com",subject:"الفرق بين Standard وPlus",msg:"هل الغول موجود بالباقة العادية؟",status:"open",created:addDays(td,-2),replies:[{by:"الإدارة",at:addDays(td,-2),msg:"الغول والسعرات والماكروز في Plus فقط."}],demo:true},{id:"T1003",type:"استفسار",name:"سلطان الدوسري",contact:"966598765432",subject:"إلغاء الاشتراك",msg:"كيف ألغي الاشتراك قبل انتهاء التجربة؟",status:"closed",created:addDays(td,-6),replies:[{by:"الإدارة",at:addDays(td,-6),msg:"من الحساب > الاشتراك > إلغاء."}],demo:true}];
+ ADM.tickets=[{id:"T1001",type:"شكوى",name:"فهد العتيبي",contact:"966512345678",subject:"ما وصلني إيميل التفعيل",msg:"سجّلت من يومين وما وصلني إيميل التأكيد.",status:"new",created:addDays(td,-1),replies:[],demo:true},{id:"T1002",type:"استفسار",name:"ريم الشهري",contact:"reem@example.com",subject:"الفرق بين Standard وPlus",msg:"هل الغول موجود بالباقة العادية؟",status:"open",created:addDays(td,-2),replies:[{by:"الإدارة",at:addDays(td,-2),msg:"الغول وتسجيل الكارديو في Plus فقط."}],demo:true},{id:"T1003",type:"استفسار",name:"سلطان الدوسري",contact:"966598765432",subject:"إلغاء الاشتراك",msg:"كيف ألغي الاشتراك قبل انتهاء التجربة؟",status:"closed",created:addDays(td,-6),replies:[{by:"الإدارة",at:addDays(td,-6),msg:"من الحساب > الاشتراك > إلغاء."}],demo:true}];
  ADM.seeded=true;admSave()}
 
 /* ---------- derived metrics ---------- */
@@ -5900,7 +6183,7 @@ const icoS=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 /* activity log */
 function actLog(msg){const u=admSess();ADM.log.unshift({at:new Date().toISOString(),by:u?u.email:"",msg});ADM.log.length=Math.min(ADM.log.length,200);admSave()}
 /* campaign segments */
-const TPLD={trial:"هلا {name}، كيف تمشي تجربتك في ONEHARDSET؟ إذا تحتاج أي مساعدة بالتمرين أو الأكل أنا موجود.",trialsoon:"هلا {name}، تجربتك المجانية تنتهي {date}. فعّل اشتراكك من المنصة قبل ما تنتهي وتحافظ على كل تقدمك.",renew:"هلا {name}، اشتراكك يتجدد {date}. إذا تحب تحوّله لسنوي وتوفر، قل لي وأرتبه لك.",m2y:"هلا {name}، لو حوّلت اشتراكك الشهري إلى سنوي توفر مبلغ واضح على السنة. تبي أرتبه لك؟",s2p:"هلا {name}، باقة Plus تضيف الغول والسعرات والماكروز. تبي أرقّيك لها؟",nobooks:"هلا {name}، كتب الوصفات الرقمية جاهزة لك: بروتين، سعرات ممتعة، سموذي، صوصات. تبي أرسل لك التفاصيل؟",winback:"هلا {name}، اشتقنا لك في ONEHARDSET. رجوعك سهل وتقدمك محفوظ. تبي نفعّل لك اشتراكك من جديد؟",plus:"هلا {name}، شكرًا لثقتك بباقة Plus. وش أكثر شي يفيدك وتبي نطوّره لك؟"};
+const TPLD={trial:"هلا {name}، كيف تمشي تجربتك في ONEHARDSET؟ إذا تحتاج أي مساعدة بالتمرين أو الأكل أنا موجود.",trialsoon:"هلا {name}، تجربتك المجانية تنتهي {date}. فعّل اشتراكك من المنصة قبل ما تنتهي وتحافظ على كل تقدمك.",renew:"هلا {name}، اشتراكك يتجدد {date}. إذا تحب تحوّله لسنوي وتوفر، قل لي وأرتبه لك.",m2y:"هلا {name}، لو حوّلت اشتراكك الشهري إلى سنوي توفر مبلغ واضح على السنة. تبي أرتبه لك؟",s2p:"هلا {name}، باقة Plus تضيف الغول وتسجيل الكارديو. تبي أرقّيك لها؟",nobooks:"هلا {name}، كتب الوصفات الرقمية جاهزة لك: بروتين، سعرات ممتعة، سموذي، صوصات. تبي أرسل لك التفاصيل؟",winback:"هلا {name}، اشتقنا لك في ONEHARDSET. رجوعك سهل وتقدمك محفوظ. تبي نفعّل لك اشتراكك من جديد؟",plus:"هلا {name}، شكرًا لثقتك بباقة Plus. وش أكثر شي يفيدك وتبي نطوّره لك؟"};
 const dLeft=c=>daysBetween(today(),custEnd(c));
 const SEGS=[{id:"trialsoon",l:"تجربة تنتهي قريبًا",d:"خلال 3 أيام",f:c=>c.status==="trial"&&dLeft(c)>=0&&dLeft(c)<=3},{id:"trial",l:"كل التجارب الجارية",d:"",f:c=>c.status==="trial"},{id:"renew",l:"تجديد قريب",d:"خلال 7 أيام",f:c=>c.status==="active"&&dLeft(c)>=0&&dLeft(c)<=7},{id:"m2y",l:"شهري ← سنوي",d:"فرصة توفير",f:c=>c.status==="active"&&c.bill==="m"},{id:"s2p",l:"Standard ← Plus",d:"فرصة ترقية",f:c=>c.status==="active"&&c.tier==="std"},{id:"nobooks",l:"بدون كتب رقمية",d:"فرصة بيع",f:c=>c.status!=="cancelled"&&!(c.books||[]).length},{id:"winback",l:"عملاء ملغيين",d:"استرجاع",f:c=>c.status==="cancelled"},{id:"plus",l:"عملاء Plus",d:"رضا وملاحظات",f:c=>c.status==="active"&&c.tier==="plus"}];
 const tplOf=id=>ADM.cfg.tpl[id]||TPLD[id]||"";
@@ -6381,7 +6664,7 @@ function cxActHTML(a,i){const ar=isAr(),T=(x,y)=>ar?x:y;
  return""}
 function cxView(){const p=document.getElementById("cx-p");if(!p)return;const ar=isAr(),T=(x,y)=>ar?x:y,m=p.querySelector(".cx-m");
  const gst=!cxEnt(),MS=cxM();p.classList.toggle("cx-guest",gst);p.classList.toggle("on-site",CUR_VIEW==="site");
- const body=MS.length?MS.map((x,i)=>x.r==="u"?`<div class="cx-b u">${x.img?`<img src="${x.img}" alt="">`:""}${esc(x.t||"")}</div>`:`${x.t?`<div class="cx-b a">${esc(x.t)}</div>`:""}${(x.a||[]).map((a,j)=>cxActHTML(a,i+"-"+j)).join("")}${x.cta?`<div class="cx-act" style="width:88%"><b>${T("جرّب المدرب الكامل","Try the full coach")}</b><span class="mc">${T("يحفظ عدّاتك، يقرأ صور وجباتك ويقترح حملك الجاي. ضمن Plus وأول 14 يوم مجانًا.","Remembers your sets, reads meal photos and suggests your next load. Included in Plus, first 14 days free.")}</span><div class="bt"><button data-cxcta>${T("ابدأ 14 يوم مجانًا","Start 14 days free")}</button></div></div>`:""}`).join(""):gst?`${S.demo?`<div class="cx-b a">${T("هلا! آخر مرة في الهاك سكوات لعبت 105 كجم × 8. اليوم المقترح 110 كجم، وحاول تثبّت 8 عدّات. وباقي لك 38 جرام بروتين على هدف اليوم.","Hey! Last time on hack squat you did 105 kg x 8. Today I suggest 110 kg, aim to hold 8 reps. You are also 38 g short of today's protein.")}</div>`:""}<div class="cx-wl"><span class="cx-orb"><i></i><i></i><i></i></span><h3>${T("جرّب المدرب","Try the coach")}</h3><p>${T("هذا لاعب تجريبي: أعرف وزنه وتمرينه وأكله اليوم. اسألني مثل ما تسأل مدربك. عندك "+CXG+" رسائل تجريبية اليوم.","This is a sample athlete: I know his weight, lifts and food today. Ask me like you would ask your coach. You get "+CXG+" demo messages today.")}</p></div><div class="cx-chips"><button data-cxcam>${T("صوّر وجبتك واحسب سعراتها","Photo a meal, get the calories")}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>${[T("كم أرفع في الهاك سكوات الأسبوع الجاي؟","What should I lift on hack squat next week?"),T("ليش نزولي بطيء وأنا ملتزم؟","Why is my fat loss slow when I'm consistent?"),T("كم باقي لي بروتين اليوم وش آكل؟","How much protein is left today, what should I eat?"),T("تمرين رجولي كافي ولا قليل؟","Is my leg volume enough or too low?")].map(x=>`<button data-cxc="${esc(x)}">${esc(x)}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="${ar?"transform:scaleX(-1)":""}"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`).join("")}</div>`:`<div class="cx-wl"><span class="cx-orb"><i></i><i></i><i></i></span><h3>${T("أنا مدربك الشخصي","I'm your coach")}</h3><p>${T("اسألني عن التمرين والأكل، صوّر وجبتك وأحسب سعراتها، أو قل لي خطواتك وأعدلها لك.","Ask about training and food, snap a meal and I'll count the calories, or tell me your steps and I'll update them.")}</p></div><div class="cx-chips"><button data-cxcam>${T("صوّر وجبتك واحسب سعراتها","Photo a meal, get the calories")}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>${[T("مشيت 8000 خطوة أمس","I walked 8000 steps yesterday"),T("وش آكل الليلة؟","What should I eat tonight?"),T("كيف أسبوعي؟","How is my week going?")].map(x=>`<button data-cxc="${esc(x)}">${esc(x)}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="${ar?"transform:scaleX(-1)":""}"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`).join("")}</div>`;
+ const body=MS.length?MS.map((x,i)=>x.r==="u"?`<div class="cx-b u">${x.img?`<img src="${x.img}" alt="">`:""}${x.img&&x.t?`<span>${esc(x.t)}</span>`:esc(x.t||"")}</div>`:`${x.t?`<div class="cx-b a">${esc(x.t)}</div>`:""}${(x.a||[]).map((a,j)=>cxActHTML(a,i+"-"+j)).join("")}${x.cta?`<div class="cx-act" style="width:88%"><b>${T("جرّب المدرب الكامل","Try the full coach")}</b><span class="mc">${T("يحفظ عدّاتك، يقرأ صور وجباتك ويقترح حملك الجاي. ضمن Plus وأول 14 يوم مجانًا.","Remembers your sets, reads meal photos and suggests your next load. Included in Plus, first 14 days free.")}</span><div class="bt"><button data-cxcta>${T("ابدأ 14 يوم مجانًا","Start 14 days free")}</button></div></div>`:""}`).join(""):gst?`${S.demo?`<div class="cx-b a">${T("هلا! آخر مرة في الهاك سكوات لعبت 105 كجم × 8. اليوم المقترح 110 كجم، وحاول تثبّت 8 عدّات. وباقي لك 38 جرام بروتين على هدف اليوم.","Hey! Last time on hack squat you did 105 kg x 8. Today I suggest 110 kg, aim to hold 8 reps. You are also 38 g short of today's protein.")}</div>`:""}<div class="cx-wl"><span class="cx-orb"><i></i><i></i><i></i></span><h3>${T("جرّب المدرب","Try the coach")}</h3><p>${T("هذا لاعب تجريبي: أعرف وزنه وتمرينه وأكله اليوم. اسألني مثل ما تسأل مدربك. عندك "+CXG+" رسائل تجريبية اليوم.","This is a sample athlete: I know his weight, lifts and food today. Ask me like you would ask your coach. You get "+CXG+" demo messages today.")}</p></div><div class="cx-chips"><button data-cxcam>${T("صوّر وجبتك واحسب سعراتها","Photo a meal, get the calories")}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>${[T("كم أرفع في الهاك سكوات الأسبوع الجاي؟","What should I lift on hack squat next week?"),T("ليش نزولي بطيء وأنا ملتزم؟","Why is my fat loss slow when I'm consistent?"),T("كم باقي لي بروتين اليوم وش آكل؟","How much protein is left today, what should I eat?"),T("تمرين رجولي كافي ولا قليل؟","Is my leg volume enough or too low?")].map(x=>`<button data-cxc="${esc(x)}">${esc(x)}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="${ar?"transform:scaleX(-1)":""}"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`).join("")}</div>`:`<div class="cx-wl"><span class="cx-orb"><i></i><i></i><i></i></span><h3>${T("أنا مدربك الشخصي","I'm your coach")}</h3><p>${T("اسألني عن التمرين والأكل، صوّر وجبتك وأحسب سعراتها، أو قل لي خطواتك وأعدلها لك.","Ask about training and food, snap a meal and I'll count the calories, or tell me your steps and I'll update them.")}</p></div><div class="cx-chips"><button data-cxcam>${T("صوّر وجبتك واحسب سعراتها","Photo a meal, get the calories")}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>${[T("مشيت 8000 خطوة أمس","I walked 8000 steps yesterday"),T("وش آكل الليلة؟","What should I eat tonight?"),T("كيف أسبوعي؟","How is my week going?")].map(x=>`<button data-cxc="${esc(x)}">${esc(x)}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="${ar?"transform:scaleX(-1)":""}"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`).join("")}</div>`;
  m.innerHTML=body+(CX.busy?`<div class="cx-tp"><span class="cx-orb busy"><i></i><i></i><i></i></span><span class="cx-dot"><i></i><i></i><i></i></span></div>`:"");m.scrollTop=m.scrollHeight;
  p.querySelector(".cx-h").classList.toggle("busy",CX.busy);const sm=p.querySelector(".cx-h small");if(sm)sm.textContent=CX.busy?T("يفكر…","Thinking…"):T("جاهز","Ready");
  document.querySelectorAll("#cx-f .cx-orb,.cx-h .cx-orb").forEach(o=>o.classList.toggle("busy",CX.busy));
@@ -6558,7 +6841,7 @@ function pwBack(){const u=S.user||{},c=S.calc||{};window.__pwShow=0;S.ob={step:1
 function payWall(){const T=(a,e)=>isAr()?a:e;
  if(!window.__subChecked&&!(S.user&&S.user.sub))return`<div class="pw"><div class="pw-in"><p class="hint">${T("نتحقق من اشتراكك…","Checking your plan…")}</p></div></div>`;
  const st=S.user.sub&&S.user.sub.status;const bad=st==="canceled"||st==="expired";cartTake();
- const tiers=[["std",T("عادي","Standard"),T("البرنامج وفيديو لكل تمرين وتسجيل أوزانك وعدّاتك","Program, form videos, and logging your weights and reps")],["plus","Plus",T("كل شي في العادي + الغول يجاوبك ويقرأ صور وجباتك + يعدّل خطتك حسب أدائك + السعرات والماكروز + خصم على الكتب مع السنوي","Everything in Standard + Al-Ghoul that adapts your plan + calories and macros + book discounts on yearly")]];
+ const tiers=[["std",T("عادي","Standard"),T("البرنامج وفيديو لكل تمرين وتسجيل أوزانك وعدّاتك","Program, form videos, and logging your weights and reps")],["plus","Plus",T("كل شي في العادي + الغول يجاوبك ويقرأ صور وجباتك + يعدّل خطتك حسب أدائك + تسجيل الكارديو + خصم على الكتب مع السنوي","Everything in Standard + Al-Ghoul that adapts your plan + cardio logging + book discounts on yearly")]];
  const p=pwPlanP();const FT=planFt();
  const pwSt=ob("steps"),pwChrome=bad||S.demo?"":`<div class="pw-chrome"><header class="ob-top"><button class="brand" data-site aria-label="ONEHARDSET"><span class="wm">${LOGOSVG}</span></button><div style="display:flex;gap:6px">${themeBtn()}<button class="ibtn t" data-lang>${isAr()?"EN":"ع"}</button></div></header><div class="ob-steps" aria-label="${T("خطوات التسجيل","Signup steps")}">${pwSt.map((s,i)=>`<div class="${i<pwSt.length-1?"done":"cur"}"><i></i><span>${s}</span></div>`).join("")}</div></div>`;
  const tcard=k=>{const sel=PW.tier===k,pl=k==="plus";return`<button class="pw-tcd${pl?" pl":""}" data-pwtier="${k}" aria-pressed="${sel}"><span class="pw-tch"><b>${pl?"Plus":T("عادي","Standard")}</b>${pl?`<em>${T("الأكثر اختيارًا","Most picked")}</em>`:""}<span class="pw-tck" aria-hidden="true"></span></span><span class="pw-tcp"><b class="num">${TIERP[k][PW.plan]}</b> ${t("sar")} / ${PW.plan==="y"?T("سنة","year"):T("شهر","month")}</span><ul>${FT.map(([q,l])=>{const on=!q||pl;return`<li class="${on?"":"off"}"><span class="pw-fi" aria-hidden="true"></span><span>${l}</span></li>`}).join("")}</ul></button>`};
@@ -6757,11 +7040,12 @@ document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
  if(t.closest("[data-demo-x]")){document.getElementById("demo-sheet")?.remove();return}
  if(t.id==="demo-sheet"){t.remove();return}
  /* homepage preview: moving between sections is free; anything that changes data is quietly ignored */
- if(window.__FRAME){const hit=t.closest("button,a,[role=button],input,select,textarea,label,summary");/* the phones that explain a workout stay on that exercise: no back, no next, no jumping */
-  const stay=/^(coach|log)$/.test(window.__FRAME)&&hit&&hit.matches(window.__FRAME==="log"?"[data-quit],[data-nav],[data-jump]":"[data-quit],[data-jump]");
+ if(window.__FRAME){const hit=t.closest("button,a,[role=button],input,select,textarea,label,summary");
+  if(hit&&hit.matches("[data-cxcam]")){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();frameSnap();return}/* the phones that explain a workout stay on that exercise: no back, no next, no jumping */
+  const stay=!window.__tour&&/^(coach|log)$/.test(window.__FRAME)&&hit&&hit.matches(window.__FRAME==="log"?"[data-quit],[data-nav],[data-jump]":"[data-quit],[data-jump]");
   /* after Next or Back in the coach phone, bring the new suggestion into view */
   if(window.__FRAME==="coach"&&hit&&hit.matches("[data-nav]"))setTimeout(()=>{const n=document.querySelector(".pg.on .note");if(n)scrollTo({top:Math.max(0,n.getBoundingClientRect().top+scrollY-230),behavior:"smooth"})},650);
-  if(!hit||(!stay&&!hit.matches("button.vid")&&hit.matches(FRAME_OK)&&!hit.classList.contains("lk"))||(window.__FRAME==="log"&&hit.matches(".srow *,[data-fill],[data-unit],.uex button")))return;
+  if(!hit||(!stay&&!hit.matches("button.vid")&&hit.matches(FRAME_OK)&&!hit.classList.contains("lk"))||(window.__FRAME==="log"&&hit.matches(".srow *,[data-fill],[data-unit],.uex button,.timer button")))return;
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();return}
  if(!isDemo())return;
  {const g=t.closest("[data-go]");if(g&&R.contains(g)&&(g.closest(".b-act")||g.dataset.go==="0,0")&&typeof startWorkout==="function"){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();startWorkout(0,0);return}}
