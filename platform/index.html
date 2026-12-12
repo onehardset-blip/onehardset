@@ -2127,6 +2127,7 @@ html.framed:has(.app.wo) #cx-f{display:none!important}
 .pz-tl li::before{content:"";position:absolute;inset-inline-start:0;top:5px;width:11px;height:11px;border-radius:50%;background:var(--red)}
 .pz-tl li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:5px;top:20px;bottom:0;width:1px;background:rgba(128,128,128,.4)}
 .pz-tl b{display:block;font-size:14px}.pz-tl span{font-size:13px;opacity:.75;line-height:1.7}
+.wy-w{list-style:none;margin:0;padding:0;display:grid;gap:8px}.wy-w li{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:11px 14px;background:rgba(255,255,255,.04)}.wy-w b{display:block;font-size:14px;color:var(--red)}.wy-w span{font-size:13px;color:rgba(255,255,255,.8)}
 .fq-l{display:grid;gap:10px}.fq-l details{border:1px solid var(--line,rgba(128,128,128,.25));border-radius:14px;padding:0 14px}
 .fq-l summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;font-weight:700;font-size:14px}.fq-l summary::-webkit-details-marker{display:none}
 .fq-l summary::after{content:"+";color:var(--red);font-size:22px;font-weight:400}.fq-l details[open] summary::after{content:"−"}
@@ -4327,10 +4328,12 @@ function sFeel(){const ar=isAr(),T=(a,e)=>ar?a:e;
  <div class="fl-x" data-a="up"><b>${T("تعرف واحد له 3 سنين في النادي وجسمه ما تغيّر؟","Know someone three years in who looks the same?")}</b><p>${T("يقول «جيناتي». غالبًا مو جيناته، هو ماشي بالبركة. واللي داخل بخطة وعارف وش يسوي، ممكن يسوي في 6 شهور اللي ما سواه ذاك في سنين.","He blames genetics. Usually it isn't: he's winging it. With a plan, six months can do what years of guessing didn't.")}</p></div></div></section>`}
 function feelInit(){const c=document.querySelector(".fl-c");if(!c)return;if(!window.IntersectionObserver){c.classList.add("in");return}const io=new IntersectionObserver(es=>{if(es[es.length-1].isIntersecting){c.classList.add("in");io.disconnect()}},{threshold:.5});io.observe(c)}
 function sWhy(){const ar=isAr(),T=(a,e)=>ar?a:e;
- return`<section class="ch dk" data-k="why" data-tr="up"><div class="ch-in wy"><p class="eyebrow" data-a="up">${T("ليش سوّيناها؟","Why we built it")}</p><h2 class="big4" data-a="mask">${words(ar?"لأننا<br>!عشنا !المشكلة.":"Because we<br>!lived !it.")}</h2>
- <p class="lead4" data-a="up">${T("كتبنا أوزاننا في الملاحظات وضاعت، ووقفنا قدام البار ما ندري نزيد ولا نثبّت، وتمرّنّا فترات بالبركة.","We typed loads into notes and lost them, stood at the bar unsure whether to go up, and spent long stretches winging it.")}</p>
- <p class="lead4" data-a="up">${T("دوّرنا على تطبيق يجمع البرنامج والأوزان والشدة والأكل، ومعها مدرب يقراها كلها. ما لقينا اللي نبيه، <b>فبنيناه.</b>","We looked for one app with the program, loads, effort and food, plus a coach that reads all of it. We didn't find what we wanted, <b>so we built it.</b>")}</p>
- <p class="wy-s" data-a="up">${T("مبتدئ، متوسط، محترف، ولا تجهّز لبطولة: المشاكل نفسها، والحل صار بيدك.","Beginner, intermediate, advanced or prepping for a show: same problems, and now the fix is in your hand.")}</p></div></section>`}
+ const who=[[T("توّك تبدأ","Just starting"),T("تعرف وش تسوي من أول يوم.","Know what to do from day one.")],[T("تتمرن عشان جسمك","Training for your body"),T("تشوف تقدمك بالأرقام، مو بالإحساس.","See progress in numbers, not feelings.")],[T("تنزل بطولات","Competing"),T("ما تفوتك تفصيلة.","Miss no detail.")]];
+ return`<section class="ch dk" data-k="why" data-tr="up"><div class="ch-in wy"><p class="eyebrow" data-a="up">${T("قبل ما تشترك","Before you join")}</p><h2 class="big4" data-a="mask">${words(ar?"اسمع<br>!قصتنا !أول.":"Hear our<br>!story !first.")}</h2>
+ <p class="lead4" data-a="up">${T("ليش الرياضي يحتاج ملاحظات لأوزانه، وتطبيق لأكله، وملف PDF لجدوله، ومدرب غالي عشان يربطها ببعض؟","Why should an athlete need notes for loads, an app for food, a PDF for the program and a pricey coach to connect them?")}</p>
+ <p class="lead4" data-a="up">${T("عشنا هالمشكلة بنفسنا، وما لقينا اللي يجمعها لنا بالشكل اللي نبيه. <b>فبنينا ONEHARDSET.</b>","We lived that problem and didn't find one place that did it the way we wanted. <b>So we built ONEHARDSET.</b>")}</p>
+ <ul class="wy-w" data-a="up">${who.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ul>
+ <p class="wy-s" data-a="up">${T("تبي توصل لهدفك باحتراف ومن أسهل طريق؟ ابدأ من هنا، والتوفيق من الله.","Want to reach your goal properly, the simpler way? Start here.")}</p></div></section>`}
 function sFaq(){const ar=isAr(),T=(a,e)=>ar?a:e;
  const Q=[[T("متى ينسحب المبلغ؟","When am I charged?"),T("بعد 14 يوم من بداية التجربة.","14 days after the trial starts.")],
   [T("أقدر ألغي؟","Can I cancel?"),T("ايه، من داخل حسابك. وإذا ألغيت قبل ما تخلص التجربة ما ينسحب منك شي.","Yes, from your account. Cancel before the trial ends and you're not charged.")],
