@@ -2113,6 +2113,9 @@ html.framed .adev{display:none!important}
 html.framed .app.wo .main-in{padding-bottom:16px!important}
 html.framed:has(.app.wo) #cx-f{display:none!important}
 .iph.touch iframe{pointer-events:auto}
+/* a finger that lands on a phone by accident must not end its walk-through: this cover takes the first two taps */
+.iph>.iph-guard{position:absolute;inset:0;z-index:6;border-radius:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body .ch .iph>.tr4-hint{z-index:7;pointer-events:none}
 html.framed .wa-f,html.framed #demo-bar,html.framed #cb-f,html.framed #pre,html.framed .curtain,html.framed #ohsSm,html.framed #mcd{display:none!important}
 /* old way on the left, the phone on the right, the cross on top of the sheets */
 @media(max-width:899px){html body .ch.ch[data-k="problem"] .pv.pv{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important;gap:10px!important;align-items:center!important;direction:ltr!important}
@@ -5014,11 +5017,18 @@ async function recipeHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(
    else{const on="0 0 0 1.5px #fff, 0 0 10px 2px rgba(255,255,255,.4)",no="0 0 0 0 rgba(255,255,255,0)";t.style.borderRadius="14px";
     t.animate([{boxShadow:no,offset:0},{boxShadow:on,offset:.14},{boxShadow:on,offset:.86},{boxShadow:no,offset:1}],{duration:x});await sl(x)}}catch(e){}}
  i.getAnimations().forEach(a=>a.cancel())}
+/* the visitor takes over on the third tap; a swipe never counts, so scrolling past leaves the demo playing.
+   The agent phone's own "try it yourself" button works straight away, since pressing it is already a choice. */
+function tapGuard(el,n,T){el.insertAdjacentHTML("beforeend",`<span class="iph-guard" aria-hidden="true"></span>`);
+ const g=el.lastElementChild,b=n.querySelector("b");let taps=0,back=0,text="";
+ g.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();const gh=el.classList.contains("gh")&&el.querySelector(".gh-try"),q=gh&&gh.getBoundingClientRect();
+  const direct=q&&q.width&&el.classList.contains("open")&&e.clientX>=q.left&&e.clientX<=q.right&&e.clientY>=q.top&&e.clientY<=q.bottom;
+  if(++taps<3&&!direct){if(!back)text=b.innerHTML;clearTimeout(back);b.innerHTML=taps===1?T("اضغط مرتين كمان<br>عشان تتحكّم","Tap twice more<br>to take over"):T("ضغطة كمان<br>وتتحكّم","One more tap<br>to take over");back=setTimeout(()=>{b.innerHTML=text;back=0},2200);return}
+  el.__touched=1;el.classList.add("used");g.remove();if(gh)gh.click()})}
 function tapHints(){if(!matchMedia("(max-width:899px)").matches)return;const T=(a,e)=>isAr()?a:e;
  document.querySelectorAll(".ch .iph").forEach(el=>{if(el.querySelector(":scope>.tr4-hint"))return;el.insertAdjacentHTML("beforeend",`<span class="tr4-hint" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5V4.8a1.6 1.6 0 0 1 3.2 0V10l5.2 1.1a2 2 0 0 1 1.5 2.3l-.9 5.1a3 3 0 0 1-3 2.500h-3.4a3 3 0 0 1-2.4-1.200l-3.5-4.700a1.6 1.6 0 0 1 2.4-2.100z"/></svg></i><b>${T("شاهد الشرح أولًا<br>بعدين تحكّم بنفسك","Watch it first,<br>then take over")}</b></span>`);
-  el.addEventListener("pointerdown",()=>el.classList.add("used"));
-  /* beside the phone on whichever side has more room; the hand always reaches inward */
-  const n=el.lastElementChild;ropeHint(el,n);
+   /* beside the phone on whichever side has more room; the hand always reaches inward */
+  const n=el.lastElementChild;ropeHint(el,n);tapGuard(el,n,T);
   if(el.classList.contains("gh")||el.closest('[data-k="try"],[data-k="problem"],[data-k="coach"],[data-k="recipes"]'))n.classList.add("drv");
   if(el.closest('[data-k="recipes"]'))recipeHand(el,n);
   if(el.classList.contains("gh")){n.insertAdjacentHTML("beforeend","<s></s>");n.querySelector("b").innerHTML=T("شاهد الشرح أولًا<br>بعدين تحكّم بنفسك","Watch it first,<br>then take over");
