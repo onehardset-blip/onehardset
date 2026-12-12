@@ -2114,7 +2114,12 @@ html.framed .app.wo .main-in{padding-bottom:16px!important}
 html.framed:has(.app.wo) #cx-f{display:none!important}
 .iph.touch iframe{pointer-events:auto}
 /* a finger that lands on a phone by accident must not end its walk-through: this cover takes the first two taps */
-.iph>.iph-guard{position:absolute;inset:0;z-index:6;border-radius:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* after the first tap the tag, rope and hand turn green, with a little pop, so the eye goes back to the words */
+html body .ch .iph.armed .tr4-hint i{color:#34d27b}
+html body .ch .iph.armed .tr4-hint b{color:#34d27b;border-color:#34d27b;animation:tr4pop .45s ease}
+.iph.armed .tr4-rope g path+path{stroke:#34d27b}
+@keyframes tr4pop{40%{transform:scale(1.18)}}
+.iph>.iph-guard{touch-action:manipulation;position:absolute;inset:0;z-index:6;border-radius:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 html body .ch .iph>.tr4-hint{z-index:7;pointer-events:none}
 html.framed .wa-f,html.framed #demo-bar,html.framed #cb-f,html.framed #pre,html.framed .curtain,html.framed #ohsSm,html.framed #mcd{display:none!important}
 /* old way on the left, the phone on the right, the cross on top of the sheets */
@@ -5017,21 +5022,22 @@ async function recipeHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(
    else{const on="0 0 0 1.5px #fff, 0 0 10px 2px rgba(255,255,255,.4)",no="0 0 0 0 rgba(255,255,255,0)";t.style.borderRadius="14px";
     t.animate([{boxShadow:no,offset:0},{boxShadow:on,offset:.14},{boxShadow:on,offset:.86},{boxShadow:no,offset:1}],{duration:x});await sl(x)}}catch(e){}}
  i.getAnimations().forEach(a=>a.cancel())}
-/* the visitor takes over on the third tap; a swipe never counts, so scrolling past leaves the demo playing.
-   The agent phone's own "try it yourself" button works straight away, since pressing it is already a choice. */
+/* one tap turns the hint green and asks for a double tap; only the double tap hands the phone over, and a swipe
+   never counts. The agent phone's own "try it yourself" button works straight away, since pressing it is already a choice. */
 function tapGuard(el,n,T){el.insertAdjacentHTML("beforeend",`<span class="iph-guard" aria-hidden="true"></span>`);
- const g=el.lastElementChild,b=n.querySelector("b");let taps=0,back=0,text="";
+ const g=el.lastElementChild,b=n.querySelector("b");let last=0;
  g.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();const gh=el.classList.contains("gh")&&el.querySelector(".gh-try"),q=gh&&gh.getBoundingClientRect();
   const direct=q&&q.width&&el.classList.contains("open")&&e.clientX>=q.left&&e.clientX<=q.right&&e.clientY>=q.top&&e.clientY<=q.bottom;
-  if(++taps<3&&!direct){if(!back)text=b.innerHTML;clearTimeout(back);b.innerHTML=taps===1?T("اضغط مرتين كمان<br>عشان تتحكّم","Tap twice more<br>to take over"):T("ضغطة كمان<br>وتتحكّم","One more tap<br>to take over");back=setTimeout(()=>{b.innerHTML=text;back=0},2200);return}
+  const twice=e.timeStamp-last<500;last=e.timeStamp;
+  if(!twice&&!direct){el.classList.add("armed");b.innerHTML=T("اضغط ضغطتين متتالية<br>عشان تتحكّم","Tap twice in a row<br>to take over");return}
   el.__touched=1;el.classList.add("used");g.remove();if(gh)gh.click()})}
 function tapHints(){if(!matchMedia("(max-width:899px)").matches)return;const T=(a,e)=>isAr()?a:e;
- document.querySelectorAll(".ch .iph").forEach(el=>{if(el.querySelector(":scope>.tr4-hint"))return;el.insertAdjacentHTML("beforeend",`<span class="tr4-hint" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5V4.8a1.6 1.6 0 0 1 3.2 0V10l5.2 1.1a2 2 0 0 1 1.5 2.3l-.9 5.1a3 3 0 0 1-3 2.500h-3.4a3 3 0 0 1-2.4-1.200l-3.5-4.700a1.6 1.6 0 0 1 2.4-2.100z"/></svg></i><b>${T("شاهد الشرح أولًا<br>بعدين تحكّم بنفسك","Watch it first,<br>then take over")}</b></span>`);
+ document.querySelectorAll(".ch .iph").forEach(el=>{if(el.querySelector(":scope>.tr4-hint"))return;el.insertAdjacentHTML("beforeend",`<span class="tr4-hint" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5V4.8a1.6 1.6 0 0 1 3.2 0V10l5.2 1.1a2 2 0 0 1 1.5 2.3l-.9 5.1a3 3 0 0 1-3 2.500h-3.4a3 3 0 0 1-2.4-1.200l-3.5-4.700a1.6 1.6 0 0 1 2.4-2.100z"/></svg></i><b>${T("شاهد الشرح أول<br>بعدين اضغط وتحكّم","Watch it first,<br>then tap to take over")}</b></span>`);
    /* beside the phone on whichever side has more room; the hand always reaches inward */
   const n=el.lastElementChild;ropeHint(el,n);tapGuard(el,n,T);
   if(el.classList.contains("gh")||el.closest('[data-k="try"],[data-k="problem"],[data-k="coach"],[data-k="recipes"]'))n.classList.add("drv");
   if(el.closest('[data-k="recipes"]'))recipeHand(el,n);
-  if(el.classList.contains("gh")){n.insertAdjacentHTML("beforeend","<s></s>");n.querySelector("b").innerHTML=T("شاهد الشرح أولًا<br>بعدين تحكّم بنفسك","Watch it first,<br>then take over");
+  if(el.classList.contains("gh")){n.insertAdjacentHTML("beforeend","<s></s>");n.querySelector("b").innerHTML=T("شاهد الشرح أول<br>بعدين اضغط وتحكّم","Watch it first,<br>then tap to take over");
    const i=n.querySelector("i"),s=n.querySelector("s");let wait=0,anims=[];const later=ms=>{clearTimeout(wait);wait=setTimeout(press,ms)},press=()=>{if(!el.isConnected)return;const v=el.getBoundingClientRect();
     if(v.bottom<innerHeight*.3||v.top>innerHeight*.75){later(150);return}const shut=!el.classList.contains("open"),b=el.querySelector(shut?".gh-orb":".gh-try"),q=b&&b.getBoundingClientRect(),p=n.getBoundingClientRect();
     if(!q||!q.width||!p.width||!el.classList.contains("auto")){later(150);return}
@@ -5046,8 +5052,8 @@ function tapHints(){if(!matchMedia("(max-width:899px)").matches)return;const T=(
    if(window.IntersectionObserver)new IntersectionObserver(es=>{if(es[es.length-1].isIntersecting&&!anims.some(a=>a.playState==="running"))later(0)},{threshold:.3}).observe(el);
    later(100)}
   if(el.closest('[data-k="try"]'))demoHand(el,n);
-  if(el.closest('[data-k="coach"]')){n.querySelector("b").innerHTML=T("شاهد الشرح أولًا<br>بعدين تحكّم بنفسك","Watch it first,<br>then take over");coachHand(el,n)}
-  if(el.closest('[data-k="problem"]')){n.querySelector("b").innerHTML=T("شاهد الشرح أولًا<br>بعدين تحكّم بنفسك","Watch it first,<br>then take over");logHand(el,n)}
+  if(el.closest('[data-k="coach"]')){n.querySelector("b").innerHTML=T("شاهد الشرح أول<br>بعدين اضغط وتحكّم","Watch it first,<br>then tap to take over");coachHand(el,n)}
+  if(el.closest('[data-k="problem"]')){n.querySelector("b").innerHTML=T("شاهد الشرح أول<br>بعدين اضغط وتحكّم","Watch it first,<br>then tap to take over");logHand(el,n)}
   const place=()=>{const r=el.getBoundingClientRect();if(!r.width)return;
    const c=el.closest('[data-k="problem"]');if(c){const a=c.querySelector(".pv-c.old .pv-n"),b=c.querySelector(".pv-c.new .pv-n");if(a&&b){const p=a.getBoundingClientRect(),q=b.getBoundingClientRect(),k=r.width/el.offsetWidth;n.style.left=((p.right+q.left)/2-r.left)/k-n.offsetWidth/2+"px";n.style.right="auto";n.style.top=(p.top-r.top)/k-27+"px"}return}const R=innerWidth-r.right,L=r.left,left=L>R+8;n.classList.toggle("lft",left);const o=-Math.max(0,Math.min(86,(left?L:R)-4))+"px";n.style.left=left?o:"auto";n.style.right=left?"auto":o};place();setTimeout(place,1500);setTimeout(place,3000)})}
 function iphInit(){clearInterval(window.__iphiv);ghInit();tapHints();if(!document.querySelector(".iph:not(.gh)"))return;const go=()=>{clearInterval(window.__iphiv);iphScan();window.__iphiv=setInterval(iphScan,600)};
