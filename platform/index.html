@@ -2122,6 +2122,7 @@ html.framed:has(.app.wo) #cx-f{display:none!important}
 .fl-n{margin:0;font-size:15px;font-weight:700;line-height:1.7;color:#fff}.fl-s{font-size:11.5px;color:rgba(255,255,255,.5)}
 .fl-x{border-inline-start:3px solid var(--red);background:rgba(232,47,57,.08);border-radius:14px;padding:14px 16px}.fl-x b{display:block;font-size:15px;line-height:1.6;color:#fff}.fl-x p{margin:6px 0 0;font-size:13px;line-height:1.8;color:rgba(255,255,255,.75)}
 .st-soon{border:1px dashed rgba(128,128,128,.45);border-radius:14px;padding:12px 14px}.st-soon em{font-style:normal;font-size:11px;font-weight:700;color:var(--red)}.st-soon p{margin:4px 0 0;font-size:13px;line-height:1.8;opacity:.85}
+.wy{display:flex;flex-direction:column;width:100%}.wy .lead4 b{color:#fff}.wy-s{margin:0;border-inline-start:3px solid var(--red);padding-inline-start:14px;font-size:15px;font-weight:700;line-height:1.8;color:#fff}
 .fq-l{display:grid;gap:10px}.fq-l details{border:1px solid var(--line,rgba(128,128,128,.25));border-radius:14px;padding:0 14px}
 .fq-l summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;font-weight:700;font-size:14px}.fq-l summary::-webkit-details-marker{display:none}
 .fq-l summary::after{content:"+";color:var(--red);font-size:22px;font-weight:400}.fq-l details[open] summary::after{content:"−"}
@@ -4287,8 +4288,8 @@ function curtain(fn){if(!HAS_GSAP()){fn();return}const c=document.createElement(
 const CH=()=>chOrder([["hook",T("البداية","Start")],["agent",T("الغول","Al-Ghoul")],["problem",T("المشكلة","The problem")],["coach",T("الحل","The fix")],["plan",T("الخطة","The plan")],["day",T("يومك","Your day")],["try",T("جرّب","Try it")],["library",T("المكتبة","Library")],["fuel",T("التغذية","Fuel")],["recipes",T("الوصفات","Recipes")],["meals",T("جرّب وصفة","Try a recipe")],["pricing",T("الاشتراكات","Plans")],["store",T("المتجر","Store")],["start",T("ابدأ","Begin")]]);
 /* phones: plans come before the books, so both can be bought in one run down the page */
 /* phones walk a newcomer through it: what this is, why, how, the features, then Al-Ghoul, trying it and paying */
-const PHONE_ORDER=["hook","feel","coach","problem","plan","agent","library","fuel","recipes","try","pricing","faq","store","start"];
-function chOrder(L){if(!matchMedia("(max-width:899px)").matches)return L;const ar=isAr(),X=[["feel",ar?"بخطة":"With a plan"],["faq",ar?"أسئلة":"Questions"]];return PHONE_ORDER.map(k=>L.concat(X).find(x=>x[0]===k))}
+const PHONE_ORDER=["hook","feel","coach","problem","plan","agent","library","fuel","recipes","try","why","pricing","faq","store","start"];
+function chOrder(L){if(!matchMedia("(max-width:899px)").matches)return L;const ar=isAr(),X=[["feel",ar?"بخطة":"With a plan"],["faq",ar?"أسئلة":"Questions"],["why",ar?"ليش":"Why"]];return PHONE_ORDER.map(k=>L.concat(X).find(x=>x[0]===k))}
 /* phones tell it as a story: each section opens with a moment the visitor knows, then what the platform does about it.
    [small line above, title ("!" paints a word red), line below]; an empty entry keeps what the section already says. */
 const STORY={
@@ -4319,6 +4320,11 @@ function sFeel(){const ar=isAr(),T=(a,e)=>ar?a:e;
  <small class="fl-s">${T("الوزن المقترح يبدأ من ثاني جلسة للتمرين.","The suggested load starts from your second session of an exercise.")}</small>
  <div class="fl-x" data-a="up"><b>${T("تعرف واحد له 3 سنين في النادي وجسمه ما تغيّر؟","Know someone three years in who looks the same?")}</b><p>${T("يقول «جيناتي». غالبًا مو جيناته، هو ماشي بالبركة. واللي داخل بخطة وعارف وش يسوي، ممكن يسوي في 6 شهور اللي ما سواه ذاك في سنين.","He blames genetics. Usually it isn't: he's winging it. With a plan, six months can do what years of guessing didn't.")}</p></div></div></section>`}
 function feelInit(){const c=document.querySelector(".fl-c");if(!c)return;if(!window.IntersectionObserver){c.classList.add("in");return}const io=new IntersectionObserver(es=>{if(es[es.length-1].isIntersecting){c.classList.add("in");io.disconnect()}},{threshold:.5});io.observe(c)}
+function sWhy(){const ar=isAr(),T=(a,e)=>ar?a:e;
+ return`<section class="ch dk" data-k="why" data-tr="up"><div class="ch-in wy"><p class="eyebrow" data-a="up">${T("ليش سوّيناها؟","Why we built it")}</p><h2 class="big4" data-a="mask">${words(ar?"لأننا<br>!عشنا !المشكلة.":"Because we<br>!lived !it.")}</h2>
+ <p class="lead4" data-a="up">${T("كتبنا أوزاننا في الملاحظات وضاعت، ووقفنا قدام البار ما ندري نزيد ولا نثبّت، وتمرّنّا فترات بالبركة.","We typed loads into notes and lost them, stood at the bar unsure whether to go up, and spent long stretches winging it.")}</p>
+ <p class="lead4" data-a="up">${T("دوّرنا على تطبيق يجمع البرنامج والأوزان والشدة والأكل، ومعها مدرب يقراها كلها. ما لقينا اللي نبيه، <b>فبنيناه.</b>","We looked for one app with the program, loads, effort and food, plus a coach that reads all of it. We didn't find what we wanted, <b>so we built it.</b>")}</p>
+ <p class="wy-s" data-a="up">${T("مبتدئ، متوسط، محترف، ولا تجهّز لبطولة: المشاكل نفسها، والحل صار بيدك.","Beginner, intermediate, advanced or prepping for a show: same problems, and now the fix is in your hand.")}</p></div></section>`}
 function sFaq(){const ar=isAr(),T=(a,e)=>ar?a:e;
  const Q=[[T("متى ينسحب المبلغ؟","When am I charged?"),T("بعد 14 يوم من بداية التجربة.","14 days after the trial starts.")],
   [T("أقدر ألغي؟","Can I cancel?"),T("ايه، من داخل حسابك. وإذا ألغيت قبل ما تخلص التجربة ما ينسحب منك شي.","Yes, from your account. Cancel before the trial ends and you're not charged.")],
@@ -4328,7 +4334,7 @@ function sFaq(){const ar=isAr(),T=(a,e)=>ar?a:e;
   [T("عندي إصابة أو حالة صحية؟","Injury or health condition?"),T("استشر طبيبك قبل تبدأ.","Ask your doctor before you start.")]];
  return`<section class="ch" data-k="faq" data-tr="up"><div class="ch-in fq"><p class="eyebrow" data-a="up">${T("قبل تشترك","Before you join")}</p><h2 class="big4" data-a="mask">${words(ar?"باقي<br>!في !بالك !سؤال؟":"Still<br>!wondering?")}</h2><div class="fq-l">${Q.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("")}</div></div></section>`}
 function sections(){const all=()=>[sHook(),sAgent(),sProblem(),sCoach(),sPlan(),sDay(),sTry(),sLib(),sFuel(),sRecipes(),sMeals(),sSubs(),sStore(),sStart()].join("");
- if(!matchMedia("(max-width:899px)").matches)return all();const F={hook:sHook,feel:sFeel,faq:sFaq,problem:sProblem,plan:sPlan,coach:sCoach,library:sLib,fuel:sFuel,recipes:sRecipes,agent:sAgent,try:sTry,pricing:sSubs,store:sStore,start:sStart};return PHONE_ORDER.map(k=>story(k,F[k]())).join("")}
+ if(!matchMedia("(max-width:899px)").matches)return all();const F={why:sWhy,hook:sHook,feel:sFeel,faq:sFaq,problem:sProblem,plan:sPlan,coach:sCoach,library:sLib,fuel:sFuel,recipes:sRecipes,agent:sAgent,try:sTry,pricing:sSubs,store:sStore,start:sStart};return PHONE_ORDER.map(k=>story(k,F[k]())).join("")}
 let DECK={i:0,busy:false,on:false,obs:null};
 const deckMode=()=>HAS_GSAP()&&!!window.Observer&&matchMedia("(min-width: 900px) and (min-height: 620px)").matches&&!matchMedia("(pointer: coarse) and (hover: none) and (max-width: 1100px)").matches;
 
