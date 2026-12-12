@@ -4690,7 +4690,16 @@ function pwcTry(v){const c=HOME,sel=MLB.sel.slice();if(!v||!SB.on||!SB.user)retu
 const cartDraw=()=>document.querySelectorAll(".ml-bd").forEach(b=>b.innerHTML=mlbHTML());
 function cartGo(){const c={tier:HOME.tier,plan:HOME.plan,per:MLB.per,sel:MLB.sel.slice(),upd:UPD,code:HCODE,at:Date.now()};try{localStorage.setItem(CARTK,JSON.stringify(c))}catch(e){}
  stopDeck();curtain(()=>{if(needPay()){S.view="app";save();render();scrollTo(0,0);return}onboard();if(S.ob&&S.ob.d){Object.assign(S.ob.d,{tier:c.tier,plan:c.plan,bkp:c.per});if(c.code)S.ob.d.code=c.code;if(!SB.on)S.ob.d.bk=c.sel;save()}})}
-function cartTake(){try{const c=JSON.parse(localStorage.getItem(CARTK)||"null");if(!c)return;localStorage.removeItem(CARTK);if(Date.now()-c.at>864e5)return;PW={tier:c.tier,plan:c.plan};PWB={per:c.per,sel:(c.sel||[]).filter(id=>PACKS.some(p=>p.id===id))};UPD=!!c.upd;if(c.code)PWC={code:c.code,books:null,plan:null,key:"",bad:0}}catch(e){}}
+function cartTake(){try{const c=JSON.parse(localStorage.getItem(CARTK)||"null");if(!c)return;localStorage.removeItem(CARTK);if(Date.now()-c.at>864e5)return;PW={tier:c.tier,plan:c.plan};PWB={per:c.per,sel:(c.sel||[]).filter(id=>PACKS.some(p=>p.id===id))};UPD=!!c.upd;if(c.code)PWC={code:c.code,books:null,plan:null,key:"",bad:0};setTimeout(pwAuto,400)}catch(e){}}
+function cartDrop(){try{localStorage.removeItem(CARTK)}catch(e){}}
+/* the plan was chosen on the home page, so don't ask again. A discount code is checked first so it isn't dropped;
+   if it's refused, or payment can't open, the visitor stays on the plans page. */
+async function pwAuto(){if(!needPay()||window.__pwAuto)return;window.__pwAuto=1;
+ try{if(PWC.code&&!pwcOn()){const v=PWC.code,{data}=await SB.cl.functions.invoke("moyasar",{body:{action:"sub_code",code:v,tier:PW.tier,plan:PW.plan,items:PWB.sel.map(id=>({id,per:PWB.per,upd:UPD}))}});
+   const ok=!!(data&&data.ok);PWC=ok?{code:v,books:data.books||null,plan:data.plan||null,key:pwcKey(),bad:0}:{code:v,books:null,plan:null,key:"",bad:1};render();if(!ok)return}
+  pwPay()}catch(e){console.warn("pwAuto",e)}finally{window.__pwAuto=0}}
+function pwPay(){try{sessionStorage.setItem(PWCK,pwcOn()?PWC.code:"");if(PWB.sel.length)sessionStorage.setItem(PWBK,JSON.stringify(PWB.sel.map(id=>({id,per:PWB.per,upd:UPD}))));else sessionStorage.removeItem(PWBK)}catch(x){}
+ if(PWB.sel.length&&SB.on&&SB.user)pwCombo();else payGo({kind:"plan",tier:PW.tier,plan:PW.plan,code:pwcOn()?PWC.code:""})}
 function mlbHTML(){const T=(a,e)=>isAr()?a:e,plus=mlbPlus()||(!subOk()&&HOME.tier==="plus"&&HOME.plan==="y"),n=MLB.sel.length,all=n===PACKS.length,sar=t("sar"),per=MLB.per;
  const pp=id=>pkPrice(id,per,plus),sum=PACKS.reduce((t,p)=>t+pkPrice(p.id,per,false),0),bun=bunPr(per,plus),total=(all?bun:MLB.sel.reduce((t,id)=>t+pp(id),0))+(UPD&&n?(all?UPB:n*UPA):0);
  return`<p class="eyebrow">${T("اجمعها ووفّر","Bundle and save")}</p><p class="hint">${T("اختر كتاب أو أكثر وادفع مرة وحدة. الأربعة كلها بخصم.","Pick one or more books and pay once. All four come at a discount.")}</p>
@@ -5387,8 +5396,8 @@ function bindSite(){
  try{fuelTrk()}catch(e){console.warn("fuelTrk",e)}
  R.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>setLang(isAr()?"en":"ar"));
  R.querySelectorAll("[data-theme-t]").forEach(b=>b.onclick=toggleTheme);
- R.querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>{stopDeck();curtain(onboard)});
- R.querySelectorAll("[data-startplan]").forEach(b=>b.onclick=()=>{stopDeck();curtain(()=>{onboard();if(S.ob&&S.ob.d){S.ob.d.plan=b.dataset.startplan;if(b.dataset.tier)S.ob.d.tier=b.dataset.tier;save()}})});
+ R.querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>{cartDrop();stopDeck();curtain(onboard)});
+ R.querySelectorAll("[data-startplan]").forEach(b=>b.onclick=()=>{HOME={tier:b.dataset.tier||HOME.tier,plan:b.dataset.startplan};cartGo()});
  R.querySelectorAll("[data-demo]").forEach(b=>b.onclick=()=>{stopDeck();curtain(enterDemo)});
  R.querySelectorAll("[data-faq]").forEach(b=>b.onclick=faqModal);
  R.querySelectorAll("[data-ch]").forEach(b=>b.onclick=()=>{const n=+b.dataset.ch;if(DECK.on)deckGo(n);else document.querySelectorAll(".ch")[n]?.scrollIntoView({behavior:RM()?"auto":"smooth"})});
@@ -6321,7 +6330,7 @@ function admView(){if(!admSess()){S.view="site";save();return site()}if(admLive(
  <div class="adm-me"><div class="adm-av"><b>${esc((u.name||"A").trim().charAt(0).toUpperCase())}</b><small>${esc(u.name)}<em>${ROLES[u.role]}</em></small></div><div class="adm-act"><button class="adm-l" data-admsite>العودة للموقع</button>${SB.on&&SB.user?`<button class="adm-l" data-admpw>كلمة المرور</button>`:""}<button class="adm-l" data-admout>تسجيل الخروج</button></div></div></aside><main class="adm-mn" id="main">${body}</main></div>`}
 function admBind(){/* delegated */}
 document.addEventListener("click",e=>{const g=s=>e.target.closest(s);
- if(g("[data-login]")){loginModal();return}
+ if(g("[data-login]")){cartDrop();loginModal();return}
  if(g("[data-adev]")){closeModal();admEntry();return}
  if(S.view!=="admin"||CUR_VIEW!=="admin")return;
  let x;if(x=g("[data-admseason]")){actLog("تغيير الثيم إلى "+x.dataset.admseason);ADM.cfg.season=x.dataset.admseason;admSave();applySeason();render();return}
@@ -6900,7 +6909,7 @@ document.addEventListener("click",e=>{const T=(a,b)=>isAr()?a:b;
  if(e.target.closest("[data-hccode]")){const i=e.target.closest(".pw-code").querySelector("input");HCODE=(i.value||"").trim().toUpperCase().replace(/[^A-Z0-9_-]/g,"");PWC={code:"",books:null,plan:null,key:"",bad:0};cartDraw();pwcTry(HCODE);return}
  if(e.target.closest("[data-pwcode]")){const v=((document.getElementById("pw-code")||{}).value||"").trim().toUpperCase().replace(/[^A-Z0-9_-]/g,"");if(!v){PWC={code:"",books:null,plan:null,key:"",bad:0};render();return}if(!SB.on||!SB.user){toast(isAr()?"سجّل دخولك عشان تطبّق الكود":"Sign in to apply the code");return}
   SB.cl.functions.invoke("moyasar",{body:{action:"sub_code",code:v,tier:PW.tier,plan:PW.plan,items:PWB.sel.map(id=>({id,per:PWB.per,upd:UPD}))}}).then(({data})=>{if(data&&data.ok){PWC={code:v,books:data.books||null,plan:data.plan||null,key:pwcKey(),bad:0};toast(isAr()?"تم تطبيق الكود":"Code applied")}else PWC={code:v,books:null,plan:null,key:"",bad:1};render()}).catch(()=>toast(isAr()?"تعذّر التحقق من الكود":"Couldn't check the code"));return}
- if(e.target.closest("[data-pwgo]")){try{sessionStorage.setItem(PWCK,pwcOn()?PWC.code:"");if(PWB.sel.length)sessionStorage.setItem(PWBK,JSON.stringify(PWB.sel.map(id=>({id,per:PWB.per,upd:UPD}))));else sessionStorage.removeItem(PWBK)}catch(x){}if(PWB.sel.length&&SB.on&&SB.user)pwCombo();else payGo({kind:"plan",tier:PW.tier,plan:PW.plan,code:pwcOn()?PWC.code:""});return}
+ if(e.target.closest("[data-pwgo]")){pwPay();return}
  if(e.target.closest("[data-pwbooks]")){window.__pwShow=0;S.user.plan="none";S.tab="books";save();render();return}
  if(e.target.closest("[data-pwout]")){(async()=>{try{await SB.cl.auth.signOut()}catch(x){}SB.user=null;sbWipe();S.view="site";save();render();scrollTo(0,0)})();return}
  if(e.target.closest("[data-subcancel]")){modal(`<p class="eyebrow">${T("إلغاء الاشتراك","Cancel plan")}</p><h2>${T("متأكد تبي تلغي؟","Cancel your plan?")}</h2><p class="hint" style="margin:8px 0 16px">${T("ما ينسحب منك شي بعد الحين، ويبقى حسابك شغّال لين نهاية الفترة الحالية. تقدر ترجعه قبلها.","You won't be charged again, and your access stays until the end of the current period. You can undo this before then.")}</p><div style="display:grid;gap:8px"><button class="btn btn-r block" data-subcancelok>${T("ألغِ الاشتراك","Cancel plan")}</button><button class="btn btn-o block" data-x>${T("رجوع","Back")}</button></div>`);return}
