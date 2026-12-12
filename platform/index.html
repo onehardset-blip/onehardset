@@ -2113,6 +2113,25 @@ html.framed .adev{display:none!important}
 html.framed .app.wo .main-in{padding-bottom:16px!important}
 html.framed:has(.app.wo) #cx-f{display:none!important}
 .iph.touch iframe{pointer-events:auto}
+.fl,.fq{display:flex;flex-direction:column;width:100%}
+.fl-c{border:1px solid rgba(255,255,255,.12);border-radius:20px;background:rgba(255,255,255,.04);padding:6px 16px}
+.fl-h{display:flex;flex-direction:column;gap:2px;padding:12px 0}.fl-h small{color:var(--red);font-weight:700;font-size:11.5px}.fl-h b{font-size:20px;color:#fff}
+.fl-r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-top:1px solid rgba(255,255,255,.1);opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s;transition-delay:calc(var(--n)*.35s)}
+.fl-c.in .fl-r{opacity:1;transform:none}
+.fl-r span{font-size:13px;color:rgba(255,255,255,.65)}.fl-r em{font-style:normal;font-size:10px;font-weight:700;margin-inline-start:8px;padding:2px 7px;border-radius:99px;border:1px solid var(--red);color:#fff}.fl-r b{font-size:18px;color:#fff;font-variant-numeric:tabular-nums}
+.fl-n{margin:0;font-size:15px;font-weight:700;line-height:1.7;color:#fff}.fl-s{font-size:11.5px;color:rgba(255,255,255,.5)}
+.fl-x{border-inline-start:3px solid var(--red);background:rgba(232,47,57,.08);border-radius:14px;padding:14px 16px}.fl-x b{display:block;font-size:15px;line-height:1.6;color:#fff}.fl-x p{margin:6px 0 0;font-size:13px;line-height:1.8;color:rgba(255,255,255,.75)}
+.st-soon{border:1px dashed rgba(128,128,128,.45);border-radius:14px;padding:12px 14px}.st-soon em{font-style:normal;font-size:11px;font-weight:700;color:var(--red)}.st-soon p{margin:4px 0 0;font-size:13px;line-height:1.8;opacity:.85}
+.wy{display:flex;flex-direction:column;width:100%}.wy .lead4 b{color:#fff}.wy-s{margin:0;border-inline-start:3px solid var(--red);padding-inline-start:14px;font-size:15px;font-weight:700;line-height:1.8;color:#fff}
+.pz-tl{list-style:none;margin:14px 0 18px;padding:0;display:grid}.pz-tl li{position:relative;padding-inline-start:26px;padding-bottom:14px}.pz-tl li:last-child{padding-bottom:0}
+.pz-tl li::before{content:"";position:absolute;inset-inline-start:0;top:5px;width:11px;height:11px;border-radius:50%;background:var(--red)}
+.pz-tl li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:5px;top:20px;bottom:0;width:1px;background:rgba(128,128,128,.4)}
+.pz-tl b{display:block;font-size:14px}.pz-tl span{font-size:13px;opacity:.75;line-height:1.7}
+.wy-w{list-style:none;margin:0;padding:0;display:grid;gap:8px}.wy-w li{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:11px 14px;background:rgba(255,255,255,.04)}.wy-w b{display:block;font-size:14px;color:var(--red)}.wy-w span{font-size:13px;color:rgba(255,255,255,.8)}
+.fq-l{display:grid;gap:10px}.fq-l details{border:1px solid var(--line,rgba(128,128,128,.25));border-radius:14px;padding:0 14px}
+.fq-l summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;font-weight:700;font-size:14px}.fq-l summary::-webkit-details-marker{display:none}
+.fq-l summary::after{content:"+";color:var(--red);font-size:22px;font-weight:400}.fq-l details[open] summary::after{content:"−"}
+.fq-l p{margin:0 0 14px;font-size:13px;line-height:1.8;opacity:.75}
 /* a finger that lands on a phone by accident must not end its walk-through: this cover takes the first two taps */
 /* after the first tap the tag, rope and hand turn green, with a little pop, so the eye goes back to the words */
 html body .ch .iph.armed .tr4-hint i{color:#34d27b}
@@ -2372,7 +2391,8 @@ html.deckon .ml .ml-v{display:none}
 @media(prefers-reduced-motion:reduce){.rc-i img{animation:none}}
 @media(max-width:1000px){.rc-c{max-width:560px}.rc-kc{opacity:1;transform:none;font-size:10px;padding:3px 7px}}
 .rcm{display:grid;gap:16px}.rcm-im img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
-.rcm-t{font-size:13px;font-weight:700;margin:4px 0 6px}.rcm-il{list-style:none;margin:0;padding:0;display:grid;gap:6px}.rcm-il li{font-size:13px;padding:8px 12px;border-radius:12px;background:rgba(128,128,128,.14)}.rcm-il li.more{background:none;color:var(--mute);padding-inline:2px;font-size:12px}
+.rcm-t{font-size:13px;font-weight:700;margin:4px 0 6px}.rcm-il{list-style:none;margin:0;padding:0;display:grid;gap:6px}.rcm-il li{font-size:13px;padding:8px 12px;border-radius:12px;background:rgba(128,128,128,.14)}.rcm-lk{margin:0;font-size:12.5px;color:var(--mute);padding:10px 12px;border:1px dashed var(--line);border-radius:12px}
+.rcm-il li.more{background:none;color:var(--mute);padding-inline:2px;font-size:12px}
 .rcm-a{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.rcm-a .btn{flex:1;min-width:140px}
 @media(min-width:760px){.rcm-sheet{max-width:860px!important;width:min(860px,94vw)}.rcm{grid-template-columns:1fr 1fr;align-items:start;gap:24px}}
 .rcm-m{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.rcm-m div{padding:10px 4px;border-radius:12px;background:rgba(128,128,128,.14);text-align:center}.rcm-m div:first-child{background:#111;color:#fff}.rcm-m b{display:block;font-size:18px;font-weight:600}.rcm-m small{font-size:11px;opacity:.7}
@@ -4273,10 +4293,57 @@ function curtain(fn){if(!HAS_GSAP()){fn();return}const c=document.createElement(
 const CH=()=>chOrder([["hook",T("البداية","Start")],["agent",T("الغول","Al-Ghoul")],["problem",T("المشكلة","The problem")],["coach",T("الحل","The fix")],["plan",T("الخطة","The plan")],["day",T("يومك","Your day")],["try",T("جرّب","Try it")],["library",T("المكتبة","Library")],["fuel",T("التغذية","Fuel")],["recipes",T("الوصفات","Recipes")],["meals",T("جرّب وصفة","Try a recipe")],["pricing",T("الاشتراكات","Plans")],["store",T("المتجر","Store")],["start",T("ابدأ","Begin")]]);
 /* phones: plans come before the books, so both can be bought in one run down the page */
 /* phones walk a newcomer through it: what this is, why, how, the features, then Al-Ghoul, trying it and paying */
-const PHONE_ORDER=["hook","problem","day","plan","coach","library","fuel","recipes","agent","try","pricing","store","start"];
-function chOrder(L){if(!matchMedia("(max-width:899px)").matches)return L;return PHONE_ORDER.map(k=>L.find(x=>x[0]===k))}
+const PHONE_ORDER=["hook","feel","coach","problem","plan","agent","library","fuel","recipes","try","why","pricing","faq","store","start"];
+function chOrder(L){if(!matchMedia("(max-width:899px)").matches)return L;const ar=isAr(),X=[["feel",ar?"بخطة":"With a plan"],["faq",ar?"أسئلة":"Questions"],["why",ar?"ليش":"Why"]];return PHONE_ORDER.map(k=>L.concat(X).find(x=>x[0]===k))}
+/* phones tell it as a story: each section opens with a moment the visitor knows, then what the platform does about it.
+   [small line above, title ("!" paints a word red), line below]; an empty entry keeps what the section already says. */
+const STORY={
+ hook:[null,["شدّيت حيلك..<br>وبعد أسبوع<br>!نسيت !الوزن.","You gave it everything..<br>a week later<br>!you !forgot !the !load."],["هنا ولا عدّة تضيع. مدرب ذكي يحفظ وزنك وعدّاتك وشدة تمرينك، ويقترح لك الجلسة الجاية في Plus.","Not one rep gets lost here. A smart coach keeps your load, reps and effort, and on Plus suggests your next session."]],
+ coach:[["ضمن باقة Plus","Included in Plus"],["أزيد ولا<br>!أثبّت؟","Go up,<br>!or !hold?"],["سؤال كل جلسة. المدرب يرجع لسجلك: خلصتها وباقي فيك حيل؟ يزيدك. تعثرت؟ ينزّلك. بروجريسيف أوفرلود محسوب، مو مزاج.","Every session asks it. The coach reads your log: hit them all with some left? Go up. Struggled? Come down. Progressive overload by numbers, not by mood."]],
+ problem:[["سجلّك","Your log"],["كلنا ودنا نسجّل أوزاننا..<br>!بس !وين !السهولة؟","We all want to track it..<br>!if !only !it !were !easy."],["من جوالك وبضغطة: كم وزن، كم عدّة، وقد إيش كانت الشدة. وتشوف أرقامك بوضوح وأنت تتقدم.","On your phone, one tap: how heavy, how many and how hard. Then watch your numbers move."]],
+ plan:[["البرنامج","The program"],["ما ناسبك التمرين؟<br>!بدّل !وثبّت.","Exercise not for you?<br>!Swap !and !pin."],["لكل تمرين ثلاثة خيارات. ما ارتحت للأساسي أو لقيت الجهاز مشغول؟ خذ البديل، وثبّته إذا ناسبك، وكل خيار محفوظ له وزنه. وثلاثة أنظمة (دفع وسحب وأرجل، علوي وسفلي، جسم كامل) مبنية على العلم والخبرة.","Three options for every exercise. Don't like the main one, or the machine is taken? Take another and pin it; each keeps its own loads. Three splits (push/pull/legs, upper/lower, full body) built on science and experience."]],
+ agent:[null,["يا كوتش،<br>!ليش !وزني !واقف؟","Coach, why<br>!has !my !weight !stalled?"],["الغول عارف تمارينك وأوزانك وشدتك وأكلك وخطواتك ووزنك. سؤال واحد منك، وممكن يطلع لك سبب ما كنت منتبه له من زمان.","Al-Ghoul knows your training, loads, effort, food, steps and weight. One question, and it may surface a reason you'd been missing for months."]],
+ library:[null,["كيف أسويها<br>!صح؟","How do I do it<br>!right?"],["توّك تبدأ وخايف من الإصابة؟ ما تحتاج تدفع مبلغ كبير بس عشان أحد يعلّمك. اضغط على التمرين وشوف التكنيك الصح في فيديو مصوّر باحتراف، وابدأ من أول يوم بخطة.","New and worried about injury? You don't need to pay a fortune just to be shown how. Tap an exercise, watch proper technique, and start with a plan from day one."]],
+ fuel:[null,["تمرينك قوي..<br>!وجسمك !نفسه؟","You train hard..<br>!same !body?"],["النادي ساعة، والباقي أكل ومشي. تتابع وزنك على الريق ومتوسطه الأسبوعي، وتحسب أكلك وماكروزك (بروتين وكارب ودهون) على هدفك، مع ميني كت 16 أسبوع وسجل InBody.","The gym is one hour; the rest is food and walking. Track your morning weight and weekly average, count food and macros against your goal, with a 16-week Mini Cut and an InBody log."],['<div class="st-soon" data-a="up"><em>قريبًا مع التطبيق</em><p>خطواتك تنسحب لحالها من صحة آبل وساعتك، وتنبيهات تحمّسك تكمّل خطواتك ووجباتك.</p></div>','<div class="st-soon" data-a="up"><em>Coming with the app</em><p>Steps synced from Apple Health and your watch, and nudges to finish your steps and meals.</p></div>']],
+ pricing:[["جرّبها مجانًا","Try it free"],["14 يوم تكفي<br>!تحس !بالفرق.","14 days is enough<br>!to !feel !it."],["تدخل النادي وأنت عارف وش تلعب، وبكم، وكم عدّة. جرّبها مرة، وصعب ترجع للبركة.","Walk in knowing what to lift, how heavy and how many. Try it once and winging it gets hard to go back to."]],
+ try:[null,["لا تصدقنا.<br>!جرّب.","Don't take our word.<br>!Try !it."],null],
+ start:[null,null,["تعبك يستاهل أحد يتذكره. أول 14 يوم علينا.","Your effort deserves to be remembered. The first 14 days are on us."]]};
+function story(k,s){const c=STORY[k];if(!c)return s;const i=isAr()?0:1,[eye,title,lead,more]=c;
+ if(eye)s=s.replace(/(<p class="eyebrow"[^>]*>)[\s\S]*?(<\/p>)/,(m,a,b)=>a+eye[i]+b);
+ if(title)s=s.replace(/(<h[12] class="(?:big4|mega)"[^>]*>)[\s\S]*?(<\/h[12]>)/,(m,a,b)=>a+words(title[i])+b);
+ if(lead){const re=/(<p class="lead4[^"]*"[^>]*>)[\s\S]*?(<\/p>)/;s=re.test(s)?s.replace(re,(m,a,b)=>a+lead[i]+b):s.replace(/<\/h2>/,m=>m+'<p class="lead4" data-a="up">'+lead[i]+'</p>')}
+ if(more)s=s.replace(/<p class="lead4[^"]*"[^>]*>[\s\S]*?<\/p>/,m=>m+more[i]);
+ if(k==="pricing"){const T=(a,e)=>i?e:a,steps=[[T("اليوم","Today"),T("تدفع 0 ر.س وتبدأ على طول","Pay 0 SAR and start now")],[T("بعد 14 يوم","After 14 days"),T("ينسحب اشتراك الباقة اللي اخترتها","Your chosen plan is charged")],[T("ما ناسبك؟","Not for you?"),T("ألغِ قبلها وما تدفع ولا ريال","Cancel before then and pay nothing")]];
+  s=s.replace(/<p class="pz-sub"[^>]*>[\s\S]*?<\/p>/,"").replace(/<p class="pz-l pz-tr"[^>]*>[\s\S]*?<\/p>/,'<ol class="pz-tl" data-a="up">'+steps.map(x=>'<li><b>'+x[0]+'</b><span>'+x[1]+'</span></li>').join("")+'</ol>')}
+ return s}
+/* "with a plan": the session you walk in to, filling in line by line */
+function sFeel(){const ar=isAr(),T=(a,e)=>ar?a:e;
+ const rows=[[T("الوزن المقترح","Suggested load"),T("105 كجم","105 kg"),"Plus"],[T("المجموعات","Sets"),"3"],[T("العدّات","Reps"),"8–10"],[T("الشدة المستهدفة","Target effort"),"RPE 8"],[T("الراحة","Rest"),T("دقيقتين","2 min")]];
+ return`<section class="ch dk" data-k="feel" data-tr="up"><div class="ch-in fl"><p class="eyebrow" data-a="up">${T("بالإحساس ولا بخطة؟","By feel, or with a plan?")}</p><h2 class="big4" data-a="mask">${words(ar?"تدخل النادي..<br>!وتمشي !بالإحساس؟":"You walk in..<br>!and !go !by !feel?")}</h2>
+ <p class="lead4" data-a="up">${T("يوم تحس إنك قوي تزيد، ويوم تحس إنك تعبان تخفف، وتطلع من النادي ما تدري: تقدمت ولا بس تعبت؟","Feel strong, add weight. Feel tired, drop it. You leave not knowing: did you progress, or just get tired?")}</p>
+ <p class="lead4" data-a="up">${T("كلنا نسمع عن <b>التحميل التدريجي</b> (Progressive Overload)، بس صعب نطبقه وإحنا ما ندري وش سوينا المرة الماضية. التطور يبغى خطة والتزام.","Everyone has heard of <b>progressive overload</b>, but it's hard to do when you don't know what you did last time. Progress takes a plan and commitment.")}</p>
+ <div class="fl-c"><div class="fl-h"><small>${T("اليوم · أرجل","Today · Legs")}</small><b>${T("هاك سكوات","Hack squat")}</b></div>${rows.map((r,n)=>`<div class="fl-r" style="--n:${n}"><span>${r[0]}${r[2]?`<em>${r[2]}</em>`:""}</span><b dir="auto">${r[1]}</b></div>`).join("")}</div>
+ <p class="fl-n">${T("قبل ما تمسك الحديد عارف إيش تلعب، وبكم، وكم عدّة، وقد إيش تشد.","Before you touch the bar you know what to do, how heavy, how many and how hard.")}</p>
+ <small class="fl-s">${T("الوزن المقترح يبدأ من ثاني جلسة للتمرين.","The suggested load starts from your second session of an exercise.")}</small>
+ <div class="fl-x" data-a="up"><b>${T("تعرف واحد له 3 سنين في النادي وجسمه ما تغيّر؟","Know someone three years in who looks the same?")}</b><p>${T("يقول «جيناتي». غالبًا مو جيناته، هو ماشي بالبركة. واللي داخل بخطة وعارف وش يسوي، ممكن يسوي في 6 شهور اللي ما سواه ذاك في سنين.","He blames genetics. Usually it isn't: he's winging it. With a plan, six months can do what years of guessing didn't.")}</p></div></div></section>`}
+function feelInit(){const c=document.querySelector(".fl-c");if(!c)return;if(!window.IntersectionObserver){c.classList.add("in");return}const io=new IntersectionObserver(es=>{if(es[es.length-1].isIntersecting){c.classList.add("in");io.disconnect()}},{threshold:.5});io.observe(c)}
+function sWhy(){const ar=isAr(),T=(a,e)=>ar?a:e;
+ const who=[[T("توّك تبدأ","Just starting"),T("تعرف وش تسوي من أول يوم.","Know what to do from day one.")],[T("تتمرن عشان جسمك","Training for your body"),T("تشوف تقدمك بالأرقام، مو بالإحساس.","See progress in numbers, not feelings.")],[T("تنزل بطولات","Competing"),T("ما تفوتك تفصيلة.","Miss no detail.")]];
+ return`<section class="ch dk" data-k="why" data-tr="up"><div class="ch-in wy"><p class="eyebrow" data-a="up">${T("قبل ما تشترك","Before you join")}</p><h2 class="big4" data-a="mask">${words(ar?"اسمع<br>!قصتنا !أول.":"Hear our<br>!story !first.")}</h2>
+ <p class="lead4" data-a="up">${T("ليش الرياضي يحتاج ملاحظات لأوزانه، وتطبيق لأكله، وملف PDF لجدوله، ومدرب غالي عشان يربطها ببعض؟","Why should an athlete need notes for loads, an app for food, a PDF for the program and a pricey coach to connect them?")}</p>
+ <p class="lead4" data-a="up">${T("عشنا هالمشكلة بنفسنا، وما لقينا اللي يجمعها لنا بالشكل اللي نبيه. <b>فبنينا ONEHARDSET.</b>","We lived that problem and didn't find one place that did it the way we wanted. <b>So we built ONEHARDSET.</b>")}</p>
+ <ul class="wy-w" data-a="up">${who.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ul>
+ <p class="wy-s" data-a="up">${T("تبي توصل لهدفك باحتراف ومن أسهل طريق؟ ابدأ من هنا، والتوفيق من الله.","Want to reach your goal properly, the simpler way? Start here.")}</p></div></section>`}
+function sFaq(){const ar=isAr(),T=(a,e)=>ar?a:e;
+ const Q=[[T("متى ينسحب المبلغ؟","When am I charged?"),T("بعد 14 يوم من بداية التجربة.","14 days after the trial starts.")],
+  [T("أقدر ألغي؟","Can I cancel?"),T("ايه، من داخل حسابك. وإذا ألغيت قبل ما تخلص التجربة ما ينسحب منك شي.","Yes, from your account. Cancel before the trial ends and you're not charged.")],
+  [T("أنا مبتدئ، ينفع لي؟","I'm a beginner. Is it for me?"),T("ايه. تفتح «اليوم» وتلقى تمرينك، وفيديو لكل حركة.","Yes. Open Today and your workout is there, with a video for every move.")],
+  [T("وش الفرق بين العادي وPlus؟","Standard or Plus?"),T("العادي: برنامجك والفيديوهات وتسجيلك وتغذيتك. وPlus فوقها: الغول يحدد وزنك ويجاوبك ويقرأ صور وجباتك، مع تسجيل الكارديو.","Standard: your program, videos, logging and nutrition. Plus adds Al-Ghoul setting your loads, answering you and reading meal photos, and cardio logging.")],
+  [T("عمري أقل من 18؟","Under 18?"),T("التسجيل من 12 سنة، وأقل من 18 يكون بإشراف ولي الأمر.","Sign-up starts at 12; under 18 with a guardian's supervision.")],
+  [T("عندي إصابة أو حالة صحية؟","Injury or health condition?"),T("استشر طبيبك قبل تبدأ.","Ask your doctor before you start.")]];
+ return`<section class="ch" data-k="faq" data-tr="up"><div class="ch-in fq"><p class="eyebrow" data-a="up">${T("قبل تشترك","Before you join")}</p><h2 class="big4" data-a="mask">${words(ar?"باقي<br>!في !بالك !سؤال؟":"Still<br>!wondering?")}</h2><div class="fq-l">${Q.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("")}</div></div></section>`}
 function sections(){const all=()=>[sHook(),sAgent(),sProblem(),sCoach(),sPlan(),sDay(),sTry(),sLib(),sFuel(),sRecipes(),sMeals(),sSubs(),sStore(),sStart()].join("");
- if(!matchMedia("(max-width:899px)").matches)return all();const F={hook:sHook,problem:sProblem,day:sDay,plan:sPlan,coach:sCoach,library:sLib,fuel:sFuel,recipes:sRecipes,agent:sAgent,try:sTry,pricing:sSubs,store:sStore,start:sStart};return PHONE_ORDER.map(k=>F[k]()).join("")}
+ if(!matchMedia("(max-width:899px)").matches)return all();const F={why:sWhy,hook:sHook,feel:sFeel,faq:sFaq,problem:sProblem,plan:sPlan,coach:sCoach,library:sLib,fuel:sFuel,recipes:sRecipes,agent:sAgent,try:sTry,pricing:sSubs,store:sStore,start:sStart};return PHONE_ORDER.map(k=>story(k,F[k]())).join("")}
 let DECK={i:0,busy:false,on:false,obs:null};
 const deckMode=()=>HAS_GSAP()&&!!window.Observer&&matchMedia("(min-width: 900px) and (min-height: 620px)").matches&&!matchMedia("(pointer: coarse) and (hover: none) and (max-width: 1100px)").matches;
 
@@ -4639,11 +4706,17 @@ function sRecipes(){const ar=isAr(),T=(a,e)=>ar?a:e,ks=["pro_12","fun_14","pro_4
  <div class="rc-st" data-a="up"><div><b class="num">105</b><small>${T("وصفة","recipes")}</small></div><div><b class="num">4</b><small>${T("باقات","packs")}</small></div><div><b class="num">100%</b><small>${T("بالجرام","in grams")}</small></div></div>
  <div class="rc-v" data-a="up"><span>${T("ماكروز كاملة","Full macros")}</span><span>${T("كم تحرق منها","Burn-off estimate")}</span><span>${T("تنبيهات الحساسية","Allergen flags")}</span><span>${T("زر إضافة لسعرات اليوم","Add to today's calories")}</span></div></div>
  ${matchMedia("(max-width:899px)").matches?'<div class="rc-pair">':""}<div class="rc-c" data-a="up">${ks.map((k,i)=>{const f=rcFind(k),P=RCPOS[i];return`<button class="rc-i" data-rcr="${k}" style="left:${P[0]}%;top:${P[1]}%;width:${P[2]}%;--k:${P[3]};--r:${P[4]}deg;--d:${(i*.7).toFixed(1)}s" aria-label="${f?esc(f[2][0]):""}"><img data-rk="${k}" src="${RIM[k]||""}" loading="lazy" decoding="async" alt=""><span class="rc-kc"><b class="num">${f?f[2][1]:""}</b> kcal</span></button>`}).join("")}<p class="rc-hint">${T("اضغط على أي صورة","Tap any photo")}</p></div>${matchMedia("(max-width:899px)").matches?'<div class="rc-ph" data-a="up">'+iph("book:pro",1)+'</div></div>':""}</div><div class="rc-x">${rcExtra()}</div></section>`}
-function rcOpen(k){const f=rcFind(k);if(!f)return;const[id,i,r]=f,ar=isAr(),T=(a,e)=>ar?a:e,p=PACKS.find(x=>x.id===id),nf=x=>Math.round(x).toLocaleString("en");
- modal(`<div class="rcm"><div class="rcm-im"><img loading="lazy" decoding="async" src="${RIM[k]||PCOV[id]}" alt=""></div><div class="rcm-b"><p class="eyebrow">${esc(pkNm(p))} · ${T("وصفة","Recipe")}</p><h3 class="h3" style="margin:4px 0 10px">${esc(r[0])}</h3>
- <div class="rcm-m"><div><b class="num">${nf(r[1])}</b><small>kcal</small></div><div><b class="num">${bkNum(r[2])}</b><small>${T("بروتين","Protein")}</small></div><div><b class="num">${bkNum(r[3])}</b><small>${T("كارب","Carbs")}</small></div><div><b class="num">${bkNum(r[4])}</b><small>${T("دهون","Fat")}</small></div></div>
- <p style="margin:10px 0;font-size:12.5px;opacity:.7">${T("تحرقها بحوالي","Burn it with about")} <b class="num">${nf(r[1]/.045)}</b> ${T("خطوة","steps")} · <b class="num">${nf(r[1]/4.5)}</b> ${T("دقيقة مشي","min walking")}</p>
- <p class="rcm-t">${T("المكونات","Ingredients")}</p><ul class="rcm-il">${r[6].slice(0,6).map(x=>`<li>${esc(x)}</li>`).join("")}${r[6].length>6?`<li class="more">+${r[6].length-6} ${T("مكونات وخطوات التحضير داخل الكتاب","more + method inside the book")}</li>`:""}</ul>
+/* the homepage recipe popup reads like the recipe page inside the platform (same macros, burn-off and allergen blocks); the full method stays in the book */
+function rcOpen(k){const f=rcFind(k);if(!f)return;const[id,i,r]=f,ar=isAr(),T=(a,e)=>ar?a:e,nf=x=>Math.round(x).toLocaleString("en"),ex=bkExtra(id,r,T,ar),kg=(S.calc&&+S.calc.w)||80,w=kg/80;
+ const ing=r[6].reduce((o,x)=>{if(o.length&&/^(محلى|محلاة|مقطعة|مقطع|مفروم|مطحون|مبشور|طازج|طازجة|مجمد|مجمدة|ناعما|ناعم)$|^ب[\u0621-\u064a]+$/.test(x))o[o.length-1]+=" "+x;else o.push(x);return o},[]);
+ const sv=id==="sau"?T(`الحصة ${r[5]} جرام`,`${r[5]} g per serving`):T(`تكفي ${r[5]} ${r[5]>2?"حصص":"حصة"}`,`Serves ${r[5]}`);
+ modal(`<div class="rcm"><div class="rcm-im"><img loading="lazy" decoding="async" src="${RIM[k]||PCOV[id]}" alt=""></div><div class="rcm-b"><p class="eyebrow">${esc(pkNm(PACKS.find(x=>x.id===id)))} · ${T("وصفة","Recipe")}</p><h3 class="bk-dt">${esc(r[0])}</h3><span class="bk-sv">${sv}</span>
+ <div class="bk-mac"><div><b class="num">${nf(r[1])}</b><small>${T("سعرة","kcal")}</small></div><div><b class="num">${bkNum(r[2])}</b><small>${T("بروتين جرام","Protein g")}</small></div><div><b class="num">${bkNum(r[3])}</b><small>${T("كارب جرام","Carbs g")}</small></div><div><b class="num">${bkNum(r[4])}</b><small>${T("دهون جرام","Fat g")}</small></div></div>
+ <p class="hint" style="margin:0 0 8px">${id==="sau"?T("القيم لكل حصة 30 جرام.","Values per 30 g serving."):T("القيم لحصة وحدة.","Values per serving.")}</p>
+ ${ex.top.split('<div class="bk-q">')[0]}${ex.burn.replace("data-bs>0","data-bs>"+nf(r[1]/(.045*w))).replace("data-bw>0","data-bw>"+nf(r[1]/(4.5*w))).replace("data-bl>0","data-bl>"+nf(r[1]/(6*w)))}
+ <h5 class="bk-h">${T("المكونات","Ingredients")}</h5><ul class="rcm-il">${ing.slice(0,6).map(x=>`<li>${esc(x)}</li>`).join("")}${ing.length>6?`<li class="more">+${ing.length-6} ${T("مكونات داخل الكتاب","more inside the book")}</li>`:""}</ul>
+ <h5 class="bk-h">${T("طريقة التحضير","Method")}</h5><p class="rcm-lk">🔒 ${T("خطوات التحضير كاملة داخل الكتاب.","The full method is inside the book.")}</p>
+ ${ex.alg}
  <div class="rcm-a"><button class="btn btn-ink" data-pk="${id}">${T("اشترِ الباقة · من ","Buy pack · from ")}${pkPrice(id,2,false)+pkAdd(id)} ${t("sar")}${T(" / سنة"," / yr")}</button><button class="btn btn-o" data-pksamp="${id}">${T("عينة من الكتاب","Book sample")}</button></div></div></div>`,"rcm-sheet");mlHydrate()}
 /* phones: the recipe row drifts slowly like a ticker; a finger on it takes over, then it carries on */
 (()=>{let last=0,pos=0,hold=0,row=null;
@@ -4682,7 +4755,7 @@ function homeCart(){const T=(a,e)=>isAr()?a:e,n=MLB.sel.length,keep=[PW,PWB];
  const p=TIERP[HOME.tier][HOME.plan],solo=(n===PACKS.length?bunPr(MLB.per,false):MLB.sel.reduce((a,id)=>a+pkPrice(id,MLB.per,false),0))+(UPD&&n?(n===PACKS.length?UPB:n*UPA):0);
  const code=`<div class="pw-code"><input id="hc-code" class="ltr" placeholder="${T("كود خصم (اختياري)","Discount code (optional)")}" value="${esc(HCODE)}" autocomplete="off" autocapitalize="characters"><button type="button" class="btn btn-o sm" data-hccode>${T("إضافة","Add")}</button></div>${HCODE?`<small class="${PWC.code===HCODE&&PWC.bad?"pw-cbad":"pw-cok"}">${PWC.code===HCODE&&PWC.bad?T("الكود غير صالح لهذا الطلب","This code isn't valid for this order"):PWC.code===HCODE&&PWC.key?T("تم تطبيق الكود ✓","Code applied ✓"):T("انحفظ الكود، ويتطبّق في صفحة الدفع ✓","Code saved. It applies on the payment page ✓")}</small>`:""}`;
  return`<div class="home-cart">${bill.trim().replace(/<\/div>$/,()=>code+"</div>")}<button type="button" class="btn btn-r block lg" data-cartgo>${n?T("ابدأ التجربة وادفع الكتب","Start the trial and pay for the books"):T("ابدأ تجربتي المجانية","Start my free trial")}</button>
- <p class="hint">${T(`بعد 14 يوم ينسحب ${p} ريال، ويجيك تنبيه قبلها بيوم إذا حاب تلغي.`,`After 14 days you're charged ${p} SAR. We'll remind you the day before, in case you want to cancel.`)}</p>
+ <p class="hint">${T(matchMedia("(max-width:899px)").matches?`تدفع اليوم 0، وبعد 14 يوم ${p} ريال. وتقدر تلغي قبلها من حسابك.`:`بعد 14 يوم ينسحب ${p} ريال، ويجيك تنبيه قبلها بيوم إذا حاب تلغي.`,`After 14 days you're charged ${p} SAR. We'll remind you the day before, in case you want to cancel.`)}</p>
  ${n?`<button type="button" class="btn btn-o block" data-mlbgo>${T(`الكتب بس بدون اشتراك · ${solo} ${t("sar")}`,`Just the books, no plan · ${solo} ${t("sar")}`)}</button>`:""}</div>`}
 let HCODE="";
 function pwcTry(v){const c=HOME,sel=MLB.sel.slice();if(!v||!SB.on||!SB.user)return cartDraw();const keep=[PW,PWB];
@@ -5402,7 +5475,7 @@ function bindSite(){
  R.querySelectorAll("[data-faq]").forEach(b=>b.onclick=faqModal);
  R.querySelectorAll("[data-ch]").forEach(b=>b.onclick=()=>{const n=+b.dataset.ch;if(DECK.on)deckGo(n);else document.querySelectorAll(".ch")[n]?.scrollIntoView({behavior:RM()?"auto":"smooth"})});
  planBind();
- coachDemo();slInit();dayMapInit();
+ coachDemo();slInit();dayMapInit();feelInit();
  if(!HAS_GSAP()){stopDeck();document.documentElement.classList.add("snap");setChrome(0);return}
  const deck=deckMode();document.documentElement.classList.toggle("snap",!deck);
  window.__ctx=gsap.context(()=>{const tl=deck?startDeck():(stopDeck(),scrollMotion());tl.pause();runPreloader(()=>tl.play());
