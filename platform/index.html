@@ -4272,7 +4272,11 @@ function curtain(fn){if(!HAS_GSAP()){fn();return}const c=document.createElement(
 /* ---------- chapters ---------- */
 const CH=()=>chOrder([["hook",T("البداية","Start")],["agent",T("الغول","Al-Ghoul")],["problem",T("المشكلة","The problem")],["coach",T("الحل","The fix")],["plan",T("الخطة","The plan")],["day",T("يومك","Your day")],["try",T("جرّب","Try it")],["library",T("المكتبة","Library")],["fuel",T("التغذية","Fuel")],["recipes",T("الوصفات","Recipes")],["meals",T("جرّب وصفة","Try a recipe")],["pricing",T("الاشتراكات","Plans")],["store",T("المتجر","Store")],["start",T("ابدأ","Begin")]]);
 /* phones: plans come before the books, so both can be bought in one run down the page */
-function chOrder(L){if(!matchMedia("(max-width:899px)").matches)return L;const take=k=>L.splice(L.findIndex(x=>x[0]===k),1)[0],p=take("pricing"),i=L.findIndex(x=>x[0]==="meals");L.splice(i,1,p);return L}
+/* phones walk a newcomer through it: what this is, why, how, the features, then Al-Ghoul, trying it and paying */
+const PHONE_ORDER=["hook","problem","day","plan","coach","library","fuel","recipes","agent","try","pricing","store","start"];
+function chOrder(L){if(!matchMedia("(max-width:899px)").matches)return L;return PHONE_ORDER.map(k=>L.find(x=>x[0]===k))}
+function sections(){const all=()=>[sHook(),sAgent(),sProblem(),sCoach(),sPlan(),sDay(),sTry(),sLib(),sFuel(),sRecipes(),sMeals(),sSubs(),sStore(),sStart()].join("");
+ if(!matchMedia("(max-width:899px)").matches)return all();const F={hook:sHook,problem:sProblem,day:sDay,plan:sPlan,coach:sCoach,library:sLib,fuel:sFuel,recipes:sRecipes,agent:sAgent,try:sTry,pricing:sSubs,store:sStore,start:sStart};return PHONE_ORDER.map(k=>F[k]()).join("")}
 let DECK={i:0,busy:false,on:false,obs:null};
 const deckMode=()=>HAS_GSAP()&&!!window.Observer&&matchMedia("(min-width: 900px) and (min-height: 620px)").matches&&!matchMedia("(pointer: coarse) and (hover: none) and (max-width: 1100px)").matches;
 
@@ -4290,7 +4294,7 @@ function dots(){return`<nav class="dots" aria-label="${T("الفصول","Chapter
 function sHook(){const ar=isAr();return`<section class="ch dk" data-k="hook" data-tr="zoom"><div class="ch-bg hv"><video src="${matchMedia("(max-width:700px)").matches?"vid/hero-mobile-s.mp4":"vid/bcd53dedb0c9555a56c0b3fabcc4056f.mp4"}" poster="${IMG("hero_poster")}" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="${T("مدرب ONEHARDSET داخل الجيم","ONEHARDSET coach in the gym")}"></video></div><div class="ch-sh hook-sh"></div>
  <div class="ch-in hook"><p class="eyebrow" data-a="up"><span class="dot"></span>ONEHARDSET COACH · ${T("منصة التدريب","Training platform")}</p>
  <h1 class="mega" data-a="mask">${words(ar?"لا تتمرن<br>!بالتخمين.":"Stop training<br>!on guesswork.")}</h1>
- <p class="lead4" data-a="up">${T("الغول يتذكر أوزانك وعدّاتك في كل تمرين، ويقترح وزن جلستك الجاية: يرفعه لو أنجزت كل التكرارات، وينزّله لو تعثّرت، بناءً على أسبوعك اللي فات وتمرينك السابق.","Al-Ghoul remembers your weights and reps for every exercise, and suggests your next session's load: up when you hit every rep, down when you struggled, based on last week and your last workout.")}</p><div class="hk-m" data-a="up"><span>${T("يتذكر أوزانك","Remembers your loads")}</span><span>${T("يقرأ عدّاتك","Reads your reps")}</span><span>${T("يقترح وزن الجلسة الجاية","Sets next session")}</span></div>
+ <p class="lead4" data-a="up">${T("منصة تدريب: برنامجك وأوزانك وأكلك في مكان واحد.","A training platform: your program, your loads and your food in one place.")}</p><div class="hk-m" data-a="up"><span>${T("يتذكر أوزانك","Remembers your loads")}</span><span>${T("يقرأ عدّاتك","Reads your reps")}</span><span>${T("يقترح وزن الجلسة الجاية","Sets next session")}</span></div>
  <div class="ctas" data-a="up"><button class="pill red lg" data-start>${t("start")} ${IC.arr}</button><button class="pill glassb lg" data-demo>${T("جرّب المنصة","Try the platform")}</button></div>
  <ul class="trust" data-a="up"><li><b class="num">14</b>${T("يوم مجانًا","days free")}</li><li><b class="num">${VID_N}</b>${T("فيديو شرح","coach videos")}</li><li><b class="num">3</b>${T("أنظمة تمرين","splits")}</li><li><b class="num">10</b>${T("أسابيع","weeks")}</li></ul></div>
  <div class="hook-tag glass" data-a="pop"><div class="hk-t"><span class="chip rs">${T("ذاكرة المدرب","Coach memory")}</span><small>${T("يقارن بآخر جلسة وبالأسبوع اللي فات","Compares with last session and last week")}</small></div>
@@ -5151,7 +5155,7 @@ function sAgent(){const ar=isAr(),T=(a,e)=>ar?a:e;
   [T("يعرف رحلتك","Knows your journey"),T("يشوف أسبوعك وهدفك ويجاوبك على أي سؤال بالتمرين والتغذية.","Sees your week and goal and answers any training or nutrition question."),[T("تنشيف أو بناء عضل","Fat loss or muscle gain"),T("مبني على بياناتك أنت","Built on your own data"),T("قريبًا: تنبيهات وتحفيز بالتطبيق","Soon: reminders and nudges in the app")]]];
  const card=(k,i)=>`<article class="ag4-k" data-a="up"><span class="n num">0${i+1}</span><h3>${k[0]}</h3><p>${k[1]}</p><ul>${k[2].map(x=>`<li>${x}</li>`).join("")}</ul></article>`;
  return`<section class="ch dk ag4" data-k="agent" data-tr="zoom"><div class="tr-glow"></div><div class="ag4-pt" aria-hidden="true">${agentDots()}</div><div class="ch-in ag4-in"><div class="ag4-h"><p class="ag4-pl" data-a="up">${T("ضمن باقة Plus","Included in Plus")}</p>
- <h2 class="big4" data-a="mask">${words(ar?"الغول !يتولى !كل شيء.":"Al-Ghoul !handles !everything.")}</h2>
+ <h2 class="big4" data-a="mask">${words(ar?"تعرّف على الغول، !مدربك !الذكي.":"Meet Al-Ghoul, !your !smart !coach.")}</h2>
  <p class="lead4" data-a="up">${T("في باقة Plus يكون معك مدرب بالذكاء الاصطناعي: يعرف يومك، يحسب سعراتك من صورة، ويعدّل أرقامك بكلمة.","With Plus you get Al-Ghoul, an AI coach that knows your day, counts calories from a photo, and updates your numbers with one sentence.")}</p></div>
  <div class="ag4-g"><div class="ag4-c">${K.slice(0,2).map((k,i)=>card(k,i)).join("")}</div>
  <div class="ag4-p" data-a="up">${ghPhone()}</div>
@@ -5248,7 +5252,7 @@ function mjCursor(){
  (function f(){rx+=(x-rx)*.18;ry+=(y-ry)*.18;r.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(f)})();
 }
 
-function site(){HOME={tier:"plus",plan:"y"};return preloader()+topbar()+dots()+mjMenu()+`<main id="main" class="deck">${sHook()}${sAgent()}${sProblem()}${sCoach()}${sPlan()}${sDay()}${sTry()}${sLib()}${sFuel()}${sRecipes()}${matchMedia("(max-width:899px)").matches?sSubs():sMeals()+sSubs()}${sStore()}${sStart()}</main>`}
+function site(){HOME={tier:"plus",plan:"y"};return preloader()+topbar()+dots()+mjMenu()+`<main id="main" class="deck">${sections()}</main>`}
 
 /* ---------- interactive bits ---------- */
 let demoReps=[10,10,9];
