@@ -1,6 +1,6 @@
 (function(){if(window.__lib2)return;window.__lib2=1;
 const S='html body section.ch.ch.ch.ch[data-k=library][data-k]';
-const css='@media(max-width:899px){'+
+const css='@media screen{'+
 S+'{margin-top:-14px!important;border-radius:24px 24px 0 0!important;box-shadow:0 -1px 0 0 rgba(255,255,255,.14),0 -16px 32px -20px rgba(0,0,0,.6)!important;position:relative!important;z-index:2;padding:0!important;height:calc(100svh - 62px)!important;min-height:0!important;overflow:hidden!important;display:block!important}'+
 S+' .ch-in{padding:20px 16px 0!important;gap:12px!important;min-height:0!important;height:100%!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important}'+
 S+' .ch-in>*{flex:none}'+
@@ -35,7 +35,7 @@ S+' .lb4-t{overflow:hidden!important;grid-template-rows:minmax(0,1fr) minmax(0,1
 S+' .lb4-t .lt{min-height:0!important;overflow:hidden!important}'+
 S+' .lb4-t .lt video{height:100%!important;object-fit:cover}'+
 'html body section.ch[data-k=library] .qw-nx{display:none!important}}';
-const css2='@media(max-width:899px){'+S+' .lib-bg{display:none!important}'+S+' .lib1v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;opacity:.62;z-index:0;pointer-events:none}'+S+' .lib1s{position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,10,10,.55) 0%,rgba(11,10,10,.15) 38%,rgba(11,10,10,.55) 100%)}'+S+' .ch-in{position:relative;z-index:1}}';
+const css2='@media screen{'+S+' .lib-bg{display:none!important}'+S+' .lib1v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;opacity:.62;z-index:0;pointer-events:none}'+S+' .lib1s{position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,10,10,.55) 0%,rgba(11,10,10,.15) 38%,rgba(11,10,10,.55) 100%)}'+S+' .ch-in{position:relative;z-index:1}}';
 const css3='section.ch[data-k=fuel],section.ch[data-k=try]{display:none!important}';
 const st=document.createElement('style');st.textContent=css+css2+css3;document.head.appendChild(st);
 
