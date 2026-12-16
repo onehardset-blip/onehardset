@@ -283,3 +283,8 @@ html body .pre b{font-size:64px!important}
 html body .pre img{width:44px!important}
 html body .pre i{width:170px!important}
 }
+/* big PC screens: same arrangement as the laptop, only bigger (--pcz is set in index.html) */
+@media screen and (min-width:1800px){
+html.pcbig body #main section.ch>.ch-in{zoom:var(--pcz,1)}
+html.pcbig body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=problem]>.ch-in.prob{height:calc((100vh - 65px) / var(--pcz))!important;--ph:min(500px,calc((100vh - 65px) / var(--pcz) - 130px))!important}
+}
