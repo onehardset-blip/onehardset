@@ -7456,8 +7456,14 @@ mvx*=.8;mvy*=.8;requestAnimationFrame(f)}
 requestAnimationFrame(f)}catch(e){}})();
 </script>
 
+<!-- loaded before first paint: audiences.js redraws the page, so loading it late showed the page twice -->
+<script src="audiences.js?v=336"></script>
+<script src="measure.js?v=336"></script>
+<script src="plan.js?v=336"></script>
+<script src="library.js?v=336"></script>
+<script src="recpages.js?v=336"></script>
 <script id="ph-load">
-(()=>{const V="336";const L=["audiences.js","measure.js","plan.js","library.js","recpages.js"];
+(()=>{
 function fixes(){const q=s=>document.querySelector(s),qa=s=>document.querySelectorAll(s);
  const put=()=>{const c=q('.ch[data-k=hook] .ohm'),t=q('.ch[data-k=hook]>.hook-tag');if(c&&t&&!c.querySelector('.hook-tag'))c.append(t.cloneNode(true))};put();setInterval(put,600);
  setInterval(()=>qa('.ch[data-k=hook] .nd br').forEach(b=>b.replaceWith(' ')),600);
@@ -7465,8 +7471,8 @@ function fixes(){const q=s=>document.querySelector(s),qa=s=>document.querySelect
  setInterval(()=>{qa('.ch[data-k=hook] .hk-a').forEach(e=>{if(e.textContent.includes('قبل ما تنقّص أكلك'))e.innerHTML='قبل ما تنقّص أكلك، الغول يراجع أسبوعك: أكلك وخطواتك وتمارينك، ويقولك وش اللي وقّفك وإيش تعدّل. <small class="hk-pl">Plus</small>'})},500);
  setInterval(()=>{const e=q('.gq .oh2-h em'),p=q('.gq .gq-i');const a='اللي ما انتبهت له من سنين.',b='لأنه يقرا سجلك: تمرينك ووزنك وعدّاتك وأكلك ومويتك وخطواتك والكارديو والـInBody. إذا الجواب واضح من أرقامك قاله لك على طول، وإذا لا، سألك.';if(e&&e.textContent!==a)e.textContent=a;const h1=q('.gq .oh2-h');if(h1&&h1.firstChild&&h1.firstChild.nodeType===3&&h1.firstChild.textContent!=='اسأل الغول.. ويطلع لك')h1.firstChild.textContent='اسأل الغول.. ويطلع لك';if(p&&p.textContent!==b)p.textContent=b},500);
  setInterval(()=>{const h=q('.gq h2.oh2-h');if(!h||q('.gq .gq-eb'))return;const src=q('.ch[data-k=feel] .eyebrow');const e=src?src.cloneNode(false):document.createElement('div');e.classList.add('gq-eb','in');e.removeAttribute('id');e.textContent='المدرب الذكي · ضمن باقة Plus';e.style.cssText='opacity:1;transform:none;margin:0 0 10px';h.parentElement.insertBefore(e,h)},500)}
-let i=0;const nx=()=>{if(i===4){try{history.scrollRestoration="manual";scrollTo(0,0)}catch(e){}}if(i>=L.length){fixes();return}const s=document.createElement("script");s.src=L[i++]+"?v="+V;s.onload=nx;s.onerror=nx;document.body.appendChild(s)};
-const go=()=>setTimeout(nx,500);document.readyState==="complete"?go():addEventListener("load",go)})();
+try{history.scrollRestoration="manual";scrollTo(0,0)}catch(e){}
+fixes()})();
 </script>
 <script>/* laptop: click a hook in the list to open it */
 document.addEventListener("click",e=>{if(!matchMedia("(min-width:900px)").matches)return;const i=e.target.closest(".ohr .hk-i");if(!i)return;const b=i.closest(".ohr").querySelector('[data-ohr-i="'+[...i.parentElement.children].indexOf(i)+'"]');b&&b.click()})</script>
