@@ -198,7 +198,7 @@ html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=problem]>.ch-in.prob .pv>.cm
 html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=problem]>.ch-in.prob .pv>.cmp em{font:700 11px Montserrat,sans-serif;border:1px solid var(--red);border-radius:99px;padding:1px 8px;color:#fff;white-space:nowrap}
 html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=problem]>.ch-in.prob .pv>.cmp i{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 12px/1 Arial,sans-serif;color:#fff;background:#1faf5c}
 html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=problem]>.ch-in.prob .pv>.cmp span:last-child i{background:rgba(220,47,54,.75)}
-html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=problem]>.ch-in.prob .pv-fl .iph .tr4-hint.tr4-hint{display:flex!important;right:-160px!important;left:auto!important;top:1%!important;width:110px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=problem]>.ch-in.prob .pv-fl .iph .tr4-hint.tr4-hint{display:flex!important;right:-170px!important;left:auto!important;top:calc(1% - 42px)!important;width:110px!important}
 html[lang=en] body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=problem]>.ch-in.prob .pv-fl .iph .tr4-hint.tr4-hint{left:-128px!important;right:auto!important}
 html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=problem]>.ch-in.prob .pv-fl .iph .tr4-hint.tr4-hint b{right:0!important;font-size:12px!important;padding:5px 10px!important}
 html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=problem]>.ch-in.prob .pv-fl .iph .tr4-hint.tr4-hint i svg{width:44px!important;height:44px!important}
