@@ -83,6 +83,9 @@ html body #main section.ch.ch.ch.ch.ch.ch[data-k=hook] .ohm .hk-r{background:rgb
 html body #main section.ch.ch.ch.ch.ch.ch[data-k=hook] .ohtyp .cx-orb{overflow:hidden;clip-path:circle(50%);isolation:isolate;transform:translateZ(0)}
 html body #main section.ch.ch.ch.ch.ch.ch[data-k=hook] .ohtyp{overflow:visible!important}
 
+/* the orb and its typing dots belong to the open hook only; on a closed one they showed cut in half */
+html body #main section.ch.ch.ch.ch.ch.ch[data-k=hook] .ohr .hk-i:not(.cur) .ohtyp{display:none!important}
+
 /* narrow laptops and tablets on their side: keep the list clear of the headline */
 @media (max-width:1240px){
 html body #main section.ch.ch.ch.ch.ch.ch[data-k=hook]>.ch-in{grid-template-columns:minmax(0,440px) minmax(0,1fr)!important;column-gap:24px!important;padding-inline:32px!important}
