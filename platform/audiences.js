@@ -199,11 +199,11 @@ try{GQ.forEach(c=>{if(c.ask)c.ask.forEach(q=>{if(!q[1].some(o=>o.other))q[1].pus
  function ghStage(stage){stage.dataset.on="1";
   const ph=stage.querySelector(".gh-ph"),el=ph.querySelector(".iph"),inn=el.querySelector(".iph-in"),sec=stage.closest(".gq"),sl=ms=>new Promise(r=>setTimeout(r,ms)),ar=isAr();
   const fit=()=>{try{iphFit(el)}catch(e){}};fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(el);
-  const fr=document.createElement("iframe");fr.title="ONEHARDSET";fr.tabIndex=-1;fr.setAttribute("aria-hidden","true");let up=0,loaded=0;const show=()=>{if(!up){up=1;fr.classList.add("on")}};fr.__ready=()=>setTimeout(show,250);fr.onload=()=>setTimeout(show,700);inn.appendChild(fr);
+  const fr=document.createElement("iframe");fr.setAttribute("scrolling","no");fr.title="ONEHARDSET";fr.tabIndex=-1;fr.setAttribute("aria-hidden","true");let up=0,loaded=0;const show=()=>{if(!up){up=1;fr.classList.add("on")}};fr.__ready=()=>setTimeout(show,250);fr.onload=()=>setTimeout(show,700);inn.appendChild(fr);
   const fg=document.createElement("div");fg.className="gh-fg";fg.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5V4.8a1.6 1.6 0 0 1 3.2 0V10l5.2 1.1a2 2 0 0 1 1.5 2.3l-.9 5.1a3 3 0 0 1-3 2.5h-3.4a3 3 0 0 1-2.4-1.2l-3.5-4.7a1.6 1.6 0 0 1 2.4-2.1z"/></svg>';
   const rg=document.createElement("div");rg.className="gh-rg";
   const lb=document.createElement("div");lb.className="gh-lb";lb.textContent=ar?"هذا هو الغول":"This is Al-Ghoul";
-  const fr2=document.createElement("iframe");fr2.title="ONEHARDSET";fr2.tabIndex=-1;fr2.setAttribute("aria-hidden","true");const zi=document.createElement("div");zi.className="gh-zm";zi.append(fr2);
+  const fr2=document.createElement("iframe");fr2.setAttribute("scrolling","no");fr2.title="ONEHARDSET";fr2.tabIndex=-1;fr2.setAttribute("aria-hidden","true");const zi=document.createElement("div");zi.className="gh-zm";zi.append(fr2);
   ph.append(rg,lb,fg,zi);
   const W=(f=fr)=>{try{const w=f.contentWindow;return w&&w.cxToggle&&w.document.getElementById("cx-f")&&w.eval("CX")?w:null}catch(e){return null}};
   const box=sec.querySelector(".gq-c"),typed=sec.querySelector(".gq-in span");let open=0;
@@ -217,7 +217,11 @@ try{GQ.forEach(c=>{if(c.ask)c.ask.forEach(q=>{if(!q[1].some(o=>o.other))q[1].pus
    const ip=D.getElementById("cx-in");if(ip&&ip.value!==tx)ip.value=tx};
   new MutationObserver(sync).observe(sec.querySelector(".gq-app"),{childList:true,subtree:true,characterData:true});
     let run=0,playing=0,started=0;
-  const reset=()=>{run++;open=0;fr.__sig=fr2.__sig="";stage.classList.remove("done");[fg,lb,rg,zi].forEach(x=>{x.getAnimations().forEach(a=>a.cancel());x.style.opacity=0});[fr,fr2].forEach(f=>{const w=W(f);if(w){try{w.cxToggle(false);w.eval("CX").msgs.length=0}catch(e){}}})};
+  /* the big chat window is a crop of the second phone screen: keep it on the panel's real box, which can
+     still be opening (slow phones) or move later, otherwise its edges get cut off */
+  let at=null;const crop=()=>{if(!at)return 0;const w=W(fr2),p=w&&w.document.getElementById("cx-p"),q=p&&p.getBoundingClientRect();if(!q||!q.width||!q.height)return 0;
+   Object.assign(zi.style,{width:q.width+"px",height:q.height+"px",left:(at.x-q.width/2)+"px",top:(at.y-q.height/2)+"px"});fr2.style.left=-q.left+"px";fr2.style.top=-q.top+"px";return 1};
+  const reset=()=>{at=null;run++;open=0;fr.__sig=fr2.__sig="";stage.classList.remove("done");[fg,lb,rg,zi].forEach(x=>{x.getAnimations().forEach(a=>a.cancel());x.style.opacity=0});[fr,fr2].forEach(f=>{const w=W(f);if(w){try{w.cxToggle(false);w.eval("CX").msgs.length=0}catch(e){}}})};
   const play=async my=>{const ok=()=>my===run&&stage.isConnected,w=W();if(!w)return;const D=w.document;fr2.style.height=fr.offsetHeight+"px";
    await sl(600);if(!ok())return;
    const orb=D.getElementById("cx-f"),fb=fr.getBoundingClientRect(),pb=ph.getBoundingClientRect(),k=fb.width/fr.offsetWidth,o=orb.getBoundingClientRect();
@@ -234,13 +238,13 @@ try{GQ.forEach(c=>{if(c.ask)c.ask.forEach(q=>{if(!q[1].some(o=>o.other))q[1].pus
    if(!started){started=1;try{gqPlay(sec)}catch(e){}}
    await sl(1100);if(!ok())return;
    const pn=D.getElementById("cx-p").getBoundingClientRect(),fb2=fr.getBoundingClientRect(),pb2=ph.getBoundingClientRect(),cy=fb2.top-pb2.top+(pn.top+pn.height/2)*k,cx=fb2.left-pb2.left+(pn.left+pn.width/2)*k,k0=k,k1=Math.min(.92,(innerWidth-30)/pn.width,(stage.getBoundingClientRect().height-4)/pn.height);
-   zi.style.width=pn.width+"px";zi.style.height=pn.height+"px";fr2.style.left=-pn.left+"px";fr2.style.top=-pn.top+"px";zi.style.left=(cx-pn.width/2)+"px";zi.style.top=(cy-pn.height/2)+"px";
+   at={x:cx,y:cy};if(!crop()){zi.style.width=pn.width+"px";zi.style.height=pn.height+"px";fr2.style.left=-pn.left+"px";fr2.style.top=-pn.top+"px";zi.style.left=(cx-pn.width/2)+"px";zi.style.top=(cy-pn.height/2)+"px"}
    stage.classList.add("done");
    zi.animate([{opacity:0,transform:"translate(0,0) scale("+k0+")"},{opacity:1,transform:"translate(0,0) scale("+k0+")",offset:.12},{opacity:1,transform:"translate(0,-30px) scale("+k1+")"}],{duration:850,easing:"cubic-bezier(.3,.7,.2,1)",fill:"forwards"})};
   if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
   const iv=setInterval(()=>{if(!stage.isConnected){clearInterval(iv);return}const b=stage.getBoundingClientRect(),vh=innerHeight;
    if(!loaded&&b.top<vh*1.6&&b.bottom>-vh*.6){loaded=1;fr.src=iphSrc("today");fr2.src=iphSrc("today")}
-   const vis=Math.min(b.bottom,vh)-Math.max(b.top,0),on=vis>b.height*.5;
+   const vis=Math.min(b.bottom,vh)-Math.max(b.top,0),on=vis>b.height*.5;if(stage.classList.contains("done"))crop();
    if(on){if(!stage.classList.contains("done")&&!playing&&up&&W()&&W(fr2)){playing=1;reset();const my=run;play(my).finally(()=>{playing=0})}}
    else if(stage.classList.contains("done")&&(b.bottom<-250||b.top>vh+250))reset()},350)}
 }
