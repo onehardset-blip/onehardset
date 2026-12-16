@@ -4438,7 +4438,7 @@ const deckMode=()=>false;/* one story page on every screen; PC lays it out with 
 function topbar(){const ar=isAr();return`<header class="tb4" id="tb4"><div class="tb4-in">
  <button class="brand" data-ch="0" aria-label="ONEHARDSET"><span class="wm">${LOGOSVG}</span></button>${mjNav()}
  <div class="tb4-ch" aria-live="polite"><span class="num" id="chn">01</span><i></i><b id="chl">${CH()[0][1]}</b></div>
- <div class="tb4-a"><button class="tb4-m" data-mopen aria-label="menu">☰</button><button class="pill ghost hide-md" data-login>${T("دخول","Log in")}</button><button class="pill try" data-demo>${IC.bolt}<span>${T("جرّب المنصة","Try the platform")}</span></button>
+ <div class="tb4-a"><button class="tb4-m" data-mopen aria-label="menu"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:block" aria-hidden="true"><path d="M2.5 4h13M2.5 9h13M2.5 14h13"/></svg></button><button class="pill ghost hide-md" data-login>${T("دخول","Log in")}</button><button class="pill try" data-demo>${IC.bolt}<span>${T("جرّب المنصة","Try the platform")}</span></button>
   <button class="ibtn tg" data-theme-t aria-label="${T("تبديل الوضع","Toggle theme")}">${themeNow()==="dark"?IC.sun:IC.moon}</button>
   <button class="ibtn tg t" data-lang aria-label="${ar?"English":"العربية"}">${ar?"EN":"ع"}</button>
   <button class="pill red hide-md" data-start>${T("ابدأ مجانًا","Start free")}</button></div></div>
