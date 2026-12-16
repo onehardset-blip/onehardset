@@ -209,6 +209,10 @@ html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=problem]>.ch-in.prob{--ph:mi
 @media (max-width:1330px){html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=problem]>.ch-in.prob{--ph:min(500px,calc(100vh - 195px))}}
 @media (max-width:1150px){html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=problem]>.ch-in.prob{--ph:min(440px,calc(100vh - 195px))}}
 @media (max-height:700px){html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=problem]>.ch-in.prob{height:calc(111.12vh - 72px);padding-top:34px!important}}
+/* alternatives section: text column sits higher */
+html body #main section.ch.ch.ch.ch.ch[data-k=three] .ch-in>.oh2.oh2{translate:0 -40px}
+/* whole content sits higher, more room at the bottom */
+html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=problem]>.ch-in.prob{translate:0 -28px}
 /* text + table sit a little higher than the phone */
 html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=problem]>.ch-in.prob>div:first-child,html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=problem]>.ch-in.prob .pv>.cmp{translate:0 -32px}
 @media (max-width:1330px){html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=problem]>.ch-in.prob{--ph:min(500px,calc(100vh - 165px));grid-template-columns:minmax(0,1fr) var(--pw) 330px!important;column-gap:24px!important}html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=problem]>.ch-in.prob .pv>.cmp span{font-size:13px;padding:11px 10px}}
