@@ -86,6 +86,14 @@ html body #main section.ch.ch.ch.ch.ch.ch[data-k=hook] .ohtyp{overflow:visible!i
 /* the orb and its typing dots belong to the open hook only; on a closed one they showed cut in half */
 html body #main section.ch.ch.ch.ch.ch.ch[data-k=hook] .ohr .hk-i:not(.cur) .ohtyp{display:none!important}
 
+/* store badges: bigger Apple and Google Play marks */
+html body #main section.ch.ch.ch.ch.ch.ch[data-k=hook] .ohdl .stores .store svg{width:27px!important;height:27px!important;flex:0 0 27px!important}
+html body #main section.ch.ch.ch.ch.ch.ch[data-k=hook] .ohdl .stores .store{gap:9px!important}
+
+/* the apple glyph has more air in its artwork than the play triangle: size it up to match, and sit the pair a touch left */
+html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=hook] .ohdl .stores .store:not(.gp) svg{width:30px!important;height:30px!important;flex:0 0 30px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=hook] .ohdl .stores .store:not(.gp)>*{transform:translateX(-3px)}
+
 /* narrow laptops and tablets on their side: keep the list clear of the headline */
 @media (max-width:1240px){
 html body #main section.ch.ch.ch.ch.ch.ch[data-k=hook]>.ch-in{grid-template-columns:minmax(0,440px) minmax(0,1fr)!important;column-gap:24px!important;padding-inline:32px!important}
