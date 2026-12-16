@@ -144,7 +144,7 @@ const SCR={"Hack Squat":{day:"سفلي 1",i:3,of:5,work:"3 × 4, 6, 8",rpe:"~9",
  "Smith Machine Lunge":{day:"أرجل 2",i:3,of:6,work:"2 × 8",rpe:"~9-10",rest:"3–4 دقيقة",wu:"2–3"}};
 function three(){const a=(AUD[cur]||AUD.beginner).three;let V={},I={},TH=u=>"";try{V=VIDEOS}catch(e){}try{I=IC}catch(e){}try{TH=VTH}catch(e){}
  let sv="";try{sv=(iph("today").match(/<svg[\s\S]*?<\/svg>/)||[""])[0]}catch(e){}
- const d=SCR[a[2][0]],LB=["الأساسي","الخيار الأول","الخيار الثاني"];
+ const d=SCR[a[2][0]],LB=["الأساسي","الخيار الأول","الخيار الثاني"];let ar=true;try{ar=isAr()}catch(e){}
  const ph=(n,i)=>{const x=DATA.N.find(y=>y[0]===n)||[n,n],u=V[n]||"";
   const px=(k,v)=>'<div><small>'+k+'</small><b class="num" dir="auto">'+v+'</b></div>';
   const scr='<div class="sc-sb" dir="ltr"><span>9:41</span><i></i><b>'+sv+'</b></div><div class="pl-top"><span class="ibtn back">'+(I.back||"")+'</span><div class="pl-t"><b>'+d.day+'</b><span class="num">الأسبوع 1 · المرحلة 1 · البناء</span></div><span class="pl-clock num">0:1'+(4+i*2)+'</span></div>'+
@@ -155,13 +155,30 @@ function three(){const a=(AUD[cur]||AUD.beginner).three;let V={},I={},TH=u=>"";t
    '<div class="swaps">'+LB.map((l,k)=>'<span class="swap" aria-pressed="'+(k===i)+'">'+l+'</span>').join("")+'</div>'+
    '<div class="pin-r"><span class="btn btn-r sm">ثبّت هذا التمرين لي</span><small class="mute">يصير هو الافتراضي في الأسابيع الجاية</small></div>'+
    '<div class="pl-nav"><span class="btn btn-o">'+(I.back||"")+'</span><span class="btn btn-r">التالي</span></div><div class="sc-home"></div>';
-  return'<figure class="p3 p3-'+i+'"><div class="p3-ph"><div class="p3-f" inert><div class="sc" dir="rtl">'+scr+'</div></div></div><figcaption><b>'+LB[i]+'</b></figcaption></figure>'};
- return'<section class="ch dk" data-k="three" data-tr="up"><div class="ch-in"><div class="oh2"><h2 class="big4">'+words(a[0])+'</h2><p class="lead4">'+a[1]+'</p></div><div class="p3w">'+a[2].map(ph).join("")+'</div>'+(cur?"":'<div class="p3x"><div><b>بدّل بضغطة</b><span>جهازك مشغول؟</span></div><div><b>فيديو لكل خيار</b><span>شوف الحركة أول</span></div><div><b>ثبّت اللي يريّحك</b><span>يصير الافتراضي</span></div></div>')+'</div></section>'}
+  return'<figure class="p3 p3-'+i+'" data-q="'+i+'"><div class="p3-ph"><div class="p3-f" inert><div class="sc" dir="rtl">'+scr+'</div></div></div><figcaption><b>'+(ar?LB:["Main","Option 1","Option 2"])[i]+'</b></figcaption></figure>'};
+ /* laptop only (hidden on phones): the workout numbers, the three option buttons, the background */
+ 
+ const st=(k,v,s)=>'<div><small>'+k+'</small><b class="num" dir="ltr">'+v+'</b><em>'+s+'</em></div>';
+ const extra='<div class="p3st">'+st(ar?"كم عدّة تلعب":"Reps",d.work.split("×")[1].trim().replace(/, /g," · "),ar?"لكل مجموعة":"per set")+st(ar?"كم شدّة التمرين":"Effort",d.rpe,ar?"RPE من 10":"RPE out of 10")+st(ar?"كم ترتاح":"Rest",d.rest.replace(" دقيقة",""),ar?"دقايق":"minutes")+'</div>'+
+  '<div class="p3op" role="group">'+(ar?LB:["Main","Option 1","Option 2"]).map((l,k)=>'<button type="button" data-p3="'+k+'" aria-pressed="'+(k===0)+'">'+l+'</button>').join("")+'</div>';
+ let seed=7,balls="";const rnd=()=>(seed=(seed*48271)%2147483647)/2147483647;
+ for(let i=0;i<34;i++){const big=i%6===0,sz=big?11+Math.round(rnd()*5):3+Math.round(rnd()*4);
+  balls+='<s style="left:'+(2+(i*29.7)%96).toFixed(1)+'%;top:'+(12+rnd()*84).toFixed(1)+'%;width:'+sz+'px;height:'+sz+'px;opacity:'+(big?.95:.5+rnd()*.4).toFixed(2)+';animation-duration:'+(5+rnd()*6).toFixed(1)+'s;animation-delay:-'+(rnd()*9).toFixed(1)+'s"></s>'}
+ let dots="";try{dots=agentDots()}catch(e){}
+ const orbit='<div class="c4-orbit" aria-hidden="true"><i class="r1"></i><i class="r2"></i><i class="r3"></i></div>';
+ return'<section class="ch dk" data-k="three" data-tr="up"><div class="p3bl" aria-hidden="true">'+balls+'</div><div class="ag4-pt" aria-hidden="true">'+dots+'</div><div class="ch-in"><div class="oh2"><p class="p3k">'+(ar?"وأنت تتمرن":"While you train")+'</p><h2 class="big4">'+words(ar||cur?a[0]:"Machine taken, or not your exercise?<br>You have another.")+'</h2><p class="lead4">'+(ar||cur?a[1]:"3 options for every exercise, each with a coach video. Keep the one that suits you.")+'</p>'+extra+'</div><div class="p3w">'+a[2].map(ph).join("")+orbit+'</div>'+(cur?"":'<div class="p3x"><div><b>بدّل بضغطة</b><span>جهازك مشغول؟</span></div><div><b>فيديو لكل خيار</b><span>شوف الحركة أول</span></div><div><b>ثبّت اللي يريّحك</b><span>يصير الافتراضي</span></div></div>')+'</div></section>'}
 const fit1=f=>{if(f.clientWidth&&f.firstElementChild)f.firstElementChild.style.transform="scale("+f.clientWidth/393+")"};
 const RO=window.ResizeObserver?new ResizeObserver(l=>l.forEach(x=>fit1(x.target))):null;
-function fitPhones(){document.querySelectorAll(".p3-f").forEach(f=>{fit1(f);if(RO)RO.observe(f);const v=f.querySelector("video");if(v){v.muted=true;v.play().catch(()=>{})}})}
+function fitPhones(){try{p3put()}catch(e){}document.querySelectorAll(".p3-f").forEach(f=>{fit1(f);if(RO)RO.observe(f);const v=f.querySelector("video");if(v){v.muted=true;v.play().catch(()=>{})}})}
 addEventListener("resize",fitPhones);
 
+/* laptop: the phone in front changes by itself until the visitor presses an option */
+let P3=0,P3stop=0;
+function p3put(){document.querySelectorAll('.ch[data-k="three"]').forEach(s=>{s.querySelectorAll(".p3w>.p3").forEach((f,i)=>f.setAttribute("data-q",(i-P3+3)%3));s.querySelectorAll("[data-p3]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.p3===P3))})}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-p3]");if(b){P3=+b.dataset.p3;P3stop=1;p3put()}});
+setInterval(()=>{const s=document.querySelector('.ch[data-k="three"]');if(!s||document.hidden)return;
+ if(!P3stop&&matchMedia("(min-width:900px)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const r=s.getBoundingClientRect();if(r.top<innerHeight*.6&&r.bottom>innerHeight*.4)P3=(P3+1)%3}
+ p3put()},3600);
 window.sections=function(){const i=PHONE_ORDER.indexOf("three");if(i<0)return sections0();
  PHONE_ORDER.splice(i,1);const h=sections0();PHONE_ORDER.splice(i,0,"three");
  let j=0;for(let n=0;n<i;n++)j=h.indexOf("</section>",j)+10;return h.slice(0,j)+three()+h.slice(j)};
@@ -266,6 +283,7 @@ html body #main .ch[data-k="hook"] .hook-sh{background-image:linear-gradient(rgb
 .sm-b i{flex:0 0 40px;height:40px;border-radius:50%;background:#dc2f36;display:grid;place-items:center;font-style:normal;font-size:24px;line-height:1;padding-bottom:4px;box-sizing:border-box}
 @media(prefers-reduced-motion:reduce){.sm-b{transition:none}}
 html body .ch[data-k="three"] .oh2{text-align:center}
+.p3k,.p3st,.p3op,.p3bl,.p3w>.c4-orbit,.ch[data-k="three"]>.ag4-pt{display:none}
 .p3w{display:flex;justify-content:center;align-items:center;margin:20px -12px 0;direction:rtl}
 .p3{margin:0;width:39%;display:grid;gap:10px;text-align:center}
 html body .p3.p3-0{width:56%;order:2;z-index:2;margin-inline:-17%}
