@@ -7,6 +7,8 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="ONEHARDSET — منصة تدريب مع الغول، مدربك بالذكاء الاصطناعي، يحسب كل مجموعة. ثلاثة أنظمة، 10 أسابيع، فيديو لكل حركة.">
 <meta name="theme-color" content="#191717">
+<!-- stay hidden until the late files have redrawn the page, so it appears once -->
+<style>html.booting #root{visibility:hidden}</style><script>(function(d){d.classList.add("booting");setTimeout(function(){d.classList.remove("booting")},4000)})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" media="print" onload="this.media='all'">
@@ -7138,7 +7140,10 @@ function sbInit(){
  }catch(e){console.warn("sbInit",e)}};
  s.onerror=()=>console.warn("supabase lib blocked → local mode");
  document.head.appendChild(s)}
-async function sbPullPublic(){if(!SB.on)return;try{const{data}=await SB.cl.from("site_settings").select("data").eq("key","public").maybeSingle();if(data&&data.data){let ch=0;SBPUB.forEach(k=>{if(data.data[k]!==undefined&&JSON.stringify(ADM.cfg[k])!==JSON.stringify(data.data[k])){ADM.cfg[k]=data.data[k];ch=1}});if(ch){try{localStorage.setItem(ADMK,JSON.stringify(ADM))}catch(e){}try{prodApply();applySeason()}catch(e){}render()}}}catch(e){console.warn(e)}}
+/* redraw only when something a visitor can see changed: key order, an idle sale or tracking settings must not redraw the page */
+const sbStable=v=>JSON.stringify(v,(k,x)=>x&&typeof x==="object"&&!Array.isArray(x)?Object.fromEntries(Object.entries(x).sort()):x);
+const sbSeen=(k,v)=>k==="prices"?sbStable(v||{}):k==="sale"?(v&&v.on?sbStable(v):"off"):k==="season"?v||"def":["px","g","seo"].includes(k)?"":sbStable(v??null);
+async function sbPullPublic(){if(!SB.on)return;try{const{data}=await SB.cl.from("site_settings").select("data").eq("key","public").maybeSingle();if(data&&data.data){let ch=0,see=0;SBPUB.forEach(k=>{if(data.data[k]!==undefined&&sbStable(ADM.cfg[k])!==sbStable(data.data[k])){if(sbSeen(k,ADM.cfg[k])!==sbSeen(k,data.data[k]))see=1;ADM.cfg[k]=data.data[k];ch=1}});if(ch){try{localStorage.setItem(ADMK,JSON.stringify(ADM))}catch(e){}try{prodApply();applySeason()}catch(e){}if(see)render();else try{seoApply();consentBanner();adevInject();waSync()}catch(e){}}}}catch(e){console.warn(e)}}
 
 /* ---------- Moyasar checkout (server prices, hosted payment page) ---------- */
 const PAYK="ohs.paypend";
@@ -7472,7 +7477,7 @@ function fixes(){const q=s=>document.querySelector(s),qa=s=>document.querySelect
  setInterval(()=>{const e=q('.gq .oh2-h em'),p=q('.gq .gq-i');const a='اللي ما انتبهت له من سنين.',b='لأنه يقرا سجلك: تمرينك ووزنك وعدّاتك وأكلك ومويتك وخطواتك والكارديو والـInBody. إذا الجواب واضح من أرقامك قاله لك على طول، وإذا لا، سألك.';if(e&&e.textContent!==a)e.textContent=a;const h1=q('.gq .oh2-h');if(h1&&h1.firstChild&&h1.firstChild.nodeType===3&&h1.firstChild.textContent!=='اسأل الغول.. ويطلع لك')h1.firstChild.textContent='اسأل الغول.. ويطلع لك';if(p&&p.textContent!==b)p.textContent=b},500);
  setInterval(()=>{const h=q('.gq h2.oh2-h');if(!h||q('.gq .gq-eb'))return;const src=q('.ch[data-k=feel] .eyebrow');const e=src?src.cloneNode(false):document.createElement('div');e.classList.add('gq-eb','in');e.removeAttribute('id');e.textContent='المدرب الذكي · ضمن باقة Plus';e.style.cssText='opacity:1;transform:none;margin:0 0 10px';h.parentElement.insertBefore(e,h)},500)}
 try{history.scrollRestoration="manual";scrollTo(0,0)}catch(e){}
-fixes()})();
+fixes();document.documentElement.classList.remove("booting")})();
 </script>
 <script>/* laptop: click a hook in the list to open it */
 document.addEventListener("click",e=>{if(!matchMedia("(min-width:900px)").matches)return;const i=e.target.closest(".ohr .hk-i");if(!i)return;const b=i.closest(".ohr").querySelector('[data-ohr-i="'+[...i.parentElement.children].indexOf(i)+'"]');b&&b.click()})</script>
