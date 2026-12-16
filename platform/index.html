@@ -2162,7 +2162,7 @@ html body .ch[data-k="problem"] .pv-xx{z-index:4;width:76px!important;height:76p
 @media(prefers-reduced-motion:reduce){.pv-vv circle,.pv-vv path{animation:none}}
 .pv>.cmp,.pv-lb .pc-only{display:none}
 .pv-fl{position:relative}.pv-vv{position:absolute;z-index:4;top:-14px;right:-10px;width:56px;height:56px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}.pv-vv circle{fill:#1faf5c;stroke:#fff;stroke-width:2.5}.pv-vv path{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
-html.framed{scrollbar-width:none}html.framed *::-webkit-scrollbar{width:0;height:0;display:none}
+html.framed{scrollbar-width:none}html.framed::-webkit-scrollbar,html.framed body::-webkit-scrollbar,html.framed *::-webkit-scrollbar{width:0;height:0;display:none}
 @media screen{html body .ch .ag4-c .ag4-k{transform:none!important}}
 .weeks .wk.dl{white-space:normal;line-height:1.2}
 .plan.tier li.no{opacity:.45;text-decoration:line-through}.plan.tier li.no i{font-style:normal;color:var(--red);flex:none;width:16px;text-align:center;margin-top:1px}
@@ -5168,7 +5168,7 @@ function ghInit(){document.querySelectorAll(".iph.gh:not(.xp)").forEach(el=>{if(
  /* the app's reminders drop in above the chat */
  const nts=agentNotifs(ar);let nk=0;const note=()=>{if(!el.isConnected){clearInterval(niv);return}const r=el.getBoundingClientRect();if(r.bottom<innerHeight*.3||r.top>innerHeight*.7)return;const x=nts[nk++%nts.length],d=document.createElement("div");d.className="gh-nt";d.dir=ar?"rtl":"ltr";d.innerHTML=`<span class="gh-ic"><s></s></span><div><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div>`;el.querySelector(".iph-in").appendChild(d);setTimeout(()=>d.classList.add("in"),40);setTimeout(()=>{d.classList.remove("in");setTimeout(()=>d.remove(),600)},3900)};
  const niv=setInterval(note,5200);setTimeout(note,2200);
- const live=()=>{const inn=el.querySelector(".iph-in"),c=el.querySelector(".gh-c");if(!inn||!c||inn.querySelector("iframe"))return;const fr=document.createElement("iframe");fr.title="ONEHARDSET";fr.tabIndex=-1;fr.setAttribute("aria-hidden","true");let up=0;const show=()=>{if(!up){up=1;fr.classList.add("on")}};fr.__ready=()=>setTimeout(show,250);fr.onload=()=>setTimeout(show,700);fr.src=iphSrc("today");inn.insertBefore(fr,c)};
+ const live=()=>{const inn=el.querySelector(".iph-in"),c=el.querySelector(".gh-c");if(!inn||!c||inn.querySelector("iframe"))return;const fr=document.createElement("iframe");fr.setAttribute("scrolling","no");fr.title="ONEHARDSET";fr.tabIndex=-1;fr.setAttribute("aria-hidden","true");let up=0;const show=()=>{if(!up){up=1;fr.classList.add("on")}};fr.__ready=()=>setTimeout(show,250);fr.onload=()=>setTimeout(show,700);fr.src=iphSrc("today");inn.insertBefore(fr,c)};
  if(window.IntersectionObserver&&!window.__FRAME){const io=new IntersectionObserver(es=>{if(es[es.length-1].isIntersecting){io.disconnect();live()}},{rootMargin:"60% 0px"});io.observe(el)}
  const takeOver=()=>{el.__open();if(!auto)return;auto=false;run++;el.classList.remove("auto");box.innerHTML=hello;box.setAttribute("aria-live","polite");inp.value=""};
  el.querySelector(".gh-try").onclick=takeOver;
@@ -5185,7 +5185,7 @@ function ghInit(){document.querySelectorAll(".iph.gh:not(.xp)").forEach(el=>{if(
 function iphSrc(screen){const t=themePref();return location.pathname+"?frame="+screen+"&lang="+L()+(t==="system"?"":"&theme="+t)}
 function iphFit(el){const s=el.querySelector(".iph-s"),i=el.querySelector(".iph-in");if(!s.clientWidth)return;const k=s.clientWidth/393;el.style.setProperty("--s",k);i.style.height=s.clientHeight/k+"px"}
 /* only phones near the screen run an app; the rest are empty shells */
-function iphMount(el){const fr=document.createElement("iframe");fr.title="ONEHARDSET";if(!el.classList.contains("touch")&&!el.classList.contains("lite"))fr.tabIndex=-1;let up=0;const show=()=>{if(up)return;up=1;fr.classList.add("on");if(el.__want){try{fr.contentWindow.frameGo(el.__want)}catch(e){}}try{fr.contentWindow.addEventListener("pointerdown",()=>{el.__touched=1;el.classList.add("used")})}catch(e){}};fr.__ready=()=>setTimeout(show,120);fr.onload=()=>setTimeout(show,500);fr.src=iphSrc(el.dataset.frame);el.querySelector(".iph-in").appendChild(fr)}
+function iphMount(el){const fr=document.createElement("iframe");if(!el.classList.contains("touch"))fr.setAttribute("scrolling","no");fr.title="ONEHARDSET";if(!el.classList.contains("touch")&&!el.classList.contains("lite"))fr.tabIndex=-1;let up=0;const show=()=>{if(up)return;up=1;fr.classList.add("on");if(el.__want){try{fr.contentWindow.frameGo(el.__want)}catch(e){}}try{fr.contentWindow.addEventListener("pointerdown",()=>{el.__touched=1;el.classList.add("used")})}catch(e){}};fr.__ready=()=>setTimeout(show,120);fr.onload=()=>setTimeout(show,500);fr.src=iphSrc(el.dataset.frame);el.querySelector(".iph-in").appendChild(fr)}
 /* desktop runs the phones near the screen; phones and tablets run only the one the visitor is looking at */
 function iphScan(){const vh=innerHeight,all=[...document.querySelectorAll(".iph:not(.gh)")].map(el=>{const c=el.closest(".ch"),r=el.getBoundingClientRect(),cs=c&&getComputedStyle(c),shown=r.width>0&&!(cs&&(cs.visibility==="hidden"||+cs.opacity<.05));
   return{el,lite:el.classList.contains("lite"),ahead:shown&&r.top>=vh*.5&&r.top<vh*2.5?r.top:0,near:shown&&r.bottom>-vh*.5&&r.top<vh*1.5,see:shown?Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0))/Math.min(r.height,vh):0}});
@@ -7128,7 +7128,8 @@ setTimeout(()=>{try{if(window.__oerr)toast(T("تعذّر الدخول بقوقل
 /*SBSTART*/
 /* ---------- Supabase layer (falls back to local mode when unreachable / in iframe) ---------- */
 const SBCFG={url:"https://wopddmqfzujowzmxgxrx.supabase.co",key:"sb_publishable_ygkUaFMJ0qC8s-41z0GuOA_eP6v2Zfh",lib:"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.100.0/dist/umd/supabase.min.js"};
-const SB={on:false,cl:null,user:null,role:null,t1:0,t2:0,pulling:false};
+/* back: this load is a return from Google, an email link or a payment page */
+const SB={back:/[?&](code|ms|mp)=/.test(location.search)||/access_token=/.test(location.hash),on:false,cl:null,user:null,role:null,t1:0,t2:0,pulling:false};
 const SBPUB=["prices","sale","season","wa","ig","email","policy","policyEn","px","g","seo"];
 const sbStaffRole=r=>["owner","manager","support","marketing"].includes(r);
 const sbIsRec=ses=>{try{const p=JSON.parse(atob(ses.access_token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")));if((p.amr||[]).some(a=>a.method==="recovery"))return true;const u=ses.user||{},n=Date.now(),rs=+new Date(u.recovery_sent_at||0),ls=+new Date(u.last_sign_in_at||0);return rs>0&&n-rs<36e5&&n-ls<18e4&&ls>=rs&&!(u.app_metadata&&u.app_metadata.provider==="google"&&(p.amr||[]).some(a=>a.method==="oauth"))}catch(e){return false}};
@@ -7141,7 +7142,7 @@ function sbInit(){
   const ac=new AbortController(),to=setTimeout(()=>ac.abort(),6000);
   try{const r=await fetch(SBCFG.url+"/auth/v1/health",{headers:{apikey:SBCFG.key},signal:ac.signal});clearTimeout(to);if(!r.ok)throw 0}catch(e){console.warn("supabase unreachable → local mode");return}
   SB.invHash=/type=invite/.test(location.hash);SB.invTok=(()=>{try{const h=new URLSearchParams(location.hash.slice(1));return h.get("access_token")?{access_token:h.get("access_token"),refresh_token:h.get("refresh_token")||""}:null}catch(e){return null}})();SB.cl=window.supabase.createClient(SBCFG.url,SBCFG.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"pkce"}});if(SB.invHash&&SB.invTok){setTimeout(async()=>{try{const{data}=await SB.cl.auth.getSession();if(!data.session)await SB.cl.auth.setSession(SB.invTok)}catch(e){console.warn(e)}},1200)}
-  SB.on=true;
+  SB.on=true;try{coachSync()}catch(e){}/* the coach button only shows once connected, and nothing else may redraw the page */
   SB.cl.auth.onAuthStateChange((ev,ses)=>{if(ev==="PASSWORD_RECOVERY")setTimeout(sbNewPw,300);setTimeout(()=>sbOnSession(ses,ev),0)});
   const{data}=await SB.cl.auth.getSession();if(!data.session)sbPullPublic();
  }catch(e){console.warn("sbInit",e)}};
@@ -7355,6 +7356,8 @@ async function sbOnSession(ses,ev){
  SB.role=(pr&&pr.role)||"customer";
  if(sbStaffRole(SB.role)&&sbOAuth(ses)){try{sessionStorage.removeItem("ohs.sbgo")}catch(e){}SB.user=null;SB.role=null;toast(T("دخول الإدارة بالإيميل وكلمة المرور فقط.","Staff sign-in is by email and password only."));await SB.cl.auth.signOut();return}
  await sbPullPublic();
+ /* did the visitor just sign in, or is this only a reload with a remembered session? */
+ const fresh=!!(SB.fresh||SB.back||(()=>{try{return sessionStorage.getItem("ohs.sbgo")==="app"}catch(e){return false}})());SB.fresh=0;SB.back=false;
  const goAdm=(()=>{try{return sessionStorage.getItem("ohs.sbgo")==="adm"}catch(e){return false}})();
  try{sessionStorage.removeItem("ohs.sbgo")}catch(e){}
  if(goAdm&&!sbStaffRole(SB.role)){SB.user=null;SB.role=null;toast(T("هذا الحساب ليس حساب موظف.","This is not a staff account."));await SB.cl.auth.signOut();return}
@@ -7366,6 +7369,8 @@ async function sbOnSession(ses,ev){
   else if(!S.user){toast(T("دخلت كموظف. افتح «إدارة» للوحة التحكم.","Signed in as staff."));render()}
   return}
  // customer: pull cloud state
+ /* reload without a subscription: stay on the home page, not the plan screen */
+ const stay=()=>!fresh&&needPay()&&!(ownsPack()&&S.user.plan==="none");
  try{
   SB.pulling=true;
   const em=(ses.user.email||"").toLowerCase();
@@ -7373,17 +7378,17 @@ async function sbOnSession(ses,ev){
   if(S.demo||(S.syn&&S.syn.uid!==ses.user.id)||(S.user&&(S.user.email||"").toLowerCase()!==em))sbWipe();
   const r=await sbFlush();SB.pulling=false;
   if(r.found||(!r.ok&&S.user&&S.syn)){S.demo=false;S.ob=null;if(S.view==="admin"||S.view==="signup")S.view="site";
-   if(!/#.*(demo)/i.test(location.hash)){S.view="app";S.tab=S.tab||"today"}save();render();scrollTo(0,0)}
+   if(!/#.*(demo)/i.test(location.hash)){S.view="app";S.tab=S.tab||"today";if(stay())S.view="site"}save();render();scrollTo(0,0)}
   else if(r.ok){
    if(!S.user){S.user={name:(pr&&pr.name)||(ses.user.email||"").split("@")[0],email:ses.user.email,split:"ul",trial:addDays(today(),0)};}
    S.user.email=S.user.email||ses.user.email;
-   if(S.view!=="signup"){S.view=S.ob?"signup":"app";if(!S.ob){S.tab="today"}}save();render();scrollTo(0,0)}
+   if(S.view!=="signup"){S.view=S.ob?"signup":"app";if(!S.ob){S.tab="today";if(stay())S.view="site"}}save();render();scrollTo(0,0)}
   else toast(T("تعذّر الاتصال. بنزامن بياناتك أول ما يرجع النت.","Couldn't connect. Your data will sync when you're back online."))
  }catch(e){SB.pulling=false;console.warn(e)}payAfterLogin()}
 function sbPush(){if(!SB.on||!SB.user||sbStaffRole(SB.role)||SB.pulling||!S.user)return;clearTimeout(SB.t1);SB.t1=setTimeout(syWake,1800)}
 function sbPushPublic(){if(!SB.on||!SB.user||!["owner","manager","marketing"].includes(SB.role))return;clearTimeout(SB.t2);SB.t2=setTimeout(async()=>{try{const o={};SBPUB.forEach(k=>{if(ADM.cfg[k]!==undefined)o[k]=ADM.cfg[k]});await SB.cl.from("site_settings").upsert({key:"public",data:o,updated_at:new Date().toISOString()})}catch(e){console.warn(e)}},1500)}
 async function sbGoogle(adm){if(!SB.on){toast(T("الدخول بقوقل يشتغل على الموقع المنشور فقط","Google sign-in works on the live site only"));return}try{sessionStorage.setItem("ohs.sbgo",adm?"adm":"app")}catch(e){}const{error}=await SB.cl.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:"select_account"}}});if(error)toast(sbMsg(error))}
-async function sbLogin(em,pw){const{error}=await SB.cl.auth.signInWithPassword({email:em,password:pw});if(error){toast(sbMsg(error));return false}return true}
+async function sbLogin(em,pw){SB.fresh=1;const{error}=await SB.cl.auth.signInWithPassword({email:em,password:pw});if(error){toast(sbMsg(error));return false}return true}
 async function sbSignup(d,pw,next){
  const em=(d.email||"").trim().toLowerCase();
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){toast(T("اكتب إيميل صحيح للتسجيل","Enter a valid email"));return}
@@ -7469,7 +7474,7 @@ requestAnimationFrame(f)}catch(e){}})();
 </script>
 
 <!-- loaded before first paint: audiences.js redraws the page, so loading it late showed the page twice -->
-<script src="audiences.js?v=336"></script>
+<script src="audiences.js?v=338"></script>
 <script src="measure.js?v=336"></script>
 <script src="plan.js?v=336"></script>
 <script src="library.js?v=336"></script>
