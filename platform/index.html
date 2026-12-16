@@ -7183,10 +7183,11 @@ async function payGo(item){const T=(a,e)=>isAr()?a:e;
  catch(e){console.warn("payGo",e);toast(T("تعذّر فتح صفحة الدفع. جرّب مرة ثانية.","Couldn't open the payment page. Please try again."))}
  finally{setTimeout(()=>{window.__payBusy=0},1500)}}
 async function entSync(){if(!SB.on||!SB.user||!S.user)return;
+ const seen=()=>JSON.stringify([subOk(),S.user&&S.user.plan,S.user&&S.user.tier,S.packs||{}]),had=seen();
  try{const[a,b]=await Promise.all([SB.cl.functions.invoke("moyasar",{body:{action:"sub_sync"}}),SB.cl.from("pack_grants").select("pack,exp,upd")]);
   const sub=a.data;if(sub&&sub.status){S.user.sub=sub;if(sub.access){S.user.plan=sub.plan;S.user.tier=sub.tier;S.user.booksOnly=false;if(sub.status==="trialing"&&sub.trial_ends_at)S.user.trial=addDays(String(sub.trial_ends_at).slice(0,10),-14)}}
   (b.data||[]).forEach(g=>{S.packs=S.packs||{};S.packs[g.pack]={upd:!!g.upd,exp:g.exp===null?0:g.exp}});
-  window.__subChecked=1;window.__bootWait=0;save();try{render()}catch(e){}}catch(e){window.__subChecked=1;window.__bootWait=0;try{render()}catch(x){}console.warn("entSync",e)}}
+  const boot=window.__bootWait;window.__subChecked=1;window.__bootWait=0;save();if(boot||S.view!=="site"||seen()!==had)try{render()}catch(e){}}catch(e){window.__subChecked=1;window.__bootWait=0;try{render()}catch(x){}console.warn("entSync",e)}}
 /* paywall: a signed-in customer needs a running trial or paid plan to use training */
 const subOk=()=>!!(S.user&&S.user.sub&&S.user.sub.access);
 const ownsPack=()=>PACKS.some(p=>pkOwn(p.id));
@@ -7370,7 +7371,8 @@ async function sbOnSession(ses,ev){
   return}
  // customer: pull cloud state
  /* reload without a subscription: stay on the home page, not the plan screen */
- const stay=()=>!fresh&&needPay()&&!(ownsPack()&&S.user.plan==="none");
+ const stay=()=>!fresh&&needPay()&&!(ownsPack()&&S.user.plan==="none"),was=S.view;
+ const draw=()=>{save();if(was==="site"&&S.view==="site"&&!window.__bootWait)return;render();scrollTo(0,0)};
  try{
   SB.pulling=true;
   const em=(ses.user.email||"").toLowerCase();
@@ -7378,11 +7380,11 @@ async function sbOnSession(ses,ev){
   if(S.demo||(S.syn&&S.syn.uid!==ses.user.id)||(S.user&&(S.user.email||"").toLowerCase()!==em))sbWipe();
   const r=await sbFlush();SB.pulling=false;
   if(r.found||(!r.ok&&S.user&&S.syn)){S.demo=false;S.ob=null;if(S.view==="admin"||S.view==="signup")S.view="site";
-   if(!/#.*(demo)/i.test(location.hash)){S.view="app";S.tab=S.tab||"today";if(stay())S.view="site"}save();render();scrollTo(0,0)}
+   if(!/#.*(demo)/i.test(location.hash)){S.view="app";S.tab=S.tab||"today";if(stay())S.view="site"}draw()}
   else if(r.ok){
    if(!S.user){S.user={name:(pr&&pr.name)||(ses.user.email||"").split("@")[0],email:ses.user.email,split:"ul",trial:addDays(today(),0)};}
    S.user.email=S.user.email||ses.user.email;
-   if(S.view!=="signup"){S.view=S.ob?"signup":"app";if(!S.ob){S.tab="today";if(stay())S.view="site"}}save();render();scrollTo(0,0)}
+   if(S.view!=="signup"){S.view=S.ob?"signup":"app";if(!S.ob){S.tab="today";if(stay())S.view="site"}}draw()}
   else toast(T("تعذّر الاتصال. بنزامن بياناتك أول ما يرجع النت.","Couldn't connect. Your data will sync when you're back online."))
  }catch(e){SB.pulling=false;console.warn(e)}payAfterLogin()}
 function sbPush(){if(!SB.on||!SB.user||sbStaffRole(SB.role)||SB.pulling||!S.user)return;clearTimeout(SB.t1);SB.t1=setTimeout(syWake,1800)}
