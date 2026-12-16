@@ -171,13 +171,15 @@ const fit1=f=>{if(f.clientWidth&&f.firstElementChild)f.firstElementChild.style.t
 const RO=window.ResizeObserver?new ResizeObserver(l=>l.forEach(x=>fit1(x.target))):null;
 function fitPhones(){try{p3put()}catch(e){}document.querySelectorAll(".p3-f").forEach(f=>{fit1(f);if(RO)RO.observe(f);const v=f.querySelector("video");if(v){v.muted=true;v.play().catch(()=>{})}})}
 addEventListener("resize",fitPhones);
+/* the page sometimes redraws after the first fit, which would leave a screen at full size */
+setInterval(()=>{if(document.querySelector('.p3-f>.sc:not([style*="scale"])'))fitPhones()},400);
 
-/* laptop: the phone in front changes by itself until the visitor presses an option */
+/* the phone in front changes by itself until the visitor presses an option */
 let P3=0,P3stop=0;
 function p3put(){document.querySelectorAll('.ch[data-k="three"]').forEach(s=>{s.querySelectorAll(".p3w>.p3").forEach((f,i)=>f.setAttribute("data-q",(i-P3+3)%3));s.querySelectorAll("[data-p3]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.p3===P3))})}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-p3]");if(b){P3=+b.dataset.p3;P3stop=1;p3put()}});
 setInterval(()=>{const s=document.querySelector('.ch[data-k="three"]');if(!s||document.hidden)return;
- if(!P3stop&&matchMedia("(min-width:900px)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const r=s.getBoundingClientRect();if(r.top<innerHeight*.6&&r.bottom>innerHeight*.4)P3=(P3+1)%3}
+ if(!P3stop&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const r=s.getBoundingClientRect();if(r.top<innerHeight*.6&&r.bottom>innerHeight*.4)P3=(P3+1)%3}
  p3put()},3600);
 window.sections=function(){const i=PHONE_ORDER.indexOf("three");if(i<0)return sections0();
  PHONE_ORDER.splice(i,1);const h=sections0();PHONE_ORDER.splice(i,0,"three");
@@ -284,6 +286,24 @@ html body #main .ch[data-k="hook"] .hook-sh{background-image:linear-gradient(rgb
 @media(prefers-reduced-motion:reduce){.sm-b{transition:none}}
 html body .ch[data-k="three"] .oh2{text-align:center}
 .p3k,.p3st,.p3op,.p3bl,.p3w>.c4-orbit,.ch[data-k="three"]>.ag4-pt{display:none}
+/* phones: the section fits one screen, and the three phones take turns on their own */
+@media (max-width:899px){
+html body #main .ch.ch.ch[data-k="three"]{--pw:clamp(125px,calc((100vh - 380px) * .461),56vw);--pw:clamp(125px,calc((100svh - 380px) * .461),56vw);min-height:100vh!important;min-height:100svh!important;height:auto!important;overflow:hidden!important}
+html body #main section.ch.ch.ch.ch.ch.ch[data-k="three"]>.ch-in{padding-top:78px!important;padding-bottom:72px!important;min-height:0!important}
+html body #main .ch.ch.ch[data-k="three"] .p3w{display:grid!important;grid-template-columns:var(--pw);justify-content:center;margin:12px 0 0!important;gap:0!important;perspective:1000px}
+html body #main .ch.ch.ch[data-k="three"] .p3w>.p3.p3{grid-area:1/1!important;width:var(--pw)!important;margin:0!important;gap:6px!important;transform-origin:50% 45%;transition:transform 1s cubic-bezier(.65,0,.25,1),filter 1s,z-index 0s linear .35s}
+html body #main .ch.ch.ch[data-k="three"] .p3w>.p3.p3 .p3-ph{filter:none!important}
+html body #main .ch.ch.ch[data-k="three"] .p3w>.p3.p3[data-q="0"]{transform:none!important;z-index:3}
+html body #main .ch.ch.ch[data-k="three"] .p3w>.p3.p3[data-q="1"]{transform:translateX(62%) translateZ(-160px) rotateY(-30deg)!important;z-index:2;filter:brightness(.6)}
+html body #main .ch.ch.ch[data-k="three"] .p3w>.p3.p3[data-q="2"]{transform:translateX(-62%) translateZ(-160px) rotateY(30deg)!important;z-index:1;filter:brightness(.45)}
+html body #main .ch.ch.ch[data-k="three"] .p3w>.p3.p3 .p3-f{box-shadow:0 0 0 1.5px #5a5560,0 14px 30px rgba(0,0,0,.55)!important}
+html body #main .ch.ch.ch[data-k="three"] .p3w>.p3.p3[data-q="0"] .p3-f{box-shadow:0 0 0 1.5px #77717f,0 0 30px rgba(220,47,54,.4)!important}
+html body #main .ch.ch.ch[data-k="three"] .p3w>.p3.p3:not([data-q="0"]) figcaption{opacity:0}
+html body #main .ch.ch.ch[data-k="three"] .p3x{margin-top:10px!important;margin-bottom:0!important}
+}
+@media (prefers-reduced-motion:reduce){html body #main .ch.ch.ch[data-k="three"] .p3w>.p3.p3{transition:none}}
+/* the option words sit in the middle of their pills */
+html body .p3 .p3-f .sc .swaps .swap{display:flex!important;align-items:center;justify-content:center;text-align:center;line-height:1!important;padding-block:2px 0!important}
 .p3w{display:flex;justify-content:center;align-items:center;margin:20px -12px 0;direction:rtl}
 .p3{margin:0;width:39%;display:grid;gap:10px;text-align:center}
 html body .p3.p3-0{width:56%;order:2;z-index:2;margin-inline:-17%}
