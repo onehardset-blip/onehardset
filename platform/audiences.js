@@ -21,9 +21,9 @@ window.coachZoom=async function(el,fr,t,off){const sl=ms=>new Promise(r=>setTime
  let solid=fw.getComputedStyle(fw.document.body).backgroundColor;for(let p=t.parentElement;p&&p!==fw.document.body;p=p.parentElement){const bg=fw.getComputedStyle(p).backgroundColor;if(/^rgb\(/.test(bg)){solid=bg;break}}
  const b=document.createElement("div");b.className="cz";b.style.cssText="width:"+W+"px;height:"+H+"px;background:"+solid+";border-radius:"+(parseFloat(fw.getComputedStyle(t).borderTopLeftRadius)||14)*k+"px";b.appendChild(c);
  document.body.appendChild(b);
- const L=(vw-W)/2,T=Math.max(76,Math.min(innerHeight-H-16,y-H/2));/* part of the page itself (not fixed to the screen): the browser scrolls it with everything else, so it cannot lag or shake */
+ const L=vw>=900?r.left+r.width/2-W/2:(vw-W)/2,T=Math.max(76,Math.min(innerHeight-H-16,y-H/2));/* part of the page itself (not fixed to the screen): the browser scrolls it with everything else, so it cannot lag or shake */
  b.style.position="absolute";b.style.left="0px";b.style.top="0px";{const o=b.getBoundingClientRect();b.style.left=(L-o.left)+"px";b.style.top=(T-o.top)+"px"}
- const from="translate("+(x-vw/2)+"px,"+(y-(T+H/2))+"px) scale("+w0/W+")";t.style.opacity=".15";
+ const from="translate("+(x-(L+W/2))+"px,"+(y-(T+H/2))+"px) scale("+w0/W+")";t.style.opacity=".15";
  const go=(a,c,ms)=>b.animate([a,c],{duration:ms,easing:"cubic-bezier(.3,.7,.2,1)",fill:"forwards"}).finished.catch(()=>{});
  await go({transform:from},{transform:"none"},450);
  /* the same white pulsing frame the phone puts around what it points at */
@@ -154,7 +154,7 @@ function three(){const a=(AUD[cur]||AUD.beginner).three;let V={},I={},TH=u=>"";t
    '<div class="px">'+px("مجموعات العمل",d.work)+px("RPE",d.rpe)+px("راحة",d.rest)+px("إحماء",d.wu)+'</div>'+
    '<div class="swaps">'+LB.map((l,k)=>'<span class="swap" aria-pressed="'+(k===i)+'">'+l+'</span>').join("")+'</div>'+
    '<div class="pin-r"><span class="btn btn-r sm">ثبّت هذا التمرين لي</span><small class="mute">يصير هو الافتراضي في الأسابيع الجاية</small></div>'+
-   '<div class="pl-nav"><span class="btn btn-o">'+(I.back||"")+'</span><span class="btn btn-r">التالي</span></div><div class="sc-home"></div>';
+   '<div class="pl-nav"><span class="btn btn-o">'+(I.back||"")+'</span><span class="btn btn-r">التمرين التالي '+(I.arr||"")+'</span></div><div class="sc-home"></div>';
   return'<figure class="p3 p3-'+i+'" data-q="'+i+'"><div class="p3-ph"><div class="p3-f" inert><div class="sc" dir="rtl">'+scr+'</div></div></div><figcaption><b>'+(ar?LB:["Main","Option 1","Option 2"])[i]+'</b></figcaption></figure>'};
  /* laptop only (hidden on phones): the workout numbers, the three option buttons, the background */
  
@@ -342,3 +342,27 @@ html body .p3-f .sc .xh{aspect-ratio:5/4;width:100%;flex:none}
 addEventListener("scroll",()=>{const b=document.getElementById("aud-bk");if(b){const off=scrollY>90;b.style.opacity=off?0:1;b.style.pointerEvents=off?"none":"auto"}},{passive:true});
 apply(null);
 })();
+/* PC only: a projector beam of small red sparks from the Ghoul orb in the phone to the chat beside it,
+   and the chat drifts gently left and right. Drawn only while the section is on screen. */
+(function(){if(!window.matchMedia||!matchMedia("(min-width:900px)").matches)return;
+ const NS="http://www.w3.org/2000/svg";let raf=0,on=0,ph,zm,sv,P=[];
+ const build=()=>{const sec=document.querySelector('section[data-k=ghoul]');ph=sec&&sec.querySelector(".gh-ph");zm=sec&&sec.querySelector(".gh-zm");if(!ph||!zm)return 0;
+  if(!sv||!sv.isConnected){sv=document.createElementNS(NS,"svg");sv.setAttribute("class","gh-beam");sv.setAttribute("aria-hidden","true");
+   let h='<defs><linearGradient id=ghg x1=0 y1=0 x2=1 y2=0><stop offset=0 stop-color=#ff4b4e stop-opacity=.75 /><stop offset=.55 stop-color=#e5383b stop-opacity=.22 /><stop offset=1 stop-color=#e5383b stop-opacity=.06 /></linearGradient><filter id=ghb x=-20% y=-20% width=140% height=140%><feGaussianBlur stdDeviation=5 /></filter><radialGradient id=gho><stop offset=0 stop-color=#ff6b6e stop-opacity=.9 /><stop offset=1 stop-color=#e5383b stop-opacity=0 /></radialGradient></defs><polygon class=c1 filter=url(#ghb) fill=url(#ghg) opacity=.3 /><line class=e1 stroke=#ff5457 stroke-opacity=.35 stroke-dasharray=3,6 /><line class=e2 stroke=#ff5457 stroke-opacity=.35 stroke-dasharray=3,6 />';
+   P=[];for(let i=0;i<34;i++){P.push([Math.random(),Math.random()*2-1,.6+Math.random()*1.6]);h+='<circle class=pt fill=#ff6265 />'}
+   sv.innerHTML=h+'<circle class=or r=26 fill=url(#gho) />';ph.appendChild(sv)}return 1};
+ const tick=()=>{if(!on)return;const now=performance.now()/1000,q=c=>sv.querySelector(c);
+  zm.style.setProperty("margin-left",(9-9*Math.cos(now*Math.PI/3)).toFixed(1)+"px","important");
+  const pb0=ph.getBoundingClientRect(),sb=sv.getBoundingClientRect(),Z=(pb0.width/ph.offsetWidth)||1,zb=zm.getBoundingClientRect(),fr=ph.querySelector(".iph-in iframe");let ox=ph.offsetWidth*.12,oy=ph.offsetHeight*.8;
+  try{const o=fr&&fr.contentDocument&&fr.contentDocument.getElementById("cx-f");if(o){const r=o.getBoundingClientRect(),fb=fr.getBoundingClientRect(),k=fb.width/fr.offsetWidth;if(r.width){ox=(fb.left-sb.left+(r.left+r.width/2)*k)/Z;oy=(fb.top-sb.top+(r.top+r.height/2)*k)/Z}}}catch(e){}
+  sv.style.opacity=parseFloat(getComputedStyle(zm).opacity)||0;
+  const x2=(zb.left-sb.left)/Z+4,t2=(zb.top-sb.top)/Z+18,b2=(zb.bottom-sb.top)/Z-3,mid=(t2+b2)/2,half=(b2-t2)/2;
+  q(".c1").setAttribute("points",ox+","+(oy-3)+" "+x2+","+t2+" "+x2+","+b2+" "+ox+","+(oy+3));
+  [[".e1",t2],[".e2",b2]].forEach(([c,y])=>{const l=q(c);l.setAttribute("x1",ox);l.setAttribute("y1",oy);l.setAttribute("x2",x2);l.setAttribute("y2",y)});
+  sv.querySelectorAll(".pt").forEach((c,j)=>{const p=P[j],t=(now*.35*(.7+p[2]*.3)+p[0])%1;c.setAttribute("cx",(ox+(x2-ox)*t).toFixed(1));c.setAttribute("cy",(oy+(mid+p[1]*half-oy)*t).toFixed(1));c.setAttribute("r",(p[2]*(.5+t)).toFixed(2));c.setAttribute("fill-opacity",(Math.sin(Math.PI*t)*.9).toFixed(2))});
+  const oc=q(".or");oc.setAttribute("cx",ox);oc.setAttribute("cy",oy);oc.setAttribute("r",(24+4*Math.sin(now*3)).toFixed(1));
+  raf=requestAnimationFrame(tick)};
+ const start=()=>{const sec=document.querySelector('section[data-k=ghoul]');if(!sec||!build()){setTimeout(start,800);return}
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  new IntersectionObserver(es=>{const v=es[es.length-1].isIntersecting;if(v&&!on){on=1;build();raf=requestAnimationFrame(tick)}else if(!v&&on){on=0;cancelAnimationFrame(raf)}}).observe(sec)};
+ if(document.readyState==="complete")start();else addEventListener("load",start)})();
