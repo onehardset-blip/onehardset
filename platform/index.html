@@ -2092,6 +2092,8 @@ html body .ch[data-k="pricing"] .ml-bd::before{content:none!important}
 .iph-img{position:absolute;top:50px;left:0;width:393px;height:calc(100% - 50px);object-fit:cover;object-position:top;display:block}
 .iph.lite iframe{pointer-events:auto}
 html.framed,html.framed body{overflow-x:hidden;overscroll-behavior:auto}
+/* demo phones: paint the whole screen dark so no white edge can show on iPhones */
+html.framed{background:#121010}.iph iframe,.gh-zm iframe{background:#121010}
 html.framed .main-in,html.framed .main-in>*,html.framed .main-in>*>*,html.framed .pl>*,html.framed .pl-body>*{animation:none!important}
 .iph iframe{max-width:393px;min-width:393px}
 /* keep the coach clear of the demo bar */
