@@ -149,7 +149,7 @@ function three(){const a=(AUD[cur]||AUD.beginner).three;let V={},I={},TH=u=>"";t
   const px=(k,v)=>'<div><small>'+k+'</small><b class="num" dir="auto">'+v+'</b></div>';
   const scr='<div class="sc-sb" dir="ltr"><span>9:41</span><i></i><b>'+sv+'</b></div><div class="pl-top"><span class="ibtn back">'+(I.back||"")+'</span><div class="pl-t"><b>'+d.day+'</b><span class="num">الأسبوع 1 · المرحلة 1 · البناء</span></div><span class="pl-clock num">0:1'+(4+i*2)+'</span></div>'+
    '<div class="pl-seg">'+Array.from({length:d.of+1},(_,k)=>'<i class="'+(k===d.i?"cur":k<d.i?"done":"")+'"></i>').join("")+'</div>'+
-   '<div class="xh"><video src="'+u+'" poster="'+(u?TH(u):"")+'" autoplay muted loop playsinline preload="metadata"></video><span class="no num" dir="ltr">'+d.i+' / '+d.of+'</span><span class="vid">'+(I.play||"")+'شاهد الشرح</span></div>'+
+   '<div class="xh"><video data-src="'+u+'" poster="'+(u?TH(u):"")+'" muted loop playsinline preload="none" data-auto="1"></video><span class="no num" dir="ltr">'+d.i+' / '+d.of+'</span><span class="vid">'+(I.play||"")+'شاهد الشرح</span></div>'+
    '<div class="xt"><h2>'+x[1]+'</h2><div class="en">'+x[0]+'</div></div>'+
    '<div class="px">'+px("مجموعات العمل",d.work)+px("RPE",d.rpe)+px("راحة",d.rest)+px("إحماء",d.wu)+'</div>'+
    '<div class="swaps">'+LB.map((l,k)=>'<span class="swap" aria-pressed="'+(k===i)+'">'+l+'</span>').join("")+'</div>'+
@@ -368,3 +368,12 @@ apply(null);
  if(document.readyState==="complete")start();else addEventListener("load",start)})();
 /* "machine busy" phones: room under the bottom buttons like the real app (the video is a little shorter) */
 document.head.insertAdjacentHTML("beforeend","<style>html body .ch[data-k=three] .p3 .sc>.xh{height:256px!important;min-height:0!important;aspect-ratio:auto!important}html body .ch[data-k=three] .p3 .sc>.pl-nav{margin-bottom:24px!important}html body .ch[data-k=three] .p3 .sc>.p3-orb{position:absolute;left:14px;bottom:92px;width:44px;height:44px;display:grid;place-items:center;z-index:5;pointer-events:none}html body .ch[data-k=three] .p3 .sc>.p3-orb .cx-orb{--s:44px;width:44px;height:44px;clip-path:circle(50%);box-shadow:inset -4px -6px 13px rgba(70,0,4,.55),inset 3px 3px 9px rgba(255,255,255,.45)}</style>");
+
+/* speed: videos far down the page wait until you get near them (their poster shows meanwhile), and every looping
+   video pauses while it is off screen, so the phone only decodes what you are looking at */
+(function(){if(!window.IntersectionObserver)return;const seen=new WeakSet();
+ const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
+  if(e.isIntersecting){if(v.dataset.src&&!v.getAttribute("src")){v.src=v.dataset.src;v.preload="metadata"}if(v.autoplay||v.dataset.auto){const p=v.play();if(p&&p.catch)p.catch(()=>{})}}
+  else if((v.autoplay||v.dataset.auto)&&!v.paused)v.pause()}),{rootMargin:"300px 0px"});
+ const scan=()=>document.querySelectorAll("video[autoplay],video[data-auto]").forEach(v=>{if(!seen.has(v)){seen.add(v);io.observe(v)}});
+ scan();setInterval(scan,1200)})();
