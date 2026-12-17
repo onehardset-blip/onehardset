@@ -2121,7 +2121,9 @@ body:has(#demo-bar) #cx-f.in-app{bottom:calc(146px + env(safe-area-inset-bottom,
 /* in the homepage phones the workout ends at its last button: no tab-bar room, staff dot or floating coach under it */
 html.framed .adev{display:none!important}
 html.framed .app.wo .main-in{padding-bottom:16px!important}
-html.framed:has(.app.wo) #cx-f{display:none!important}
+/* every demo phone in a workout shows the Ghoul orb in one place: 14px from the left, just above the bottom bar */
+html.framed:has(.app.wo) #cx-f{display:flex!important;position:fixed!important;right:auto!important;left:14px!important;top:auto!important;bottom:92px!important;z-index:40}
+html.framed:has(.app.wo) #cx-f.open{display:none!important}
 .iph.touch iframe{pointer-events:auto}
 .fl,.fq{display:flex;flex-direction:column;width:100%}
 .fl-c{border:1px solid rgba(255,255,255,.12);border-radius:20px;background:rgba(255,255,255,.04);padding:6px 16px}
