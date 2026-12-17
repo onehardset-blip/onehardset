@@ -314,6 +314,7 @@ html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=coach] .ch-bg.side::after{co
 
 html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=coach] .ch-bg.side{background:linear-gradient(to right,rgba(13,10,10,0) 0,rgba(13,10,10,.35) 35%,rgba(13,10,10,.8) 65%,#0d0a0a 88%)!important}
 html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=coach] .ch-bg.side{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 72%,transparent 100%),linear-gradient(to right,transparent 0,#000 34%)!important;mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 72%,transparent 100%),linear-gradient(to right,transparent 0,#000 34%)!important;-webkit-mask-composite:source-in!important;mask-composite:intersect!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=coach] .ch-bg.side{z-index:3!important}
 /* one type system for every section's hook: eyebrow, 42px headline, grey line under it, 10px apart (the coach page is the reference) */
 html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=three] .oh2>.p3k{margin-bottom:-4px!important}
 html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=three] .oh2.oh2>p.lead4.lead4.lead4{margin-top:-4px!important}
