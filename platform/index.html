@@ -2092,6 +2092,8 @@ html body .ch[data-k="pricing"] .ml-bd::before{content:none!important}
 .iph-img{position:absolute;top:50px;left:0;width:393px;height:calc(100% - 50px);object-fit:cover;object-position:top;display:block}
 .iph.lite iframe{pointer-events:auto}
 html.framed,html.framed body{overflow-x:hidden;overscroll-behavior:auto}
+/* demo phones: paint the whole screen dark so no white edge can show on iPhones */
+html.framed{background:#121010}.iph iframe,.gh-zm iframe{background:#121010}
 html.framed .main-in,html.framed .main-in>*,html.framed .main-in>*>*,html.framed .pl>*,html.framed .pl-body>*{animation:none!important}
 .iph iframe{max-width:393px;min-width:393px}
 /* keep the coach clear of the demo bar */
@@ -2124,6 +2126,8 @@ html.framed .app.wo .main-in{padding-bottom:16px!important}
 /* every demo phone in a workout shows the Ghoul orb in one place: 14px from the left, just above the bottom bar */
 html.framed:has(.app.wo) #cx-f{display:flex!important;position:fixed!important;right:auto!important;left:14px!important;top:auto!important;bottom:92px!important;z-index:40}
 html.framed:has(.app.wo) #cx-f.open{display:none!important}
+/* while the rest timer sits over that spot, the orb steps up above it instead of hiding behind it */
+html.framed:has(.app.wo):has(.timer) #cx-f#cx-f{bottom:212px!important;transition:bottom .3s ease}
 .iph.touch iframe{pointer-events:auto}
 .fl,.fq{display:flex;flex-direction:column;width:100%}
 .fl-c{border:1px solid rgba(255,255,255,.12);border-radius:20px;background:rgba(255,255,255,.04);padding:6px 16px}
@@ -5284,10 +5288,14 @@ async function logHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r=>
  const glow=(x,ms)=>x&&x.animate([{boxShadow:no,offset:0},{boxShadow:on,offset:.15},{boxShadow:on,offset:.85},{boxShadow:no,offset:1}],{duration:ms});
  while(el.isConnected&&!off()){await sl(150);
   const fr=el.querySelector("iframe"),r=el.getBoundingClientRect();
-  if(r.bottom<innerHeight*.35||r.top>innerHeight*.65){if(shown){shown=0;n.style.opacity="0";i.style.opacity="0";hid=1;k=0;if(fr&&fr.classList.contains("on"))try{fr.contentWindow.frameGo("log")}catch(e){}}continue}
-  /* the tag shows the moment the phone is in view; the hand starts as soon as the phone screen has loaded */
+  if(r.bottom<innerHeight*.35||r.top>innerHeight*.65){if(shown){shown=0;wait=0;n.style.opacity="0";i.style.opacity="0";hid=1;k=0;if(fr&&fr.classList.contains("on"))try{fr.contentWindow.frameGo("log")}catch(e){}}continue}
+  /* the tag shows the moment the phone is in view; the hand waits until the phone screen has loaded and settled (2s),
+     and starts again from the first step whenever the screen reloads */
   if(!shown){shown=1;n.style.opacity=""}
-  if(!fr||!fr.classList.contains("on"))continue;
+  if(!fr||!fr.classList.contains("on")){wait=0;k=0;if(!hid){i.style.opacity="0";hid=1}continue}
+  if(!wait)wait=Date.now();if(Date.now()-wait<2000)continue;
+  /* phones (iOS) can scroll the clipped screen box when the page inside moves: keep it pinned */
+  {const a1=el.querySelector(".iph-s"),a2=el.querySelector(".iph-in");if(a1&&a1.scrollTop)a1.scrollTop=0;if(a2&&a2.scrollTop)a2.scrollTop=0}
   try{const w=fr.contentWindow,one=s=>[...w.document.querySelectorAll(s)].find(x=>x.getClientRects().length);
    if(fr!==seen){seen=fr;k=0;hid=1;i.style.opacity="0"}
    const[act,sel,arg,quick]=LOG_TOUR[k%LOG_TOUR.length],t=ms=>Math.round(ms*.4);k++;
@@ -5314,7 +5322,7 @@ const zk=n=>n.offsetWidth?n.getBoundingClientRect().width/n.offsetWidth:1;
 /* phones: every live phone gets the tapping hand beside it */
 /* a rope from the bottom of the tag to the hand; it hangs and swings behind the hand as it moves */
 let ropeN=0;function ropeHint(el,n){const i=n.querySelector("i"),b=n.querySelector("b"),id="rope"+(++ropeN),NS="http://www.w3.org/2000/svg",s=document.createElementNS(NS,"svg");s.setAttribute("class","tr4-rope");s.setAttribute("aria-hidden","true");
- s.innerHTML='<mask id="'+id+'" maskUnits="userSpaceOnUse" x="-1200" y="-1000" width="3000" height="3000"><rect x="-1200" y="-1000" width="3000" height="3000" fill="#fff"/><rect rx="10" fill="#000"/></mask><g mask="url(#'+id+')" fill="none" stroke-linecap="round"><path stroke="rgba(0,0,0,.45)" stroke-width="2.6"/><path stroke="#f0a43a" stroke-width="1.5"/></g>';
+ const MB=matchMedia("(min-width:900px)").matches?'x="-1200" y="-1000" width="3000" height="3000"':'x="-400" y="-300" width="900" height="800"';s.innerHTML='<mask id="'+id+'" maskUnits="userSpaceOnUse" '+MB+'><rect '+MB+' fill="#fff"/><rect rx="10" fill="#000"/></mask><g mask="url(#'+id+')" fill="none" stroke-linecap="round"><path stroke="rgba(0,0,0,.45)" stroke-width="2.6"/><path stroke="#f0a43a" stroke-width="1.5"/></g>';
  n.appendChild(s);const hole=s.querySelector("mask rect+rect"),cord=s.querySelectorAll("g path");let M=null,U=null,raf=0;
  const draw=()=>{if(!el.isConnected)return;raf=requestAnimationFrame(draw);const o=n.getBoundingClientRect(),q=b.getBoundingClientRect(),r=i.firstElementChild.getBoundingClientRect();if(!o.width||!n.offsetWidth)return;const k=o.width/n.offsetWidth,X=v=>(v-o.left)/k,Y=v=>(v-o.top)/k;
   const hx=X(r.left+r.width*13.3/24),by=Y(r.top+r.height*20.8/24),ax=X(q.left+q.width/2);
@@ -7486,7 +7494,7 @@ requestAnimationFrame(f)}catch(e){}})();
 <script src="measure.js?v=336"></script>
 <script src="plan.js?v=336"></script>
 <script src="library.js?v=336"></script>
-<script src="recpages.js?v=336"></script>
+<script src="recpages.js?v=337"></script>
 <script id="ph-load">
 (()=>{
 function fixes(){const q=s=>document.querySelector(s),qa=s=>document.querySelectorAll(s);
