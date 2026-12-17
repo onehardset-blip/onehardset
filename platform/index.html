@@ -2124,6 +2124,8 @@ html.framed .app.wo .main-in{padding-bottom:16px!important}
 /* every demo phone in a workout shows the Ghoul orb in one place: 14px from the left, just above the bottom bar */
 html.framed:has(.app.wo) #cx-f{display:flex!important;position:fixed!important;right:auto!important;left:14px!important;top:auto!important;bottom:92px!important;z-index:40}
 html.framed:has(.app.wo) #cx-f.open{display:none!important}
+/* while the rest timer sits over that spot, the orb steps up above it instead of hiding behind it */
+html.framed:has(.app.wo):has(.timer) #cx-f#cx-f{bottom:212px!important;transition:bottom .3s ease}
 .iph.touch iframe{pointer-events:auto}
 .fl,.fq{display:flex;flex-direction:column;width:100%}
 .fl-c{border:1px solid rgba(255,255,255,.12);border-radius:20px;background:rgba(255,255,255,.04);padding:6px 16px}
@@ -7490,7 +7492,7 @@ requestAnimationFrame(f)}catch(e){}})();
 <script src="measure.js?v=336"></script>
 <script src="plan.js?v=336"></script>
 <script src="library.js?v=336"></script>
-<script src="recpages.js?v=336"></script>
+<script src="recpages.js?v=337"></script>
 <script id="ph-load">
 (()=>{
 function fixes(){const q=s=>document.querySelector(s),qa=s=>document.querySelectorAll(s);
