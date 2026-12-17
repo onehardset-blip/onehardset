@@ -154,7 +154,7 @@ function three(){const a=(AUD[cur]||AUD.beginner).three;let V={},I={},TH=u=>"";t
    '<div class="px">'+px("مجموعات العمل",d.work)+px("RPE",d.rpe)+px("راحة",d.rest)+px("إحماء",d.wu)+'</div>'+
    '<div class="swaps">'+LB.map((l,k)=>'<span class="swap" aria-pressed="'+(k===i)+'">'+l+'</span>').join("")+'</div>'+
    '<div class="pin-r"><span class="btn btn-r sm">ثبّت هذا التمرين لي</span><small class="mute">يصير هو الافتراضي في الأسابيع الجاية</small></div>'+
-   '<div class="pl-nav"><span class="btn btn-o">'+(I.back||"")+'</span><span class="btn btn-r">التمرين التالي '+(I.arr||"")+'</span></div><div class="sc-home"></div>';
+   '<div class="pl-nav"><span class="btn btn-o">'+(I.back||"")+'</span><span class="btn btn-r">التمرين التالي '+(I.arr||"")+'</span></div><span class="p3-orb"><span class="cx-orb"><i></i><i></i><i></i></span></span><div class="sc-home"></div>';
   return'<figure class="p3 p3-'+i+'" data-q="'+i+'"><div class="p3-ph"><div class="p3-f" inert><div class="sc" dir="rtl">'+scr+'</div></div></div><figcaption><b>'+(ar?LB:["Main","Option 1","Option 2"])[i]+'</b></figcaption></figure>'};
  /* laptop only (hidden on phones): the workout numbers, the three option buttons, the background */
  
@@ -366,3 +366,5 @@ apply(null);
   if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
   new IntersectionObserver(es=>{const v=es[es.length-1].isIntersecting;if(v&&!on){on=1;build();raf=requestAnimationFrame(tick)}else if(!v&&on){on=0;cancelAnimationFrame(raf)}}).observe(sec)};
  if(document.readyState==="complete")start();else addEventListener("load",start)})();
+/* "machine busy" phones: room under the bottom buttons like the real app (the video is a little shorter) */
+document.head.insertAdjacentHTML("beforeend","<style>html body .ch[data-k=three] .p3 .sc>.xh{height:256px!important;min-height:0!important;aspect-ratio:auto!important}html body .ch[data-k=three] .p3 .sc>.pl-nav{margin-bottom:24px!important}html body .ch[data-k=three] .p3 .sc>.p3-orb{position:absolute;left:14px;bottom:92px;width:44px;height:44px;display:grid;place-items:center;z-index:5;pointer-events:none}html body .ch[data-k=three] .p3 .sc>.p3-orb .cx-orb{--s:44px;width:44px;height:44px;clip-path:circle(50%);box-shadow:inset -4px -6px 13px rgba(70,0,4,.55),inset 3px 3px 9px rgba(255,255,255,.45)}</style>");
