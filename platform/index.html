@@ -1937,7 +1937,9 @@ html.framed.fr-log body #cx-f#cx-f{display:flex!important;left:14px!important;bo
 /* body scrolls inside the frame, so the sticky next-exercise bar is pinned by hand */
 /* room under the history, so its + can be scrolled up clear of the bottom buttons */
 /* the coach phone ends where the real app ends: no spare room under the history */
-html.fr-coach body .pl-nav,html.fr-log body .pl-nav{position:fixed!important;left:16px;right:16px;bottom:14px;margin:0!important;z-index:30}
+html.fr-coach body .pl-nav{position:fixed!important;left:16px;right:16px;bottom:14px;margin:0!important;z-index:30}
+/* logging demo: the bar is part of the page, so scrolled to the end the screen finishes right under it (a fixed bar drifted on iPhones) */
+html.fr-log body .pl-nav{position:relative!important;margin:14px 0 14px!important}
 /* Al-Ghoul demo: plays by itself until "try it yourself" */
 .gh-try{display:none}
 .iph.gh.auto .gh-try{display:block;position:absolute;z-index:3;top:92px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:12px 26px;border:0;border-radius:99px;background:linear-gradient(135deg,#ff3a40,#c9121a);color:#fff;font-family:inherit;font-size:17px;font-weight:700;box-shadow:0 10px 30px rgba(var(--rgb),.5);cursor:pointer;pointer-events:auto}
@@ -5299,6 +5301,7 @@ async function logHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r=>
   try{const w=fr.contentWindow,one=s=>[...w.document.querySelectorAll(s)].find(x=>x.getClientRects().length);
    if(fr!==seen){seen=fr;k=0;hid=1;i.style.opacity="0"}
    const[act,sel,arg,quick]=LOG_TOUR[k%LOG_TOUR.length],t=ms=>Math.round(ms*.4);k++;
+   if(k%LOG_TOUR.length===1){if(w.scrollY>8)w.scrollTo({top:0});await sl(1600);const end=w.document.documentElement.scrollHeight-w.innerHeight;if(end>8){w.scrollTo({top:end,behavior:"smooth"});await sl(900)}}
    if(act==="reset"){await sl(1100);hid=1;i.style.transition="opacity .3s";i.style.opacity="0";await sl(350);w.frameGo("log");await sl(1300);continue}
    const scroll=async(x,y,ms=t(500))=>{const to=Math.max(0,x.getBoundingClientRect().top+w.scrollY-y);if(Math.abs(to-w.scrollY)>8){w.scrollTo({top:to,behavior:"smooth"});await sl(ms);let q=-1,c=0;for(let j=0;j<24&&c<3;j++){await sl(60);if(Math.abs(w.scrollY-q)<1)c++;else c=0;q=w.scrollY}}};
    let ring;const press=async b=>{const q=b.getBoundingClientRect(),f=fr.getBoundingClientRect(),s=f.width/fr.offsetWidth,p=n.getBoundingClientRect();
@@ -5309,7 +5312,7 @@ async function logHand(el,n){const i=n.querySelector("i"),sl=ms=>new Promise(r=>
    const target=act==="swap"?[...w.document.querySelectorAll(".pg.on [data-swap]")][sel]:one(sel);
    if(!target)continue;
    if(sel&&String(sel).includes('"r|1"')){const x=target.closest(".srow").querySelector('[data-f="r"]');if(!x.value)x.placeholder="10"}
-   if(act==="swap")await scroll(target,520);else if(!sel.startsWith(".timer"))await scroll(target.closest(".srow"),230);
+   if(act==="swap")await scroll(target,520);
    const to=await press(target);if(!to)break;
    if(act==="rpe"){target.value=arg;target.dispatchEvent(new w.Event("input"))}
    else if(act==="swap"){await sl(240);if(ring)ring.remove();await softSwap(w,target)}
