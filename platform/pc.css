@@ -288,3 +288,69 @@ html body .pre i{width:170px!important}
 html.pcbig body #main section.ch>.ch-in{zoom:var(--pcz,1)}
 html.pcbig body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=problem]>.ch-in.prob{height:calc((100vh - 65px) / var(--pcz))!important;--ph:min(500px,calc((100vh - 65px) / var(--pcz) - 130px))!important}
 }
+/* laptop-only changes: pages 3 to 5 (logging, coach, ask the Ghoul) */
+@media screen and (min-width:900px){
+/* coach: the same card that lifts over the "machine busy" page lifts over the logging page, with that page's
+   face; the phone is as big as the middle phone of that page; no scroll bar inside the photo */
+html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=coach]{position:relative;z-index:1;margin-top:-36px!important;background:transparent!important;overflow:hidden;padding-top:46px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=coach]::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:0;background:linear-gradient(to left,rgba(13,10,10,1) 0,rgba(13,10,10,.92) 18%,rgba(13,10,10,.55) 36%,rgba(13,10,10,0) 62%),linear-gradient(180deg,rgba(64,20,25,1) 0%,rgba(64,20,25,0) 45%),radial-gradient(70% 85% at 30% 58%,#431519 0%,#1c0e0f 45%,#0f0d0d 75%),#0f0d0d;}
+html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=coach] .ch-sh{display:none!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=coach] .ch-bg.side{overflow:hidden!important;scrollbar-width:none}
+html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=coach] .ch-bg.side img{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 55%,#000 88%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 14%,#000 88%,transparent 100%)!important;mask-image:linear-gradient(to right,transparent 0,#000 55%,#000 88%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 14%,#000 88%,transparent 100%)!important;-webkit-mask-composite:source-in!important;mask-composite:intersect!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=coach] .c4-ph .iph{height:519px!important}
+/* the logging page is the card: its bottom corners are rounded too and it sits over the coach page */
+html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=problem]{z-index:4!important;margin-bottom:-36px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=problem]::before{border-radius:36px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(255,255,255,.12)!important}
+/* coach: snap so the logging card's rounded bottom sits just under the header and the coach page fills the rest */
+html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=coach]{scroll-margin-top:-55px!important}
+/* coach: photo reaches the top edge, phone centred in the visible height */
+html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=coach] .ch-bg.side img{position:absolute!important;left:0!important;right:70px!important;top:-40px!important;width:calc(100% - 70px)!important;height:calc(100% - 40px)!important;max-height:none!important;margin:0!important;object-fit:cover!important;object-position:100% 100%!important;transform-origin:50% 100%;animation:coachzoom 1.8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes coachzoom{from{scale:1.12;opacity:.2}to{scale:1;opacity:1}}
+html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=coach] .c4-ph{margin-top:-44px!important}
+/* coach: bigger "watch the walkthrough" tag, a little lower */
+html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=coach] .tr4-hint b{scale:1.4;transform-origin:50% 0;translate:0 22px}
+/* coach: the photo melts into near-black (like the ask-the-Ghoul page), not into red */
+html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=coach] .ch-bg.side::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(to right,rgba(13,10,10,0) 0,rgba(13,10,10,.7) 18%,rgba(13,10,10,.32) 36%,rgba(13,10,10,0) 58%)}
+
+html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=coach] .ch-bg.side{background:linear-gradient(to right,transparent 0,#0d0a0a 25%)!important}
+/* one type system for every section's hook: eyebrow, 42px headline, grey line under it, 10px apart (the coach page is the reference) */
+html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=three] .oh2>.p3k{margin-bottom:-4px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=three] .oh2.oh2>p.lead4.lead4.lead4{margin-top:-4px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=problem] h2.big4{margin-top:-18px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=problem] .ch-in p.lead4.lead4.lead4.m{margin-top:-12px!important;color:rgba(255,255,255,.7)!important;line-height:1.75!important}
+/* coach: the words and the three cards sit a little higher */
+html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=coach] .c4-t{translate:0 -40px}
+/* ask the Ghoul: words where the logging page has them, the question box under them, the phone on the left
+   with the chat beside it and a beam from the Ghoul orb to the chat (drawn by audiences.js) */
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul]{position:relative!important;height:calc(100vh - 65px)!important;min-height:0!important;display:block!important;overflow:hidden!important;scroll-margin-top:-19px!important;background:linear-gradient(180deg,#3b1317 0%,#2a1114 16%,#1f1517 38%,#1a1717 60%,#191717 100%)!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul] .amb u{opacity:.35!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul] .ch-in{position:static!important;max-width:none!important;width:auto!important;padding:0!important;margin:0!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul] .gq{position:absolute!important;right:128px!important;top:90px!important;width:520px!important;max-width:none!important;margin:0!important;display:grid!important;grid-template-columns:1fr!important;grid-template-areas:"eb" "h" "p" "g" "t"!important;row-gap:0!important;direction:rtl;text-align:right!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul] .gq>*{margin:0!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul] .gq-eb{grid-area:eb;font-size:13.5px!important;font-weight:600!important;line-height:24.3px!important;height:24px!important;margin-bottom:10px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul] .oh2-h{grid-area:h;font-size:42px!important;font-weight:100!important;line-height:54.6px!important;margin-bottom:10px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul] .oh2-h em{font-weight:700!important;font-style:normal!important;color:#dc2f36!important;display:block!important;font-size:42px!important;line-height:54.6px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul] .gq-i{grid-area:p;font-size:17px!important;font-weight:400!important;line-height:29.75px!important;color:rgba(255,255,255,.7)!important;margin-bottom:28px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul] .gq .gh-stage{position:absolute!important;left:-758px!important;top:-59px!important;width:260px!important;height:580px!important;padding:0!important;transform:none!important;display:block!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul] .gq .gh-ph .iph{height:580px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul] .gq .gh-zm{transform:none!important;scale:1!important;left:0!important;top:0!important;translate:330px 63px!important;z-index:6!important;box-shadow:0 20px 50px rgba(0,0,0,.6),-14px 0 40px -18px rgba(229,56,59,.55)!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul] .gh-beam{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;z-index:5;pointer-events:none;mix-blend-mode:screen}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul] .gh-beam .cone{animation:ghflick 2.6s ease-in-out infinite}
+@keyframes ghflick{0%,100%{opacity:.85}40%{opacity:1}55%{opacity:.7}70%{opacity:.95}}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul] .gq-g,html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul] .gq-t{grid-area:auto;background:none!important;border:0!important;padding:0!important;box-shadow:none!important;border-radius:0!important;width:auto!important;min-width:0!important;height:auto!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul] .gq-g{grid-area:g!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul] .gq-t{grid-area:t!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul] .gq-g button,html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul] .gq-t button{all:unset!important;box-sizing:border-box!important;cursor:pointer!important;font-family:inherit!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;color:#ddd!important;font-size:15px!important;font-weight:600!important;transition:background .2s,border-color .2s,color .2s,box-shadow .2s!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul] .gq-t button[hidden]{display:none!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul] .gq-t::before{display:block!important;color:#8d8686!important;font-size:13px!important;font-weight:500!important;margin:0 0 10px!important;flex-basis:100%!important;grid-column:1/-1!important;text-align:right!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul] .gq-g{display:flex!important;gap:4px!important;padding:5px!important;background:#141111!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:16px!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.5)!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul] .gq-g button{flex:1!important;height:46px!important;font-size:15.5px!important;font-weight:700!important;color:#a59e9e!important;border-radius:12px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul] .gq-g button:hover{color:#fff!important;background:rgba(255,255,255,.05)!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul] .gq-g button[aria-selected=true]{color:#fff!important;background:linear-gradient(180deg,#ec4346,#b9161d)!important;box-shadow:0 8px 22px -8px rgba(229,56,59,.85),inset 0 1px 0 rgba(255,255,255,.25)!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul] .gq-t{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important;margin-top:20px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul] .gq-t::before{margin-bottom:0!important;font-size:13.5px!important;color:#9a9393!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul] .gq-t button{height:68px!important;justify-content:center!important;text-align:center!important;padding:0 16px!important;border-radius:18px!important;font-size:16px!important;color:#ece8e8!important;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02))!important;border:1px solid rgba(255,255,255,.11)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)!important;position:relative!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul] .gq-t button::before,html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul] .gq-t button::after{content:none!important;display:none!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul] .gq-t button:hover{border-color:rgba(229,56,59,.55)!important;translate:0 -2px}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul] .gq-t button[aria-pressed=true]{border-color:#e5383b!important;color:#fff!important;background:linear-gradient(135deg,rgba(229,56,59,.2),rgba(229,56,59,.05))!important;box-shadow:0 0 0 3px rgba(229,56,59,.13),0 16px 34px -16px rgba(229,56,59,.8)!important}
+}
