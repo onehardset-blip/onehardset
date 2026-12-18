@@ -457,4 +457,12 @@ html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=plan]>.ch-in{max-width:no
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=plan]>.ch-in>div{width:1280px!important}
 /* the program page lifts over the tracking page as a card with rounded top corners and a thin light edge */
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=plan]{position:relative!important;z-index:5!important;margin-top:-36px!important;border-radius:36px 36px 0 0!important;background:#1c1a1a!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 -18px 34px -16px rgba(0,0,0,.7)!important}
+/* the tracking page is 36px taller, so the program card's rounded top lies under it and never covers its content */
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=measure]{height:calc(100vh - 65px + 36px)!important}
+/* Ask-the-Ghoul: the phone's red glow is softer and fades out above the page edge, so no line shows where the next page starts */
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul] .gq .gh-ph .iph{box-shadow:0 0 0 2px #4a4543,0 0 0 4px #181616,0 26px 60px -30px rgba(220,47,54,.42)!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul]::after{height:70px!important;z-index:2!important;background:linear-gradient(to bottom,rgba(25,23,23,0),#191717 90%)!important}
+/* tracking page: its glows fade out at the bottom too, so the program card's corners sit on plain grey */
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=measure] .amb{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 160px,#000 calc(100% - 200px),transparent 100%)!important;mask-image:linear-gradient(to bottom,transparent 0,#000 160px,#000 calc(100% - 200px),transparent 100%)!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=measure]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:140px;background:linear-gradient(to bottom,rgba(25,23,23,0),#191717 80%);pointer-events:none;z-index:0}
 }
