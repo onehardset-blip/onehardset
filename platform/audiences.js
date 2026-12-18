@@ -377,3 +377,21 @@ document.head.insertAdjacentHTML("beforeend","<style>html body .ch[data-k=three]
   else if((v.autoplay||v.dataset.auto)&&!v.paused)v.pause()}),{rootMargin:"300px 0px"});
  const scan=()=>document.querySelectorAll("video[autoplay],video[data-auto]").forEach(v=>{if(!seen.has(v)){seen.add(v);io.observe(v)}});
  scan();setInterval(scan,1200)})();
+
+/* PC only, "track everything" page: a grey line under the heading, and richer summaries in the open topic
+   (weight: week average and change; water: the glass in its own box plus a colour key; food: a bar per macro;
+   InBody and cardio: the Ghoul's take), and the water and food week bars drawn as tall as the steps bars */
+(function(){if(!window.matchMedia||!matchMedia("(min-width:900px)").matches)return;
+ const ar=()=>document.documentElement.lang!=="en";
+ const lead=()=>{const pg=document.querySelector('section[data-k=measure] .pg');if(!pg||pg.querySelector('.ms-lead'))return;const h=pg.querySelector('h2');if(!h)return;const p=document.createElement('p');p.className='ms-lead';p.textContent=ar()?'سجّل وزنك وخطواتك وأكلك ومويتك والكارديو والـInBody من مكان واحد، وشوف تقدّمك أسبوع بأسبوع.':'Log your weight, steps, food, water, cardio and InBody in one place, and watch your progress week by week.';h.after(p)};
+ const rec=(t)=>{const r=document.createElement('div');r.className='rec';r.innerHTML='<i class="o"></i><div><b>'+(ar()?'رأي الغول':'Al-Ghoul says')+' <em>Plus</em></b><span>'+t+'</span></div>';return r};
+ const enhance=()=>{const vz=document.querySelector('section[data-k=measure] .pg>.stage .vz');if(!vz)return;
+  const w=vz.querySelector('.wt-h');if(w&&!w.querySelector('.wt-x')&&w.firstElementChild){const x=document.createElement('div');x.className='wt-x';x.innerHTML=ar()?'<span>متوسط هالأسبوع<b>78.3</b></span><span>من أول أسبوع<b class="dn">▼ 2.7</b></span>':'<span>This week\'s average<b>78.3</b></span><span>Since week 1<b class="dn">▼ 2.7</b></span>';w.firstElementChild.after(x)}
+  const b7=vz.querySelector('.b7.w7');if(b7&&!b7.dataset.u&&b7.offsetHeight){b7.dataset.u=1;const H=104,f=H/b7.offsetHeight;if(f>1.01){b7.style.height=H+'px';b7.querySelectorAll('.bc i').forEach(i=>{const h=parseFloat(i.style.getPropertyValue('--h'));if(h)i.style.setProperty('--h',(h*f)+'px')});b7.querySelectorAll('.gl7').forEach(g=>{const b=parseFloat(g.style.bottom);if(b)g.style.bottom=(b*f)+'px'})}}
+  if(vz.querySelector('.ib2')&&!vz.querySelector('.rec'))vz.appendChild(rec(ar()?'عضلك زاد 0.8 كجم ودهونك نزلت 1.5% من أول قياس. كمّل على نفس البروتين، وقِس مرة ثانية بعد شهر.':'Muscle up 0.8 kg and fat down 1.5% since your first scan. Keep the same protein and scan again in a month.'));
+  if(vz.querySelector('.chx')&&!vz.querySelector('.rec'))vz.appendChild(rec(ar()?'باقي لك جلسة وحدة هالأسبوع. خلّها فئة 2 خفيفة 30 دقيقة عشان تريّح من جري اليوم.':'One session left this week. Make it an easy zone 2, 30 minutes, to recover from today\'s run.'));
+  const cp=vz.querySelector('.wtr>.cup');if(cp){const bx=document.createElement('div');bx.className='cupbox';cp.before(bx);bx.appendChild(cp)}
+  const t=vz.querySelector('.wtr .wti');if(t&&!t.querySelector('.lgd')){const l=document.createElement('small');l.className='lgd';l.innerHTML='<u style="background:#e5484d"></u>'+(ar()?'أقل من 1.6 L':'Under 1.6 L')+' <u style="background:#ffb454"></u>1.6 L+ <u style="background:#58d68d"></u>3.2 L';t.appendChild(l)}
+  vz.querySelectorAll('.mr li').forEach(li=>{if(li.querySelector('.pb'))return;const b=li.querySelector('b'),i=li.querySelector('i'),m=b&&(b.textContent||'').match(/(\d+)\s*\/\s*(\d+)/);if(!m||!i)return;const p=document.createElement('em');p.className='pb';p.innerHTML='<s style="width:'+Math.round(m[1]/m[2]*100)+'%;background:'+i.style.background+'"></s>';li.appendChild(p)})};
+ const start=()=>{const st=document.querySelector('section[data-k=measure] .pg>.stage');if(!st){setTimeout(start,800);return}lead();enhance();new MutationObserver(enhance).observe(st,{childList:true,subtree:true})};
+ if(document.readyState==="complete")start();else addEventListener("load",start)})();
