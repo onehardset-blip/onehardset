@@ -515,4 +515,7 @@ html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=measure] .pg>.stage .v
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=measure] .pg>.stage .vz:has(>.ib2)>.ibrow>span.dn b{font-size:22px!important;font-weight:700!important;color:#58d68d!important}
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=measure] .pg>.stage .vz:has(>.ib2)>.ibrow>.wt-b{width:auto!important;height:auto!important;margin:0!important;align-self:stretch!important;display:flex!important;align-items:center!important;justify-content:center!important;border-radius:14px!important;font-size:16px!important;padding:0 26px!important;grid-column:auto!important;grid-row:auto!important}
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=measure] .pg>.stage .vz:has(>.ib2)>.ib2{grid-row:2!important}html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=measure] .pg>.stage .vz:has(>.ib2)>.rec{grid-row:3!important}
+
+/* recipes page: words and featured recipe on the right, four books on the left, recipe strip along the bottom */
+@media screen{html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=recipes]{height:calc(100vh - 65px)!important;min-height:0!important;overflow:hidden!important;scroll-margin-top:-19px!important;padding:0!important}html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=recipes]>.ch-in{max-width:none!important;width:100%!important;height:100%!important;padding:0!important;margin:0!important}}
 }
