@@ -326,6 +326,8 @@ html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=coach] .c4-t{translate:0 -40
 html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=hook] .ohr .hk-s>.hk-i.cur{border:1px solid rgba(255,255,255,.14)!important;box-shadow:inset -3px 0 0 #dc2f36!important}
 /* "machine busy" page: the ball that sat on the headline floats in the empty space above-left of it */
 html body #main section.ch.ch.ch.ch.ch.ch.ch[data-k=three]>.p3bl s:nth-child(19){left:51%!important;top:10.9%!important}
+/* laptop: the walkthrough hand is smaller */
+html body .ch .iph .tr4-hint.tr4-hint>i{width:36px!important;height:36px!important}html body .ch .iph .tr4-hint.tr4-hint>i svg{width:100%!important;height:100%!important}
 /* ask the Ghoul: words where the logging page has them, the question box under them, the phone on the left
    with the chat beside it and a beam from the Ghoul orb to the chat (drawn by audiences.js) */
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch[data-k=ghoul]{position:relative!important;height:calc(100vh - 65px)!important;min-height:0!important;display:block!important;overflow:hidden!important;scroll-margin-top:-19px!important;background:linear-gradient(180deg,#140d0e 0%,#2a1114 20%,#22171a 42%,#1a1717 64%,#191717 100%)!important}
