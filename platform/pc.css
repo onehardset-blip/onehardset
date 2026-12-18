@@ -518,4 +518,7 @@ html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=measure] .pg>.stage .v
 
 /* recipes page: words and featured recipe on the right, four books on the left, recipe strip along the bottom */
 @media screen{html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=recipes]{height:calc(100vh - 65px)!important;min-height:0!important;overflow:hidden!important;scroll-margin-top:-19px!important;padding:0!important}html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=recipes]>.ch-in{max-width:none!important;width:100%!important;height:100%!important;padding:0!important;margin:0!important}}
+
+/* meal planner page: words and questions on the right, totals and the day's meals on the left */
+@media screen{html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=recipes2]{height:calc(100vh - 65px)!important;min-height:0!important;overflow:hidden!important;scroll-margin-top:-19px!important;padding:0!important}html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=recipes2]>.ch-in{max-width:none!important;width:100%!important;height:100%!important;padding:0!important;margin:0!important}}
 }
