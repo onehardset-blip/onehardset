@@ -417,3 +417,19 @@ new IntersectionObserver(function(es){es.forEach(function(e){bg.forEach(function
 const fix=()=>{const pr=document.querySelector('section[data-k=pricing] .sb-pane.on>.ch-in.pz');if(!pr)return;const og=pr.querySelector('.ohg'),tl=pr.querySelector('.pz-h>.pz-s');if(og&&tl&&og.previousElementSibling!==tl)tl.after(og)};
 const go=()=>{const sec=document.querySelector('section[data-k=pricing]');if(!sec){setTimeout(go,800);return}fix();new MutationObserver(fix).observe(sec,{childList:true,subtree:true})};
 if(document.readyState==="complete")go();else addEventListener("load",go)})();
+/* laptop story page: redraw the club ribbon for a wide screen so its words are not stretched */
+(function(){if(!matchMedia('(min-width:900px)').matches)return;
+const fix=()=>{const svg=document.querySelector('section[data-k=why] .wyr svg');if(!svg||svg.dataset.wide)return;svg.dataset.wide='1';
+ svg.setAttribute('viewBox','0 0 1400 140');svg.setAttribute('preserveAspectRatio','xMidYMid slice');
+ const p1=svg.querySelector('#wyw1'),p2=svg.querySelector('#wyw2');
+ if(p1)p1.setAttribute('d','M-40 60 C180 140 360 10 620 70 S1000 130 1180 50 S1360 20 1440 70');
+ if(p2)p2.setAttribute('d','M-40 110 C200 30 420 140 660 80 S1060 10 1240 100 S1380 120 1440 90');
+ svg.querySelectorAll('use').forEach(u=>{const w=+u.getAttribute('stroke-width');if(w)u.setAttribute('stroke-width',String(Math.round(w*1.15)))});
+ svg.querySelectorAll('text').forEach(t=>{const f=+t.getAttribute('font-size');if(f)t.setAttribute('font-size',String(+(f*1.15).toFixed(1)));const dy=+t.getAttribute('dy');if(dy)t.setAttribute('dy',String(+(dy*1.15).toFixed(1)))});
+ /* seamless loop: the words move exactly one phrase per cycle, so the restart is invisible */
+ svg.querySelectorAll('textPath').forEach(tp=>{const an=tp.querySelector('animate'),txt=[...tp.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(''),i=txt.indexOf('✦');if(i<0||!an)return;const unit=txt.slice(0,i+2);const path=svg.querySelector(tp.getAttribute('href'));const L=path?path.getTotalLength():1500;
+  tp.childNodes.forEach(n=>{if(n.nodeType===3)n.remove()});tp.insertBefore(document.createTextNode(unit),an);const u=tp.parentNode.getComputedTextLength()||200;
+  tp.childNodes.forEach(n=>{if(n.nodeType===3)n.remove()});tp.insertBefore(document.createTextNode(unit.repeat(Math.ceil(L/u)+2)),an);
+  const sec=parseFloat(an.getAttribute('dur'))||10;an.setAttribute('from',String(-u));an.setAttribute('to','0');an.setAttribute('dur',(sec*u/ (0.45*L)).toFixed(2)+'s')})};
+const go=()=>{fix();const sec=document.querySelector('section[data-k=why]');if(!sec){setTimeout(go,800);return}new MutationObserver(fix).observe(sec,{childList:true,subtree:true})};
+if(document.readyState==="complete")go();else addEventListener("load",go)})();
