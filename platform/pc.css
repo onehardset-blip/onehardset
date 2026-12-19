@@ -524,4 +524,6 @@ html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=measure] .pg>.stage .v
 /* water: the number box is as tall as the glass box */
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=measure] .pg>.stage .vz>.wtr{align-items:stretch!important}
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=measure] .pg>.stage .vz>.wtr>.wti.wti{align-self:stretch!important;height:auto!important;margin:0!important;align-content:center!important}
+/* recipe phone stays inside the recipes page instead of following the scroll */
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=recipes]>.ch-in>div{position:relative!important}
 }
