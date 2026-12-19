@@ -613,4 +613,50 @@ html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=why]>.ch-in.w
 /* ribbon lifted off the bottom edge of the story page */
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=why]>.ch-in.wy>.oh2>.wyr.wyr{bottom:30px!important}
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=why]>.ch-in.wy>.oh2.oh2{height:calc(100% - 180px)!important}
+/* store quantity offer: the summary fits its box, no inner scrolling */
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .bd>.bd-s{overflow:visible!important;padding:22px 26px!important;gap:9px!important;height:auto!important;max-height:none!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .bd{grid-template-columns:minmax(0,1fr) 500px!important;height:auto!important;max-height:none!important;min-height:0!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .bd>.bd-s>.bd-lad{gap:8px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .bd>.bd-s .bd-lr{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px!important;padding:10px 12px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .bd>.bd-s .bd-lr>b{flex:1 0 100%!important;margin:0 0 2px!important;font-size:13px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .bd>.bd-s .bd-lr>span{padding:4px 9px!important;font-size:11.5px!important;margin:0!important;flex:0 1 auto!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .bd>.bd-s .bd-tot{padding:4px 0!important;margin:0!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .bd>.bd-s .bd-tot b.num{font-size:44px!important;line-height:1!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .bd>.bd-s .bd-ln{margin:0!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .bd>.bd-s .bd-nx{margin:0!important}
+/* store quantity offer: products as two tall cards, roomier total in the summary, less empty space on top */
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store]{padding-top:0!important;padding-bottom:0!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store]>.ch-in{padding-top:36px!important;padding-bottom:28px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .bd-rows{display:grid!important;grid-template-columns:1fr 1fr!important;gap:14px!important;align-content:start!important;height:auto!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .bd-rows>.bd-r{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;padding:12px!important;height:auto!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .bd-rows>.bd-r>img{width:100%!important;height:auto!important;aspect-ratio:6/5!important;object-fit:cover!important;border-radius:12px!important;margin:0!important;max-width:none!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .bd-rows>.bd-r>.bd-n{text-align:right!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .bd-rows>.bd-r>.bd-n b{font-size:15px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .bd-rows>.bd-r>.bd-q{align-self:stretch!important;justify-content:space-between!important;margin:0!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .bd>.bd-s .bd-tot{padding:10px 0 14px!important;margin-bottom:6px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .bd>.bd-s a.pill{min-height:46px!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:15px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .bd>.bd-s .bd-note{margin-top:4px!important}
+/* store page fits one laptop screen in both tabs */
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store]{height:calc(100vh - 65px)!important;min-height:0!important;overflow:hidden!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store]>.ch-in{padding-top:14px!important;padding-bottom:0!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .st4-h{margin-bottom:16px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .sl{height:540px!important;min-height:0!important}
+/* store: tighter top so both tabs fit; product cards fill the height and show the whole photo */
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store]>.ch-in{padding-top:6px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .st4-h{margin-bottom:10px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .sl,html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .bd{margin-top:0!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .sl{height:470px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .bd-l{display:flex!important;flex-direction:column!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .bd-rows{flex:1 1 auto!important;align-content:stretch!important;grid-auto-rows:1fr!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .bd-rows>.bd-r{justify-content:space-between!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .bd-rows>.bd-r>img{aspect-ratio:auto!important;height:auto!important;flex:1 1 0!important;min-height:0!important;object-fit:contain!important;background:#a39b94!important}
+/* store: photos fill their box (no grey bands); products tab fits with thumbnails and arrows on screen */
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .bd-rows>.bd-r>img{object-fit:cover!important;object-position:50% 20%!important;background:none!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store]>.ch-in{row-gap:12px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .st4-h{margin-bottom:0!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .sl{height:548px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .sl-im{display:flex!important;flex-direction:column!important;justify-content:center!important;gap:10px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .sl-stage{height:auto!important;flex:1 1 0!important;min-height:0!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .sl-th{flex:none!important;margin:0 auto 14px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .sl-info{padding-top:30px!important;padding-bottom:30px!important;justify-content:space-between!important}
 }
