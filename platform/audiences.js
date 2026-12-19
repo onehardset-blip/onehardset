@@ -455,3 +455,15 @@ const go=()=>{const sec=document.querySelector('section[data-k=faq]');if(!sec){s
  sec.addEventListener('mouseout',e=>{const c=e.target.closest('.fq-l>details');if(!c||c.contains(e.relatedTarget))return;if(hold!=null){i=hold;hold=null}});
   setInterval(()=>{const r=sec.getBoundingClientRect();seen=r.top<innerHeight*.7&&r.bottom>innerHeight*.3;if(!seen||hold!=null||document.hidden)return;const n=cards().length;if(!n)return;i=(i+1)%n;set(i)},1800)};
 if(document.readyState==="complete")go();else addEventListener("load",go)})();
+/* laptop pages were designed for a 665px-tall content area (a 730px window). On shorter laptop windows
+   (Windows scaling 125%/150%) each page's content is scaled down as one piece so nothing gets cut */
+(function(){if(!matchMedia('(min-width:900px)').matches)return;
+const KS=['problem','ghoul','measure','plan','library','recipes','recipes2','why','faq','store','start','pricing'];
+const fit=()=>{const s=Math.min(1,(innerHeight-65)/665);document.documentElement.style.setProperty('--fit',s);
+ KS.forEach(k=>{const sec=document.querySelector('section[data-k='+k+']');if(!sec)return;const inn=k==='pricing'?sec.querySelector('.sb-pane.on>.ch-in'):sec.querySelector(':scope>.ch-in');if(!inn)return;
+  if(s>=.999){if(inn.dataset.fz){inn.style.removeProperty('zoom');inn.style.removeProperty('height');inn.style.removeProperty('grid-template-rows');delete inn.dataset.fz}return}
+  inn.dataset.fz=1;inn.style.setProperty('zoom',s,'important');
+  if(k==='pricing'){const a=(innerHeight-101)/s,b=(innerHeight-65)/s;inn.style.setProperty('height',(a+b)+'px','important');inn.style.setProperty('grid-template-rows',a+'px '+b+'px','important')}
+  else{const pad=parseFloat(getComputedStyle(sec).paddingTop)+parseFloat(getComputedStyle(sec).paddingBottom);inn.style.setProperty('height',((sec.getBoundingClientRect().height-pad)/s)+'px','important')}})};
+let t;const go=()=>{fit();addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fit,150)});setTimeout(fit,1500);setTimeout(fit,4000)};
+if(document.readyState==="complete")go();else addEventListener("load",go)})();

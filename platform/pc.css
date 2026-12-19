@@ -713,4 +713,8 @@ html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=faq]>.ch-in.f
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=faq]>.ch-in.fq>.fq-l>details.fq-on{transform:translateY(-4px)!important;border-color:#dc2f36!important;background:rgba(220,47,54,.08)!important;box-shadow:0 0 0 1px #dc2f36,0 18px 40px -22px rgba(220,47,54,.7)!important}
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=faq]>.ch-in.fq>.fq-l>details.fq-on>summary::before{color:#ff4d55!important}
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=faq]>.ch-in.fq>.fq-l>details:not(.fq-on)>summary::before{opacity:.75}
+/* tall screens: the old floating recipe photos stay hidden behind the new laptop layouts */
+html body #main section.ch[data-k^=recipes]>.rc-x{display:none!important}
+/* tall screens: the plans screen sits in the middle instead of leaving a big gap on top */
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pz-h,html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.plans4{margin-bottom:max(4px,calc((100vh - 101px - 615px) / 2))!important}
 }
