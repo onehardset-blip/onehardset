@@ -521,4 +521,7 @@ html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=measure] .pg>.stage .v
 
 /* meal planner page: words and questions on the right, totals and the day's meals on the left */
 @media screen{html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=recipes2]{height:calc(100vh - 65px)!important;min-height:0!important;overflow:hidden!important;scroll-margin-top:-19px!important;padding:0!important}html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=recipes2]>.ch-in{max-width:none!important;width:100%!important;height:100%!important;padding:0!important;margin:0!important}}
+/* water: the number box is as tall as the glass box */
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=measure] .pg>.stage .vz>.wtr{align-items:stretch!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=measure] .pg>.stage .vz>.wtr>.wti.wti{align-self:stretch!important;height:auto!important;margin:0!important;align-content:center!important}
 }
