@@ -666,4 +666,6 @@ html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=s
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .bd>.bd-s{background-image:radial-gradient(100% 70% at 0% 0%,#3a1214,#191717 62%)!important}
 /* product cards in the same grey as the summary boxes */
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .bd-rows>.bd-r,html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .bd-rows>.bd-r.has{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.06)!important}
+/* clear button white so it stands out */
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .bd-pre>button.ghost{background:#fff!important;color:#0b0a0a!important;border-color:#fff!important;font-weight:700!important;padding:0 16px!important;border-radius:99px!important}
 }
