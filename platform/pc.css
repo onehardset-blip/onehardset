@@ -699,4 +699,18 @@ html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=s
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=start]>.ch-in.end4>.end-hero{flex:1 1 auto!important;justify-content:center!important}
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=start]>.ch-in.end4>.end-foot>.lg-bar{padding-top:14px!important;row-gap:10px!important}
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=start] .end-hero .ce-giant span{font-size:86px!important}
+/* story cards react to the mouse: lift, red edge and glow, tag fills red */
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=why]>.ch-in.wy>.oh2 .wys{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,background .35s,box-shadow .35s!important;cursor:default}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=why]>.ch-in.wy>.oh2 .wys small{transition:background .3s,color .3s,border-color .3s!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=why]>.ch-in.wy>.oh2 .wys p strong{transition:color .3s!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=why]>.ch-in.wy>.oh2 .wyb>.wys:hover{transform:translateY(-4px)!important;border-color:rgba(220,47,54,.55)!important;background:rgba(220,47,54,.07)!important;box-shadow:0 18px 40px -22px rgba(220,47,54,.6)!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=why]>.ch-in.wy>.oh2 .wyb>.wys:hover small{background:#dc2f36!important;color:#fff!important;border-color:#dc2f36!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=why]>.ch-in.wy>.oh2 .wyb>.wys:hover p strong{color:#ff5a60!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=why]>.ch-in.wy>.oh2>.wys.wym:hover{transform:translateY(-4px) scale(1.015)!important;box-shadow:0 26px 54px -20px rgba(220,47,54,.75)!important}
+/* FAQ: a red frame walks from card to card (01, 02, 03...), and the card under the mouse takes it */
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=faq]>.ch-in.fq>.fq-l>details{transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .4s,background .4s,box-shadow .4s!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=faq]>.ch-in.fq>.fq-l>details>summary::before{transition:color .4s,opacity .4s}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=faq]>.ch-in.fq>.fq-l>details.fq-on{transform:translateY(-4px)!important;border-color:#dc2f36!important;background:rgba(220,47,54,.08)!important;box-shadow:0 0 0 1px #dc2f36,0 18px 40px -22px rgba(220,47,54,.7)!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=faq]>.ch-in.fq>.fq-l>details.fq-on>summary::before{color:#ff4d55!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=faq]>.ch-in.fq>.fq-l>details:not(.fq-on)>summary::before{opacity:.75}
 }

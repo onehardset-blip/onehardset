@@ -445,3 +445,13 @@ if(document.readyState==="complete")go();else addEventListener("load",go)})();
 const fix=()=>{const sec=document.querySelector('section[data-k=faq]');if(!sec)return;const amb=document.querySelector('section[data-k=why] .amb');if(amb&&!sec.querySelector(':scope>.amb'))sec.prepend(amb.cloneNode(true));sec.querySelectorAll('.fq-l>details').forEach(x=>{if(!x.open)x.open=true})};
 const go=()=>{const sec=document.querySelector('section[data-k=faq]');if(!sec){setTimeout(go,800);return}fix();new MutationObserver(fix).observe(sec,{childList:true,subtree:true})};
 if(document.readyState==="complete")go();else addEventListener("load",go)})();
+
+/* laptop FAQ: the red frame moves through the questions in order; hovering a card holds it there */
+(function(){if(!matchMedia('(min-width:900px)').matches)return;
+const go=()=>{const sec=document.querySelector('section[data-k=faq]');if(!sec){setTimeout(go,800);return}
+ let i=-1,hold=null,seen=false;const cards=()=>[...sec.querySelectorAll('.fq-l>details')];
+ const set=k=>cards().forEach((c,j)=>c.classList.toggle('fq-on',j===k));
+ sec.addEventListener('mouseover',e=>{const c=e.target.closest('.fq-l>details');if(!c)return;hold=cards().indexOf(c);set(hold)});
+ sec.addEventListener('mouseout',e=>{const c=e.target.closest('.fq-l>details');if(!c||c.contains(e.relatedTarget))return;if(hold!=null){i=hold;hold=null}});
+  setInterval(()=>{const r=sec.getBoundingClientRect();seen=r.top<innerHeight*.7&&r.bottom>innerHeight*.3;if(!seen||hold!=null||document.hidden)return;const n=cards().length;if(!n)return;i=(i+1)%n;set(i)},1800)};
+if(document.readyState==="complete")go();else addEventListener("load",go)})();
