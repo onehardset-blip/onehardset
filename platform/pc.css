@@ -685,4 +685,6 @@ html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=start]>
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=start]>.ch-in.end4>.end-foot>.lg-bar .lg-tr.lg-tr,html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=start]>.ch-in.end4>.end-foot>.lg-bar .lg-pay.lg-pay,html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=start]>.ch-in.end4>.end-foot>.lg-bar .lg-app.lg-app{width:auto!important;max-width:none!important;flex-basis:auto!important}
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=start]>.ch-in.end4>.end-foot>.lg-bar .lg-tr.lg-tr{display:flex!important;flex-wrap:nowrap!important;gap:8px!important}
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=start]>.ch-in.end4>.end-foot>.lg-bar .lg-tr.lg-tr>*{flex:0 0 auto!important;width:auto!important}
+/* last page photo: show the top of the photo so the head is not cut */
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=start] .end-img img{object-position:50% 0%!important}
 }
