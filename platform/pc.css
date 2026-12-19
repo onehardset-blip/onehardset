@@ -687,4 +687,11 @@ html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=start]>
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=start]>.ch-in.end4>.end-foot>.lg-bar .lg-tr.lg-tr>*{flex:0 0 auto!important;width:auto!important}
 /* last page photo: show the top of the photo so the head is not cut */
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=start] .end-img img{object-position:50% 0%!important}
+/* smooth shade between the story page and the FAQ */
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=why]::after{content:""!important;position:absolute!important;left:0;right:0;bottom:0;height:90px;background:linear-gradient(to top,#0b0a0a 0%,rgba(11,10,10,0) 100%)!important;z-index:1!important;pointer-events:none}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=why] .oh2>.wyr{z-index:2!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=faq]::before{content:""!important;position:absolute!important;left:0;right:0;top:0;height:110px;background:linear-gradient(to bottom,#0b0a0a 0%,rgba(11,10,10,0) 100%)!important;z-index:0!important;pointer-events:none}
+/* rounded bottom corners on the store page, sitting over the last page */
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store]{height:calc(100vh - 65px + 36px)!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store]{position:relative!important;z-index:6!important;margin-bottom:-36px!important;border-radius:0 0 36px 36px!important;overflow:hidden!important;box-shadow:inset 0 -1px 0 rgba(255,255,255,.13),0 18px 34px -16px rgba(0,0,0,.75)!important}
 }
