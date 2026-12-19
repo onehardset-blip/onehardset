@@ -90,7 +90,7 @@ async function price(db: ReturnType<typeof admin>, uid: string, b: any) {
 }
 
 // Discount codes (promo_codes). scope: all = books and plan, plan = plan only, books = books only.
-// kind: pct / fixed (amount off) / price (final books price, books only).
+// kind: pct / fixed (amount off) / price (final price for whatever the scope covers).
 async function codeRow(db: ReturnType<typeof admin>, raw: unknown, spent = false) {
   const code = String(raw ?? "").trim().toUpperCase();
   if (!code) return null;
@@ -106,7 +106,7 @@ const cut = (c: any, base: number) => {
   return Math.max(1, Math.min(base, Math.round(a)));
 };
 const forBooks = (c: any) => c.scope !== "plan";
-const forPlan = (c: any) => c.scope !== "books" && c.kind !== "price";
+const forPlan = (c: any) => c.scope !== "books";
 
 // Books price after a code. Returns p unchanged when there's no code or it doesn't cover books, null when the code is invalid.
 async function withCode(db: ReturnType<typeof admin>, p: any, raw: unknown, spent = false) {
