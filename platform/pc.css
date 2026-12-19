@@ -583,4 +583,8 @@ html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pan
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pw-bk .pw-upg.pw-upg,html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pw-bk .pw-upg>.uc{height:56px!important}
 /* books screen lines up with the plans screen: summary as wide as the guarantee, books as wide as the two plans */
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pw-bk{grid-template-columns:420px 1fr!important;column-gap:44px!important}
+/* story page fits one screen, so the ribbon ends inside it instead of running into the next page */
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=why]{height:calc(100vh - 65px)!important;min-height:0!important;overflow:hidden!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=why]>.ch-in.wy{padding-top:44px!important;padding-bottom:0!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=why] .oh2>.wyr{margin-top:0!important}
 }
