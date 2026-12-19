@@ -554,4 +554,7 @@ html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pan
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pw-bk .pw-upg.pw-upg{max-height:none!important;overflow:visible!important;grid-template-columns:repeat(6,1fr)!important;gap:8px!important;height:62px!important}
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pw-bk .pw-upg>.uc{height:62px!important;min-height:0!important;aspect-ratio:auto!important;overflow:hidden!important;border-radius:10px!important;position:relative!important;opacity:1!important}
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pw-bk .pw-upg>.uc>img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important}
+/* a bit bigger: the all-four price and the updates price */
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pw-bk .pw-all .pw-allp{zoom:1.2}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pw-bk .pw-upd .pw-uh>em.num{font-size:15px!important;font-weight:700!important}
 }
