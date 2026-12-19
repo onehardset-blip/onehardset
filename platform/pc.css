@@ -610,4 +610,7 @@ html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=why]>.ch-in.w
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=why]>.ch-in.wy>.oh2.oh2{grid-template-areas:"e w" "h w" "m w" ". w"!important;grid-template-rows:auto auto auto 1fr!important;align-content:stretch!important;padding-top:28px!important;box-sizing:border-box!important}
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=why]>.ch-in.wy>.oh2.oh2>.wyb{align-self:start!important}
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=why]>.ch-in.wy>.oh2.oh2>.eyebrow,html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=why]>.ch-in.wy>.oh2.oh2>h2,html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=why]>.ch-in.wy>.oh2.oh2>.wym{align-self:start!important}
+/* ribbon lifted off the bottom edge of the story page */
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=why]>.ch-in.wy>.oh2>.wyr.wyr{bottom:30px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=why]>.ch-in.wy>.oh2.oh2{height:calc(100% - 180px)!important}
 }
