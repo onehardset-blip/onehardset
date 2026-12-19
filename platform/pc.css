@@ -668,4 +668,9 @@ html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=s
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .bd-rows>.bd-r,html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .bd-rows>.bd-r.has{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.06)!important}
 /* clear button white so it stands out */
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=store] .bd-pre>button.ghost{background:#fff!important;color:#0b0a0a!important;border-color:#fff!important;font-weight:700!important;padding:0 16px!important;border-radius:99px!important}
+/* footer store buttons: same look as the ones on the first page */
+html body #main .lg-app .stores .store{height:48px!important;width:164px!important;padding:0!important;justify-content:center!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:9px!important;background:#000!important}
+html body #main .lg-app .stores .store svg{width:30px!important;height:30px!important}
+html body #main .lg-app .stores .store>span{font-size:7.5px!important}
+html body #main .lg-app .stores .store>span b{font-size:15px!important;font-weight:600!important}
 }
