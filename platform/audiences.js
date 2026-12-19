@@ -423,7 +423,7 @@ const fix=()=>{const svg=document.querySelector('section[data-k=why] .wyr svg');
  svg.setAttribute('viewBox','0 0 1400 140');svg.setAttribute('preserveAspectRatio','xMidYMid slice');
  const p1=svg.querySelector('#wyw1'),p2=svg.querySelector('#wyw2');
  if(p1)p1.setAttribute('d','M-40 60 C180 140 360 10 620 70 S1000 130 1180 50 S1360 20 1440 70');
- if(p2)p2.setAttribute('d','M-40 110 C200 30 420 140 660 80 S1060 10 1240 100 S1380 120 1440 90');
+ if(p2)p2.setAttribute('d','M-40 105 C200 30 420 125 660 80 S1060 20 1240 85 S1380 80 1440 70');
  svg.querySelectorAll('use').forEach(u=>{const w=+u.getAttribute('stroke-width');if(w)u.setAttribute('stroke-width',String(Math.round(w*1.15)))});
  svg.querySelectorAll('text').forEach(t=>{const f=+t.getAttribute('font-size');if(f)t.setAttribute('font-size',String(+(f*1.15).toFixed(1)));const dy=+t.getAttribute('dy');if(dy)t.setAttribute('dy',String(+(dy*1.15).toFixed(1)))});
  /* seamless loop: the words move exactly one phrase per cycle, so the restart is invisible */
