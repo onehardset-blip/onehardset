@@ -433,3 +433,9 @@ const fix=()=>{const svg=document.querySelector('section[data-k=why] .wyr svg');
   const sec=parseFloat(an.getAttribute('dur'))||10;an.setAttribute('from',String(-u));an.setAttribute('to','0');an.setAttribute('dur',(sec*u/ (0.45*L)).toFixed(2)+'s')})};
 const go=()=>{fix();const sec=document.querySelector('section[data-k=why]');if(!sec){setTimeout(go,800);return}new MutationObserver(fix).observe(sec,{childList:true,subtree:true})};
 if(document.readyState==="complete")go();else addEventListener("load",go)})();
+
+/* laptop story page: the mission card moves under the heading on the right */
+(function(){if(!matchMedia('(min-width:900px)').matches)return;
+const fix=()=>{const o=document.querySelector('section[data-k=why] .oh2');if(!o)return;const w=o.querySelector('.wyb');if(!w)return;const m=w.querySelector('.wys:nth-child(4)');if(m&&!m.classList.contains('wym')){m.classList.add('wym');w.after(m)}};
+const go=()=>{const sec=document.querySelector('section[data-k=why]');if(!sec){setTimeout(go,800);return}fix();new MutationObserver(fix).observe(sec,{childList:true,subtree:true})};
+if(document.readyState==="complete")go();else addEventListener("load",go)})();
