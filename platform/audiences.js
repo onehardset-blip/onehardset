@@ -439,3 +439,9 @@ if(document.readyState==="complete")go();else addEventListener("load",go)})();
 const fix=()=>{const o=document.querySelector('section[data-k=why] .oh2');if(!o)return;const w=o.querySelector('.wyb');if(!w)return;const m=w.querySelector('.wys:nth-child(4)');if(m&&!m.classList.contains('wym')){m.classList.add('wym');w.after(m)}};
 const go=()=>{const sec=document.querySelector('section[data-k=why]');if(!sec){setTimeout(go,800);return}fix();new MutationObserver(fix).observe(sec,{childList:true,subtree:true})};
 if(document.readyState==="complete")go();else addEventListener("load",go)})();
+
+/* laptop FAQ: same floating-dot background as the story page, and every answer shown */
+(function(){if(!matchMedia('(min-width:900px)').matches)return;
+const fix=()=>{const sec=document.querySelector('section[data-k=faq]');if(!sec)return;const amb=document.querySelector('section[data-k=why] .amb');if(amb&&!sec.querySelector(':scope>.amb'))sec.prepend(amb.cloneNode(true));sec.querySelectorAll('.fq-l>details').forEach(x=>{if(!x.open)x.open=true})};
+const go=()=>{const sec=document.querySelector('section[data-k=faq]');if(!sec){setTimeout(go,800);return}fix();new MutationObserver(fix).observe(sec,{childList:true,subtree:true})};
+if(document.readyState==="complete")go();else addEventListener("load",go)})();
