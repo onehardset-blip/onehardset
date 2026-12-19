@@ -537,4 +537,15 @@ html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.o
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.plans4>.plan .ppm{margin-bottom:0!important}
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pw-bk .pw-bkc img{height:120px!important;object-position:50% 68%!important}
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pw-bk .pw-upg{max-height:72px!important}
+/* books screen: summary on the right from top to bottom; on the left year/lifetime (bold), all four, the four books, then future updates; the summary ends with the updates box */
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pw-bk{grid-template-columns:400px 1fr!important;grid-template-areas:"c s" "c k" "c a" "c u"!important;grid-template-rows:auto auto auto auto!important;align-items:start!important;align-self:center!important;row-gap:10px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pw-bk>.seg{grid-area:s}html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pw-bk>.pw-all{grid-area:a}html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pw-bk>.pw-bks{grid-area:k}html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pw-bk>.pw-upd{grid-area:u}html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pw-bk>.home-cart{grid-area:c}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pw-bk>.seg button{font-weight:700!important;font-size:16px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pw-bk .pw-bks{grid-template-columns:repeat(4,1fr)!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pw-bk .pw-bkc img{width:100%!important;height:auto!important;aspect-ratio:393/576!important;object-fit:cover!important;object-position:50% 50%!important;max-height:none!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pw-bk .pw-bkc>button{padding:8px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pw-bk .pw-bks{width:760px!important;justify-self:center!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pw-bk .pw-upg{max-height:72px!important;overflow:hidden!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pw-bk>.home-cart{align-self:stretch!important;display:flex!important;flex-direction:column!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pw-bk>.home-cart>.pw-bill{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important}
 }
