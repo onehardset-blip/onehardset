@@ -575,4 +575,10 @@ html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pan
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.plans4>.plan ul li{line-height:1.15!important;padding:0!important}
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.plans4>.plan ul{row-gap:2px!important}
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pz-h{gap:16px!important}
+/* breathing room between the plans and the books screen */
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pz-h,html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.plans4{margin-bottom:18px!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.plans4>.plan ul{row-gap:0!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pw-bk{margin-top:22px!important;align-self:start!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pw-bk .pw-bkc img{aspect-ratio:393/540!important;object-position:50% 0!important}
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pw-bk .pw-upg.pw-upg,html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pw-bk .pw-upg>.uc{height:56px!important}
 }
