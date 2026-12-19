@@ -411,3 +411,9 @@ var t=setInterval(function(){var sec=document.querySelector('section.ch[data-k=l
 var a=tl[3].querySelector('video'),b=tl[4].querySelector('video');if(a&&b&&b.dataset.mjv){a.dataset.mjv=b.dataset.mjv;if(b.dataset.poster)a.dataset.poster=b.dataset.poster;a.removeAttribute('src');if(b.getAttribute('src')){a.src=b.getAttribute('src')}}
 var on=function(v){if(!v.getAttribute('src')&&v.dataset.mjv)v.src=v.dataset.mjv;v.muted=true;var p=v.play();p&&p.catch(function(){})};
 new IntersectionObserver(function(es){es.forEach(function(e){bg.forEach(function(v){e.isIntersecting?on(v):v.pause()})})},{rootMargin:'200px'}).observe(sec)},400)})();
+
+/* laptop pricing page: the 30-day guarantee sits under the trial steps on the right */
+(function(){if(!matchMedia('(min-width:900px)').matches)return;
+const fix=()=>{const pr=document.querySelector('section[data-k=pricing] .sb-pane.on>.ch-in.pz');if(!pr)return;const og=pr.querySelector('.ohg'),tl=pr.querySelector('.pz-h>.pz-s');if(og&&tl&&og.previousElementSibling!==tl)tl.after(og)};
+const go=()=>{const sec=document.querySelector('section[data-k=pricing]');if(!sec){setTimeout(go,800);return}fix();new MutationObserver(fix).observe(sec,{childList:true,subtree:true})};
+if(document.readyState==="complete")go();else addEventListener("load",go)})();
