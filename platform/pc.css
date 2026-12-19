@@ -581,4 +581,6 @@ html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pan
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pw-bk{margin-top:22px!important;align-self:start!important}
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pw-bk .pw-bkc img{aspect-ratio:393/540!important;object-position:50% 0!important}
 html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pw-bk .pw-upg.pw-upg,html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pw-bk .pw-upg>.uc{height:56px!important}
+/* books screen lines up with the plans screen: summary as wide as the guarantee, books as wide as the two plans */
+html body #main section.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch.ch[data-k=pricing] .sb-pane.on>.ch-in.pz>.pw-bk{grid-template-columns:420px 1fr!important;column-gap:44px!important}
 }
