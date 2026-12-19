@@ -29,7 +29,7 @@ window.coachZoom=async function(el,fr,t,off){const sl=ms=>new Promise(r=>setTime
  /* the same white pulsing frame the phone puts around what it points at */
  {const dk="0 20px 50px rgba(0,0,0,.65)",no="0 0 0 0 rgba(255,255,255,0),"+dk,on="0 0 0 2px #fff,0 0 14px 3px rgba(255,255,255,.45),"+dk;b.animate([{boxShadow:no,offset:0},{boxShadow:on,offset:.1},{boxShadow:on,offset:.9},{boxShadow:no,offset:1}],{duration:3400})}
  /* the way back looks up where the box and its source are now, so it lands on the right place after any scroll */
- /* the box follows its source every frame: if the page above changes height (images, fonts) or the phone moves, the box moves with it and never drifts */{const t0=Date.now();let gone=0;while(Date.now()-t0<3400&&!off()&&el.isConnected){await new Promise(r=>requestAnimationFrame(r));if(!t.isConnected||!fr.isConnected)break;const f1=fr.getBoundingClientRect(),q1=t.getBoundingClientRect(),s1=f1.width/fr.offsetWidth,y1=f1.top+(q1.top+q1.height/2)*s1;if(y1<-30||y1>innerHeight+30){gone=1;break}const T1=Math.max(76,Math.min(innerHeight-H-16,y1-H/2)),o1=b.getBoundingClientRect();b.style.top=(parseFloat(b.style.top)+T1-o1.top)+"px";b.style.left=(parseFloat(b.style.left)+L-o1.left)+"px"}if(gone){b.remove();t.style.opacity="";return}}
+ /* the box follows its source every frame: if the page above changes height (images, fonts) or the phone moves, the box moves with it and never drifts */{const t0=Date.now();let gone=0;while(Date.now()-t0<3400&&!off()&&el.isConnected){await new Promise(r=>requestAnimationFrame(r));if(!t.isConnected||!fr.isConnected)break;const f1=fr.getBoundingClientRect(),q1=t.getBoundingClientRect(),s1=f1.width/fr.offsetWidth,y1=f1.top+(q1.top+q1.height/2)*s1;if(vw>=900)continue;/* laptop: the box stays on the page next to the phone and scrolls away with it, it never chases the screen */if(y1<-30||y1>innerHeight+30){gone=1;break}const T1=Math.max(76,Math.min(innerHeight-H-16,y1-H/2)),o1=b.getBoundingClientRect();b.style.top=(parseFloat(b.style.top)+T1-o1.top)+"px";b.style.left=(parseFloat(b.style.left)+L-o1.left)+"px"}if(gone){b.remove();t.style.opacity="";return}}
  const back=()=>{const bb=b.getBoundingClientRect(),bx=bb.left+bb.width/2,by=bb.top+bb.height/2,f2=fr.getBoundingClientRect(),q2=t.getBoundingClientRect(),s2=f2.width/fr.offsetWidth;return"translate("+(f2.left+(q2.left+q2.width/2)*s2-bx)+"px,"+(f2.top+(q2.top+q2.height/2)*s2-by)+"px) scale("+q2.width*s2/W+")"};
  t.style.transition="opacity .38s ease";t.style.opacity="";await go({transform:"none",opacity:1},{transform:back(),opacity:0},380);b.remove();t.style.transition=""};
 {let src=coachHand.toString();const mark="const ms=sel===NAME?2200:3600;";if(src.includes(mark)){
@@ -149,7 +149,7 @@ function three(){const a=(AUD[cur]||AUD.beginner).three;let V={},I={},TH=u=>"";t
   const px=(k,v)=>'<div><small>'+k+'</small><b class="num" dir="auto">'+v+'</b></div>';
   const scr='<div class="sc-sb" dir="ltr"><span>9:41</span><i></i><b>'+sv+'</b></div><div class="pl-top"><span class="ibtn back">'+(I.back||"")+'</span><div class="pl-t"><b>'+d.day+'</b><span class="num">الأسبوع 1 · المرحلة 1 · البناء</span></div><span class="pl-clock num">0:1'+(4+i*2)+'</span></div>'+
    '<div class="pl-seg">'+Array.from({length:d.of+1},(_,k)=>'<i class="'+(k===d.i?"cur":k<d.i?"done":"")+'"></i>').join("")+'</div>'+
-   '<div class="xh"><video src="'+u+'" poster="'+(u?TH(u):"")+'" autoplay muted loop playsinline preload="metadata"></video><span class="no num" dir="ltr">'+d.i+' / '+d.of+'</span><span class="vid">'+(I.play||"")+'شاهد الشرح</span></div>'+
+   '<div class="xh"><video data-src="'+u+'" poster="'+(u?TH(u):"")+'" muted loop playsinline preload="none" data-auto="1"></video><span class="no num" dir="ltr">'+d.i+' / '+d.of+'</span><span class="vid">'+(I.play||"")+'شاهد الشرح</span></div>'+
    '<div class="xt"><h2>'+x[1]+'</h2><div class="en">'+x[0]+'</div></div>'+
    '<div class="px">'+px("مجموعات العمل",d.work)+px("RPE",d.rpe)+px("راحة",d.rest)+px("إحماء",d.wu)+'</div>'+
    '<div class="swaps">'+LB.map((l,k)=>'<span class="swap" aria-pressed="'+(k===i)+'">'+l+'</span>').join("")+'</div>'+
@@ -367,4 +367,81 @@ apply(null);
   new IntersectionObserver(es=>{const v=es[es.length-1].isIntersecting;if(v&&!on){on=1;build();raf=requestAnimationFrame(tick)}else if(!v&&on){on=0;cancelAnimationFrame(raf)}}).observe(sec)};
  if(document.readyState==="complete")start();else addEventListener("load",start)})();
 /* "machine busy" phones: room under the bottom buttons like the real app (the video is a little shorter) */
-document.head.insertAdjacentHTML("beforeend","<style>html body .ch[data-k=three] .p3 .sc>.xh{height:256px!important;min-height:0!important;aspect-ratio:auto!important}html body .ch[data-k=three] .p3 .sc>.pl-nav{margin-bottom:24px!important}html body .ch[data-k=three] .p3 .sc>.p3-orb{position:absolute;left:14px;bottom:92px;width:44px;height:44px;display:grid;place-items:center;z-index:5;pointer-events:none}html body .ch[data-k=three] .p3 .sc>.p3-orb .cx-orb{--s:44px;width:44px;height:44px;clip-path:circle(50%);box-shadow:inset -4px -6px 13px rgba(70,0,4,.55),inset 3px 3px 9px rgba(255,255,255,.45)}</style>");
+document.head.insertAdjacentHTML("beforeend","<style>html body .ch[data-k=three] .p3 .sc>.xh{height:256px!important;min-height:0!important;aspect-ratio:auto!important}html body .ch[data-k=three] .p3 .sc>.pl-nav{margin-bottom:24px!important}html body .ch[data-k=three] .p3 .sc>.pin-r{padding-left:56px!important}html body .ch[data-k=three] .p3 .sc>.p3-orb{position:absolute;left:14px;bottom:92px;width:44px;height:44px;display:grid;place-items:center;z-index:5;pointer-events:none}html body .ch[data-k=three] .p3 .sc>.p3-orb .cx-orb{--s:44px;width:44px;height:44px;clip-path:circle(50%);box-shadow:inset -4px -6px 13px rgba(70,0,4,.55),inset 3px 3px 9px rgba(255,255,255,.45)}</style>");
+
+/* speed: videos far down the page wait until you get near them (their poster shows meanwhile), and every looping
+   video pauses while it is off screen, so the phone only decodes what you are looking at */
+(function(){if(!window.IntersectionObserver)return;const seen=new WeakSet();
+ const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
+  if(e.isIntersecting){if(v.dataset.src&&!v.getAttribute("src")){v.src=v.dataset.src;v.preload="metadata"}if(v.autoplay||v.dataset.auto){const p=v.play();if(p&&p.catch)p.catch(()=>{})}}
+  else if((v.autoplay||v.dataset.auto)&&!v.paused)v.pause()}),{rootMargin:"300px 0px"});
+ const scan=()=>document.querySelectorAll("video[autoplay],video[data-auto]").forEach(v=>{if(!seen.has(v)){seen.add(v);io.observe(v)}});
+ scan();setInterval(scan,1200)})();
+
+/* PC only, "track everything" page: a grey line under the heading, and richer summaries in the open topic
+   (weight: week average and change; water: the glass in its own box plus a colour key; food: a bar per macro;
+   InBody and cardio: the Ghoul's take), and the water and food week bars drawn as tall as the steps bars */
+(function(){if(!window.matchMedia||!matchMedia("(min-width:900px)").matches)return;
+ const ar=()=>document.documentElement.lang!=="en";
+ const lead=()=>{const pg=document.querySelector('section[data-k=measure] .pg');if(!pg||pg.querySelector('.ms-lead'))return;const h=pg.querySelector('h2');if(!h)return;const p=document.createElement('p');p.className='ms-lead';p.textContent=ar()?'سجّل وزنك وخطواتك وأكلك ومويتك والكارديو والـInBody من مكان واحد، وشوف تقدّمك أسبوع بأسبوع.':'Log your weight, steps, food, water, cardio and InBody in one place, and watch your progress week by week.';h.after(p)};
+ const rec=(t)=>{const r=document.createElement('div');r.className='rec';r.innerHTML='<i class="o"></i><div><b>'+(ar()?'رأي الغول':'Al-Ghoul says')+' <em>Plus</em></b><span>'+t+'</span></div>';return r};
+ const enhance=()=>{const vz=document.querySelector('section[data-k=measure] .pg>.stage .vz');if(!vz)return;
+  const w=vz.querySelector('.wt-h');if(w&&!w.querySelector('.wt-x')&&w.firstElementChild){const x=document.createElement('div');x.className='wt-x';x.innerHTML=ar()?'<span>متوسط هالأسبوع<b>78.3</b></span><span>من أول أسبوع<b class="dn">▼ 2.7</b></span>':'<span>This week\'s average<b>78.3</b></span><span>Since week 1<b class="dn">▼ 2.7</b></span>';w.firstElementChild.after(x)}
+  const b7=vz.querySelector('.b7.w7');if(b7&&!b7.dataset.u&&b7.offsetHeight){b7.dataset.u=1;const H=104,f=H/b7.offsetHeight;if(f>1.01){b7.style.height=H+'px';b7.querySelectorAll('.bc i').forEach(i=>{const h=parseFloat(i.style.getPropertyValue('--h'));if(h)i.style.setProperty('--h',(h*f)+'px')});b7.querySelectorAll('.gl7').forEach(g=>{const b=parseFloat(g.style.bottom);if(b)g.style.bottom=(b*f)+'px'})}}
+  if(vz.querySelector('.ib2')&&!vz.querySelector('.rec'))vz.appendChild(rec(ar()?'عضلك زاد 0.8 كجم ودهونك نزلت 1.5% من أول قياس. كمّل على نفس البروتين، وقِس مرة ثانية بعد شهر.':'Muscle up 0.8 kg and fat down 1.5% since your first scan. Keep the same protein and scan again in a month.'));
+  if(vz.querySelector('.chx')&&!vz.querySelector('.rec'))vz.appendChild(rec(ar()?'باقي لك جلسة وحدة هالأسبوع. خلّها فئة 2 خفيفة 30 دقيقة عشان تريّح من جري اليوم.':'One session left this week. Make it an easy zone 2, 30 minutes, to recover from today\'s run.'));
+  const ib=vz.querySelector('.ibd');if(ib&&!ib.dataset.u){ib.dataset.u=1;const s=ib.querySelectorAll('span.dn');if(s.length===2){s[0].innerHTML='<small>'+(ar()?'عضلك من أول قياس':'Muscle since first scan')+'</small><b>▲ 0.8 '+(ar()?'كجم':'kg')+'</b>';s[1].innerHTML='<small>'+(ar()?'دهونك من أول قياس':'Fat since first scan')+'</small><b>▼ 1.5%</b>';const sm=ib.querySelector(':scope>small');if(sm)sm.remove()}}
+  if(vz.querySelector('.ib2')&&!vz.querySelector('.ibrow')){const lx=vz.querySelector('.lgx'),ib2=vz.querySelector('.ibd');if(lx&&ib2&&ib2.dataset.u){const r=document.createElement('div');r.className='ibrow';lx.before(r);const it=[lx.querySelector('.lgix'),...ib2.querySelectorAll('span.dn'),lx.querySelector('.wt-b')];it.forEach(e=>e&&r.appendChild(e))}}
+  const rg=vz.querySelector('.lgx>.ringS');if(rg){const bx=document.createElement('div');bx.className='ringbox';rg.before(bx);bx.appendChild(rg);const lg=vz.querySelector('.lgx .lgix>.lgd');if(lg)bx.appendChild(lg)}
+  const cp=vz.querySelector('.wtr>.cup');if(cp){const bx=document.createElement('div');bx.className='cupbox';cp.before(bx);bx.appendChild(cp)}
+  const t=vz.querySelector('.wtr .wti');if(t&&!t.querySelector('.lgd')){const l=document.createElement('small');l.className='lgd';l.innerHTML='<u style="background:#e5484d"></u>'+(ar()?'أقل من 1.6 L':'Under 1.6 L')+' <u style="background:#ffb454"></u>1.6 L+ <u style="background:#58d68d"></u>3.2 L';t.appendChild(l)}
+  vz.querySelectorAll('.mr li').forEach(li=>{if(li.querySelector('.pb'))return;const b=li.querySelector('b'),i=li.querySelector('i'),m=b&&(b.textContent||'').match(/(\d+)\s*\/\s*(\d+)/);if(!m||!i)return;const p=document.createElement('em');p.className='pb';p.innerHTML='<s style="width:'+Math.round(m[1]/m[2]*100)+'%;background:'+i.style.background+'"></s>';li.appendChild(p)})};
+ const start=()=>{const st=document.querySelector('section[data-k=measure] .pg>.stage');if(!st){setTimeout(start,800);return}lead();enhance();new MutationObserver(enhance).observe(st,{childList:true,subtree:true})};
+ if(document.readyState==="complete")start();else addEventListener("load",start)})();
+
+/* PC only, 10-week program page: heading, note and "your week" on the right (only "your week" grows, downward),
+   split buttons and the ten weeks on the left, nothing moves when the split changes */
+(function(){if(!window.matchMedia||!matchMedia("(min-width:900px)").matches)return;
+ const CSS=".pg{display:grid!important;width:1280px!important;max-width:none!important;direction:rtl;column-gap:40px!important;row-gap:14px!important;align-items:start!important;margin:0!important;padding:0!important}.pg>*{margin:0!important}.hd .eb{font-size:13.5px!important;font-weight:600!important;margin:0 0 10px!important}.hd h2{font-size:42px!important;font-weight:100!important;line-height:54.6px!important;margin:0 0 10px!important}.hd h2 b{display:block!important;font-weight:700!important;color:#dc2f36!important}.hd .sub{font-size:17px!important;line-height:29.75px!important;color:rgba(255,255,255,.7)!important;margin:0!important}.seg button{min-height:64px!important}.seg button b{font-size:18px!important}.seg button small{font-size:13px!important}.who{font-size:14px!important}.cardA{padding:18px!important}.th b{font-size:17px!important}.days .d{min-height:70px!important}.days .d b{font-size:15px!important}.det h4{font-size:19px!important}.det p{font-size:14px!important}.pg{grid-template-columns:1fr 1fr!important;grid-template-rows:auto auto 1fr!important;align-items:start!important;row-gap:16px!important}.pg>.hd{grid-column:1;grid-row:1}.pg>.who{grid-column:1;grid-row:2}.pg>.cardA:has(.days){grid-column:1;grid-row:3}.pg>.seg{grid-column:2;grid-row:1;align-self:end!important}.pg>.cardA:has(.wkA){grid-column:2;grid-row:3;align-self:stretch!important;display:flex!important;flex-direction:column!important}.pg>.cardA:has(.wkA)>.wkA{flex:1!important;align-items:flex-end!important;height:auto!important;min-height:0!important;margin-top:8px!important}.pg>.cardA:has(.wkA) .wkA i{zoom:2.2}";
+ const put=()=>{const h=document.querySelector('section[data-k=plan] .ch-in>div'),r=h&&h.shadowRoot;if(!r){setTimeout(put,600);return}if(r.getElementById('pc-plan'))return;const s=document.createElement('style');s.id='pc-plan';s.textContent=CSS;r.appendChild(s)};
+ if(document.readyState==="complete")put();else addEventListener("load",put)})();
+/* laptop library page: give the 4th (locked) tile its own exercise, and play the three background exercises */
+(function(){if(!matchMedia('(min-width:900px)').matches)return;
+var t=setInterval(function(){var sec=document.querySelector('section.ch[data-k=library]');if(!sec)return;var tl=sec.querySelectorAll('.lb4-t .lt'),bg=sec.querySelectorAll('.lib-bg video');if(tl.length<5||!bg.length)return;clearInterval(t);
+var a=tl[3].querySelector('video'),b=tl[4].querySelector('video');if(a&&b&&b.dataset.mjv){a.dataset.mjv=b.dataset.mjv;if(b.dataset.poster)a.dataset.poster=b.dataset.poster;a.removeAttribute('src');if(b.getAttribute('src')){a.src=b.getAttribute('src')}}
+var on=function(v){if(!v.getAttribute('src')&&v.dataset.mjv)v.src=v.dataset.mjv;v.muted=true;var p=v.play();p&&p.catch(function(){})};
+new IntersectionObserver(function(es){es.forEach(function(e){bg.forEach(function(v){e.isIntersecting?on(v):v.pause()})})},{rootMargin:'200px'}).observe(sec)},400)})();
+
+/* laptop pricing page: the 30-day guarantee sits under the trial steps on the right */
+(function(){if(!matchMedia('(min-width:900px)').matches)return;
+const fix=()=>{const pr=document.querySelector('section[data-k=pricing] .sb-pane.on>.ch-in.pz');if(!pr)return;const og=pr.querySelector('.ohg'),tl=pr.querySelector('.pz-h>.pz-s');if(og&&tl&&og.previousElementSibling!==tl)tl.after(og)};
+const go=()=>{const sec=document.querySelector('section[data-k=pricing]');if(!sec){setTimeout(go,800);return}fix();new MutationObserver(fix).observe(sec,{childList:true,subtree:true})};
+if(document.readyState==="complete")go();else addEventListener("load",go)})();
+/* laptop story page: redraw the club ribbon for a wide screen so its words are not stretched */
+(function(){if(!matchMedia('(min-width:900px)').matches)return;
+const fix=()=>{const svg=document.querySelector('section[data-k=why] .wyr svg');if(!svg||svg.dataset.wide)return;svg.dataset.wide='1';
+ svg.setAttribute('viewBox','0 0 1400 140');svg.setAttribute('preserveAspectRatio','xMidYMid slice');
+ const p1=svg.querySelector('#wyw1'),p2=svg.querySelector('#wyw2');
+ if(p1)p1.setAttribute('d','M-40 60 C180 140 360 10 620 70 S1000 130 1180 50 S1360 20 1440 70');
+ if(p2)p2.setAttribute('d','M-40 105 C200 30 420 125 660 80 S1060 20 1240 85 S1380 80 1440 70');
+ svg.querySelectorAll('use').forEach(u=>{const w=+u.getAttribute('stroke-width');if(w)u.setAttribute('stroke-width',String(Math.round(w*1.15)))});
+ svg.querySelectorAll('text').forEach(t=>{const f=+t.getAttribute('font-size');if(f)t.setAttribute('font-size',String(+(f*1.15).toFixed(1)));const dy=+t.getAttribute('dy');if(dy)t.setAttribute('dy',String(+(dy*1.15).toFixed(1)))});
+ /* seamless loop: the words move exactly one phrase per cycle, so the restart is invisible */
+ svg.querySelectorAll('textPath').forEach(tp=>{const an=tp.querySelector('animate'),txt=[...tp.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(''),i=txt.indexOf('✦');if(i<0||!an)return;const unit=txt.slice(0,i+2);const path=svg.querySelector(tp.getAttribute('href'));const L=path?path.getTotalLength():1500;
+  tp.childNodes.forEach(n=>{if(n.nodeType===3)n.remove()});tp.insertBefore(document.createTextNode(unit),an);const u=tp.parentNode.getComputedTextLength()||200;
+  tp.childNodes.forEach(n=>{if(n.nodeType===3)n.remove()});tp.insertBefore(document.createTextNode(unit.repeat(Math.ceil(L/u)+2)),an);
+  const sec=parseFloat(an.getAttribute('dur'))||10;an.setAttribute('from',String(-u));an.setAttribute('to','0');an.setAttribute('dur',(sec*u/ (0.45*L)).toFixed(2)+'s')})};
+const go=()=>{fix();const sec=document.querySelector('section[data-k=why]');if(!sec){setTimeout(go,800);return}new MutationObserver(fix).observe(sec,{childList:true,subtree:true})};
+if(document.readyState==="complete")go();else addEventListener("load",go)})();
+
+/* laptop story page: the mission card moves under the heading on the right */
+(function(){if(!matchMedia('(min-width:900px)').matches)return;
+const fix=()=>{const o=document.querySelector('section[data-k=why] .oh2');if(!o)return;const w=o.querySelector('.wyb');if(!w)return;const m=w.querySelector('.wys:nth-child(4)');if(m&&!m.classList.contains('wym')){m.classList.add('wym');w.after(m)}};
+const go=()=>{const sec=document.querySelector('section[data-k=why]');if(!sec){setTimeout(go,800);return}fix();new MutationObserver(fix).observe(sec,{childList:true,subtree:true})};
+if(document.readyState==="complete")go();else addEventListener("load",go)})();
+
+/* laptop FAQ: same floating-dot background as the story page, and every answer shown */
+(function(){if(!matchMedia('(min-width:900px)').matches)return;
+const fix=()=>{const sec=document.querySelector('section[data-k=faq]');if(!sec)return;const amb=document.querySelector('section[data-k=why] .amb');if(amb&&!sec.querySelector(':scope>.amb'))sec.prepend(amb.cloneNode(true));sec.querySelectorAll('.fq-l>details').forEach(x=>{if(!x.open)x.open=true})};
+const go=()=>{const sec=document.querySelector('section[data-k=faq]');if(!sec){setTimeout(go,800);return}fix();new MutationObserver(fix).observe(sec,{childList:true,subtree:true})};
+if(document.readyState==="complete")go();else addEventListener("load",go)})();
